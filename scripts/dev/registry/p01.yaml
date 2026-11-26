@@ -1,0 +1,90 @@
+- id: SRC-STL-04
+  urls: ["https://pe.usps.com/text/pub28/28apb.htm"]
+  revision_seen: "Publication 28, Appendix B, viewed 26 Nov 2026"
+  revision_rule: "The page has no revision date; the SHA-256 of the page text is the revision"
+  effective_rule: "Applies from the date the USPS posts the page"
+  extractor: scripts/extract/SRC-STL-04.py
+  used_by:
+    area: [usa_compliance]
+    data_files: [data/usps_state_codes.json]
+    code: [us_locale.py, custom_fields.py]
+    tests: [US-LOC-02]
+- id: SRC-STL-05
+  title: "USPS Publication 28, 222 Punctuation (hyphen of the ZIP+4 Code)"
+  urls: ["https://pe.usps.com/text/pub28/28c2_007.htm"]
+  revision_seen: "Publication 28, section 222, viewed 26 Nov 2026"
+  revision_rule: "The page has no revision date; the SHA-256 of the page text is the revision"
+  effective_rule: "Applies from the date the USPS posts the page"
+  extractor: scripts/extract/SRC-STL-05.py
+  used_by:
+    area: [usa_compliance]
+    data_files: [data/usps_zip_format.json]
+    code: [us_locale.py]
+    tests: [US-LOC-03]
+- id: SRC-IRS-92
+  title: "How EINs are assigned and valid EIN prefixes"
+  issuer: "IRS"
+  urls: ["https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes"]
+  official_domains: [www.irs.gov]
+  revision_seen: "Page last reviewed or updated 04-Nov-2026"
+  access: "Free"
+  format: "HTML"
+  watch: {method: http_html, frequency: weekly, calendar_events: [], noise_rules: []}
+  revision_rule: "\"Page Last Reviewed or Updated\" date at the end of the page"
+  effective_rule: "Applies from the date of the page"
+  extractor: scripts/extract/SRC-IRS-92.py
+  used_by:
+    area: [usa_compliance, payee_tax]
+    data_files: [data/ein_prefixes.json]
+    code: [tin.py]
+    print_formats: []
+    tests: [US-LOC-04]
+    docs: []
+- id: SRC-IRS-93
+  title: "Publication 1915, Understanding Your IRS Individual Taxpayer Identification Number (ITIN)"
+  issuer: "IRS"
+  urls: ["https://www.irs.gov/pub/irs-pdf/p1915.pdf"]
+  official_domains: [www.irs.gov]
+  revision_seen: "Current revision on irs.gov, 26 Nov 2026 (page 5 stored as text, DEC-013)"
+  access: "Free"
+  format: "PDF"
+  watch: {method: http_pdf, frequency: monthly, calendar_events: [], noise_rules: []}
+  revision_rule: "Rev. MM-YYYY on the cover"
+  effective_rule: "Applies from the date of the revision"
+  extractor: scripts/extract/SRC-IRS-93.py
+  used_by:
+    area: [usa_compliance, payee_tax]
+    data_files: [data/itin_format.json]
+    code: [tin.py]
+    print_formats: []
+    tests: [US-LOC-04]
+    docs: []
+- id: SRC-ITR-01
+  revision_rule: "The tax year in the form header (for example 2025)"
+  effective_rule: "The tax year of the form"
+  extractor: scripts/extract/SRC-ITR-01.py
+  used_by:
+    data_files: [data/tax_classifications.json]
+    code: [us_locale.py]
+    tests: [US-LOC-06]
+- id: SRC-ITR-02
+  revision_rule: "The tax year in the form header"
+  effective_rule: "The tax year of the form"
+  used_by:
+    data_files: [data/tax_classifications.json]
+    code: [us_locale.py]
+    tests: [US-LOC-06]
+- id: SRC-ITR-03
+  revision_rule: "The tax year in the form header"
+  effective_rule: "The tax year of the form"
+  used_by:
+    data_files: [data/tax_classifications.json]
+    code: [us_locale.py]
+    tests: [US-LOC-06]
+- id: SRC-ITR-04
+  revision_rule: "The tax year in the form header"
+  effective_rule: "The tax year of the form"
+  used_by:
+    data_files: [data/tax_classifications.json]
+    code: [us_locale.py]
+    tests: [US-LOC-06]

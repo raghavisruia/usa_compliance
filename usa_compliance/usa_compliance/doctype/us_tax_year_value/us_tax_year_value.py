@@ -54,6 +54,7 @@ class USTaxYearValue(Document):
 		self.validate_value()
 		self.validate_unique()
 		if not self.flags.from_app_sync:
+			self.keep_app_fields()
 			self.keep_user_edit()
 
 	def on_trash(self):
@@ -63,6 +64,12 @@ class USTaxYearValue(Document):
 			from usa_compliance.value_rules import row_identity
 
 			remember_removed(row_identity(self))
+
+	def keep_app_fields(self):
+		"""Only the sync of shipped rows sets "Shipped by the App" and the shipped value."""
+		before = self.get_doc_before_save()
+		self.from_app = before.from_app if before else 0
+		self.shipped_value = before.shipped_value if before else None
 
 	def keep_user_edit(self):
 		"""A row a user makes or edits is the user's: the app never overwrites it on migrate."""
@@ -82,6 +89,9 @@ class USTaxYearValue(Document):
 		try:
 			value = json.loads(self.value) if isinstance(self.value, str) else self.value
 		except ValueError:
+			if self.value_type == "Text":
+				self.value = json.dumps(self.value)
+				return
 			frappe.throw(
 				_("The Value is not valid JSON. Enter a number such as 2000, or a JSON object."),
 				title=_("US Tax Year Value"),

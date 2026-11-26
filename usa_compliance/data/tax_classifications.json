@@ -1,0 +1,30 @@
+{
+ "$comment": "Built by scripts/extract/SRC-ITR-01.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-ITR-01.py",
+ "rows": [
+  {
+   "classification": "C corporation",
+   "return_form": "Form 1120",
+   "title": "U.S. Corporation Income Tax Return",
+   "source": "SRC-ITR-01 page 1 title"
+  },
+  {
+   "classification": "S corporation",
+   "return_form": "Form 1120-S",
+   "title": "U.S. Income Tax Return for an S Corporation",
+   "source": "SRC-ITR-02 page 1 title"
+  },
+  {
+   "classification": "Partnership",
+   "return_form": "Form 1065",
+   "title": "U.S. Return of Partnership Income",
+   "source": "SRC-ITR-03 page 1 title"
+  },
+  {
+   "classification": "Sole proprietorship",
+   "return_form": "Schedule C (Form 1040)",
+   "title": "Profit or Loss From Business (Sole Proprietorship)",
+   "source": "SRC-ITR-04 page 1 title"
+  }
+ ]
+}

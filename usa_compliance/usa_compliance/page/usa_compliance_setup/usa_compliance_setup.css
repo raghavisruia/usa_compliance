@@ -1,0 +1,59 @@
+.usa-setup-layout {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: var(--padding-lg);
+}
+.usa-setup-rail {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+.usa-setup-rail li {
+	padding: var(--padding-sm) var(--padding-md);
+	border-radius: var(--border-radius-md);
+	color: var(--text-muted);
+}
+.usa-setup-rail li.active {
+	background: var(--subtle-fg);
+	color: var(--text-color);
+}
+.usa-setup-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: var(--padding-md);
+	margin: var(--padding-md) 0;
+}
+.usa-setup-card {
+	padding: var(--padding-md);
+	border: 1px solid var(--border-color);
+	border-radius: var(--border-radius-lg);
+}
+.usa-setup-card dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: var(--padding-xs) var(--padding-md);
+	margin: 0;
+}
+.usa-setup-card dt {
+	color: var(--text-muted);
+	font-weight: normal;
+}
+.usa-setup-actions {
+	display: flex;
+	gap: var(--padding-sm);
+}
+@media (max-width: 767px) {
+	.usa-setup-layout {
+		grid-template-columns: 1fr;
+	}
+}
+.usa-setup-skeleton {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: var(--padding-md);
+}
+.usa-setup-skeleton .skeleton-card {
+	height: 160px;
+	border-radius: var(--border-radius-lg);
+	background: var(--subtle-fg);
+}

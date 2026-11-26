@@ -316,3 +316,10 @@ before_install = "usa_compliance.install.before_install"
 after_install = "usa_compliance.install.after_install"
 after_migrate = "usa_compliance.install.after_migrate"
 before_uninstall = "usa_compliance.uninstall.before_uninstall"
+
+# US locale on standard forms (us_locale.py); each handler starts with the scope check.
+doc_events = {
+	"Address": {"validate": "usa_compliance.us_locale.validate_address"},
+	"Company": {"validate": "usa_compliance.us_locale.validate_company"},
+}
+doctype_js = {"Address": "public/js/address.js", "Company": "public/js/company.js"}

@@ -1,0 +1,18 @@
+{
+ "$comment": "Built by scripts/extract/SRC-STL-05.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-STL-05.py",
+ "rows": [
+  {
+   "name": "ZIP Code",
+   "pattern": "^\\d{5}$",
+   "example": "80202",
+   "source": "SRC-STL-05 with SRC-STL-04 Appendix B (Five-Digit ZIP Code)"
+  },
+  {
+   "name": "ZIP+4 Code",
+   "pattern": "^\\d{5}-\\d{4}$",
+   "example": "80202-1234",
+   "source": "SRC-STL-05 section 222 (hyphen); SRC-STL-04 Appendix B (10 positions)"
+  }
+ ]
+}

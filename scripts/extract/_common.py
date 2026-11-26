@@ -1,0 +1,49 @@
+"""Shared helpers of the extractors (MNT-03). Deterministic: no network, no clock, no LLM.
+
+Each extractor: `python -I scripts/extract/<SRC-ID>.py --out <dir>` writes its data files at their
+package paths under <dir>. With no --out it writes into the package.
+"""
+
+import argparse
+import html
+import json
+import os
+import re
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+PKG = os.path.join(REPO, "usa_compliance")
+
+
+def source_path(source_id, name):
+	return os.path.join(PKG, "data", "sources", source_id, name)
+
+
+def read_text(source_id, name):
+	with open(source_path(source_id, name), encoding="utf-8", errors="replace") as fh:
+		return fh.read()
+
+
+def html_text(raw):
+	"""Plain text of an HTML page, with single spaces."""
+	raw = re.sub(r"(?is)<(script|style).*?</\1>", " ", raw)
+	raw = re.sub(r"<[^>]+>", " ", raw)
+	return re.sub(r"\s+", " ", html.unescape(raw)).strip()
+
+
+def require(text, quote, source):
+	"""Stop when the source no longer states the quote: a person must check the change."""
+	normalized = re.sub(r"\s+", " ", text)
+	if quote not in normalized:
+		raise SystemExit(f"{source}: the source no longer contains: {quote!r}")
+	return quote
+
+
+def write(data_file, payload):
+	parser = argparse.ArgumentParser()
+	parser.add_argument("--out", default=PKG)
+	args = parser.parse_args()
+	path = os.path.join(args.out, data_file)
+	os.makedirs(os.path.dirname(path), exist_ok=True)
+	with open(path, "w", encoding="utf-8") as fh:
+		json.dump(payload, fh, indent=1, ensure_ascii=False)
+		fh.write("\n")

@@ -1,4 +1,98 @@
 {
-  "$comment": "Each fetched source file: source_id, file (path relative to the usa_compliance package), url, title, revision, retrieved_on, sha256, size. Spec section 10.2, MNT-02.",
-  "files": []
+ "$comment": "Each fetched source file: source_id, file (path relative to the usa_compliance package), url, title, revision, retrieved_on, sha256, size. Spec section 10.2, MNT-02.",
+ "files": [
+  {
+   "source_id": "SRC-IRS-92",
+   "file": "data/sources/SRC-IRS-92/how-eins-are-assigned-and-valid-ein-prefixes.html",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes",
+   "title": "How EINs are assigned and valid EIN prefixes",
+   "revision": "Page last reviewed or updated 04-Nov-2026",
+   "retrieved_on": "2026-11-26",
+   "sha256": "a9b4b70a799757f2372cb4e2a8b156c4867f32bbed8b2ebf64b5a2d57c7a89a6",
+   "size": 102178
+  },
+  {
+   "source_id": "SRC-IRS-93",
+   "file": "data/sources/SRC-IRS-93/p1915.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/p1915.pdf",
+   "title": "Publication 1915, Understanding Your IRS Individual Taxpayer Identification Number",
+   "revision": "Publication 1915 (current revision on irs.gov, 26 Nov 2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "63a3cf3e79c2e73ed15738d5a0875ffb7496c2309e8c3e085836ade16b2e0920",
+   "size": 17194492,
+   "stored": false
+  },
+  {
+   "source_id": "SRC-IRS-93",
+   "file": "data/sources/SRC-IRS-93/p1915.pdf.pages.txt",
+   "url": "https://www.irs.gov/pub/irs-pdf/p1915.pdf",
+   "title": "Publication 1915, Understanding Your IRS Individual Taxpayer Identification Number",
+   "revision": "Publication 1915 (current revision on irs.gov, 26 Nov 2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "6fc585bddc8e8de96d07eb3e83a74b819ad53e564a63daa457e19e79b5be7783",
+   "size": 6761,
+   "stored": true,
+   "excerpt_of": "data/sources/SRC-IRS-93/p1915.pdf"
+  },
+  {
+   "source_id": "SRC-ITR-01",
+   "file": "data/sources/SRC-ITR-01/f1120.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1120.pdf",
+   "title": "",
+   "revision": "Current revision on irs.gov, 26 Nov 2026",
+   "retrieved_on": "2026-11-26",
+   "sha256": "016c7fb4042a565c23a98014b17019af7ddc89e3260dd3f926b84d6688b7be6e",
+   "size": 340034
+  },
+  {
+   "source_id": "SRC-ITR-02",
+   "file": "data/sources/SRC-ITR-02/f1120s.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1120s.pdf",
+   "title": "",
+   "revision": "Current revision on irs.gov, 26 Nov 2026",
+   "retrieved_on": "2026-11-26",
+   "sha256": "c4b7cae7f2283a2e3225523ea001a710109fee34aad909461421025b287cd18d",
+   "size": 267113
+  },
+  {
+   "source_id": "SRC-ITR-03",
+   "file": "data/sources/SRC-ITR-03/f1065.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1065.pdf",
+   "title": "",
+   "revision": "Current revision on irs.gov, 26 Nov 2026",
+   "retrieved_on": "2026-11-26",
+   "sha256": "0f19f556e12ef53c41ba27e5930b4373103f3abcf64693c4ea686451b2a8f56f",
+   "size": 334608
+  },
+  {
+   "source_id": "SRC-ITR-04",
+   "file": "data/sources/SRC-ITR-04/f1040sc.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1040sc.pdf",
+   "title": "",
+   "revision": "Current revision on irs.gov, 26 Nov 2026",
+   "retrieved_on": "2026-11-26",
+   "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4",
+   "size": 119172
+  },
+  {
+   "source_id": "SRC-STL-04",
+   "file": "data/sources/SRC-STL-04/28apb.htm",
+   "url": "https://pe.usps.com/text/pub28/28apb.htm",
+   "title": "USPS Publication 28, Appendix B: Two-Letter State and Possession Abbreviations",
+   "revision": "Publication 28, Appendix B (page viewed 26 Nov 2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "be81e294a54d8c552a35fd4e59988326d7fe8b369e44026a39fc5886b17f545e",
+   "size": 67503
+  },
+  {
+   "source_id": "SRC-STL-05",
+   "file": "data/sources/SRC-STL-05/28c2_007.htm",
+   "url": "https://pe.usps.com/text/pub28/28c2_007.htm",
+   "title": "USPS Publication 28, 222 Punctuation",
+   "revision": "Publication 28, section 222 (page viewed 26 Nov 2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "0a9439ca68d0b476e7628f4b02d47296a8d613277ce57c30c3b5dfa89c587ddf",
+   "size": 40427
+  }
+ ]
 }

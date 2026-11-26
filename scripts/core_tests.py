@@ -14,6 +14,7 @@ An existing core test must not change. A core test file may get new tests.
 """
 
 import ast
+import unittest
 
 
 def is_test_file(path: str) -> bool:
@@ -48,12 +49,32 @@ def definitions(source: str) -> dict[str, str]:
 				)
 				out[f"{prefix}{node.name} (class header)"] = ast.dump(header)
 				visit(node.body, f"{prefix}{node.name}.")
-			elif not prefix:
+			elif not prefix and not isinstance(node, ast.Import | ast.ImportFrom):
 				dump = ast.dump(node)
 				out[f"statement {dump[:60]}... #{index}"] = dump
 
 	visit(ast.parse(source).body, "")
 	return out
+
+
+def import_bindings(source: str) -> dict[str, str]:
+	"""{bound name: "module.name"} of each top-level import."""
+	out = {}
+	for node in ast.parse(source).body:
+		if isinstance(node, ast.Import):
+			for alias in node.names:
+				out[(alias.asname or alias.name).split(".")[0]] = alias.name
+		elif isinstance(node, ast.ImportFrom):
+			for alias in node.names:
+				out[alias.asname or alias.name] = f"{'.' * node.level}{node.module or ''}.{alias.name}"
+	return out
+
+
+def changed_imports(old_source: str, new_source: str) -> list[str]:
+	"""An import of the base must still bind the same name to the same object. Ruff may merge
+	import lines; that keeps each binding, so it is not a change."""
+	old, new = import_bindings(old_source), import_bindings(new_source)
+	return [f"the import of {name}" for name, target in sorted(old.items()) if new.get(name) != target]
 
 
 def changed_definitions(old_source: str, new_source: str) -> list[str]:
@@ -69,10 +90,9 @@ def changed_definitions(old_source: str, new_source: str) -> list[str]:
 				changed.append("a top-level statement")
 		elif new.get(name) != dump:
 			changed.append(name)
-	for dump in new_statements - old_statements:
-		if not dump.startswith(("Import(", "ImportFrom(")):
-			changed.append("an added top-level statement")
-	return sorted(changed)
+	for _dump in new_statements - old_statements:
+		changed.append("an added top-level statement")
+	return sorted(changed) + changed_imports(old_source, new_source)
 
 
 GUARDED_MODULE_NAMES = ("load_tests", "setUpModule", "tearDownModule")
@@ -119,7 +139,8 @@ def switch_off_problems(old_source: str, new_source: str) -> list[str]:
 	for cls, methods in old_methods.items():
 		for method in sorted(new_methods.get(cls, set()) - methods):
 			plain_helper = method.startswith("_") and not method.startswith("__")
-			if not (method.startswith("test") or plain_helper):
+			is_hook = hasattr(unittest.TestCase, method) or method.startswith(("_call", "_get", "_run"))
+			if is_hook or not (method.startswith("test") or plain_helper):
 				problems.append(f"new {cls}.{method}")
 	return problems
 
@@ -158,18 +179,34 @@ def test_file_problems(name_status: list[str], read_old, read_new) -> list[str]:
 	return problems
 
 
+FRONT_END = (".js", ".css", ".scss", ".vue", ".html")
+UI_COVER = "ui:"
+
+
 def uncovered_files(
-	changed_files: list[str], covers: dict[str, list[str]], test_modules: list[str]
+	changed_files: list[str],
+	covers: dict[str, list[str]],
+	test_modules: list[str],
+	ui_screens: list[str] = (),
 ) -> list[str]:
-	"""Changed core source files (not tests) with no listed test module in `covers`."""
+	"""Changed core files (not tests) with no listed test module in `covers`. Each kind of file
+	counts: code, DocType JSON, CSV, patches.txt, deleted files. Only an empty __init__.py is free.
+
+	A Python test does not run front-end code, so a JS, CSS, Vue or HTML file needs a cover
+	"ui:<screen>" that names a UI screen of the phase."""
 	problems = []
 	for path in changed_files:
-		name = path.split("/")[-1]
-		if not path.endswith((".py", ".js")) or is_test_file(path) or name == "__init__.py":
+		if is_test_file(path):
 			continue
 		modules = covers.get(path, [])
+		screens = [m[len(UI_COVER) :] for m in modules if m.startswith(UI_COVER)]
+		tests = [m for m in modules if not m.startswith(UI_COVER)]
 		if not modules:
 			problems.append(f"{path}: no test module covers it (add it to `covers`)")
-		elif not set(modules) <= set(test_modules):
+		elif not set(tests) <= set(test_modules):
 			problems.append(f"{path}: its covering test module is not in test_modules")
+		elif not set(screens) <= set(ui_screens):
+			problems.append(f"{path}: its covering UI screen is not in the ui list of the phase")
+		elif path.endswith(FRONT_END) and not screens:
+			problems.append(f"{path}: front-end code needs a UI screen that runs it (`ui:<screen>`)")
 	return problems

@@ -1,0 +1,26 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-93.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-93.py",
+ "rows": [
+  {
+   "from": 50,
+   "to": 65,
+   "source": "SRC-IRS-93 What is an ITIN? (fourth and fifth digits)"
+  },
+  {
+   "from": 70,
+   "to": 88,
+   "source": "SRC-IRS-93 What is an ITIN? (fourth and fifth digits)"
+  },
+  {
+   "from": 90,
+   "to": 92,
+   "source": "SRC-IRS-93 What is an ITIN? (fourth and fifth digits)"
+  },
+  {
+   "from": 94,
+   "to": 99,
+   "source": "SRC-IRS-93 What is an ITIN? (fourth and fifth digits)"
+  }
+ ]
+}

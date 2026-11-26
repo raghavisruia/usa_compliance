@@ -1,7 +1,6 @@
 # Copyright (c) 2026, Frappe Technologies and contributors
 # For license information, please see license.txt
 
-# import frappe
 from frappe.model.document import Document
 
 
@@ -24,4 +23,8 @@ class USAComplianceSettings(Document):
 		enable_tax_depreciation: DF.Check
 	# end: auto-generated types
 
-	_DOCTYPE_NAME = "USA Compliance Settings"
+	def on_update(self):
+		"""WS-04: the links of an area that is off leave the US sidebar on save, and come back on."""
+		from usa_compliance.workspace import sync_sidebar
+
+		sync_sidebar(self)

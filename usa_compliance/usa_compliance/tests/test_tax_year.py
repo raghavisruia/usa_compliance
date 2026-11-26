@@ -110,6 +110,27 @@ class TestTaxYearValue(IntegrationTestCase):
 		doc.save()
 		self.assertEqual(doc.from_app, 0, "a change to a synced field makes the row the user's")
 
+	def test_text_value_can_be_plain_text(self):
+		doc = frappe.get_doc(
+			{
+				"doctype": "US Tax Year Value",
+				"key": KEY,
+				"tax_year": 2026,
+				"value_type": "Text",
+				"value": "Form 592",
+			}
+		).insert()
+		self.assertEqual(get_value(KEY, "2026-06-30").value, "Form 592")
+		self.assertEqual(doc.value, '"Form 592"')
+
+	def test_user_cannot_set_the_app_fields(self):
+		name = set_tax_year_value(KEY, 1, tax_year=2026)
+		doc = frappe.get_doc("US Tax Year Value", name)
+		doc.from_app = 1
+		doc.shipped_value = "5"
+		doc.save()
+		self.assertEqual((doc.from_app, doc.shipped_value), (0, None))
+
 	def test_user_cannot_insert_an_app_row(self):
 		doc = frappe.get_doc(
 			{

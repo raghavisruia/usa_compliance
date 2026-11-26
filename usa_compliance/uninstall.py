@@ -7,9 +7,69 @@ from usa_compliance.install import CREATED_ROLES_KEY
 
 def before_uninstall():
 	from usa_compliance.tax_year import REMOVED_KEY
+	from usa_compliance.workspace import remove_rows
 
 	remove_created_roles()
 	frappe.defaults.clear_default(REMOVED_KEY)
+	remove_rows()
+	remove_custom_fields()
+	remove_property_setters()
+	restore_print_defaults()
+
+
+def remove_custom_fields():
+	from usa_compliance.custom_fields import get_custom_fields
+
+	# The encrypted EIN of each company is kept in __Auth, not in the field.
+	frappe.db.delete("__Auth", {"doctype": "Company", "fieldname": "us_ein"})
+	for doctype, fields in get_custom_fields().items():
+		for field in fields:
+			name = frappe.db.get_value("Custom Field", {"dt": doctype, "fieldname": field["fieldname"]})
+			if name:
+				frappe.delete_doc("Custom Field", name, ignore_permissions=True, force=True)
+
+
+def remove_property_setters():
+	from usa_compliance.custom_fields import PROPERTY_SETTERS
+
+	for ps in PROPERTY_SETTERS:
+		frappe.db.delete(
+			"Property Setter",
+			{
+				"doc_type": ps["doctype"],
+				"field_name": ps["fieldname"],
+				"property": ps["property"],
+				"value": ps["value"],
+			},
+		)
+	restore_old_property_setters()
+
+
+def restore_old_property_setters():
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	from usa_compliance.install import OLD_PROPERTY_SETTERS_KEY, WRITTEN_PROPERTY_SETTERS_KEY
+
+	for key, value in frappe.parse_json(frappe.db.get_default(OLD_PROPERTY_SETTERS_KEY) or "{}").items():
+		doctype, fieldname, prop = key.split(".")
+		current = {"doc_type": doctype, "field_name": fieldname, "property": prop}
+		# Only where the app value was still in place (and is now removed); an admin value stays.
+		if not frappe.db.exists("Property Setter", current):
+			make_property_setter(doctype, fieldname, prop, value, "Code", validate_fields_for_doctype=False)
+	frappe.defaults.clear_default(OLD_PROPERTY_SETTERS_KEY)
+	frappe.defaults.clear_default(WRITTEN_PROPERTY_SETTERS_KEY)
+
+
+def restore_print_defaults():
+	"""Put back each default that install changed (install.set_us_print_defaults)."""
+	from usa_compliance.install import CHANGED_DEFAULTS_KEY
+
+	changed = frappe.parse_json(frappe.db.get_default(CHANGED_DEFAULTS_KEY) or "[]")
+	if "use_country_page_size" in changed:
+		frappe.db.set_single_value("Print Settings", "use_country_page_size", 0)
+	if "usd_unit" in changed and frappe.db.get_value("Currency", "USD", "money_in_words_unit") == "Dollars":
+		frappe.db.set_value("Currency", "USD", "money_in_words_unit", None)
+	frappe.defaults.clear_default(CHANGED_DEFAULTS_KEY)
 
 
 def remove_created_roles():

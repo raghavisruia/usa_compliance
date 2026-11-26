@@ -50,8 +50,9 @@ def index(pkg=PKG):
 					for sid in DATA_TAG.findall(line):
 						add(sid, "data", f"{rel}:{i}")
 				for m in CODE_TAG.finditer(line):
+					kind = "golden" if golden else ("test" if name.startswith("test_") else "code")
 					for sid in ANY_ID.findall(m.group(1)):
-						add(sid, "golden" if golden else "code", f"{rel}:{i}")
+						add(sid, kind, f"{rel}:{i}")
 			if name.startswith("test_") and name.endswith(".py"):
 				for sid, lineno in decorator_tags("".join(lines)):
 					add(sid, "test", f"{rel}:{lineno}")

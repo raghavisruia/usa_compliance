@@ -1,14 +1,33 @@
 """Gate checks 1, 2 and 7: the tests of the phase, of the changed core modules, and the golden files."""
 
 import os
+import re
 import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
 from core_tests import base_test_ids, is_test_file, test_file_problems, uncovered_files
-from gate_common import CORE_BRANCH, REPO, SITE, changed_files, core_repo, git_lines, run, tail
+from gate_common import CONFIG, CORE_BRANCH, REPO, SITE, changed_files, core_repo, git_lines, run, tail
 
 CORE_APPS = ("frappe", "erpnext")
+
+
+def phase_test_modules(phase_name):
+	"""The test modules of the phase and of the phases it depends on (`depends_on`), in order."""
+	from gate_common import CONFIG
+
+	modules, seen = [], set()
+
+	def add(name):
+		phase = CONFIG["phases"][name]
+		for dependency in phase.get("depends_on", []):
+			if dependency not in seen:
+				seen.add(dependency)
+				add(dependency)
+		modules.extend(m for m in phase.get("test_modules", []) if m not in modules)
+
+	add(phase_name)
+	return modules
 
 
 def check_tests(check, modules, app="usa_compliance"):
@@ -48,8 +67,8 @@ def check_core_tests(check, core, phase_name):
 		if branch != [CORE_BRANCH]:
 			failed.append(f"{app} is on {branch}, not {CORE_BRANCH}")
 			continue
-		failed += core_change_problems(repo, entry)
-		known_failures = entry.get("known_base_failures", [])
+		failed += core_change_problems(repo, entry, ui_screens_of(phase_name))
+		known_failures = entry.get("known_base_failures", []) + entry.get("known_base_skips", [])
 		known += len(known_failures)
 		expected = base_tests_of_changed_files(repo, entry)
 		for module in entry.get("test_modules", []):
@@ -98,12 +117,34 @@ def uncovered_core_files(phase_name):
 			covered.setdefault(entry["app"], set()).update(entry.get("covers", {}))
 	problems = []
 	for app in CORE_APPS:
-		for path in changed_files(core_repo(app), f"gate/core-base-{app}"):
-			name = path.split("/")[-1]
-			if path.endswith((".py", ".js")) and not is_test_file(path) and name != "__init__.py":
-				if path not in covered.get(app, set()):
-					problems.append(f"{app}/{path}: changed, but no phase of the map covers it")
+		for path in core_changed_paths(core_repo(app), core_base(app)):
+			if not is_test_file(path) and path not in covered.get(app, set()):
+				problems.append(f"{app}/{path}: changed, but no phase of the map covers it")
 	return problems
+
+
+def core_base(app):
+	"""The build base of a core app (`core_base` in phases.yaml; it moves when P08 rebases)."""
+	from gate_common import CONFIG
+
+	return CONFIG.get("core_base", {}).get(app, f"gate/core-base-{app}")
+
+
+def core_changed_paths(repo, base):
+	"""Each path changed since `base`: added, changed, renamed or deleted, and untracked. An empty
+	__init__.py is left out, because it holds no code, and so is a path of `core_ignore` (DEC-022)."""
+	from gate_common import CONFIG
+
+	paths = set(git_lines(repo, "diff", "--name-only", base))
+	paths |= set(git_lines(repo, "ls-files", "--others", "--exclude-standard"))
+	paths -= set(CONFIG.get("core_ignore", {}).get(os.path.basename(repo), []))
+	out = []
+	for path in sorted(paths):
+		full = os.path.join(repo, path)
+		if path.endswith("__init__.py") and os.path.exists(full) and not open(full).read().strip():
+			continue
+		out.append(path)
+	return out
 
 
 def core_state():
@@ -112,7 +153,7 @@ def core_state():
 	for app in CORE_APPS:
 		repo = core_repo(app)
 		dirty = git_lines(repo, "status", "--porcelain", "--untracked-files=no")
-		ahead = git_lines(repo, "rev-list", "--count", f"gate/core-base-{app}..HEAD")
+		ahead = git_lines(repo, "rev-list", "--count", f"{core_base(app)}..HEAD")
 		if dirty or ahead != ["0"]:
 			changed.append(app)
 	return (
@@ -120,7 +161,11 @@ def core_state():
 	)
 
 
-def core_change_problems(repo, entry):
+def ui_screens_of(phase_name):
+	return [screen["name"] for screen in CONFIG["phases"][phase_name].get("ui", [])]
+
+
+def core_change_problems(repo, entry, ui_screens=()):
 	"""Changed existing core tests, and changed core files that no listed test module covers."""
 	base = entry.get("base", "develop")
 
@@ -137,7 +182,7 @@ def core_change_problems(repo, entry):
 	if not entry.get("test_modules"):
 		problems.append(f"{entry['app']}: the phase lists no core test module")
 	problems += uncovered_files(
-		changed_files(repo, base), entry.get("covers", {}), entry.get("test_modules", [])
+		core_changed_paths(repo, base), entry.get("covers", {}), entry.get("test_modules", []), ui_screens
 	)
 	return problems
 
@@ -151,15 +196,20 @@ def run_test_module(app, module, known_failures=(), with_passed=False):
 	code, out = run([*cmd, "--junit-xml-output", xml_path])
 	try:
 		with open(xml_path) as fh:
-			counts, failing, passed = parse_junit(fh.read())
+			counts, failing, passed, skipped = parse_junit(fh.read())
 	except (ET.ParseError, FileNotFoundError) as e:
-		counts, failing, passed = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}, set(), set()
+		counts, failing, passed, skipped = (
+			{"tests": 0, "failures": 0, "errors": 0, "skipped": 0},
+			set(),
+			set(),
+			set(),
+		)
 		out += f"\nThe gate could not read the test results: {e}"
 	finally:
 		if os.path.exists(xml_path):
 			os.unlink(xml_path)
-	unexpected = failing - set(known_failures)
-	ok = counts["tests"] > 0 and not counts["skipped"] and not unexpected
+	unexpected = (failing | skipped) - set(known_failures)
+	ok = counts["tests"] > 0 and not unexpected
 	ok = ok and (code == 0 or (failing and not unexpected))
 	return (ok, counts, out, passed) if with_passed else (ok, counts, out)
 
@@ -217,14 +267,18 @@ def check_golden(check, phase):
 	return blocked
 
 
+# xmlrunner starts each document with this header; test output inside CDATA may hold "<?xml" too.
+JUNIT_HEADER = re.compile(r'(?=<\?xml version="1\.0" encoding="UTF-8"\?>\s*<testsuites)')
+
+
 def parse_junit(text):
 	"""Counts, failing and passed test IDs of a junit file. Frappe writes one XML document for each
 	test category (unit, integration) into the same file, so each document is parsed on its own."""
 	counts = {"tests": 0, "failures": 0, "errors": 0, "skipped": 0}
-	failing, passed = set(), set()
-	documents = [part for part in text.split("<?xml") if part.strip()]
+	failing, passed, skipped = set(), set(), set()
+	documents = [part for part in JUNIT_HEADER.split(text) if part.strip()]
 	for document in documents:
-		root = ET.fromstring("<?xml" + document)
+		root = ET.fromstring(document)
 		for suite in [root] if root.tag == "testsuite" else root.iter("testsuite"):
 			for key in counts:
 				counts[key] += int(suite.get(key, 0))
@@ -232,6 +286,8 @@ def parse_junit(text):
 				test_id = f"{case.get('classname', '').split('.')[-1]}.{case.get('name')}"
 				if case.find("failure") is not None or case.find("error") is not None:
 					failing.add(test_id)
-				elif case.find("skipped") is None:
+				elif case.find("skipped") is not None:
+					skipped.add(test_id)
+				else:
 					passed.add(test_id)
-	return counts, failing, passed
+	return counts, failing, passed, skipped

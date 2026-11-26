@@ -19,11 +19,91 @@ def after_install():
 def after_migrate():
 	from usa_compliance.sources import sync_source_documents
 	from usa_compliance.tax_year import sync_shipped_values
+	from usa_compliance.workspace import sync_sidebar
 
 	make_roles()
 	save_default_settings()
 	sync_source_documents()
 	sync_shipped_values()
+	make_custom_fields()
+	set_us_print_defaults()
+	sync_sidebar()
+
+
+def make_custom_fields():
+	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+	from usa_compliance.custom_fields import get_custom_fields
+
+	create_custom_fields(get_custom_fields(), ignore_validate=True)
+	make_property_setters()
+
+
+def make_property_setters():
+	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+	from usa_compliance.custom_fields import PROPERTY_SETTERS
+
+	old = frappe.parse_json(frappe.db.get_default(OLD_PROPERTY_SETTERS_KEY) or "{}")
+	written = set(frappe.parse_json(frappe.db.get_default(WRITTEN_PROPERTY_SETTERS_KEY) or "[]"))
+	for ps in PROPERTY_SETTERS:
+		key = f"{ps['doctype']}.{ps['fieldname']}.{ps['property']}"
+		value = frappe.db.get_value(
+			"Property Setter",
+			{"doc_type": ps["doctype"], "field_name": ps["fieldname"], "property": ps["property"]},
+			"value",
+		)
+		if value == ps["value"]:
+			written.add(key)
+			continue
+		if key in written:
+			# The app wrote it once, and the admin changed or removed it later: keep that.
+			continue
+		if value is not None:
+			old[key] = value
+		written.add(key)
+		make_property_setter(
+			ps["doctype"],
+			ps["fieldname"],
+			ps["property"],
+			ps["value"],
+			"Code",
+			validate_fields_for_doctype=False,
+		)
+	frappe.db.set_default(OLD_PROPERTY_SETTERS_KEY, frappe.as_json(old))
+	frappe.db.set_default(WRITTEN_PROPERTY_SETTERS_KEY, frappe.as_json(sorted(written)))
+
+
+CHANGED_DEFAULTS_KEY = "usa_compliance_changed_defaults"
+# The property setters of the admin that install replaced, put back by uninstall.
+OLD_PROPERTY_SETTERS_KEY = "usa_compliance_old_property_setters"
+# The property setters that install wrote once; a later change of the admin stays.
+WRITTEN_PROPERTY_SETTERS_KEY = "usa_compliance_written_property_setters"
+# The Frappe default size. A site with another size chose it, and keeps it.
+OLD_PAGE_SIZE = "A4"
+
+
+def set_us_print_defaults():
+	"""LOC-01 and LOC-05, once, where the site has no choice of its own: the paper size follows the
+	country of the company of each document (only where the size is still the default A4), and a check writes USD as "Dollars". It runs only the
+	first time, so a later choice of the admin stays. Each change is recorded for uninstall."""
+	if frappe.db.get_default(CHANGED_DEFAULTS_KEY) is not None:
+		return
+	changed = set()
+	page_size = frappe.db.get_single_value("Print Settings", "pdf_page_size")
+	if not frappe.db.get_single_value("Print Settings", "use_country_page_size") and page_size in (
+		None,
+		"",
+		OLD_PAGE_SIZE,
+	):
+		frappe.db.set_single_value("Print Settings", "use_country_page_size", 1)
+		changed.add("use_country_page_size")
+	if frappe.db.exists("Currency", "USD") and not frappe.db.get_value(
+		"Currency", "USD", "money_in_words_unit"
+	):
+		frappe.db.set_value("Currency", "USD", "money_in_words_unit", "Dollars")
+		changed.add("usd_unit")
+	frappe.db.set_default(CHANGED_DEFAULTS_KEY, frappe.as_json(sorted(changed)))
 
 
 def save_default_settings():

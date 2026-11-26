@@ -1,0 +1,600 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-92.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-92.py",
+ "rows": [
+  {
+   "prefix": "01",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "02",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "03",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "04",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "05",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "06",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "10",
+   "locations": [
+    "Andover"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "11",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "12",
+   "locations": [
+    "Andover"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "13",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "14",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "15",
+   "locations": [
+    "Fresno"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "16",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "20",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "21",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "22",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "23",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "24",
+   "locations": [
+    "Fresno"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "25",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "26",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "27",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "30",
+   "locations": [
+    "Cincinnati"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "31",
+   "locations": [
+    "Small Business Administration (SBA)"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "32",
+   "locations": [
+    "Cincinnati"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "33",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "34",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "35",
+   "locations": [
+    "Cincinnati"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "36",
+   "locations": [
+    "Cincinnati"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "37",
+   "locations": [
+    "Cincinnati"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "38",
+   "locations": [
+    "Cincinnati"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "39",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "40",
+   "locations": [
+    "Kansas City"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "41",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "42",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "43",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "44",
+   "locations": [
+    "Kansas City"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "45",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "46",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "47",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "48",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "50",
+   "locations": [
+    "Austin"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "51",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "52",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "53",
+   "locations": [
+    "Austin"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "54",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "55",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "56",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "57",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "58",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "59",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "60",
+   "locations": [
+    "Atlanta"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "61",
+   "locations": [
+    "Cincinnati"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "62",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "63",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "64",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "65",
+   "locations": [
+    "Brookhaven"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "66",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "67",
+   "locations": [
+    "Atlanta"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "68",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "71",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "72",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "73",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "74",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "75",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "76",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "77",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "80",
+   "locations": [
+    "Ogden"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "81",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "82",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "83",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "84",
+   "locations": [
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "85",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "86",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "87",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "88",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "90",
+   "locations": [
+    "Ogden"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "91",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "92",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "93",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "94",
+   "locations": [
+    "Memphis"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "95",
+   "locations": [
+    "Memphis"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "98",
+   "locations": [
+    "Philadelphia"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  },
+  {
+   "prefix": "99",
+   "locations": [
+    "Philadelphia",
+    "Internet"
+   ],
+   "source": "SRC-IRS-92 table Valid EIN prefixes"
+  }
+ ]
+}

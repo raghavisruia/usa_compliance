@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from gate_common import ALLOWED_STEPS, CONFIG, REPO, REPORTS, Check
 from gate_static import check_script, check_semgrep, check_static
-from gate_tests import check_core_tests, check_golden, check_tests
+from gate_tests import check_core_tests, check_golden, check_tests, phase_test_modules
 from gate_ui import check_ui
 
 CHECK_NAMES = (
@@ -60,7 +60,7 @@ def gate(phase_name):
 	checks = [Check(number, name) for number, name in enumerate(CHECK_NAMES, 1)]
 	blocked = []
 	steps = [
-		lambda c: check_tests(c, phase.get("test_modules", [])),
+		lambda c: check_tests(c, phase_test_modules(phase_name)),
 		lambda c: check_core_tests(c, phase.get("core", []), phase_name),
 		lambda c: check_static(c, phase),
 		lambda c: check_semgrep(c, phase),

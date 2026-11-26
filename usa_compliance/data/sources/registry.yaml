@@ -720,15 +720,15 @@ sources:
     frequency: weekly
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-ITR-01.py when the source feeds a data file
+  revision_rule: The tax year in the form header (for example 2025)
+  effective_rule: The tax year of the form
+  extractor: scripts/extract/SRC-ITR-01.py
   used_by:
     area: [income_tax]
-    data_files: []
-    code: []
+    data_files: [data/tax_classifications.json]
+    code: [us_locale.py]
     print_formats: []
-    tests: []
+    tests: [US-LOC-06]
     docs: []
 - id: SRC-ITR-02
   title: "Form 1120-S and instructions"
@@ -742,15 +742,15 @@ sources:
     frequency: weekly
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
+  revision_rule: The tax year in the form header
+  effective_rule: The tax year of the form
   extractor: ""              # scripts/extract/SRC-ITR-02.py when the source feeds a data file
   used_by:
     area: [income_tax]
-    data_files: []
-    code: []
+    data_files: [data/tax_classifications.json]
+    code: [us_locale.py]
     print_formats: []
-    tests: []
+    tests: [US-LOC-06]
     docs: []
 - id: SRC-ITR-03
   title: "Form 1065 and instructions"
@@ -764,15 +764,15 @@ sources:
     frequency: weekly
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
+  revision_rule: The tax year in the form header
+  effective_rule: The tax year of the form
   extractor: ""              # scripts/extract/SRC-ITR-03.py when the source feeds a data file
   used_by:
     area: [income_tax]
-    data_files: []
-    code: []
+    data_files: [data/tax_classifications.json]
+    code: [us_locale.py]
     print_formats: []
-    tests: []
+    tests: [US-LOC-06]
     docs: []
 - id: SRC-ITR-04
   title: "Schedule C (Form 1040) and instructions"
@@ -786,15 +786,15 @@ sources:
     frequency: weekly
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
+  revision_rule: The tax year in the form header
+  effective_rule: The tax year of the form
   extractor: ""              # scripts/extract/SRC-ITR-04.py when the source feeds a data file
   used_by:
     area: [income_tax]
-    data_files: []
-    code: []
+    data_files: [data/tax_classifications.json]
+    code: [us_locale.py]
     print_formats: []
-    tests: []
+    tests: [US-LOC-06]
     docs: []
 - id: SRC-ITR-05
   title: "Form 1125-A (Cost of Goods Sold)"
@@ -1349,8 +1349,8 @@ sources:
 - id: SRC-STL-04
   title: "USPS Publication 28 (state abbreviations, address format)"
   issuer: "USPS"
-  urls: ["https://pe.usps.com/text/pub28/welcome.htm", "https://pe.usps.com/text/pub28/28apb.htm"]
-  revision_seen: "October 2024"
+  urls: ['https://pe.usps.com/text/pub28/28apb.htm']
+  revision_seen: Publication 28, Appendix B, viewed 26 Nov 2026
   access: "Free"
   format: "HTML"
   watch:
@@ -1358,21 +1358,21 @@ sources:
     frequency: weekly
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-STL-04.py when the source feeds a data file
+  revision_rule: The page has no revision date; the SHA-256 of the page text is the revision
+  effective_rule: Applies from the date the USPS posts the page
+  extractor: scripts/extract/SRC-STL-04.py
   used_by:
-    area: [state_local, usa_compliance]
-    data_files: []
-    code: []
+    area: [usa_compliance]
+    data_files: [data/usps_state_codes.json]
+    code: [us_locale.py, custom_fields.py]
     print_formats: []
-    tests: []
+    tests: [US-LOC-02]
     docs: []
 - id: SRC-STL-05
-  title: "ZIP+4 format"
+  title: USPS Publication 28, 222 Punctuation (hyphen of the ZIP+4 Code)
   issuer: "USPS"
-  urls: ["https://pe.usps.com/text/pub28/28c2_010.htm"]
-  revision_seen: "October 2024"
+  urls: ['https://pe.usps.com/text/pub28/28c2_007.htm']
+  revision_seen: Publication 28, section 222, viewed 26 Nov 2026
   access: "Free"
   format: "HTML"
   watch:
@@ -1380,15 +1380,15 @@ sources:
     frequency: weekly
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-STL-05.py when the source feeds a data file
+  revision_rule: The page has no revision date; the SHA-256 of the page text is the revision
+  effective_rule: Applies from the date the USPS posts the page
+  extractor: scripts/extract/SRC-STL-05.py
   used_by:
-    area: [state_local, usa_compliance]
-    data_files: []
-    code: []
+    area: [usa_compliance]
+    data_files: [data/usps_zip_format.json]
+    code: [us_locale.py]
     print_formats: []
-    tests: []
+    tests: [US-LOC-03]
     docs: []
 - id: SRC-PAY-01
   title: "Gusto General Ledger Mapper and GL report"
@@ -1502,4 +1502,64 @@ sources:
     code: []
     print_formats: []
     tests: [US-INF-05]
+    docs: []
+- id: SRC-IRS-92
+  title: How EINs are assigned and valid EIN prefixes
+  issuer: IRS
+  urls:
+  - https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes
+  official_domains:
+  - www.irs.gov
+  revision_seen: Page last reviewed or updated 04-Nov-2026
+  access: Free
+  format: HTML
+  watch:
+    method: http_html
+    frequency: weekly
+    calendar_events: []
+    noise_rules: []
+  revision_rule: '"Page Last Reviewed or Updated" date at the end of the page'
+  effective_rule: Applies from the date of the page
+  extractor: scripts/extract/SRC-IRS-92.py
+  used_by:
+    area:
+    - usa_compliance
+    - payee_tax
+    data_files:
+    - data/ein_prefixes.json
+    code:
+    - tin.py
+    print_formats: []
+    tests:
+    - US-LOC-04
+    docs: []
+- id: SRC-IRS-93
+  title: Publication 1915, Understanding Your IRS Individual Taxpayer Identification Number (ITIN)
+  issuer: IRS
+  urls:
+  - https://www.irs.gov/pub/irs-pdf/p1915.pdf
+  official_domains:
+  - www.irs.gov
+  revision_seen: Current revision on irs.gov, 26 Nov 2026 (page 5 stored as text, DEC-013)
+  access: Free
+  format: PDF
+  watch:
+    method: http_pdf
+    frequency: monthly
+    calendar_events: []
+    noise_rules: []
+  revision_rule: Rev. MM-YYYY on the cover
+  effective_rule: Applies from the date of the revision
+  extractor: scripts/extract/SRC-IRS-93.py
+  used_by:
+    area:
+    - usa_compliance
+    - payee_tax
+    data_files:
+    - data/itin_format.json
+    code:
+    - tin.py
+    print_formats: []
+    tests:
+    - US-LOC-04
     docs: []

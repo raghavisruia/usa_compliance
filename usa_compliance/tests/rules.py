@@ -147,10 +147,15 @@ def _js_numbers(text):
 		if stripped.startswith("//"):
 			continue
 		for m in JS_NUMBER.finditer(line):
-			raw = (m.group(1) + (m.group(2) or "")).replace("_", "").replace(",", "")
-			value = float(raw) if "." in raw else int(raw)
-			if _is_yearly(value):
-				out.append((lineno, m.group(0)))
+			parts = [m.group(1) + (m.group(2) or "")]
+			if "," in m.group(1):
+				parts += m.group(1).split(",")
+			for raw in parts:
+				raw = raw.replace("_", "").replace(",", "")
+				value = float(raw) if "." in raw else int(raw)
+				if _is_yearly(value):
+					out.append((lineno, m.group(0)))
+					break
 	return out
 
 

@@ -345,6 +345,22 @@ class TestCoreTestRules(UnitTestCase):
 		)
 		self.assertEqual(problems, ["app/b.js: no test module covers it (add it to `covers`)"])
 
+	def test_front_end_code_needs_a_ui_screen(self):
+		rules = self.rules()
+		problems = rules.uncovered_files(
+			["app/a.js", "app/b.css", "app/c.js"],
+			{"app/a.js": ["m"], "app/b.css": ["ui:home"], "app/c.js": ["ui:other"]},
+			["m"],
+			["home"],
+		)
+		self.assertEqual(
+			problems,
+			[
+				"app/a.js: front-end code needs a UI screen that runs it (`ui:<screen>`)",
+				"app/c.js: its covering UI screen is not in the ui list of the phase",
+			],
+		)
+
 
 class TestSwitchOffRules(UnitTestCase):
 	"""New code in a core test file may not stop a base test from running."""
@@ -438,7 +454,88 @@ class TestJunitParse(UnitTestCase):
 			' errors="0" skipped="0"><testcase classname="m.TestInt" name="test_b"/>'
 			'<testcase classname="m.TestInt" name="test_c"><failure message="x"/></testcase></testsuite></testsuites>'
 		)
-		counts, failing, passed = parse_junit(unit + "\n" + integration)
+		counts, failing, passed, _skipped = parse_junit(unit + "\n" + integration)
 		self.assertEqual((counts["tests"], counts["failures"]), (3, 1))
 		self.assertEqual(passed, {"TestUnit.test_a", "TestInt.test_b"})
 		self.assertEqual(failing, {"TestInt.test_c"})
+
+
+class TestRound7Rules(UnitTestCase):
+	def scripts(self):
+		sys.path.insert(0, os.path.join(REPO, "scripts"))
+
+	def test_merged_import_line_is_not_a_change(self):
+		self.scripts()
+		import core_tests
+
+		old = "from x import a\nclass T:\n\tdef test_a(self):\n\t\tassert a\n"
+		merged = old.replace("from x import a", "from x import a, b")
+		self.assertEqual(core_tests.changed_definitions(old, merged), [])
+		rebound = old.replace("from x import a", "from y import a")
+		self.assertEqual(core_tests.changed_definitions(old, rebound), ["the import of a"])
+
+	def test_unittest_hooks_are_refused(self):
+		self.scripts()
+		import core_tests
+
+		old = "class T:\n\tdef test_a(self):\n\t\tpass\n"
+		new = "class T:\n\tdef _callTestMethod(self, m):\n\t\tpass\n\tdef test_a(self):\n\t\tpass\n"
+		self.assertEqual(core_tests.switch_off_problems(old, new), ["new T._callTestMethod"])
+
+	def test_junit_output_with_xml_inside_cdata(self):
+		self.scripts()
+		from gate_tests import parse_junit
+
+		doc = (
+			'<?xml version="1.0" encoding="UTF-8"?>\n<testsuites><testsuite name="u" tests="1" failures="0"'
+			' errors="0" skipped="0"><testcase classname="m.T" name="test_a"><system-out><![CDATA['
+			'<?xml version="1.0"?><Document/>]]></system-out></testcase></testsuite></testsuites>'
+		)
+		counts, _failing, passed, _skipped = parse_junit(doc + "\n" + doc.replace("test_a", "test_b"))
+		self.assertEqual(counts["tests"], 2)
+		self.assertEqual(passed, {"T.test_a", "T.test_b"})
+
+	def test_changed_paths_include_deletions_and_skip_empty_init(self):
+		self.scripts()
+		from gate_tests import core_changed_paths
+
+		with tempfile.TemporaryDirectory() as repo:
+
+			def git(*args):
+				subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+
+			git("init", "-q")
+			git("config", "user.email", "test@example.com")
+			git("config", "user.name", "Test")
+			for name, text in (("a.py", "x = 1\n"), ("gone.json", "{}"), ("pkg/__init__.py", "")):
+				os.makedirs(os.path.dirname(os.path.join(repo, name)) or repo, exist_ok=True)
+				with open(os.path.join(repo, name), "w") as fh:
+					fh.write(text)
+			git("add", ".")
+			git("commit", "-q", "-m", "base")
+			git("tag", "base")
+			os.remove(os.path.join(repo, "gone.json"))
+			with open(os.path.join(repo, "a.py"), "w") as fh:
+				fh.write("x = 2\n")
+			with open(os.path.join(repo, "pkg", "new.csv"), "w") as fh:
+				fh.write("a\n")
+			with open(os.path.join(repo, "pkg", "__init__.py"), "w") as fh:
+				fh.write("\n")
+			self.assertEqual(core_changed_paths(repo, "base"), ["a.py", "gone.json", "pkg/new.csv"])
+
+	def test_extractor_cannot_read_the_shipped_data(self):
+		tree = Tree()
+		try:
+			with open(os.path.join(tree.root, "scripts", "extract", "SRC-TST-1.py"), "w") as fh:
+				fh.write(
+					"import argparse, os, shutil\n"
+					"p = argparse.ArgumentParser(); p.add_argument('--out'); out = p.parse_args().out\n"
+					"here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))\n"
+					"os.makedirs(os.path.join(out, 'data'), exist_ok=True)\n"
+					"shutil.copy(os.path.join(here, 'usa_compliance', 'data', 'values.json'), os.path.join(out, 'data'))\n"
+				)
+			code, out = tree.run("check_readiness.py", "SRC-TST-1", "--no-lint")
+			self.assertEqual(code, 1, out)
+			self.assertIn("SRC-TST-1: extractor failed", out)
+		finally:
+			tree.cleanup()

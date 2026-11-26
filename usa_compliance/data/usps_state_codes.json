@@ -1,0 +1,440 @@
+{
+ "$comment": "Built by scripts/extract/SRC-STL-04.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-STL-04.py",
+ "rows": [
+  {
+   "code": "AL",
+   "name": "Alabama",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "AK",
+   "name": "Alaska",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "AS",
+   "name": "American Samoa",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "AZ",
+   "name": "Arizona",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "AR",
+   "name": "Arkansas",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "CA",
+   "name": "California",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "CO",
+   "name": "Colorado",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "CT",
+   "name": "Connecticut",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "DE",
+   "name": "Delaware",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "DC",
+   "name": "District of Columbia",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "FM",
+   "name": "Federated States of Micronesia",
+   "kind": "state_or_possession",
+   "in_app_list": false,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "FL",
+   "name": "Florida",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "GA",
+   "name": "Georgia",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "GU",
+   "name": "Guam",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "HI",
+   "name": "Hawaii",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "ID",
+   "name": "Idaho",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "IL",
+   "name": "Illinois",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "IN",
+   "name": "Indiana",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "IA",
+   "name": "Iowa",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "KS",
+   "name": "Kansas",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "KY",
+   "name": "Kentucky",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "LA",
+   "name": "Louisiana",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "ME",
+   "name": "Maine",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MH",
+   "name": "Marshall Islands",
+   "kind": "state_or_possession",
+   "in_app_list": false,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MD",
+   "name": "Maryland",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MA",
+   "name": "Massachusetts",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MI",
+   "name": "Michigan",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MN",
+   "name": "Minnesota",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MS",
+   "name": "Mississippi",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MO",
+   "name": "Missouri",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MT",
+   "name": "Montana",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "NE",
+   "name": "Nebraska",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "NV",
+   "name": "Nevada",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "NH",
+   "name": "New Hampshire",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "NJ",
+   "name": "New Jersey",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "NM",
+   "name": "New Mexico",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "NY",
+   "name": "New York",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "NC",
+   "name": "North Carolina",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "ND",
+   "name": "North Dakota",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "MP",
+   "name": "Northern Mariana Islands",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "OH",
+   "name": "Ohio",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "OK",
+   "name": "Oklahoma",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "OR",
+   "name": "Oregon",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "PW",
+   "name": "Palau",
+   "kind": "state_or_possession",
+   "in_app_list": false,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "PA",
+   "name": "Pennsylvania",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "PR",
+   "name": "Puerto Rico",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "RI",
+   "name": "Rhode Island",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "SC",
+   "name": "South Carolina",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "SD",
+   "name": "South Dakota",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "TN",
+   "name": "Tennessee",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "TX",
+   "name": "Texas",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "UT",
+   "name": "Utah",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "VT",
+   "name": "Vermont",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "VI",
+   "name": "Virgin Islands",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "VA",
+   "name": "Virginia",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "WA",
+   "name": "Washington",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "WV",
+   "name": "West Virginia",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "WI",
+   "name": "Wisconsin",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "WY",
+   "name": "Wyoming",
+   "kind": "state_or_possession",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, State/Possession Abbreviations"
+  },
+  {
+   "code": "AE",
+   "name": "Armed Forces Europe, the Middle East, and Canada",
+   "kind": "military",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, Military State Abbreviations"
+  },
+  {
+   "code": "AP",
+   "name": "Armed Forces Pacific",
+   "kind": "military",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, Military State Abbreviations"
+  },
+  {
+   "code": "AA",
+   "name": "Armed Forces Americas (except Canada)",
+   "kind": "military",
+   "in_app_list": true,
+   "source": "SRC-STL-04 Appendix B, Military State Abbreviations"
+  }
+ ]
+}

@@ -6,9 +6,10 @@
   "<SRC-ID> <section>".
 """
 
+import copy
+import functools
 import json
 import os
-from functools import cache
 
 import frappe
 
@@ -38,10 +39,16 @@ def load_registry() -> list[dict]:
 	return yaml.safe_load(read_app_file(REGISTRY_FILE))["sources"]
 
 
-@cache
 def load_data(name: str) -> dict:
-	"""Load `data/<name>.json`. The result is cached for the process: the files ship with the app."""
-	return json.loads(read_app_file(os.path.join(DATA_PATH, f"{name}.json")))
+	"""Load `data/<name>.json`. The parsed file is kept for the process while the file is not
+	changed (the time of its last change is part of the key)."""
+	path = os.path.join(DATA_PATH, f"{name}.json")
+	return copy.deepcopy(_parsed(path, os.path.getmtime(path)))
+
+
+@functools.lru_cache(maxsize=64)
+def _parsed(path: str, mtime: float) -> dict:
+	return json.loads(read_app_file(path))
 
 
 def source_id_of(tag: str) -> str:

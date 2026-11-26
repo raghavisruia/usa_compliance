@@ -44,7 +44,14 @@ def own_sources():
 	stack = ExitStack()
 	stack.enter_context(patch.object(sources, "load_manifest", return_value=MANIFEST))
 	stack.enter_context(patch.object(sources, "load_registry", return_value=REGISTRY))
-	stack.enter_context(patch.object(sources, "load_data", return_value=DATA))
+	real_load_data = sources.load_data
+	stack.enter_context(
+		patch.object(
+			sources,
+			"load_data",
+			side_effect=lambda name: DATA if name == "tax_year_values" else real_load_data(name),
+		)
+	)
 	return stack
 
 
@@ -124,3 +131,124 @@ class TestInstall(IntegrationTestCase):
 		for role, perm in rights_in_json("US Source Document").items():
 			self.assertFalse(perm.get("write") or perm.get("create"), role)
 		self.assertEqual(rights_in_json("US Tax Year Value")["Tax Manager"].get("write"), 1)
+
+
+class TestInstallP01(IntegrationTestCase):
+	"""The custom field test runs DDL, and MariaDB commits on DDL. So the class keeps the values
+	of the site and puts them back at its end."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		saved = (
+			frappe.db.get_single_value("Print Settings", "use_country_page_size"),
+			frappe.db.get_value("Currency", "USD", "money_in_words_unit"),
+			frappe.db.get_default(install.CHANGED_DEFAULTS_KEY),
+		)
+
+		def restore():
+			frappe.db.set_single_value("Print Settings", "use_country_page_size", saved[0])
+			frappe.db.set_value("Currency", "USD", "money_in_words_unit", saved[1])
+			if saved[2]:
+				frappe.db.set_default(install.CHANGED_DEFAULTS_KEY, saved[2])
+			frappe.db.commit()  # nosemgrep
+
+		cls.addClassCleanup(restore)
+
+	def setUp(self):
+		frappe.db.set_single_value("Print Settings", "use_country_page_size", 0)
+		frappe.db.set_value("Currency", "USD", "money_in_words_unit", None)
+		frappe.defaults.clear_default(install.CHANGED_DEFAULTS_KEY)
+
+	def test_print_defaults_are_set_once(self):
+		"""LOC-01, LOC-05: install sets them once; an admin who turns them off keeps the choice."""
+		install.set_us_print_defaults()
+		self.assertEqual(frappe.db.get_single_value("Print Settings", "use_country_page_size"), 1)
+		self.assertEqual(frappe.db.get_value("Currency", "USD", "money_in_words_unit"), "Dollars")
+		frappe.db.set_single_value("Print Settings", "use_country_page_size", 0)
+		install.set_us_print_defaults()
+		self.assertEqual(frappe.db.get_single_value("Print Settings", "use_country_page_size"), 0)
+
+	def test_a_size_the_admin_chose_stays(self):
+		frappe.db.set_single_value("Print Settings", "pdf_page_size", "Legal")
+		install.set_us_print_defaults()
+		self.assertEqual(frappe.db.get_single_value("Print Settings", "use_country_page_size"), 0)
+		frappe.db.set_single_value("Print Settings", "pdf_page_size", "A4")
+
+	def test_uninstall_restores_only_what_install_changed(self):
+		frappe.db.set_value("Currency", "USD", "money_in_words_unit", "Bucks")
+		install.set_us_print_defaults()
+		uninstall.restore_print_defaults()
+		self.assertEqual(frappe.db.get_single_value("Print Settings", "use_country_page_size"), 0)
+		self.assertEqual(frappe.db.get_value("Currency", "USD", "money_in_words_unit"), "Bucks")
+
+	def test_uninstall_puts_back_the_property_setter_of_the_admin(self):
+		from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+		filters = {"doc_type": "Address", "field_name": "state", "property": "depends_on"}
+		frappe.db.delete("Property Setter", filters)
+		frappe.defaults.clear_default(install.OLD_PROPERTY_SETTERS_KEY)
+		make_property_setter(
+			"Address", "state", "depends_on", "eval:doc.city", "Code", validate_fields_for_doctype=False
+		)
+		install.make_property_setters()
+		uninstall.remove_property_setters()
+		self.assertEqual(frappe.db.get_value("Property Setter", filters, "value"), "eval:doc.city")
+		frappe.db.delete("Property Setter", filters)
+		install.make_property_setters()
+
+	def test_migrate_keeps_a_later_change_of_the_admin(self):
+		filters = {"doc_type": "Address", "field_name": "state", "property": "depends_on"}
+		frappe.db.delete("Property Setter", filters)
+		for key in (install.OLD_PROPERTY_SETTERS_KEY, install.WRITTEN_PROPERTY_SETTERS_KEY):
+			frappe.defaults.clear_default(key)
+		install.make_property_setters()
+		frappe.db.set_value("Property Setter", filters, "value", "eval:doc.city")
+		install.make_property_setters()
+		self.assertEqual(frappe.db.get_value("Property Setter", filters, "value"), "eval:doc.city")
+		uninstall.remove_property_setters()
+		self.assertEqual(frappe.db.get_value("Property Setter", filters, "value"), "eval:doc.city")
+		frappe.db.delete("Property Setter", filters)
+		install.make_property_setters()
+
+	def test_uninstall_removes_the_encrypted_ein(self):
+		from frappe.utils.password import Auth, set_encrypted_password
+
+		def ein_rows():
+			return (
+				frappe.qb.from_(Auth)
+				.select(Auth.doctype, Auth.name, Auth.fieldname, Auth.password, Auth.encrypted)
+				.where((Auth.doctype == "Company") & (Auth.fieldname == "us_ein"))
+				.run(as_dict=True)
+			)
+
+		site_rows = ein_rows()
+		try:
+			set_encrypted_password("Company", "_Test EIN Co", "12-3456789", "us_ein")
+			uninstall.remove_custom_fields()
+			self.assertEqual(ein_rows(), [])
+		finally:
+			install.make_custom_fields()
+			for row in site_rows:
+				frappe.qb.into(Auth).columns(*row.keys()).insert(*row.values()).run()
+			# The DDL of the test committed the delete, so the restore is committed too.
+			frappe.db.commit()  # nosemgrep
+
+	def test_uninstall_removes_fields_and_property_setters(self):
+		from usa_compliance.custom_fields import PROPERTY_SETTERS, get_custom_fields
+
+		install.make_custom_fields()
+		uninstall.remove_custom_fields()
+		uninstall.remove_property_setters()
+		for doctype, fields in get_custom_fields().items():
+			for field in fields:
+				self.assertFalse(
+					frappe.db.exists("Custom Field", {"dt": doctype, "fieldname": field["fieldname"]})
+				)
+		for ps in PROPERTY_SETTERS:
+			self.assertFalse(
+				frappe.db.exists(
+					"Property Setter", {"doc_type": ps["doctype"], "field_name": ps["fieldname"]}
+				)
+			)
+		install.make_custom_fields()

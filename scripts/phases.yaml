@@ -7,6 +7,13 @@
 #   golden: [{file (under tests/golden/), test_module}] (check 7)
 #   blocked: [{requirement, step, what}] owner steps of spec section 15 (printed as BLOCKED:<step>)
 site: usa-compliance.localhost
+# The build base of each core app: P08 moves it when it rebases on the cash basis branch (DEC-021).
+core_base:
+  frappe: gate/core-base-frappe
+  erpnext: gate/core-base-erpnext
+# Local changes in a core tree that are not part of the build (DEC-022).
+core_ignore:
+  erpnext: [islands/yarn.lock]
 phases:
   P00:
     title: Foundation
@@ -45,5 +52,106 @@ phases:
         expect: [".frappe-list"]
         empty: ".frappe-list .no-result"
         absent: [".page-actions .primary-action:visible"]
+    golden: []
+    blocked: []
+  P01:
+    title: Workspace Accounting, en-US words, locale, guided setup
+    base: gate/P01-base
+    depends_on: [P00]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_locale
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_setup_page
+      - usa_compliance.usa_compliance.tests.test_extractors
+    core:
+      - app: frappe
+        base: gate/core-base-frappe
+        test_modules:
+          - frappe.tests.test_utils
+          - frappe.tests.test_printview
+          - frappe.desk.doctype.sidebar.test_sidebar
+          - frappe.tests.test_translate
+          - frappe.tests.test_country_defaults
+          - frappe.tests.test_boot
+        covers:
+          frappe/desk/doctype/sidebar/sidebar.py: [frappe.desk.doctype.sidebar.test_sidebar]
+          frappe/desk/page/setup_wizard/setup_wizard.py: [frappe.tests.test_country_defaults]
+          frappe/geo/paper.py: [frappe.tests.test_printview]
+          frappe/patches/v17_0/enable_en_us_language.py: [frappe.tests.test_country_defaults]
+          frappe/printing/doctype/print_settings/print_settings.py: [frappe.tests.test_printview]
+          frappe/utils/data.py: [frappe.tests.test_utils]
+          frappe/utils/pdf_generator/browser.py: [frappe.tests.test_printview]
+          frappe/utils/print_format_generator.py: [frappe.tests.test_printview]
+          frappe/utils/print_utils.py: [frappe.tests.test_printview]
+          frappe/www/printview.py: [frappe.tests.test_printview]
+          frappe/desk/doctype/sidebar/sidebar.json: [frappe.desk.doctype.sidebar.test_sidebar]
+          frappe/geo/doctype/currency/currency.json: [frappe.tests.test_utils]
+          frappe/geo/languages.csv: [frappe.tests.test_country_defaults]
+          frappe/patches.txt: [frappe.tests.test_country_defaults]
+          frappe/printing/doctype/print_settings/print_settings.json: [frappe.tests.test_printview]
+          frappe/boot.py: [frappe.tests.test_country_defaults, frappe.tests.test_boot]
+          frappe/printing/page/report_print/report_print.js: ["ui:report-print-us"]
+          frappe/public/js/frappe/ui/sidebar/sidebar.js: ["ui:accounting-home-us", "ui:accounts-india"]
+        known_base_failures:
+          - TestCanonicalShellPayload.test_a_user_with_most_modules_blocked_still_lands_everywhere
+          - TestLinkTitle.test_link_title_doctypes_in_boot_info
+        known_base_skips:
+          - TestCanonicalShellPayload.test_the_boot_hands_over_the_default_it_already_loaded
+      - app: erpnext
+        base: gate/core-base-erpnext
+        test_modules:
+          - erpnext.regional.united_states.test_us_accounting
+          - erpnext.regional.united_states.test_united_states
+        covers:
+          erpnext/accounts/page/accounting_home/accounting_home.py: [erpnext.regional.united_states.test_us_accounting]
+          erpnext/accounts/page/accounting_home/accounting_home.js: ["ui:accounting-home-us"]
+          erpnext/hooks.py: [erpnext.regional.united_states.test_us_accounting]
+          erpnext/patches/v17_0/make_us_terms.py: [erpnext.regional.united_states.test_us_accounting]
+          erpnext/regional/united_states/setup.py: [erpnext.regional.united_states.test_us_accounting, erpnext.regional.united_states.test_united_states]
+          erpnext/setup/utils.py: [erpnext.regional.united_states.test_us_accounting]
+          erpnext/accounts/page/accounting_home/accounting_home.css: ["ui:accounting-home-us"]
+          erpnext/accounts/page/accounting_home/accounting_home.json: [erpnext.regional.united_states.test_us_accounting]
+          erpnext/accounts/sidebar/accounting/accounting.json: [erpnext.regional.united_states.test_us_accounting]
+          erpnext/patches.txt: [erpnext.regional.united_states.test_us_accounting]
+          erpnext/regional/united_states/en_us_translations.csv: [erpnext.regional.united_states.test_us_accounting]
+    sources: [SRC-STL-04, SRC-STL-05, SRC-IRS-92, SRC-IRS-93, SRC-ITR-01, SRC-ITR-02, SRC-ITR-03, SRC-ITR-04]
+    ui:
+      - name: accounting-home-us
+        route: /app/accounting-home
+        users: [administrator, accounts_manager, accounts_user]
+        title: Accounting Home
+        expect: [".body-sidebar .sidebar-item-label:text-is('Sales and receivables')", ".accounting-home-cards"]
+        loading: {api: get_home, selector: "[data-state='loading']"}
+        evaluate: "frappe.app.sidebar.dock_entry({link_type: 'Sidebar', link_to: 'Accounts', title: 'Accounts'}).label === 'Accounting'"
+      - name: report-print-us
+        route: /app/report-print/General Ledger
+        users: [accounts_manager]
+        evaluate: "frappe.boot.country_page_size === 'Letter' && frappe.views.ReportPrintView.prototype.get_paper({lengths: []}, {use_country_page_size: 1, pdf_page_size: 'A4', orientation: 'Portrait'})[0] === '215.9mm'"
+      - name: accounts-india
+        route: /app/journal-entry
+        users: [india_user]
+        expect: [".body-sidebar .sidebar-item-label:text-is('Chart of Accounts')", ".frappe-list"]
+        absent: [".body-sidebar .sidebar-item-label:text-is('Sales and receivables')"]
+        evaluate: "frappe.app.sidebar.dock_entry({link_type: 'Sidebar', link_to: 'Accounts', title: 'Accounts'}).label === 'Accounts'"
+      - name: guided-setup
+        route: /app/usa-compliance-setup
+        users: [administrator]
+        title: Guided Setup
+        expect: [".usa-setup"]
+        loading: {api: get_state, selector: "[data-state='loading']"}
+      - name: address-us
+        route: /app/address/new?country=United%20States
+        users: [administrator]
+        expect: ["[data-fieldname='us_state_code']"]
+      - name: company-us
+        route: /app/company/Ridgeline%20Outfitters%20Inc
+        users: [administrator]
+        expect: [".form-tabs :text-is('US Tax')"]
+      - name: bill-in-en-us
+        route: /app/purchase-invoice/new
+        users: [us_terms_user]
+        title: Bill
+        expect: [".form-layout"]
+        evaluate: "frappe.search.utils.get_doctypes('bill').some(r => r.match === 'Purchase Invoice')"
     golden: []
     blocked: []

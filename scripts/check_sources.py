@@ -98,6 +98,8 @@ def iter_rows(data):
 		isinstance(data.get("rows"), list) or isinstance(data.get("tables"), dict)
 	):
 		raise ValueError("a data file needs `rows` (a list) or `tables` (a dict of lists)")
+	if not isinstance(data.get("$comment", ""), str) or not isinstance(data.get("extractor") or "", str):
+		raise ValueError("`$comment` and `extractor` hold text only")
 	extra = set(data) - DATA_KEYS
 	if extra:
 		raise ValueError(f"keys with no source tag: {', '.join(sorted(extra))} (put each value in a row)")

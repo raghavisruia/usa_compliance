@@ -32,6 +32,15 @@ class TestRules(UnitTestCase):
 		ok = 'frappe.throw({\n message: "x",\n title: __("T"),\n});'
 		self.assertIn("title:", rules.call_text(ok, ok.index("(") + 1))
 
+	def test_pre_commit_never_changes_a_stored_source(self):
+		"""L-007: a hook that trims whitespace would change the SHA-256 of a stored source."""
+		import os
+
+		config = os.path.join(rules.REPO, ".pre-commit-config.yaml")
+		with open(config) as fh:
+			first_line = fh.readline()
+		self.assertIn("usa_compliance/data/sources/", first_line)
+
 	def test_custom_field_rule(self):
 		fields = {"Supplier": [{"fieldname": "tax_id_x", "fieldtype": "Data"}]}
 		problems = rules.custom_field_problems(fields)
