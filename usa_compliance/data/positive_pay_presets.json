@@ -1,0 +1,237 @@
+{
+ "$comment": "Built by scripts/extract/SRC-BNK-11.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-BNK-11.py",
+ "tables": {
+  "presets": [
+   {
+    "preset": "huntington_delimited",
+    "title": "Huntington, delimited",
+    "bank": "Huntington",
+    "layout": "Delimited",
+    "delimiter": ",",
+    "header_row": 0,
+    "issue_code": "IS",
+    "void_code": "CN",
+    "codes_source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Issue Type: IS = Issued Check CN = Void / Cancel (bank-set)",
+    "date_format": "MMDDYY",
+    "amount_format": "Decimal",
+    "void_record_date": "Issue date",
+    "source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Delimited Issue File Upload SAMPLE Definitions"
+   },
+   {
+    "preset": "synovus_delimited",
+    "title": "Synovus, delimited",
+    "bank": "Synovus",
+    "layout": "Delimited",
+    "delimiter": ",",
+    "header_row": 1,
+    "issue_code": "I",
+    "void_code": "V",
+    "codes_source": "app choice (client maps the file): SRC-BNK-11 synovus-positive-pay-mapping.pdf p.7 Issued Item Code and Void Item Code are entered by the client",
+    "date_format": "MM/DD/YYYY",
+    "amount_format": "Decimal",
+    "void_record_date": "Issue date",
+    "source": "SRC-BNK-11 synovus-positive-pay-mapping.pdf p.5-7 Delimited and Excel Formats"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "title": "First Horizon, fixed width",
+    "bank": "First Horizon",
+    "layout": "Fixed width",
+    "delimiter": "",
+    "header_row": 0,
+    "issue_code": "I",
+    "void_code": "V",
+    "codes_source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Issue/Void Indicator: \"V\" for void /\"I\" for issue (bank-set)",
+    "date_format": "MMDDYYYY",
+    "amount_format": "Implied decimal",
+    "void_record_date": "Void date",
+    "void_record_date_source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.19 Date - Date of the issue or void",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format"
+   }
+  ],
+  "fields": [
+   {
+    "preset": "huntington_delimited",
+    "idx": 1,
+    "field": "account_number",
+    "title": "Account Number",
+    "source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Delimited Issue File Upload SAMPLE Definitions field 1"
+   },
+   {
+    "preset": "huntington_delimited",
+    "idx": 2,
+    "field": "amount",
+    "title": "Check Amount",
+    "source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Delimited Issue File Upload SAMPLE Definitions field 2"
+   },
+   {
+    "preset": "huntington_delimited",
+    "idx": 3,
+    "field": "check_number",
+    "title": "Serial Number",
+    "source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Delimited Issue File Upload SAMPLE Definitions field 3; Serial Number: Maximum number of digits = 10",
+    "length": 10
+   },
+   {
+    "preset": "huntington_delimited",
+    "idx": 4,
+    "field": "issue_date",
+    "title": "Issue Date",
+    "source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Delimited Issue File Upload SAMPLE Definitions field 4"
+   },
+   {
+    "preset": "huntington_delimited",
+    "idx": 5,
+    "field": "payee",
+    "title": "Payee",
+    "source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Delimited Issue File Upload SAMPLE Definitions field 5; Payee: Maximum number of characters = 80",
+    "length": 80
+   },
+   {
+    "preset": "huntington_delimited",
+    "idx": 6,
+    "field": "memo",
+    "title": "Additional Data",
+    "source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Delimited Issue File Upload SAMPLE Definitions field 6"
+   },
+   {
+    "preset": "huntington_delimited",
+    "idx": 7,
+    "field": "record_type",
+    "title": "Issue Type",
+    "source": "SRC-BNK-11 huntington-check-positive-pay.pdf p.2 Delimited Issue File Upload SAMPLE Definitions field 7"
+   },
+   {
+    "preset": "synovus_delimited",
+    "idx": 1,
+    "field": "account_number",
+    "title": "Account Number",
+    "source": "SRC-BNK-11 synovus-positive-pay-mapping.pdf p.6 Optional Fields"
+   },
+   {
+    "preset": "synovus_delimited",
+    "idx": 2,
+    "field": "check_number",
+    "title": "Check Number",
+    "source": "SRC-BNK-11 synovus-positive-pay-mapping.pdf p.6 Required Fields"
+   },
+   {
+    "preset": "synovus_delimited",
+    "idx": 3,
+    "field": "amount",
+    "title": "Amount",
+    "source": "SRC-BNK-11 synovus-positive-pay-mapping.pdf p.6 Required Fields"
+   },
+   {
+    "preset": "synovus_delimited",
+    "idx": 4,
+    "field": "issue_date",
+    "title": "Issued Date",
+    "source": "SRC-BNK-11 synovus-positive-pay-mapping.pdf p.6 Required Fields"
+   },
+   {
+    "preset": "synovus_delimited",
+    "idx": 5,
+    "field": "payee",
+    "title": "Issued Payee",
+    "source": "SRC-BNK-11 synovus-positive-pay-mapping.pdf p.6 Optional Fields"
+   },
+   {
+    "preset": "synovus_delimited",
+    "idx": 6,
+    "field": "record_type",
+    "title": "Record Type",
+    "source": "SRC-BNK-11 synovus-positive-pay-mapping.pdf p.7 Record Type; the codes I and V are an app choice (client maps the file)"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "idx": 1,
+    "field": "bank_code",
+    "title": "Bank Code",
+    "start": 1,
+    "length": 8,
+    "align": "Left",
+    "pad": "Space",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format Bank Code"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "idx": 2,
+    "field": "routing_number",
+    "title": "ABA",
+    "start": 9,
+    "length": 9,
+    "align": "Right",
+    "pad": "Zero",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format ABA"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "idx": 3,
+    "field": "account_number",
+    "title": "Account Number",
+    "start": 18,
+    "length": 34,
+    "align": "Left",
+    "pad": "Space",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format Account Number"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "idx": 4,
+    "field": "record_type",
+    "title": "Issue/Void Indicator",
+    "start": 52,
+    "length": 1,
+    "align": "Left",
+    "pad": "Space",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format Issue/Void Indicator"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "idx": 5,
+    "field": "amount",
+    "title": "Check Amount",
+    "start": 53,
+    "length": 11,
+    "align": "Right",
+    "pad": "Zero",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format Check Amount"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "idx": 6,
+    "field": "issue_date",
+    "title": "Issue/Void Date",
+    "start": 64,
+    "length": 8,
+    "align": "Left",
+    "pad": "Space",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format Issue/Void Date"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "idx": 7,
+    "field": "check_number",
+    "title": "Check Number",
+    "start": 72,
+    "length": 10,
+    "align": "Right",
+    "pad": "Zero",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format Check Number"
+   },
+   {
+    "preset": "first_horizon_fixed",
+    "idx": 8,
+    "field": "payee",
+    "title": "Issue Payee Name",
+    "start": 82,
+    "length": 80,
+    "align": "Left",
+    "pad": "Space",
+    "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format Issue Payee Name"
+   }
+  ]
+ }
+}

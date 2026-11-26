@@ -10,13 +10,14 @@ from frappe import _
 from usa_compliance import tin
 from usa_compliance.scope import US_COUNTRY, area_enabled, is_us_company
 from usa_compliance.sources import load_data
-from usa_compliance.us_banking import checks
+from usa_compliance.us_banking import ach, checks
 from usa_compliance.us_locale import state_codes, tax_return_of
 
 STEPS = [
 	{"key": "company", "label": "Company"},
 	{"key": "tax_ids", "label": "Tax IDs and address"},
 	{"key": "checks", "label": "Checks", "area": "checks"},
+	{"key": "payment_controls", "label": "Payment controls", "area": "ach"},
 ]
 US_TERMS_LANGUAGE = "en-US"
 
@@ -35,6 +36,7 @@ def get_state() -> dict:
 	"""The US companies with the values of each step, and the choices of the inputs."""
 	check_can_set_up()
 	companies = []
+	controls = ach.payment_controls_state()
 	for name in frappe.get_list("Company", {"country": US_COUNTRY}, pluck="name", order_by="name"):
 		doc = frappe.get_doc("Company", name)
 		if not doc.has_permission("read"):
@@ -51,8 +53,10 @@ def get_state() -> dict:
 					"company": bool(doc.get("us_tax_classification")),
 					"tax_ids": bool(doc.get("us_ein_masked") and address),
 					"checks": checks.checks_state(name)["done"],
+					"payment_controls": controls["done"],
 				},
 				"checks": checks.checks_state(name),
+				"payment_controls": controls,
 			}
 		)
 	return {

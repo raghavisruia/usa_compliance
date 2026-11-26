@@ -10,4 +10,5 @@ def extend_bootinfo(bootinfo):
 	bootinfo.usa_compliance = {
 		"payee_tax": has_us_company and area_enabled("payee_tax"),
 		"checks": has_us_company and area_enabled("checks"),
+		"ach": has_us_company and area_enabled("ach"),
 	}

@@ -1,0 +1,170 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "bank_account",
+  "company",
+  "template",
+  "column_break_totals",
+  "issue_count",
+  "void_count",
+  "total_amount",
+  "records_section",
+  "records",
+  "file_section",
+  "bank_file",
+  "sha256",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "options": "Bank Account",
+   "label": "Bank Account",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "label": "Company",
+   "read_only": 1,
+   "fetch_from": "bank_account.company",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "options": "Positive Pay Template",
+   "label": "Template",
+   "reqd": 1,
+   "fetch_from": "bank_account.us_positive_pay_template",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "column_break_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issue_count",
+   "fieldtype": "Int",
+   "label": "Issues",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "void_count",
+   "fieldtype": "Int",
+   "label": "Voids",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Amount of the Issues",
+   "read_only": 1
+  },
+  {
+   "fieldname": "records_section",
+   "fieldtype": "Section Break",
+   "label": "Checks"
+  },
+  {
+   "fieldname": "records",
+   "fieldtype": "Table",
+   "options": "Positive Pay File Record",
+   "label": "Records",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "file_section",
+   "fieldtype": "Section Break",
+   "label": "File"
+  },
+  {
+   "fieldname": "bank_file",
+   "fieldtype": "Link",
+   "options": "Bank File",
+   "label": "Bank File",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "The stored file with its SHA-256; a Bank File Manager downloads it."
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "label": "SHA-256",
+   "read_only": 1,
+   "no_copy": 1,
+   "fetch_from": "bank_file.sha256"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Positive Pay File",
+   "label": "Amended From",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Banking",
+ "name": "Positive Pay File",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "role": "Bank File Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:PPF-{YYYY}-{#####}",
+ "is_submittable": 1,
+ "description": "One Positive Pay check issue file of a bank account: the checks issued and voided since the last file (PP-01, PP-03).",
+ "track_changes": 1
+}

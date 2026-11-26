@@ -302,6 +302,45 @@ class USASetup {
 		this.call("save_checks_step", { company: this.company, ...values });
 	}
 
+	render_payment_controls() {
+		const $f = this.$body.find(".usa-setup-fields");
+		const state = this.current().payment_controls || {};
+		// On by default: a new US setup gets the control (SEC-01); a site that runs the step can
+		// still turn it off. Once saved, the step shows the saved values (a hold of 0 days stays 0).
+		const saved = Boolean(state.saved || state.control);
+		this.fields = {
+			approve_changes: this.make_control($f, {
+				fieldtype: "Check",
+				label: __("Approve bank detail changes"),
+				default: saved ? (state.control ? 1 : 0) : 1,
+				description: __(
+					"A new or changed bank account of a supplier or employee waits for a second user, who calls the party on the phone number on file first. Payments to the party wait until then."
+				),
+			}),
+			hold_days: this.make_control($f, {
+				fieldtype: "Int",
+				label: __("Hold payments for days after a change"),
+				default: saved ? state.hold_days ?? 0 : state.default_hold_days,
+				description: __("Only a System Manager saves this step."),
+			}),
+		};
+		if (state.other_countries)
+			$f.append(
+				$(`<p class="text-sm text-ink-gray-5"></p>`).text(
+					__(
+						"This setting is for every company of the site, also those outside the United States."
+					)
+				)
+			);
+	}
+
+	save_payment_controls() {
+		const values = {};
+		for (const [key, control] of Object.entries(this.fields))
+			values[key] = control.get_value() || 0;
+		this.call("save_payment_controls_step", { company: this.company, ...values });
+	}
+
 	missing() {
 		this.clear_errors();
 		const empty = Object.values(this.fields).filter((c) => c.df.reqd && !c.get_value());
@@ -314,9 +353,11 @@ class USASetup {
 		frappe
 			.call({
 				method:
-					method === "save_checks_step"
-						? "usa_compliance.us_banking.checks.save_checks_step"
-						: METHOD + method,
+					{
+						save_checks_step: "usa_compliance.us_banking.checks.save_checks_step",
+						save_payment_controls_step:
+							"usa_compliance.us_banking.ach.save_payment_controls_step",
+					}[method] || METHOD + method,
 				args: args,
 				freeze: true,
 				silent: true,

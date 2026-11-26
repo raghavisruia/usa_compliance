@@ -342,9 +342,18 @@ doc_events = {
 		],
 	},
 	"Journal Entry": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
-	"Bank Account": {"validate": "usa_compliance.us_banking.checks.validate_bank_account"},
+	"Bank Account": {
+		"before_validate": "usa_compliance.us_banking.ach.before_validate_bank_account",
+		"validate": [
+			"usa_compliance.us_banking.checks.validate_bank_account",
+			"usa_compliance.us_banking.ach.validate_bank_account",
+		],
+	},
 	"Purchase Invoice": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
 	"Supplier": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
+	# A check that a Positive Pay file reported can still be voided: it goes in the next file (PP-03)
+	"Cheque": {"before_cancel": "usa_compliance.us_banking.positive_pay.allow_void_of_reported_cheque"},
+	"Bank File": {"after_insert": "usa_compliance.us_banking.ach.keep_marks_of_nacha_file"},
 	"Customer": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
 }
 
@@ -352,6 +361,32 @@ extend_bootinfo = "usa_compliance.boot.extend_bootinfo"
 
 # The MICR line and the stale text of a US check (core cheque layout, C4)
 cheque_print_context = ["usa_compliance.us_banking.checks.cheque_print_context"]
+
+# The NACHA file of a payment run (core C5, ACH-02)
+bank_file_generators = {"NACHA": "usa_compliance.us_banking.nacha.make_nacha_file"}
+# Core C6 holds a change of these Bank Account fields for approval, as it holds its own (DEC-099)
+bank_detail_change_fields = ["us_account_type"]
+# Core C7: a change of these company bank account fields after an approval needs a new approval,
+# as the NACHA file reads them (DEC-113)
+# The ACH state of party accounts changes when the NACHA file leaves, not when it is made (ACH-05)
+bank_file_downloaded = ["usa_compliance.us_banking.ach.apply_marks_of_nacha_file"]
+# Core C5: the ACH marks of a Bank File never change after the file is made; a prenote file and a
+# Positive Pay file are checked again before each download, as core checks an order's file
+bank_file_fixed_fields = ["us_ach_marks"]
+bank_file_download_checks = ["usa_compliance.us_banking.ach.check_bank_file_before_download"]
+payment_approval_hash_fields = {
+	"Bank Account": [
+		"us_routing_number",
+		"us_account_type",
+		"us_ach_company_id",
+		"us_ach_company_name",
+		"us_ach_immediate_destination",
+		"us_ach_immediate_origin",
+		"us_ach_destination_name",
+		"us_ach_origin_name",
+		"us_ach_balanced",
+	]
+}
 
 scheduler_events = {
 	"daily": [

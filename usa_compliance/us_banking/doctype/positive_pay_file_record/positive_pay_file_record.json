@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "cheque",
+  "kind",
+  "cheque_no",
+  "cheque_date",
+  "void_date",
+  "amount",
+  "payee"
+ ],
+ "fields": [
+  {
+   "fieldname": "cheque",
+   "fieldtype": "Link",
+   "options": "Cheque",
+   "label": "Check",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "options": "Issue\nVoid",
+   "label": "Kind",
+   "reqd": 1,
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "label": "Check No",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cheque_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "void_date",
+   "fieldtype": "Date",
+   "label": "Void Date",
+   "read_only": 1,
+   "in_list_view": 0,
+   "description": "The day the check was voided (its cancel); a template may send it as the date of a void record."
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "payee",
+   "fieldtype": "Data",
+   "label": "Payee",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Banking",
+ "name": "Positive Pay File Record",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

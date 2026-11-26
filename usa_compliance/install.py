@@ -29,8 +29,15 @@ def after_migrate():
 	copy_core_1099_flags()
 	frappe.db.add_unique("Payee Tax Profile", ["party_type", "party"], constraint_name="unique_party")
 	setup_withholding()
+	make_positive_pay_presets()
 	make_us_sidebar()
 	sync_sidebar()
+
+
+def make_positive_pay_presets():
+	from usa_compliance.us_banking.doctype.positive_pay_template.positive_pay_template import make_presets
+
+	make_presets()
 
 
 def copy_core_1099_flags():
@@ -140,9 +147,17 @@ def set_us_print_defaults():
 
 
 def save_default_settings():
-	"""Store the defaults of USA Compliance Settings once, so that the form opens as saved."""
-	if not frappe.db.get_singles_dict("USA Compliance Settings"):
-		frappe.get_single("USA Compliance Settings").save(ignore_permissions=True)
+	"""Store the defaults of USA Compliance Settings once, so that the form opens as saved. A field
+	that a later version adds gets its default once, on the first migrate with it."""
+	doctype = "USA Compliance Settings"
+	if not frappe.db.get_singles_dict(doctype):
+		frappe.get_single(doctype).save(ignore_permissions=True)
+		return
+	stored = set(frappe.db.get_singles_dict(doctype))
+	for df in frappe.get_meta(doctype).fields:
+		if df.default is not None and df.fieldname not in stored:
+			frappe.db.set_single_value(doctype, df.fieldname, df.default)
+	frappe.clear_document_cache(doctype, doctype)
 
 
 CREATED_ROLES_KEY = "usa_compliance_created_roles"

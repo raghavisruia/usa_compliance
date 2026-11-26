@@ -10,6 +10,14 @@ US_COMPANY = "eval:doc.country=='United States'"
 # (frappe.boot.usa_compliance, set by usa_compliance.boot).
 US_PAYEE_AREA = "eval:(frappe.boot.usa_compliance || {}).payee_tax"
 US_CHECKS_AREA = "eval:(frappe.boot.usa_compliance || {}).checks && doc.is_company_account"
+US_ACH_AREA = "eval:(frappe.boot.usa_compliance || {}).ach"
+US_ACH_COMPANY = "eval:(frappe.boot.usa_compliance || {}).ach && doc.is_company_account"
+US_ACH_PARTY = "eval:(frappe.boot.usa_compliance || {}).ach && !doc.is_company_account"
+# The routing number: of a company account for checks or ACH, of a party account for ACH
+US_ROUTING = (
+	"eval:((frappe.boot.usa_compliance || {}).checks && doc.is_company_account)"
+	" || (frappe.boot.usa_compliance || {}).ach"
+)
 
 
 def get_custom_fields() -> dict:
@@ -110,16 +118,25 @@ def get_custom_fields() -> dict:
 				"fieldtype": "Data",
 				"label": "ABA Routing Number",
 				"insert_after": "branch_code",
-				"depends_on": US_CHECKS_AREA,
+				"depends_on": US_ROUTING,
 				"length": 9,
-				"description": "The 9-digit routing number of the bank. It prints in the MICR line of a check on blank stock.",
+				"description": "The 9-digit routing number of the bank, with a valid check digit. It prints in the MICR line of a check on blank stock and goes in the ACH file.",
+			},
+			{
+				"fieldname": "us_account_type",
+				"fieldtype": "Select",
+				"label": "Account Type (ACH)",
+				"options": "\nChecking\nSavings",
+				"insert_after": "us_routing_number",
+				"depends_on": US_ACH_AREA,
+				"description": "Checking or savings: it sets the transaction code of each ACH entry.",
 			},
 			{
 				"fieldname": "us_check_stock",
 				"fieldtype": "Select",
 				"label": "Check Stock",
 				"options": "\nPre-printed\nBlank",
-				"insert_after": "us_routing_number",
+				"insert_after": "us_account_type",
 				"depends_on": US_CHECKS_AREA,
 				"description": "Pre-printed stock has the bank line already; on blank stock the check prints the MICR line too.",
 			},
@@ -130,6 +147,49 @@ def get_custom_fields() -> dict:
 				"insert_after": "us_check_stock",
 				"depends_on": "eval:doc.us_check_stock=='Blank'",
 				"description": "The account number as the bank prints it in the MICR line (the on-us field). Ask the bank for it.",
+			},
+			{
+				"fieldname": "us_positive_pay_template",
+				"fieldtype": "Link",
+				"options": "Positive Pay Template",
+				"label": "Positive Pay Template",
+				"insert_after": "us_micr_on_us",
+				"depends_on": US_CHECKS_AREA,
+				"description": "The layout of the check issue file that the bank reads (Positive Pay).",
+			},
+			*ach_bank_fields(),
+		],
+		# What a NACHA file does to the ACH state of party accounts, applied when it is downloaded
+		"Bank File": [
+			{
+				"fieldname": "us_ach_marks",
+				"fieldtype": "Long Text",
+				"label": "ACH Account States",
+				"insert_after": "reference_name",
+				"read_only": 1,
+				"hidden": 1,
+				"no_copy": 1,
+			},
+		],
+		"Payment Entry": [
+			{
+				"fieldname": "us_ach_entry_class",
+				"fieldtype": "Select",
+				"label": "ACH Entry Class",
+				"options": "\nCCD\nCCD+\nCTX\nPPD\nWEB",
+				"insert_after": "mode_of_payment",
+				"depends_on": US_ACH_AREA,
+				"print_hide": 1,
+				"description": "Empty: CCD+ with the paid bills for a supplier, CCD without bills, PPD for an employee.",
+			},
+			{
+				"fieldname": "us_same_day_ach",
+				"fieldtype": "Check",
+				"label": "Same Day ACH",
+				"insert_after": "us_ach_entry_class",
+				"depends_on": US_ACH_AREA,
+				"print_hide": 1,
+				"description": "Settle on the day the bank file is made, before the cut-off time of the bank.",
 			},
 		],
 		"Mode of Payment": [
@@ -164,6 +224,87 @@ def get_custom_fields() -> dict:
 			},
 		],
 	}
+
+
+def ach_bank_fields() -> list[dict]:
+	"""ACH-04 settings of a company bank account and ACH-05 state of a party bank account."""
+	company = [
+		("us_ach_section", "Section Break", "ACH", {"collapsible": 1}),
+		(
+			"us_ach_immediate_destination",
+			"Data",
+			"Immediate Destination",
+			{"length": 10, "description": "Empty: the routing number of this bank account."},
+		),
+		("us_ach_destination_name", "Data", "Immediate Destination Name", {"length": 23}),
+		(
+			"us_ach_immediate_origin",
+			"Data",
+			"Immediate Origin",
+			{"length": 10, "description": "The origin the bank gives you, often your company ID."},
+		),
+		("us_ach_origin_name", "Data", "Immediate Origin Name", {"length": 23}),
+		("us_ach_column", "Column Break", None, {}),
+		("us_ach_company_id", "Data", "ACH Company ID", {"length": 10}),
+		("us_ach_company_name", "Data", "ACH Company Name", {"length": 16}),
+		(
+			"us_ach_balanced",
+			"Check",
+			"Balanced File",
+			{"description": "The file carries the offset entry that debits this account."},
+		),
+		(
+			"us_ach_cutoff_time",
+			"Time",
+			"Same Day Cut-Off Time",
+			{"description": "The last time of the day that the bank takes a Same Day ACH file."},
+		),
+		(
+			"us_ach_file_id_date",
+			"Date",
+			"Last NACHA File Day",
+			{"read_only": 1, "no_copy": 1, "hidden": 1},
+		),
+		(
+			"us_ach_file_id_count",
+			"Int",
+			"NACHA Files That Day",
+			{"read_only": 1, "no_copy": 1, "hidden": 1},
+		),
+	]
+	fields, after = [], "us_positive_pay_template"
+	for fieldname, fieldtype, label, extra in company:
+		field = {"fieldname": fieldname, "fieldtype": fieldtype, "insert_after": after, **extra}
+		if label:
+			field["label"] = label
+		if fieldtype != "Column Break":
+			field["depends_on"] = US_ACH_COMPANY
+		fields.append(field)
+		after = fieldname
+	fields += [
+		{
+			"fieldname": "us_ach_state",
+			"fieldtype": "Select",
+			"label": "ACH State",
+			"options": "None\nPrenote sent\nActive",
+			"default": "None",
+			"read_only": 1,
+			"no_copy": 1,
+			"insert_after": "us_account_type",
+			"depends_on": US_ACH_PARTY,
+			"description": "A prenote tests the account with a zero entry before the first live payment.",
+		},
+		{
+			"fieldname": "us_prenote_date",
+			"fieldtype": "Date",
+			"label": "Prenote Date",
+			"read_only": 1,
+			"no_copy": 1,
+			"insert_after": "us_ach_state",
+			"depends_on": US_ACH_PARTY,
+		},
+	]
+	return fields
 
 
 # A US address shows the USPS code field in place of the free-text State field. The State field

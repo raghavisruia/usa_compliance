@@ -1,0 +1,203 @@
+{
+ "actions": [],
+ "creation": "2026-11-27 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "template_name",
+  "bank",
+  "layout",
+  "delimiter",
+  "header_row",
+  "trailer",
+  "column_break_codes",
+  "issue_code",
+  "void_code",
+  "date_format",
+  "void_record_date",
+  "amount_format",
+  "bank_code",
+  "fields_section",
+  "fields",
+  "source_section",
+  "preset",
+  "source"
+ ],
+ "fields": [
+  {
+   "fieldname": "template_name",
+   "fieldtype": "Data",
+   "label": "Template Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "bank",
+   "fieldtype": "Data",
+   "label": "Bank",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "layout",
+   "fieldtype": "Select",
+   "options": "Delimited\nFixed width",
+   "default": "Delimited",
+   "label": "Layout",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delimiter",
+   "fieldtype": "Data",
+   "default": ",",
+   "label": "Delimiter",
+   "depends_on": "eval:doc.layout=='Delimited'",
+   "mandatory_depends_on": "eval:doc.layout=='Delimited'"
+  },
+  {
+   "fieldname": "header_row",
+   "fieldtype": "Check",
+   "label": "Column Titles in the First Row"
+  },
+  {
+   "fieldname": "trailer",
+   "fieldtype": "Data",
+   "label": "Trailer Line",
+   "description": "Empty: no trailer. Else a line with {count} and {total}, for example T,{count},{total}."
+  },
+  {
+   "fieldname": "column_break_codes",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "issue_code",
+   "fieldtype": "Data",
+   "label": "Issue Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "void_code",
+   "fieldtype": "Data",
+   "label": "Void Code",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_format",
+   "fieldtype": "Select",
+   "options": "MMDDYY\nMMDDYYYY\nMM/DD/YYYY\nYYYYMMDD",
+   "default": "MMDDYYYY",
+   "label": "Date Format",
+   "reqd": 1
+  },
+  {
+   "fieldname": "void_record_date",
+   "fieldtype": "Select",
+   "label": "Date of a Void Record",
+   "options": "\nIssue date\nVoid date",
+   "description": "The date that a void record carries: the issue date of the check (empty means the same), or the day it was voided, as the bank's specification says."
+  },
+  {
+   "fieldname": "amount_format",
+   "fieldtype": "Select",
+   "options": "Decimal\nImplied decimal",
+   "default": "Decimal",
+   "label": "Amount Format",
+   "reqd": 1,
+   "description": "Decimal: 1250.50. Implied decimal: 125050."
+  },
+  {
+   "fieldname": "bank_code",
+   "fieldtype": "Data",
+   "label": "Bank Code",
+   "description": "The value of the field Bank Code, when the bank asks for one."
+  },
+  {
+   "fieldname": "fields_section",
+   "fieldtype": "Section Break",
+   "label": "Fields"
+  },
+  {
+   "fieldname": "fields",
+   "fieldtype": "Table",
+   "options": "Positive Pay Template Field",
+   "label": "Fields",
+   "reqd": 1
+  },
+  {
+   "fieldname": "source_section",
+   "fieldtype": "Section Break",
+   "label": "Source",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "preset",
+   "fieldtype": "Data",
+   "label": "Preset",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source",
+   "read_only": 1,
+   "description": "The bank specification of a preset."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-11-27 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Banking",
+ "name": "Positive Pay Template",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "Bank File Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 0,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:template_name",
+ "description": "The layout of a Positive Pay check issue file of a bank (PP-02).",
+ "track_changes": 1
+}

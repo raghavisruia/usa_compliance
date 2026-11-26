@@ -193,3 +193,71 @@ class TestInformationReturnExtractors(UnitTestCase):
 		self.assertIn(("income", "17"), rows)
 		self.assertIn(("ch3_exemption", "04"), rows)
 		self.assertIn(("ch3_status", "16"), rows)
+
+	@source("SRC-BNK-01")
+	def test_nacha_record_layouts(self):
+		"""ACH-02: each record covers 94 positions; the codes and the prenote lead of the excerpt."""
+		data = extract_file("SRC-BNK-01")["tables"]
+		rules = {r["key"]: r["value"] for r in data["rules"]}
+		self.assertEqual((rules["record_length"], rules["blocking_factor"]), (94, 10))
+		self.assertEqual(rules["prenote_lead_business_days"], 3)
+		for record in (
+			"file_header",
+			"batch_header",
+			"entry",
+			"entry_web",
+			"addenda",
+			"batch_control",
+			"file_control",
+		):
+			fields = [f for f in data["fields"] if f["record"] == record]
+			self.assertEqual(sum(f["length"] for f in fields), 94, record)
+		header = {f["field"]: f for f in data["fields"] if f["record"] == "file_header"}
+		self.assertEqual(
+			(header["record_size"]["constant"], header["blocking_factor"]["constant"]), ("094", "10")
+		)
+		self.assertEqual(header["immediate_destination"]["kind"], "RB")
+		codes = {
+			(c["account_type"], c["direction"], c["prenote"]): c["code"] for c in data["transaction_codes"]
+		}
+		self.assertEqual(codes[("Checking", "credit", False)], "22")
+		self.assertEqual(codes[("Savings", "credit", True)], "33")
+		self.assertEqual({c["code"] for c in data["service_class_codes"]}, {"200", "220", "225"})
+
+	@source("SRC-BNK-11")
+	def test_positive_pay_presets(self):
+		"""PP-02: three public presets; First Horizon positions from its page 25."""
+		data = extract_file("SRC-BNK-11")["tables"]
+		presets = {p["preset"]: p for p in data["presets"]}
+		self.assertEqual(
+			{k: (p["issue_code"], p["void_code"]) for k, p in presets.items()},
+			{
+				"huntington_delimited": ("IS", "CN"),
+				"synovus_delimited": ("I", "V"),
+				"first_horizon_fixed": ("I", "V"),
+			},
+		)
+		# Synovus sets no codes: the client maps the file, so I and V are the app's choice
+		self.assertTrue(presets["synovus_delimited"]["codes_source"].startswith("app choice"))
+		self.assertIn("bank-set", presets["first_horizon_fixed"]["codes_source"])
+		# Huntington page 2: serial number at most 10 digits, payee at most 80 characters
+		huntington = {
+			f["field"]: f.get("length") for f in data["fields"] if f["preset"] == "huntington_delimited"
+		}
+		self.assertEqual((huntington["check_number"], huntington["payee"]), (10, 80))
+		# First Horizon: the date of a void record is the void date (page 19)
+		self.assertEqual(
+			{k: p["void_record_date"] for k, p in presets.items()},
+			{
+				"huntington_delimited": "Issue date",
+				"synovus_delimited": "Issue date",
+				"first_horizon_fixed": "Void date",
+			},
+		)
+		fh = [
+			(f["field"], f["start"], f["length"])
+			for f in data["fields"]
+			if f["preset"] == "first_horizon_fixed"
+		]
+		self.assertEqual(fh[0], ("bank_code", 1, 8))
+		self.assertEqual(fh[-1], ("payee", 82, 80))
