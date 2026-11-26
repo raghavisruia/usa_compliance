@@ -1,0 +1,4 @@
+{
+  "$comment": "Each fetched source file: source_id, file (path relative to the usa_compliance package), url, title, revision, retrieved_on, sha256, size. Spec section 10.2, MNT-02.",
+  "files": []
+}

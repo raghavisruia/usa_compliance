@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Change record (detector and classifier output)",
+  "type": "object",
+  "required": ["change_id", "source_id", "detected_at", "old_snapshot", "new_snapshot", "kind", "severity", "facts", "confidence"],
+  "properties": {
+    "change_id": {"type": "string", "pattern": "^CHG-[0-9]{4}-[0-9]{4}$"},
+    "source_id": {"type": "string"},
+    "discovery": {"enum": ["registry_watch", "discovery_channel", "calendar", "engine_health", "upstream_release"]},
+    "detected_at": {"type": "string", "format": "date-time"},
+    "old_snapshot": {"type": "string", "description": "sha256 of the earlier normalized version"},
+    "new_snapshot": {"type": "string"},
+    "diff_uri": {"type": "string"},
+    "kind": {"enum": ["K0", "K1", "K2", "K3", "K4", "K5", "K6"]},
+    "severity": {"enum": ["S1", "S2", "S3"]},
+    "effective_date": {"type": ["string", "null"], "format": "date"},
+    "tax_year": {"type": ["integer", "null"]},
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "new_value", "quote", "location"],
+        "properties": {
+          "key": {"type": "string", "description": "Tax year value key, template ID, box ID or rule ID"},
+          "old_value": {},
+          "new_value": {},
+          "quote": {"type": "string", "description": "Exact text of the source that states the value"},
+          "location": {"type": "string", "description": "Page, section, table, line of the source"}
+        }
+      }
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "notes": {"type": "string"}
+  }
+}

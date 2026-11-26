@@ -4,6 +4,7 @@ app_publisher = "Frappe Technologies"
 app_description = "US compliance for ERPNext: 1099, checks, ACH, sales and use tax, tax depreciation"
 app_email = "developers@frappe.io"
 app_license = "gpl-3.0"
+required_apps = ["erpnext"]
 
 # Send non-GET requests for this app's endpoints as native `application/json`
 # bodies instead of form-encoded, per-key JSON-stringified values.
@@ -307,3 +308,11 @@ require_type_annotated_api_methods = True
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Install, migrate and uninstall (install.py, uninstall.py)
+# ---------------------------------------------------------
+
+before_install = "usa_compliance.install.before_install"
+after_install = "usa_compliance.install.after_install"
+after_migrate = "usa_compliance.install.after_migrate"
+before_uninstall = "usa_compliance.uninstall.before_uninstall"

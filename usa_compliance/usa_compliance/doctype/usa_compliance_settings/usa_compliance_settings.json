@@ -1,0 +1,112 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-11-25 16:17:54.428996",
+ "description": "Switches for each area of the app.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_areas",
+  "enable_payee_tax",
+  "enable_checks",
+  "enable_ach",
+  "enable_sales_tax",
+  "column_break_areas",
+  "enable_income_tax",
+  "enable_tax_depreciation",
+  "enable_state_local",
+  "enable_payroll_import"
+ ],
+ "fields": [
+  {
+   "description": "An area that is off shows no links, fields or warnings. The locale and setup area is always on for a US company.",
+   "fieldname": "section_break_areas",
+   "fieldtype": "Section Break",
+   "label": "Areas"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_payee_tax",
+   "fieldtype": "Check",
+   "label": "1099 and Payee Tax"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_checks",
+   "fieldtype": "Check",
+   "label": "Checks and Positive Pay"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_ach",
+   "fieldtype": "Check",
+   "label": "ACH Payments"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_sales_tax",
+   "fieldtype": "Check",
+   "label": "Sales and Use Tax"
+  },
+  {
+   "fieldname": "column_break_areas",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_income_tax",
+   "fieldtype": "Check",
+   "label": "Income Tax Support"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_tax_depreciation",
+   "fieldtype": "Check",
+   "label": "Tax Depreciation"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_state_local",
+   "fieldtype": "Check",
+   "label": "State and Local"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_payroll_import",
+   "fieldtype": "Check",
+   "label": "Payroll Journal Import"
+  }
+ ],
+ "grid_page_length": 50,
+ "issingle": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-26 06:36:05.359468",
+ "modified_by": "Administrator",
+ "module": "USA Compliance",
+ "name": "USA Compliance Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Tax Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Accounts Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

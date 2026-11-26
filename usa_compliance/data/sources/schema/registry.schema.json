@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source registry entry",
+  "type": "object",
+  "required": ["id", "title", "issuer", "urls", "access", "watch", "used_by"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^SRC-[A-Z]+-[0-9]+$"},
+    "title": {"type": "string"},
+    "issuer": {"type": "string"},
+    "urls": {"type": "array", "items": {"type": "string", "format": "uri"}, "minItems": 0},
+    "official_domains": {"type": "array", "items": {"type": "string"}, "description": "A fetch from any other domain is refused (K5 needs verification)"},
+    "revision_seen": {"type": "string"},
+    "access": {"type": "string"},
+    "format": {"type": "string"},
+    "watch": {
+      "type": "object",
+      "required": ["method", "frequency"],
+      "properties": {
+        "method": {"enum": ["http_pdf", "http_html", "http_file", "rss", "api", "listing", "manual_login", "manual_purchased", "manual_obtained"]},
+        "frequency": {"enum": ["hourly", "daily", "weekly", "monthly"]},
+        "calendar_events": {"type": "array", "items": {"type": "string"}},
+        "noise_rules": {"type": "array", "items": {"type": "string"}},
+        "selector": {"type": "string", "description": "CSS or XPath of the main content of an HTML page"},
+        "index_url": {"type": "string", "description": "Public page to watch when the document itself needs a login"}
+      }
+    },
+    "revision_rule": {"type": "string"},
+    "effective_rule": {"type": "string"},
+    "extractor": {"type": "string"},
+    "used_by": {
+      "type": "object",
+      "properties": {
+        "area": {"type": "array", "items": {"type": "string"}},
+        "data_files": {"type": "array", "items": {"type": "string"}},
+        "code": {"type": "array", "items": {"type": "string"}},
+        "print_formats": {"type": "array", "items": {"type": "string"}},
+        "tests": {"type": "array", "items": {"type": "string"}},
+        "docs": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "$comment": "US Tax Year Value rows that the app ships (spec section 11). Each row: key, jurisdiction, tax_year or effective_from, value_type, value, unit, source ('<SRC-ID> <section>'), confirmed, notes. The phase that first uses a key adds its rows.",
+  "extractor": null,
+  "rows": []
+}

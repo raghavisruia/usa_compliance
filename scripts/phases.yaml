@@ -1,0 +1,49 @@
+# Phase map of the gate (scripts/gate.py). For each phase:
+#   base: git ref of the app before the phase (the changed files of checks 3 and 4 are relative to it)
+#   test_modules: the usa_compliance test modules of the phase (check 1)
+#   core: [{app, base, test_modules}] core apps on branch feat/us-accounting (checks 2, 3, 4)
+#   sources: the register IDs the phase uses (check 8)
+#   ui: the screens of the phase (check 6): {name, route, users, expect: [CSS selectors], empty}
+#   golden: [{file (under tests/golden/), test_module}] (check 7)
+#   blocked: [{requirement, step, what}] owner steps of spec section 15 (printed as BLOCKED:<step>)
+site: usa-compliance.localhost
+phases:
+  P00:
+    title: Foundation
+    base: gate/P00-base
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_scope
+      - usa_compliance.usa_compliance.tests.test_tax_year
+      - usa_compliance.usa_compliance.tests.test_sources
+      - usa_compliance.usa_compliance.tests.test_install
+      - usa_compliance.usa_compliance.tests.test_rules
+      - usa_compliance.usa_compliance.tests.test_gate_scripts
+    core: []
+    sources: []
+    ui:
+      - name: settings
+        route: /app/usa-compliance-settings
+        users: [administrator, tax_manager, accounts_manager]
+        title: USA Compliance Settings
+        expect: [".form-layout [data-fieldname='enable_payee_tax']", ".form-layout [data-fieldname='enable_payroll_import']"]
+        absent_for:
+          accounts_manager: [".page-actions .primary-action:visible"]
+      - name: tax-year-values
+        route: /app/us-tax-year-value
+        users: [administrator, tax_manager, accounts_manager, accounts_user]
+        title: US Tax Year Value
+        expect: [".frappe-list"]
+        expect_for:
+          tax_manager: [".page-actions .primary-action:visible"]
+        absent_for:
+          accounts_manager: [".page-actions .primary-action:visible"]
+          accounts_user: [".page-actions .primary-action:visible"]
+      - name: source-documents-empty
+        route: /app/us-source-document?register_id=SRC-NONE-0
+        users: [administrator, tax_manager, accounts_manager, accounts_user]
+        title: US Source Document
+        expect: [".frappe-list"]
+        empty: ".frappe-list .no-result"
+        absent: [".page-actions .primary-action:visible"]
+    golden: []
+    blocked: []

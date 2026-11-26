@@ -1,0 +1,179 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "hash",
+ "creation": "2026-11-26 05:28:54.388084",
+ "description": "A value that changes by tax year or by effective date (threshold, rate, limit). The app reads the value that applies on the date of each document.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "key",
+  "jurisdiction",
+  "tax_year",
+  "effective_from",
+  "column_break_1",
+  "value_type",
+  "unit",
+  "confirmed",
+  "section_break_value",
+  "value",
+  "section_break_source",
+  "source_document",
+  "source_section",
+  "notes",
+  "shipped_value",
+  "from_app"
+ ],
+ "fields": [
+  {
+   "fieldname": "key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Key",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "description": "Empty for a federal value. A 2-letter USPS state code for a state value.",
+   "fieldname": "jurisdiction",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Jurisdiction"
+  },
+  {
+   "description": "Set a tax year or an effective date, not both",
+   "fieldname": "tax_year",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Tax Year"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Currency",
+   "fieldname": "value_type",
+   "fieldtype": "Select",
+   "label": "Value Type",
+   "options": "Currency\nPercent\nInteger\nText\nObject",
+   "reqd": 1
+  },
+  {
+   "fieldname": "unit",
+   "fieldtype": "Data",
+   "label": "Unit"
+  },
+  {
+   "default": "0",
+   "description": "Off: the value is not checked at its source. Each screen that uses it shows a warning.",
+   "fieldname": "confirmed",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Confirmed at the Source"
+  },
+  {
+   "fieldname": "section_break_value",
+   "fieldtype": "Section Break",
+   "label": "Value"
+  },
+  {
+   "fieldname": "value",
+   "fieldtype": "JSON",
+   "label": "Value",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_source",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "fieldname": "source_document",
+   "fieldtype": "Link",
+   "label": "Source Document",
+   "options": "US Source Document"
+  },
+  {
+   "description": "Page, section, table or line of the source that states the value",
+   "fieldname": "source_section",
+   "fieldtype": "Data",
+   "label": "Section of the Source"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "default": "0",
+   "description": "On: the app ships this row and updates it on migrate. An edit by a user turns it off, and the app then keeps the edit.",
+   "fieldname": "from_app",
+   "fieldtype": "Check",
+   "label": "Shipped by the App",
+   "read_only": 1
+  },
+  {
+   "depends_on": "shipped_value",
+   "description": "The app ships another value for this row. The row keeps your edit. Compare the two, then edit the row or delete it to get the shipped value at the next migrate.",
+   "fieldname": "shipped_value",
+   "fieldtype": "Small Text",
+   "label": "Value Shipped by the App",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-26 06:36:05.275654",
+ "modified_by": "Administrator",
+ "module": "USA Compliance",
+ "name": "US Tax Year Value",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tax Manager",
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "read": 1,
+   "role": "Accounts User"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "key,jurisdiction,tax_year,effective_from",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "key",
+ "track_changes": 1
+}

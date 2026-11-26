@@ -1,0 +1,80 @@
+- name: US Source Document
+  module: USA Compliance
+  autoname: field:document_id
+  allow_rename: 0
+  title_field: title
+  show_title_field_in_link: 1
+  search_fields: register_id,title,revision
+  sort_field: retrieved_on
+  description: An official file (form, instructions, schema, template, table) of its issuer, with the date the app fetched it and its SHA-256. Each tax year value and rule of the app names its source here.
+  fields:
+    - [document_id, Data, Document ID, {reqd: 1, unique: 1, read_only: 1, description: "Register ID and the first 8 characters of the SHA-256"}]
+    - [register_id, Data, Register ID, {read_only: 1, reqd: 1, in_list_view: 1, in_standard_filter: 1, search_index: 1}]
+    - [title, Data, Title, {read_only: 1, in_list_view: 1}]
+    - [issuer, Data, Issuer, {read_only: 1, in_standard_filter: 1}]
+    - [revision, Data, Revision, {read_only: 1, in_list_view: 1}]
+    - [column_break_1, Column Break, ""]
+    - [url, Data, URL, {read_only: 1, options: URL}]
+    - [retrieved_on, Date, Retrieved On, {read_only: 1, in_list_view: 1}]
+    - [sha256, Data, SHA-256, {read_only: 1, length: 64}]
+    - [size, Int, Size (bytes), {read_only: 1}]
+    - [path, Data, Path in the App, {read_only: 1, description: "Where the app keeps its copy of the file"}]
+    - [superseded, Check, Superseded, {read_only: 1, in_list_view: 1, in_standard_filter: 1, description: "On: the app no longer ships this file. The row stays, because values of older tax years cite it."}]
+    - [section_break_used, Section Break, Used By]
+    - [used_by, Small Text, Used By, {read_only: 1, description: "The areas, data, code and tests of the app that use this source"}]
+  permissions:
+    - [System Manager, {report: 1, export: 1, delete: 1}]
+    - [Tax Manager, {report: 1, export: 1}]
+    - [Accounts Manager, {report: 1}]
+    - [Accounts User, {}]
+
+- name: US Tax Year Value
+  module: USA Compliance
+  autoname: hash
+  allow_rename: 0
+  title_field: key
+  search_fields: key,jurisdiction,tax_year,effective_from
+  sort_field: modified
+  description: A value that changes by tax year or by effective date (threshold, rate, limit). The app reads the value that applies on the date of each document.
+  fields:
+    - [key, Data, Key, {reqd: 1, in_list_view: 1, in_standard_filter: 1, search_index: 1}]
+    - [jurisdiction, Data, Jurisdiction, {in_list_view: 1, in_standard_filter: 1, description: "Empty for a federal value. A 2-letter USPS state code for a state value."}]
+    - [tax_year, Int, Tax Year, {in_list_view: 1, description: "Set a tax year or an effective date, not both"}]
+    - [effective_from, Date, Effective From, {in_list_view: 1}]
+    - [column_break_1, Column Break, ""]
+    - [value_type, Select, Value Type, {reqd: 1, options: "Currency\nPercent\nInteger\nText\nObject", default: Currency}]
+    - [unit, Data, Unit]
+    - [confirmed, Check, Confirmed at the Source, {in_list_view: 1, description: "Off: the value is not checked at its source. Each screen that uses it shows a warning."}]
+    - [section_break_value, Section Break, Value]
+    - [value, JSON, Value, {reqd: 1}]
+    - [section_break_source, Section Break, Source]
+    - [source_document, Link, Source Document, {options: US Source Document}]
+    - [source_section, Data, Section of the Source, {description: "Page, section, table or line of the source that states the value"}]
+    - [notes, Small Text, Notes]
+    - [shipped_value, Small Text, Value Shipped by the App, {read_only: 1, depends_on: shipped_value, description: "The app ships another value for this row. The row keeps your edit. Compare the two, then edit the row or delete it to get the shipped value at the next migrate."}]
+    - [from_app, Check, Shipped by the App, {read_only: 1, description: "On: the app ships this row and updates it on migrate. An edit by a user turns it off, and the app then keeps the edit."}]
+  permissions:
+    - [System Manager, {write: 1, create: 1, delete: 1, export: 1, report: 1}]
+    - [Tax Manager, {write: 1, create: 1, delete: 1, export: 1, report: 1}]
+    - [Accounts Manager, {report: 1}]
+    - [Accounts User, {}]
+
+- name: USA Compliance Settings
+  module: USA Compliance
+  issingle: 1
+  description: Switches for each area of the app.
+  fields:
+    - [section_break_areas, Section Break, Areas, {description: "An area that is off shows no links, fields or warnings. The locale and setup area is always on for a US company."}]
+    - [enable_payee_tax, Check, 1099 and Payee Tax, {default: "1"}]
+    - [enable_checks, Check, Checks and Positive Pay, {default: "1"}]
+    - [enable_ach, Check, ACH Payments, {default: "1"}]
+    - [enable_sales_tax, Check, Sales and Use Tax, {default: "1"}]
+    - [column_break_areas, Column Break, ""]
+    - [enable_income_tax, Check, Income Tax Support, {default: "1"}]
+    - [enable_tax_depreciation, Check, Tax Depreciation, {default: "1"}]
+    - [enable_state_local, Check, State and Local, {default: "1"}]
+    - [enable_payroll_import, Check, Payroll Journal Import, {default: "1"}]
+  permissions:
+    - [System Manager, {write: 1}]
+    - [Tax Manager, {write: 1}]
+    - [Accounts Manager, {}]

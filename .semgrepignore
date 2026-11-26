@@ -1,0 +1,5 @@
+# Dev tools and test helpers that never run in a request (DEC-009). Module tests stay in scope.
+/scripts/
+/usa_compliance/tests/
+/usa_compliance/public/dist/
+node_modules/
