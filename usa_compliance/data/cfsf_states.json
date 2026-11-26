@@ -1,0 +1,172 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-16.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-16.py",
+ "rows": [
+  {
+   "state": "AL",
+   "name": "Alabama",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "AZ",
+   "name": "Arizona",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "AR",
+   "name": "Arkansas",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "CA",
+   "name": "California",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "CO",
+   "name": "Colorado",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "CT",
+   "name": "Connecticut",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "DE",
+   "name": "Delaware",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "DC",
+   "name": "District of Columbia",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "GA",
+   "name": "Georgia",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "HI",
+   "name": "Hawaii",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "ID",
+   "name": "Idaho",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "IN",
+   "name": "Indiana",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "KS",
+   "name": "Kansas",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "LA",
+   "name": "Louisiana",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "ME",
+   "name": "Maine",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "MD",
+   "name": "Maryland",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "MA",
+   "name": "Massachusetts",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "MI",
+   "name": "Michigan",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "MN",
+   "name": "Minnesota",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "MS",
+   "name": "Mississippi",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "MO",
+   "name": "Missouri",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1",
+   "note": "Pub 5717 (Rev. 9-2026) leaves it out: confirm with the state (DEC-042)"
+  },
+  {
+   "state": "MT",
+   "name": "Montana",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "NE",
+   "name": "Nebraska",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "NJ",
+   "name": "New Jersey",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "NM",
+   "name": "New Mexico",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "NC",
+   "name": "North Carolina",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "ND",
+   "name": "North Dakota",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "OH",
+   "name": "Ohio",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "OK",
+   "name": "Oklahoma",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "PA",
+   "name": "Pennsylvania",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "RI",
+   "name": "Rhode Island",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "SC",
+   "name": "South Carolina",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  },
+  {
+   "state": "WI",
+   "name": "Wisconsin",
+   "source": "SRC-IRS-16 p5718.pdf page 65 table 9-1"
+  }
+ ]
+}

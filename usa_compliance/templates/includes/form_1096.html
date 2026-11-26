@@ -1,0 +1,14 @@
+{%- set w = form_1096_context(doc) -%}
+<div class="us-1096">
+	<p><b>{{ _("Form 1096 worksheet, tax year {0}").format(doc.tax_year) }}</b></p>
+	<p>{{ _("This is not a Form 1096. Copy these values onto the official Form 1096 from the IRS (photocopies are not acceptable). Electronic filers do not file Form 1096.") }}</p>
+	<p>{{ _("Filer") }}: {{ w.payer.name | e }}, {{ (w.payer.address_line1 or "") | e }}, {{ (w.payer.city or "") | e }} {{ w.payer.state }} {{ w.payer.zip }}</p>
+	<table class="table table-bordered">
+		<thead><tr><th>{{ _("Form (box 6 code)") }}</th>{% for b in w.boxes %}<th>{{ b.box }} {{ b.label }}</th>{% endfor %}</tr></thead>
+		<tbody>
+		{%- for f in w.forms %}
+		<tr><td>{{ f.form }} ({{ f.code }})</td><td>{{ w.payer.tin }}</td><td></td><td>{{ f.count }}</td><td>{{ frappe.format(f.withheld, "Currency") }}</td><td>{{ frappe.format(f.total, "Currency") }}</td></tr>
+		{%- endfor %}
+		</tbody>
+	</table>
+</div>

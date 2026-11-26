@@ -83,3 +83,37 @@ def pay(bill: str, posting_date: str = DATE):
 	doc.reference_no = "TEST-1"
 	doc.reference_date = posting_date
 	return doc
+
+
+def give_company_ein_and_address(company: str, ein: str = "04-5550009") -> str:
+	"""The payer data of an IRIS file: an EIN and a primary US address of the company."""
+	from frappe.utils.password import set_encrypted_password
+
+	set_encrypted_password("Company", company, ein, "us_ein")
+	names = frappe.get_all(
+		"Dynamic Link",
+		{"link_doctype": "Company", "link_name": company, "parenttype": "Address"},
+		pluck="parent",
+	)
+	if names:
+		return names[0]
+	return (
+		frappe.get_doc(
+			{
+				"doctype": "Address",
+				"address_title": company,
+				"address_type": "Billing",
+				"address_line1": "100 Test Plaza",
+				"city": "Denver",
+				"country": "United States",
+				"us_state_code": "CO",
+				"pincode": "80202",
+				"phone": "303-555-0100",
+				"is_your_company_address": 1,
+				"is_primary_address": 1,
+				"links": [{"link_doctype": "Company", "link_name": company}],
+			}
+		)
+		.insert(ignore_permissions=True)
+		.name
+	)

@@ -1,0 +1,87 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-06.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-06.py",
+ "rows": [
+  {
+   "box": "1",
+   "label": "Employer identification number",
+   "source": "SRC-IRS-06 f1096.pdf page 2"
+  },
+  {
+   "box": "2",
+   "label": "Social security number",
+   "source": "SRC-IRS-06 f1096.pdf page 2"
+  },
+  {
+   "box": "3",
+   "label": "Total number of forms",
+   "source": "SRC-IRS-06 f1096.pdf page 2"
+  },
+  {
+   "box": "4",
+   "label": "Federal income tax withheld",
+   "source": "SRC-IRS-06 f1096.pdf page 2"
+  },
+  {
+   "box": "5",
+   "label": "Total amount reported with this Form 1096",
+   "source": "SRC-IRS-06 f1096.pdf page 2"
+  }
+ ],
+ "tables": {
+  "type_codes": [
+   {
+    "form": "1099-MISC",
+    "code": "95",
+    "source": "SRC-IRS-06 f1096.pdf page 2 box 6"
+   },
+   {
+    "form": "1099-NEC",
+    "code": "71",
+    "source": "SRC-IRS-06 f1096.pdf page 2 box 6"
+   },
+   {
+    "form": "1099-INT",
+    "code": "92",
+    "source": "SRC-IRS-06 f1096.pdf page 2 box 6"
+   }
+  ],
+  "total_boxes": [
+   {
+    "form": "1099-MISC",
+    "boxes": [
+     "1",
+     "2",
+     "3",
+     "5",
+     "6",
+     "8",
+     "9",
+     "10",
+     "11"
+    ],
+    "source": "SRC-IRS-06 f1096.pdf page 3 box 5"
+   },
+   {
+    "form": "1099-NEC",
+    "boxes": [
+     "1",
+     "3"
+    ],
+    "source": "SRC-IRS-06 f1096.pdf page 3 box 5"
+   },
+   {
+    "form": "1099-INT",
+    "boxes": [
+     "1",
+     "3",
+     "8",
+     "10",
+     "11",
+     "13"
+    ],
+    "source": "SRC-IRS-06 f1096.pdf page 3 box 5"
+   }
+  ]
+ }
+}

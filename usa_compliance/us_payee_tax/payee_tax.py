@@ -63,7 +63,7 @@ def payee_status(company: str, party_type: str, party: str, on_date) -> dict:
 	profile = profile_of(party_type, party)
 	# The strip says why money is withheld, from the same decision as the payment.
 	if needs_backup_withholding(company, party_type, party, on_date):
-		return backup_status(party_type, party, profile, on_date)
+		return backup_status(company, party_type, party, profile, on_date)
 	if is_w8(profile) and profile.expires_on and getdate(on_date) > getdate(profile.expires_on):
 		return {
 			"status": "w8_expired",
@@ -74,13 +74,19 @@ def payee_status(company: str, party_type: str, party: str, on_date) -> dict:
 	return state_status(profile, party)
 
 
-def backup_status(party_type, party, profile, on_date) -> dict:
+def backup_status(company, party_type, party, profile, on_date) -> dict:
 	"""The reason of backup withholding, in the words of the payee's record."""
-	if profile and profile.backup_withholding_reason in ("IRS notice", "B-notice"):
+	if profile and profile.backup_withholding_reason == "IRS notice":
 		return {
 			"status": "backup_withholding",
-			"message": _("Backup withholding applies to {0} ({1}).").format(
-				party, _(profile.backup_withholding_reason)
+			"message": _("Backup withholding applies to {0} ({1}).").format(party, _("IRS notice")),
+		}
+	notices = open_b_notices(profile, company)
+	if notices:
+		return {
+			"status": "backup_withholding",
+			"message": _("Backup withholding applies to {0}: the B-notice of {1}.").format(
+				party, frappe.format(notices[0].received_on, "Date")
 			),
 		}
 	if is_w8(profile):
@@ -149,14 +155,29 @@ def get_payee_status(company: str, party_type: str, party: str, on_date: str) ->
 	return payee_status(company, party_type, party, on_date)
 
 
+def open_b_notices(profile, company: str) -> list:
+	"""The open B-notices of the payee that this company got. A B-notice goes to the payer that
+	filed the return (Pub 1281), and each company is its own payer (DEC-052)."""
+	from usa_compliance.us_payee_tax.doctype.payee_tax_profile.payee_tax_profile import b_notice_ended
+
+	if not profile:
+		return []
+	# A row from before DEC-052 has no company: it applies to each company until a Tax Manager
+	# names the company that got it (patch b_notice_company).
+	return [
+		row for row in profile.b_notices if row.company in (company, None, "") and not b_notice_ended(row)
+	]
+
+
 def needs_backup_withholding(company: str, party_type: str, party: str, on_date=None) -> bool:
 	"""PTP-04: a 1099 payee with no valid W-9 (no TIN), or with backup withholding set after a
 	B-notice. A payee with a W-8 that is in effect is a foreign person and is not subject to it.
-	An IRS notice or an open B-notice applies whatever the 1099 flag of the supplier and the form."""
+	An IRS notice or an open B-notice applies whatever the 1099 flag of the supplier and the form.
+	A B-notice applies only to the company that got it (DEC-052)."""
 	if party_type != "Supplier" or not applies(company, "payee_tax"):
 		return False
 	profile = profile_of(party_type, party)
-	if profile and profile.backup_withholding_reason in ("IRS notice", "B-notice"):
+	if profile and (profile.backup_withholding_reason == "IRS notice" or open_b_notices(profile, company)):
 		return True
 	if not reports_1099(party_type, party):
 		return False

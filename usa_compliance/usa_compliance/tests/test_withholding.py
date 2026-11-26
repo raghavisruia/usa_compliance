@@ -101,6 +101,9 @@ class TestStateWithholding(IntegrationTestCase):
 		set_area("enable_payee_tax", True)
 		withholding.setup_withholding()
 		cls.abbr = frappe.get_cached_value("Company", cls.company, "abbr")
+		# The tests make their own values (spec 0.7), not the shipped rate.
+		clear_tax_year_values("backup_withholding_rate")
+		set_tax_year_value("backup_withholding_rate", 24, effective_from="2024-03-01", value_type="Percent")
 		# The test makes its own rule (spec 0.7): the shipped CA rule stays out of the test.
 		category = withholding.state_category("CA")
 		cls.rule = "_Test CA Services"

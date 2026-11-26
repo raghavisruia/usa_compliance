@@ -35,14 +35,30 @@ def after_migrate():
 
 
 def copy_core_1099_flags():
-	"""Spec 6.2: us_report_1099 replaces the core field irs_1099 of the ERPNext US setup. Once, on
-	the first install or migrate with the field: a supplier with the core flag gets the app flag. A
-	later change of the app flag stays; the core field stays, hidden."""
-	if frappe.db.get_default(COPIED_1099_KEY):
-		return
-	if frappe.db.has_column("Supplier", "irs_1099") and frappe.db.has_column("Supplier", "us_report_1099"):
+	"""MIG-01, C12: us_report_1099 replaces the core field irs_1099 of the ERPNext US setup. Once,
+	on the first install or migrate with the field: a supplier with the core flag gets the app flag,
+	and the core custom field goes (its column and values stay; uninstall makes the field again). A
+	later change of the app flag stays."""
+	has_columns = frappe.db.has_column("Supplier", "irs_1099") and frappe.db.has_column(
+		"Supplier", "us_report_1099"
+	)
+	if has_columns and not frappe.db.get_default(COPIED_1099_KEY):
 		frappe.db.set_value("Supplier", {"irs_1099": 1, "us_report_1099": 0}, "us_report_1099", 1)
 		frappe.db.set_default(COPIED_1099_KEY, "1")
+	# A site that copied the flags in an earlier version kept the field: it goes now, once.
+	field = frappe.db.get_value("Custom Field", {"dt": "Supplier", "fieldname": "irs_1099"})
+	if field and frappe.db.get_default(COPIED_1099_KEY):
+		definition = frappe.get_doc("Custom Field", field).as_dict(no_default_fields=True)
+		definition.pop("hidden", None)
+		frappe.db.set_default(CORE_1099_FIELD_KEY, frappe.as_json(definition))
+		frappe.delete_doc("Custom Field", field, ignore_permissions=True, force=True)
+	# The property setter of an earlier version that hid the field.
+	for name in frappe.get_all(
+		"Property Setter",
+		{"doc_type": "Supplier", "field_name": "irs_1099", "property": "hidden"},
+		pluck="name",
+	):
+		frappe.delete_doc("Property Setter", name, ignore_permissions=True, force=True)
 
 
 def make_custom_fields():
@@ -91,6 +107,8 @@ def make_property_setters():
 
 CHANGED_DEFAULTS_KEY = "usa_compliance_changed_defaults"
 COPIED_1099_KEY = "usa_compliance_copied_irs_1099"
+# The core custom field irs_1099 that install removed, made again by uninstall.
+CORE_1099_FIELD_KEY = "usa_compliance_core_irs_1099_field"
 # The property setters of the admin that install replaced, put back by uninstall.
 OLD_PROPERTY_SETTERS_KEY = "usa_compliance_old_property_setters"
 # The property setters that install wrote once; a later change of the admin stays.

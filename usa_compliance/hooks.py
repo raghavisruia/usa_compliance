@@ -100,6 +100,13 @@ use_json_request_body = True
 # ----------
 
 # add methods and filters to jinja environment
+jinja = {
+	"methods": [
+		"usa_compliance.us_information_returns.copy_b.copy_b_context",
+		"usa_compliance.us_information_returns.copy_b.form_1096_context",
+	]
+}
+
 # jinja = {
 # 	"methods": "usa_compliance.utils.jinja_methods",
 # 	"filters": "usa_compliance.utils.jinja_filters"

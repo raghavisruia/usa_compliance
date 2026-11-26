@@ -56,7 +56,13 @@ def make_payee_fixtures():
 	frappe.db.delete("W-9 Request", {"party": UI_PAYEE})
 	request = frappe.new_doc("W-9 Request")
 	request.update(
-		{"party_type": "Supplier", "party": UI_PAYEE, "email": "ui.payee@example.com", "status": "Sent"}
+		{
+			"party_type": "Supplier",
+			"party": UI_PAYEE,
+			"email": "ui.payee@example.com",
+			"status": "Sent",
+			"company": US_COMPANY,
+		}
 	)
 	request.token_hash = token_hash(UI_W9_TOKEN)
 	request.sent_on = now_datetime()

@@ -129,3 +129,67 @@ class TestPayeeTaxExtractors(UnitTestCase):
 	def test_california_nonresident_withholding(self):
 		row = extract("SRC-STL-06")[0]
 		self.assertEqual((row["state"], row["rate_percent"], row["threshold"]), ("CA", 7, 1500))
+
+
+class TestInformationReturnExtractors(UnitTestCase):
+	@source("SRC-IRS-01", "SRC-IRS-02", "SRC-IRS-04")
+	def test_box_lists_of_the_forms(self):
+		data = extract_file("SRC-IRS-01")
+		boxes = {(r["form"], r["box"]): r["label"] for r in data["rows"]}
+		self.assertEqual(boxes[("1099-NEC", "1a")], "Nonemployee compensation")
+		self.assertEqual(boxes[("1099-NEC", "1d")], "Overtime compensation")
+		self.assertEqual(boxes[("1099-NEC", "3")], "Excess golden parachute payments")
+		self.assertEqual(boxes[("1099-MISC", "13a")], "Cash tips")
+		self.assertEqual(boxes[("1099-MISC", "14")], "Overtime compensation")
+		self.assertEqual(boxes[("1099-INT", "1")], "Interest income")
+		omb = {c["form"]: c["omb"] for c in data["tables"]["copy_b"]}
+		self.assertEqual(omb, {"1099-NEC": "1545-0116", "1099-MISC": "1545-0115", "1099-INT": "1545-0112"})
+
+	@source("SRC-IRS-90")
+	def test_iris_csv_template_columns(self):
+		rows = {r["form"]: r for r in extract("SRC-IRS-90")}
+		nec = [c["name"] for c in rows["1099-NEC"]["columns"]]
+		self.assertEqual(nec[:3], ["Form Type", "Tax Year", "Payer TIN Type"])
+		self.assertIn("Box 1 - Nonemployee Compensation", nec)
+		self.assertEqual(rows["1099-NEC"]["tax_year"], 2025)
+		self.assertIn("1042-S", rows)
+
+	@source("SRC-IRS-15")
+	def test_iris_portal_limits(self):
+		data = extract_file("SRC-IRS-15")
+		limits = {r["limit"]: r["value"] for r in data["rows"]}
+		self.assertEqual(limits, {"records_per_file": 250, "forms_per_submission": 100})
+		self.assertNotIn("MO", [r["state"] for r in data["tables"]["cfsf_states"]])
+
+	@source("SRC-IRS-16")
+	def test_cfsf_states_of_pub_5718(self):
+		rows = {r["state"]: r for r in extract("SRC-IRS-16")}
+		self.assertEqual(len(rows), 33)
+		self.assertIn("note", rows["MO"])
+
+	@source("SRC-IRS-05")
+	def test_pub_1099_rules(self):
+		data = extract_file("SRC-IRS-05")
+		self.assertEqual(data["tables"]["tcc"][0]["business_days"], 45)
+		self.assertEqual(len(data["rows"]), 7)
+		self.assertEqual(data["tables"]["posting"][0]["available_until"], "10-15")
+
+	@source("SRC-IRS-06")
+	def test_form_1096_codes(self):
+		data = extract_file("SRC-IRS-06")
+		codes = {r["form"]: r["code"] for r in data["tables"]["type_codes"]}
+		self.assertEqual(codes, {"1099-MISC": "95", "1099-NEC": "71", "1099-INT": "92"})
+
+	@source("SRC-IRS-07")
+	def test_form_945_line_2(self):
+		self.assertEqual(
+			extract("SRC-IRS-07")[0],
+			{"line": "2", "label": "Backup withholding", "source": "SRC-IRS-07 f945.pdf page 1 line 2"},
+		)
+
+	@source("SRC-IRS-08")
+	def test_form_1042s_codes(self):
+		rows = {(r["kind"], r["code"]) for r in extract("SRC-IRS-08")}
+		self.assertIn(("income", "17"), rows)
+		self.assertIn(("ch3_exemption", "04"), rows)
+		self.assertIn(("ch3_status", "16"), rows)

@@ -21,6 +21,7 @@ def new_request(supplier: str) -> str:
 				"party_type": "Supplier",
 				"party": supplier,
 				"email": "payee@example.com",
+				"company": payee_company(),
 			}
 		)
 		doc.insert(ignore_permissions=True)
@@ -69,6 +70,8 @@ class TestW9Request(IntegrationTestCase):
 		profile = frappe.get_doc("Payee Tax Profile", {"party": supplier})
 		self.assertEqual((profile.form, profile.tin_masked, profile.state), ("W-9", "***-**-0001", "CO"))
 		self.assertEqual((profile.e_delivery_consent, str(profile.signed_on)), (1, "2026-06-01"))
+		# DEC-052: the consent is given to the company that requested the W-9.
+		self.assertEqual(profile.e_delivery_company, payee_company())
 		self.assertFalse(profile.backup_withholding)
 		request = frappe.get_doc("W-9 Request", {"party": supplier})
 		self.assertEqual(
@@ -107,7 +110,7 @@ class TestW9Request(IntegrationTestCase):
 		with_email = make_supplier("_Test W9 Bulk Email", email="bulk@example.com")
 		without = make_supplier("_Test W9 Bulk None")
 		with patch.object(frappe, "sendmail"):
-			result = w_9_request.request_w9s([with_email, without])
+			result = w_9_request.request_w9s([with_email, without], company=payee_company())
 		self.assertEqual((result["sent"], result["no_email"]), ([with_email], [without]))
 
 	def test_a_guest_can_sign_through_the_endpoint(self):

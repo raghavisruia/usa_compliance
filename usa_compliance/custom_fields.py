@@ -15,6 +15,9 @@ def get_custom_fields() -> dict:
 	from usa_compliance.sources import load_data
 
 	state_codes = [row["code"] for row in load_data("usps_state_codes")["rows"] if row["in_app_list"]]
+	from usa_compliance.us_information_returns.boxes import box_options
+
+	boxes = "\n" + "\n".join(box_options())
 	classifications = [row["classification"] for row in load_data("tax_classifications")["rows"]]
 	return {
 		"Address": [
@@ -77,6 +80,40 @@ def get_custom_fields() -> dict:
 				"depends_on": US_COMPANY,
 			},
 		],
+		"Account": [
+			{
+				"fieldname": "us_1099_box",
+				"fieldtype": "Select",
+				"label": "Default 1099 Box",
+				"options": boxes,
+				"insert_after": "account_type",
+				"depends_on": US_PAYEE_AREA,
+				"description": "Payments of bills booked to this account go in this box of the 1099 form of the supplier. A bill line can override it.",
+			},
+		],
+		"Purchase Invoice Item": [
+			{
+				"fieldname": "us_1099_box",
+				"fieldtype": "Select",
+				"label": "1099 Box",
+				"options": boxes,
+				"insert_after": "expense_account",
+				"depends_on": US_PAYEE_AREA,
+				"description": "Empty: the default 1099 box of the expense account.",
+				"print_hide": 1,
+			},
+		],
+		"Mode of Payment": [
+			{
+				"fieldname": "us_payment_kind",
+				"fieldtype": "Select",
+				"label": "US Payment Kind",
+				"options": "\nCard or payment processor",
+				"insert_after": "type",
+				"depends_on": US_PAYEE_AREA,
+				"description": "A payment by card or through a payment processor is reported by the processor on Form 1099-K, so it is left out of Forms 1099-NEC and 1099-MISC.",
+			},
+		],
 		"Supplier": [
 			{
 				"fieldname": "us_report_1099",
@@ -102,16 +139,7 @@ def get_custom_fields() -> dict:
 
 # A US address shows the USPS code field in place of the free-text State field. The State field
 # still shows while no code is set, so a name that maps to no code stays visible.
-# The core field irs_1099 of the ERPNext US setup is replaced by us_report_1099 (spec 6.2); install
-# copies its values.
 PROPERTY_SETTERS = [
-	{
-		"doctype": "Supplier",
-		"fieldname": "irs_1099",
-		"property": "hidden",
-		"property_type": "Check",
-		"value": "1",
-	},
 	{
 		"doctype": "Address",
 		"fieldname": "state",

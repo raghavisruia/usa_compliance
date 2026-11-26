@@ -19,12 +19,18 @@ class TestW9Endpoint(FrappeAPITestCase):
 	def setUp(self):
 		# The submit allows 10 calls an hour from one address; earlier runs of this test count.
 		frappe.cache.delete_keys("rl:")
-		payee_company()
+		company = payee_company()
 		make_supplier(SUPPLIER)
 		frappe.db.delete("W-9 Request", {"party": SUPPLIER})
 		request = frappe.new_doc("W-9 Request")
 		request.update(
-			{"party_type": "Supplier", "party": SUPPLIER, "email": "payee@example.com", "status": "Sent"}
+			{
+				"party_type": "Supplier",
+				"party": SUPPLIER,
+				"email": "payee@example.com",
+				"status": "Sent",
+				"company": company,
+			}
 		)
 		request.token_hash = token_hash(TOKEN)
 		request.sent_on = now_datetime()

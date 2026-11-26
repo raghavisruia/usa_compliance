@@ -168,6 +168,17 @@
 			>
 			<input class="form-control" id="signed_name" name="signed_name" autocomplete="name" />
 		</fieldset>
+		{%- if company %}
+		<fieldset class="form-group" data-disclosures>
+			<legend>{{ _("Electronic delivery of Form 1099") }}</legend>
+			<p class="small" data-consent-company>
+				{{ _("This consent is for the Forms 1099 that {0} furnishes to
+				you.").format(company | e) }}
+			</p>
+			{% for item in disclosures %}
+			<p class="small" data-disclosure="{{ item.key }}">{{ item.text }}</p>
+			{% endfor %}
+		</fieldset>
 		<div class="form-check mb-3">
 			<input
 				class="form-check-input"
@@ -180,6 +191,7 @@
 				>{{ _("I consent to receive my Form 1099 electronically.") }}</label
 			>
 		</div>
+		{%- endif %}
 		<p class="text-danger small" data-error role="alert"></p>
 		<button type="submit" class="btn btn-primary">{{ _("Sign and send") }}</button>
 	</form>

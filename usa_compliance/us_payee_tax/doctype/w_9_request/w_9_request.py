@@ -45,10 +45,12 @@ class W9Request(Document):
 		link = get_url(f"/w9?token={self.flags.link_token}")
 		frappe.sendmail(
 			recipients=[self.email],
-			subject=_("Form W-9 requested"),
+			subject=_("Form W-9 requested by {0}").format(self.company),
 			message=_(
-				'<p>Please fill in and sign Form W-9 online. The link works once and expires on {0}.</p><p><a href="{1}">{1}</a></p>'
-			).format(frappe.format(self.expires_on, "Datetime"), link),
+				'<p>{2} asks you to fill in and sign Form W-9 online. The link works once and expires on {0}.</p><p><a href="{1}">{1}</a></p>'
+			).format(
+				frappe.format(self.expires_on, "Datetime"), link, frappe.utils.escape_html(self.company)
+			),
 			reference_doctype=self.doctype,
 			reference_name=self.name,
 		)
@@ -96,10 +98,15 @@ def party_email(party_type: str, party: str) -> str | None:
 
 
 @frappe.whitelist(methods=["POST"])
-def request_w9s(parties: list[str] | str, party_type: str = "Supplier") -> dict:
+def request_w9s(parties: list[str] | str, party_type: str = "Supplier", company: str | None = None) -> dict:
 	"""PTP-03 bulk: one request for each selected payee with an email. A name can be a party or a
-	Payee Tax Profile. Returns the parties sent to and the parties with no email."""
+	Payee Tax Profile. `company` is the requester; with none, the one US company of the site.
+	Returns the parties sent to and the parties with no email."""
 	frappe.has_permission(TITLE, "create", throw=True)
+	company = company or only_us_company()
+	if not company:
+		frappe.throw(_("Select the company that requests the W-9."), title=_(TITLE))
+	frappe.has_permission("Company", "read", company, throw=True)
 	names = frappe.parse_json(parties) if isinstance(parties, str) else parties
 	sent, no_email = [], []
 	for name in names or []:
@@ -111,6 +118,16 @@ def request_w9s(parties: list[str] | str, party_type: str = "Supplier") -> dict:
 		if not email:
 			no_email.append(party)
 			continue
-		frappe.get_doc({"doctype": TITLE, "party_type": kind, "party": party, "email": email}).insert()
+		frappe.get_doc(
+			{"doctype": TITLE, "party_type": kind, "party": party, "email": email, "company": company}
+		).insert()
 		sent.append(party)
 	return {"sent": sent, "no_email": no_email}
+
+
+def only_us_company() -> str | None:
+	"""The US company of a site with exactly one; else None (the user selects it)."""
+	from usa_compliance.scope import US_COUNTRY
+
+	names = frappe.get_all("Company", {"country": US_COUNTRY}, pluck="name", limit=2)
+	return names[0] if len(names) == 1 else None

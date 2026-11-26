@@ -1,59 +1,41 @@
+/* Layout only; colours, borders and radius come from the frappe-ui semantic tokens. */
 .usa-setup-layout {
 	display: grid;
 	grid-template-columns: 220px 1fr;
-	gap: var(--padding-lg);
-}
-.usa-setup-rail {
-	list-style: none;
-	padding: 0;
-	margin: 0;
-}
-.usa-setup-rail li {
-	padding: var(--padding-sm) var(--padding-md);
-	border-radius: var(--border-radius-md);
-	color: var(--text-muted);
-}
-.usa-setup-rail li.active {
-	background: var(--subtle-fg);
-	color: var(--text-color);
+	gap: 1.5rem;
 }
 .usa-setup-cards {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-	gap: var(--padding-md);
-	margin: var(--padding-md) 0;
+	gap: 1rem;
+	margin: 1rem 0;
 }
 .usa-setup-card {
-	padding: var(--padding-md);
-	border: 1px solid var(--border-color);
-	border-radius: var(--border-radius-lg);
+	padding: 1rem;
+	background: var(--surface-base);
+	border: 1px solid var(--outline-gray-1);
+	border-radius: var(--radius-6);
 }
 .usa-setup-card dl {
 	display: grid;
 	grid-template-columns: auto 1fr;
-	gap: var(--padding-xs) var(--padding-md);
+	gap: 0.25rem 1rem;
 	margin: 0;
 }
 .usa-setup-card dt {
-	color: var(--text-muted);
+	color: var(--ink-gray-5);
 	font-weight: normal;
+}
+.usa-setup-card dd {
+	color: var(--ink-gray-7);
+	margin: 0;
 }
 .usa-setup-actions {
 	display: flex;
-	gap: var(--padding-sm);
+	gap: 0.5rem;
 }
 @media (max-width: 767px) {
 	.usa-setup-layout {
 		grid-template-columns: 1fr;
 	}
-}
-.usa-setup-skeleton {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-	gap: var(--padding-md);
-}
-.usa-setup-skeleton .skeleton-card {
-	height: 160px;
-	border-radius: var(--border-radius-lg);
-	background: var(--subtle-fg);
 }

@@ -1,0 +1,1499 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-90.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-90.py",
+ "rows": [
+  {
+   "form": "1099-NEC",
+   "tax_year": 2025,
+   "columns": [
+    {
+     "column": "A",
+     "name": "Form Type",
+     "required": false
+    },
+    {
+     "column": "B",
+     "name": "Tax Year",
+     "required": false
+    },
+    {
+     "column": "C",
+     "name": "Payer TIN Type",
+     "required": true
+    },
+    {
+     "column": "D",
+     "name": "Payer Taxpayer ID Number",
+     "required": true
+    },
+    {
+     "column": "E",
+     "name": "Payer Name Type",
+     "required": true
+    },
+    {
+     "column": "F",
+     "name": "Payer Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "G",
+     "name": "Payer Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "H",
+     "name": "Payer First Name",
+     "required": false
+    },
+    {
+     "column": "I",
+     "name": "Payer Middle Name",
+     "required": false
+    },
+    {
+     "column": "J",
+     "name": "Payer Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "K",
+     "name": "Payer Suffix",
+     "required": false
+    },
+    {
+     "column": "L",
+     "name": "Payer Country",
+     "required": true
+    },
+    {
+     "column": "M",
+     "name": "Payer Address Line 1",
+     "required": true
+    },
+    {
+     "column": "N",
+     "name": "Payer Address Line 2",
+     "required": false
+    },
+    {
+     "column": "O",
+     "name": "Payer City/Town",
+     "required": true
+    },
+    {
+     "column": "P",
+     "name": "Payer State/Province/Territory",
+     "required": true
+    },
+    {
+     "column": "Q",
+     "name": "Payer ZIP/Postal Code",
+     "required": true
+    },
+    {
+     "column": "R",
+     "name": "Payer Phone Type",
+     "required": false
+    },
+    {
+     "column": "S",
+     "name": "Payer Phone",
+     "required": false
+    },
+    {
+     "column": "T",
+     "name": "Recipient TIN Type",
+     "required": false
+    },
+    {
+     "column": "U",
+     "name": "Recipient Taxpayer ID Number",
+     "required": false
+    },
+    {
+     "column": "V",
+     "name": "Recipient Name Type",
+     "required": true
+    },
+    {
+     "column": "W",
+     "name": "Recipient Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "X",
+     "name": "Recipient Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "Y",
+     "name": "Recipient First Name",
+     "required": false
+    },
+    {
+     "column": "Z",
+     "name": "Recipient Middle Name",
+     "required": false
+    },
+    {
+     "column": "AA",
+     "name": "Recipient Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "AB",
+     "name": "Recipient Suffix",
+     "required": false
+    },
+    {
+     "column": "AC",
+     "name": "Recipient Country",
+     "required": true
+    },
+    {
+     "column": "AD",
+     "name": "Recipient Address Line 1",
+     "required": true
+    },
+    {
+     "column": "AE",
+     "name": "Recipient Address Line 2",
+     "required": false
+    },
+    {
+     "column": "AF",
+     "name": "Recipient City/Town",
+     "required": true
+    },
+    {
+     "column": "AG",
+     "name": "Recipient State/Province/Territory",
+     "required": true
+    },
+    {
+     "column": "AH",
+     "name": "Recipient ZIP/Postal Code",
+     "required": true
+    },
+    {
+     "column": "AI",
+     "name": "Office Code",
+     "required": false
+    },
+    {
+     "column": "AJ",
+     "name": "Form Account Number",
+     "required": false
+    },
+    {
+     "column": "AK",
+     "name": "2nd TIN Notice",
+     "required": false
+    },
+    {
+     "column": "AL",
+     "name": "Box 1 - Nonemployee Compensation",
+     "required": false
+    },
+    {
+     "column": "AM",
+     "name": "Box 2 - Payer made direct sales totaling $5,000 or more of consumer products to a recipient for resale",
+     "required": false
+    },
+    {
+     "column": "AN",
+     "name": "Box 3 - Excess golden parachute payments",
+     "required": false
+    },
+    {
+     "column": "AO",
+     "name": "Box 4 - Federal income tax withheld",
+     "required": false
+    },
+    {
+     "column": "AP",
+     "name": "Combined Federal/State Filing (CF/SF) Check all states that apply.",
+     "required": false
+    },
+    {
+     "column": "AQ",
+     "name": "State 1",
+     "required": false
+    },
+    {
+     "column": "AR",
+     "name": "State 1 - State Tax Withheld",
+     "required": false
+    },
+    {
+     "column": "AS",
+     "name": "State 1 - State/Payer state number",
+     "required": false
+    },
+    {
+     "column": "AT",
+     "name": "State 1 - State income",
+     "required": false
+    },
+    {
+     "column": "AU",
+     "name": "State 1 - Local income tax withheld",
+     "required": false
+    },
+    {
+     "column": "AV",
+     "name": "State 1 - Special Data Entries",
+     "required": false
+    },
+    {
+     "column": "AW",
+     "name": "State 2",
+     "required": false
+    },
+    {
+     "column": "AX",
+     "name": "State 2 - State Tax Withheld",
+     "required": false
+    },
+    {
+     "column": "AY",
+     "name": "State 2 - State/Payer state number",
+     "required": false
+    },
+    {
+     "column": "AZ",
+     "name": "State 2 - State income",
+     "required": false
+    },
+    {
+     "column": "BA",
+     "name": "State 2 - Local income tax withheld",
+     "required": false
+    },
+    {
+     "column": "BB",
+     "name": "State 2 - Special Data Entries",
+     "required": false
+    }
+   ],
+   "source": "SRC-IRS-90 ty2025-template-formatting-guidelines.zip 1099-NEC Template Formatting Guidelines TY2025.pdf"
+  },
+  {
+   "form": "1099-MISC",
+   "tax_year": 2025,
+   "columns": [
+    {
+     "column": "A",
+     "name": "Form Type",
+     "required": false
+    },
+    {
+     "column": "B",
+     "name": "Tax Year",
+     "required": false
+    },
+    {
+     "column": "C",
+     "name": "Payer TIN Type",
+     "required": true
+    },
+    {
+     "column": "D",
+     "name": "Payer Taxpayer ID Number",
+     "required": true
+    },
+    {
+     "column": "E",
+     "name": "Payer Name Type",
+     "required": true
+    },
+    {
+     "column": "F",
+     "name": "Payer Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "G",
+     "name": "Payer Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "H",
+     "name": "Payer First Name",
+     "required": false
+    },
+    {
+     "column": "I",
+     "name": "Payer Middle Name",
+     "required": false
+    },
+    {
+     "column": "J",
+     "name": "Payer Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "K",
+     "name": "Payer Suffix",
+     "required": false
+    },
+    {
+     "column": "L",
+     "name": "Payer Country",
+     "required": true
+    },
+    {
+     "column": "M",
+     "name": "Payer Address Line 1",
+     "required": true
+    },
+    {
+     "column": "N",
+     "name": "Payer Address Line 2",
+     "required": false
+    },
+    {
+     "column": "O",
+     "name": "Payer City/Town",
+     "required": true
+    },
+    {
+     "column": "P",
+     "name": "Payer State/Province/Territory",
+     "required": true
+    },
+    {
+     "column": "Q",
+     "name": "Payer ZIP/Postal Code",
+     "required": true
+    },
+    {
+     "column": "R",
+     "name": "Payer Phone Type",
+     "required": false
+    },
+    {
+     "column": "S",
+     "name": "Payer Phone",
+     "required": false
+    },
+    {
+     "column": "T",
+     "name": "Recipient TIN Type",
+     "required": false
+    },
+    {
+     "column": "U",
+     "name": "Recipient Taxpayer ID Number",
+     "required": false
+    },
+    {
+     "column": "V",
+     "name": "Recipient Name Type",
+     "required": true
+    },
+    {
+     "column": "W",
+     "name": "Recipient Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "X",
+     "name": "Recipient Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "Y",
+     "name": "Recipient First Name",
+     "required": false
+    },
+    {
+     "column": "Z",
+     "name": "Recipient Middle Name",
+     "required": false
+    },
+    {
+     "column": "AA",
+     "name": "Recipient Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "AB",
+     "name": "Recipient Suffix",
+     "required": false
+    },
+    {
+     "column": "AC",
+     "name": "Recipient Country",
+     "required": true
+    },
+    {
+     "column": "AD",
+     "name": "Recipient Address Line 1",
+     "required": true
+    },
+    {
+     "column": "AE",
+     "name": "Recipient Address Line 2",
+     "required": false
+    },
+    {
+     "column": "AF",
+     "name": "Recipient City/Town",
+     "required": true
+    },
+    {
+     "column": "AG",
+     "name": "Recipient State/Province/Territory",
+     "required": true
+    },
+    {
+     "column": "AH",
+     "name": "Recipient ZIP/Postal Code",
+     "required": true
+    },
+    {
+     "column": "AI",
+     "name": "Office Code",
+     "required": false
+    },
+    {
+     "column": "AJ",
+     "name": "Form Account Number",
+     "required": false
+    },
+    {
+     "column": "AK",
+     "name": "FATCA Filing Requirements",
+     "required": false
+    },
+    {
+     "column": "AL",
+     "name": "2nd TIN Notice",
+     "required": false
+    },
+    {
+     "column": "AM",
+     "name": "Box 1 - Rents",
+     "required": false
+    },
+    {
+     "column": "AN",
+     "name": "Box 2 - Royalties",
+     "required": false
+    },
+    {
+     "column": "AO",
+     "name": "Box 3 - Other income",
+     "required": false
+    },
+    {
+     "column": "AP",
+     "name": "Box 4 - Federal income tax withheld",
+     "required": false
+    },
+    {
+     "column": "AQ",
+     "name": "Box 5 - Fishing boat proceeds",
+     "required": false
+    },
+    {
+     "column": "AR",
+     "name": "Box 6 - Medical and health care payments",
+     "required": false
+    },
+    {
+     "column": "AS",
+     "name": "Box 7 - Direct sales of $5,000 or more of consumer products to a recipient for resale",
+     "required": false
+    },
+    {
+     "column": "AT",
+     "name": "Box 8 - Substitute payments in lieu of dividends or interest",
+     "required": false
+    },
+    {
+     "column": "AU",
+     "name": "Box 9 - Crop insurance proceeds",
+     "required": false
+    },
+    {
+     "column": "AV",
+     "name": "Box 10 - Gross proceeds paid to an attorney",
+     "required": false
+    },
+    {
+     "column": "AW",
+     "name": "Box 11 - Fish purchased for resale",
+     "required": false
+    },
+    {
+     "column": "AX",
+     "name": "Box 12 - Section 409A deferrals",
+     "required": false
+    },
+    {
+     "column": "AY",
+     "name": "Box 15 - Nonqualified deferred compensation",
+     "required": false
+    },
+    {
+     "column": "AZ",
+     "name": "Combined Federal/State Filing (CF/SF) Check all states that apply.",
+     "required": false
+    },
+    {
+     "column": "BA",
+     "name": "State 1",
+     "required": false
+    },
+    {
+     "column": "BB",
+     "name": "State 1 - State Tax Withheld",
+     "required": false
+    },
+    {
+     "column": "BC",
+     "name": "State 1 - State/Payer state number",
+     "required": false
+    },
+    {
+     "column": "BD",
+     "name": "State 1 - State income",
+     "required": false
+    },
+    {
+     "column": "BE",
+     "name": "State 1 - Local income tax withheld",
+     "required": false
+    },
+    {
+     "column": "BF",
+     "name": "State 1 - Special Data Entries",
+     "required": false
+    },
+    {
+     "column": "BG",
+     "name": "State 2",
+     "required": false
+    },
+    {
+     "column": "BH",
+     "name": "State 2 - State Tax Withheld",
+     "required": false
+    },
+    {
+     "column": "BI",
+     "name": "State 2 - State/Payer state number",
+     "required": false
+    },
+    {
+     "column": "BJ",
+     "name": "State 2 - State income",
+     "required": false
+    },
+    {
+     "column": "BK",
+     "name": "State 2 - Local income tax withheld",
+     "required": false
+    },
+    {
+     "column": "BL",
+     "name": "State 2 - Special Data Entries",
+     "required": false
+    }
+   ],
+   "source": "SRC-IRS-90 ty2025-template-formatting-guidelines.zip 1099-MISC Template Formatting Guidelines.pdf"
+  },
+  {
+   "form": "1099-INT",
+   "tax_year": 2025,
+   "columns": [
+    {
+     "column": "A",
+     "name": "Form Type",
+     "required": false
+    },
+    {
+     "column": "B",
+     "name": "Tax Year",
+     "required": false
+    },
+    {
+     "column": "C",
+     "name": "Payer TIN Type",
+     "required": true
+    },
+    {
+     "column": "D",
+     "name": "Payer Taxpayer ID Number",
+     "required": true
+    },
+    {
+     "column": "E",
+     "name": "Payer Name Type",
+     "required": true
+    },
+    {
+     "column": "F",
+     "name": "Payer Business or Entity Name Line 1",
+     "required": true
+    },
+    {
+     "column": "G",
+     "name": "Payer Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "H",
+     "name": "Payer First Name",
+     "required": true
+    },
+    {
+     "column": "I",
+     "name": "Payer Middle Name",
+     "required": false
+    },
+    {
+     "column": "J",
+     "name": "Payer Last Name (Surname)",
+     "required": true
+    },
+    {
+     "column": "K",
+     "name": "Payer Suffix",
+     "required": false
+    },
+    {
+     "column": "L",
+     "name": "Payer Country",
+     "required": true
+    },
+    {
+     "column": "M",
+     "name": "Payer Address Line 1",
+     "required": true
+    },
+    {
+     "column": "N",
+     "name": "Payer Address Line 2",
+     "required": false
+    },
+    {
+     "column": "O",
+     "name": "Payer City/Town",
+     "required": true
+    },
+    {
+     "column": "P",
+     "name": "Payer State/Province/Territory",
+     "required": true
+    },
+    {
+     "column": "Q",
+     "name": "Payer ZIP/Postal Code",
+     "required": true
+    },
+    {
+     "column": "R",
+     "name": "Payer Phone Type",
+     "required": false
+    },
+    {
+     "column": "S",
+     "name": "Payer Phone",
+     "required": false
+    },
+    {
+     "column": "T",
+     "name": "Recipient TIN Type",
+     "required": false
+    },
+    {
+     "column": "U",
+     "name": "Recipient Taxpayer ID Number",
+     "required": false
+    },
+    {
+     "column": "V",
+     "name": "Recipient Name Type",
+     "required": true
+    },
+    {
+     "column": "W",
+     "name": "Recipient Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "X",
+     "name": "Recipient Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "Y",
+     "name": "Recipient First Name",
+     "required": false
+    },
+    {
+     "column": "Z",
+     "name": "Recipient Middle Name",
+     "required": false
+    },
+    {
+     "column": "AA",
+     "name": "Recipient Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "AB",
+     "name": "Recipient Suffix",
+     "required": false
+    },
+    {
+     "column": "AC",
+     "name": "Recipient Country",
+     "required": true
+    },
+    {
+     "column": "AD",
+     "name": "Recipient Address Line 1",
+     "required": true
+    },
+    {
+     "column": "AE",
+     "name": "Recipient Address Line 2",
+     "required": false
+    },
+    {
+     "column": "AF",
+     "name": "Recipient City/Town",
+     "required": true
+    },
+    {
+     "column": "AG",
+     "name": "Recipient State/Province/Territory",
+     "required": true
+    },
+    {
+     "column": "AH",
+     "name": "Recipient ZIP/Postal Code",
+     "required": true
+    },
+    {
+     "column": "AI",
+     "name": "Office Code",
+     "required": false
+    },
+    {
+     "column": "AJ",
+     "name": "Form Account Number",
+     "required": false
+    },
+    {
+     "column": "AK",
+     "name": "FATCA Filing Requirements",
+     "required": false
+    },
+    {
+     "column": "AL",
+     "name": "2nd TIN Notice",
+     "required": false
+    },
+    {
+     "column": "AM",
+     "name": "Payer’s RTN",
+     "required": false
+    },
+    {
+     "column": "AN",
+     "name": "Box 1 - Interest Income",
+     "required": false
+    },
+    {
+     "column": "AO",
+     "name": "Box 2 - Early withdrawal penalty",
+     "required": false
+    },
+    {
+     "column": "AP",
+     "name": "Box 3 - Interest on U.S. Savings Bonds and Treasury obligations",
+     "required": false
+    },
+    {
+     "column": "AQ",
+     "name": "Box 4 - Federal income tax withheld",
+     "required": false
+    },
+    {
+     "column": "AR",
+     "name": "Box 5 - Investment expenses",
+     "required": false
+    },
+    {
+     "column": "AS",
+     "name": "Box 6 - Foreign tax paid",
+     "required": false
+    },
+    {
+     "column": "AT",
+     "name": "Box 7 - Foreign country or U.S. territory",
+     "required": false
+    },
+    {
+     "column": "AU",
+     "name": "Box 8 - Tax-exempt interest",
+     "required": false
+    },
+    {
+     "column": "AV",
+     "name": "Box 9 - Specified private activity bond interest",
+     "required": false
+    },
+    {
+     "column": "AW",
+     "name": "Box 10 - Market discount",
+     "required": false
+    },
+    {
+     "column": "AX",
+     "name": "Box 11 - Bond premium",
+     "required": false
+    },
+    {
+     "column": "AY",
+     "name": "Box 12 - Bond premium on Treasury obligations",
+     "required": false
+    },
+    {
+     "column": "AZ",
+     "name": "Box 13 - Bond premium on tax-exempt bond",
+     "required": false
+    },
+    {
+     "column": "BA",
+     "name": "Box 14 - Tax-exempt and tax credit bond CUSIP no.",
+     "required": false
+    },
+    {
+     "column": "BB",
+     "name": "Combined Federal/State Filing (CF/SF) Check all states that apply.",
+     "required": false
+    },
+    {
+     "column": "BC",
+     "name": "State 1",
+     "required": false
+    },
+    {
+     "column": "BD",
+     "name": "State 1 - State Tax Withheld",
+     "required": false
+    },
+    {
+     "column": "BE",
+     "name": "State 1 - State/Payer state number",
+     "required": false
+    },
+    {
+     "column": "BF",
+     "name": "State 1 - State income",
+     "required": false
+    },
+    {
+     "column": "BG",
+     "name": "State 1 - Local income tax withheld",
+     "required": false
+    },
+    {
+     "column": "BH",
+     "name": "State 1 - Special Data Entries",
+     "required": false
+    },
+    {
+     "column": "BI",
+     "name": "State 2",
+     "required": false
+    },
+    {
+     "column": "BJ",
+     "name": "State 2 - State Tax Withheld",
+     "required": false
+    },
+    {
+     "column": "BK",
+     "name": "State 2 - State/Payer state number",
+     "required": false
+    },
+    {
+     "column": "BL",
+     "name": "State 2 - State income",
+     "required": false
+    },
+    {
+     "column": "BM",
+     "name": "State 2 - Local income tax withheld",
+     "required": false
+    },
+    {
+     "column": "BN",
+     "name": "State 2 - Special Data Entries",
+     "required": false
+    }
+   ],
+   "source": "SRC-IRS-90 ty2025-template-formatting-guidelines.zip 1099-INT Template Formatting Guidelines.pdf"
+  },
+  {
+   "form": "1042-S",
+   "tax_year": 2025,
+   "columns": [
+    {
+     "column": "A",
+     "name": "Form Type",
+     "required": false
+    },
+    {
+     "column": "B",
+     "name": "Tax Year",
+     "required": false
+    },
+    {
+     "column": "C",
+     "name": "Withholding agent TIN Type",
+     "required": true
+    },
+    {
+     "column": "D",
+     "name": "Withholding agent EIN",
+     "required": true
+    },
+    {
+     "column": "E",
+     "name": "Ch. 3 status code",
+     "required": true
+    },
+    {
+     "column": "F",
+     "name": "Ch. 4 status code",
+     "required": true
+    },
+    {
+     "column": "G",
+     "name": "Withholding agent Name Type",
+     "required": true
+    },
+    {
+     "column": "H",
+     "name": "Withholding agent Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "I",
+     "name": "Withholding agent Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "J",
+     "name": "Withholding agent First Name",
+     "required": false
+    },
+    {
+     "column": "K",
+     "name": "Withholding agent Middle Name",
+     "required": false
+    },
+    {
+     "column": "L",
+     "name": "Withholding agent Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "M",
+     "name": "Withholding agent Suffix",
+     "required": false
+    },
+    {
+     "column": "N",
+     "name": "Additional Withholding agent Name",
+     "required": false
+    },
+    {
+     "column": "O",
+     "name": "Withholding agent’s global intermediary identification number (GIIN) Allowed special characters include the following: ! \" # $ % & ' ( ) + , - . / : ; < > = ? @ { | } ~ £ § Á É Í Ñ Ó × Ú Ü á é í ñ ó ú ü",
+     "required": true
+    },
+    {
+     "column": "P",
+     "name": "Withholding agent's Country code",
+     "required": true
+    },
+    {
+     "column": "Q",
+     "name": "Foreign tax identification number, if any Allowed special characters include the following: ! \" # $ % & ' ( ) + , - . / : ; < > = ? @ { | } ~ £ § Á É Í Ñ Ó × Ú Ü á é í ñ ó ú ü",
+     "required": true
+    },
+    {
+     "column": "R",
+     "name": "Withholding agent Address (number and street) or town, state or province, country, ZIP or foreign postal code",
+     "required": true
+    },
+    {
+     "column": "S",
+     "name": "[Domestic] [Withholding agent] City/Town [Foreign] [Withholding agent] City/Town",
+     "required": true
+    },
+    {
+     "column": "T",
+     "name": "[Domestic] [Withholding agent] State/Territory [Foreign] [Withholding agent] State/Province/Territory",
+     "required": true
+    },
+    {
+     "column": "U",
+     "name": "Withholding agent Country",
+     "required": true
+    },
+    {
+     "column": "V",
+     "name": "[Domestic] [Withholding agent] ZIP/Postal Code [Foreign] · [Withholding agent] ZIP/Postal Code",
+     "required": true
+    },
+    {
+     "column": "W",
+     "name": "Unique Form Identifier",
+     "required": true
+    },
+    {
+     "column": "X",
+     "name": "Box 13a - Recipient Name Type",
+     "required": true
+    },
+    {
+     "column": "Y",
+     "name": "Recipient Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "Z",
+     "name": "Recipient Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "AA",
+     "name": "Recipient First Name",
+     "required": false
+    },
+    {
+     "column": "AB",
+     "name": "Recipient Middle Name",
+     "required": false
+    },
+    {
+     "column": "AC",
+     "name": "Recipient Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "AD",
+     "name": "Recipient Suffix",
+     "required": false
+    },
+    {
+     "column": "AE",
+     "name": "Additional Recipient Name",
+     "required": false
+    },
+    {
+     "column": "AF",
+     "name": "Box 13b - Recipient’s country code",
+     "required": false
+    },
+    {
+     "column": "AG",
+     "name": "Box 13c - Recipient Address (number and street) or town, state or province, country, ZIP or foreign postal code",
+     "required": false
+    },
+    {
+     "column": "AH",
+     "name": "[Domestic] [Recipient] City/Town [Foreign] [Recipient] City/Town",
+     "required": true
+    },
+    {
+     "column": "AI",
+     "name": "[Domestic] [Recipient] State/Territory [Foreign] [Recipient] State/Province/Territory",
+     "required": true
+    },
+    {
+     "column": "AJ",
+     "name": "Recipient Country",
+     "required": false
+    },
+    {
+     "column": "AK",
+     "name": "[Domestic] [Recipient] ZIP/Postal Code [Foreign] · [Recipient] ZIP/Postal Code",
+     "required": true
+    },
+    {
+     "column": "AL",
+     "name": "Recipient TIN Type",
+     "required": false
+    },
+    {
+     "column": "AM",
+     "name": "Box 13e - Recipient’s U.S. TIN, if any",
+     "required": false
+    },
+    {
+     "column": "AN",
+     "name": "Box 13f - Ch. 3 status code",
+     "required": false
+    },
+    {
+     "column": "AO",
+     "name": "Box 13g - Ch. 4 status code",
+     "required": false
+    },
+    {
+     "column": "AP",
+     "name": "Box 13h - Recipient’s GIIN Allowed special characters include the following: ! \" # $ % & ' ( ) + , - . / : ; < > = ? @ { | } ~ £ § Á É Í Ñ Ó × Ú Ü á é í ñ ó ú ü",
+     "required": true
+    },
+    {
+     "column": "AQ",
+     "name": "Box 13i - Recipient’s foreign tax identification number, if any Allowed special characters include the following: ! \" # $ % & ' ( ) + , - . / : ; < > = ? @ { | } ~ £ § Á É Í Ñ Ó × Ú Ü á é í ñ ó ú ü",
+     "required": true
+    },
+    {
+     "column": "AR",
+     "name": "Box 13j - LOB code",
+     "required": false
+    },
+    {
+     "column": "AS",
+     "name": "Box 13k - Recipient’s account number Allowed special characters include the following: ! \" # $ % & ' ( ) + , - . / : ; < > = ? @ { | } ~ £ § Á É Í Ñ Ó × Ú Ü á é í ñ ó ú ü",
+     "required": true
+    },
+    {
+     "column": "AT",
+     "name": "Box 13l - Recipient’s date of birth",
+     "required": false
+    },
+    {
+     "column": "AU",
+     "name": "Box 1 - Income code Enter the appropriate two-digit income code",
+     "required": true
+    },
+    {
+     "column": "AV",
+     "name": "Box 2 - Gross income",
+     "required": true
+    },
+    {
+     "column": "AW",
+     "name": "Box 3 - Chapter indicator",
+     "required": true
+    },
+    {
+     "column": "AX",
+     "name": "Box 3a - Exemption code",
+     "required": false
+    },
+    {
+     "column": "AY",
+     "name": "Box 3b - Tax Rate",
+     "required": false
+    },
+    {
+     "column": "AZ",
+     "name": "Box 4a - Exemption code",
+     "required": true
+    },
+    {
+     "column": "BA",
+     "name": "Box 4b - Tax rate",
+     "required": true
+    },
+    {
+     "column": "BB",
+     "name": "Box 5 - Withholding Allowance",
+     "required": false
+    },
+    {
+     "column": "BC",
+     "name": "Box 6 - Net income",
+     "required": false
+    },
+    {
+     "column": "BD",
+     "name": "Box 7a - Federal tax withheld",
+     "required": true
+    },
+    {
+     "column": "BE",
+     "name": "Box 7b - Check if federal tax withheld was not deposited with the IRS because escrow procedures were applied",
+     "required": false
+    },
+    {
+     "column": "BF",
+     "name": "Box 7c - Check if withholding occurred in subsequent year with respect to a partnership interest",
+     "required": false
+    },
+    {
+     "column": "BG",
+     "name": "Box 7d - Check if you are a qualified intermediary, withholding foreign partnership, or withholding foreign trust revising its reporting on Form 1042-S to report to a specific recipient",
+     "required": false
+    },
+    {
+     "column": "BH",
+     "name": "Box 8 - Tax withheld by other agents",
+     "required": true
+    },
+    {
+     "column": "BI",
+     "name": "Box 9 - Overwithheld tax repaid to recipient pursuant to adjustment procedures withholding credit Sum of boxes 7a and 8, minus box 9",
+     "required": true
+    },
+    {
+     "column": "BJ",
+     "name": "Box 11 - Tax paid by withholding agent (amounts not withheld)",
+     "required": false
+    },
+    {
+     "column": "BK",
+     "name": "Box 14a - Primary withholding agent’s name (if applicable)",
+     "required": false
+    },
+    {
+     "column": "BL",
+     "name": "Box 14b - Primary withholding agent’s EIN",
+     "required": false
+    },
+    {
+     "column": "BM",
+     "name": "Additional Primary withholding agent’s Name",
+     "required": false
+    },
+    {
+     "column": "BN",
+     "name": "Box 15 - Check if pro- rata basis reporting",
+     "required": false
+    },
+    {
+     "column": "BO",
+     "name": "Box 15a - Intermediary or flow-through entity’s EIN, if any",
+     "required": false
+    },
+    {
+     "column": "BP",
+     "name": "Box 15b - Ch. 3 status code",
+     "required": false
+    },
+    {
+     "column": "BQ",
+     "name": "Box 15c - Ch. 4 status code",
+     "required": false
+    },
+    {
+     "column": "BR",
+     "name": "Box 15d - Intermediary or flow-through entity’s name",
+     "required": false
+    },
+    {
+     "column": "BS",
+     "name": "Intermediary or flow- through entity’s Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "BT",
+     "name": "Intermediary or flow- through entity’s Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "BU",
+     "name": "Intermediary or flow- through entity’s First Name",
+     "required": false
+    },
+    {
+     "column": "BV",
+     "name": "Intermediary or flow- through entity’s Middle Name",
+     "required": false
+    },
+    {
+     "column": "BW",
+     "name": "Intermediary or flow- through entity’s Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "BX",
+     "name": "Intermediary or flow- through entity’s Suffix",
+     "required": false
+    },
+    {
+     "column": "BY",
+     "name": "Additional Intermediary or flow-through entity’s Name",
+     "required": false
+    },
+    {
+     "column": "BZ",
+     "name": "Box 15e - Intermediary or flow-through entity’s GIIN Allowed special characters include the following: ! \" # $ % & ' ( ) + , - . / : ; < > = ? @ { | } ~ £ § Á É Í Ñ Ó × Ú Ü á é í ñ ó ú ü",
+     "required": true
+    },
+    {
+     "column": "CA",
+     "name": "Box 15f - Intermediary or flow-through entity’s Country code",
+     "required": false
+    },
+    {
+     "column": "CB",
+     "name": "Box 15g - Foreign tax identification number, if any Allowed special characters include the following: ! \" # $ % & ' ( ) + , - . / : ; < > = ? @ { | } ~ £ § Á É Í Ñ Ó × Ú Ü á é í ñ ó ú ü",
+     "required": true
+    },
+    {
+     "column": "CC",
+     "name": "Box 15h - Intermediary or flow-through entity Address (number and street) or flow-through entity City or town, state or province, country, ZIP or foreign postal code",
+     "required": false
+    },
+    {
+     "column": "CD",
+     "name": "[Domestic] [Intermediary or flow- through entity] City/Town [Foreign] [Intermediary or flow- through entity] City/Town",
+     "required": false
+    },
+    {
+     "column": "CE",
+     "name": "[Domestic] [Intermediary or flow- through entity] State/Territory [Foreign] [Intermediary or flow- through entity] State/Province/Territory",
+     "required": false
+    },
+    {
+     "column": "CF",
+     "name": "Intermediary or flow- through entity’s Country",
+     "required": false
+    },
+    {
+     "column": "CG",
+     "name": "[Domestic] [Intermediary or flow- through entity] ZIP/Postal Code [Foreign] · [Intermediary or flow- through entity] ZIP/Postal Code",
+     "required": false
+    },
+    {
+     "column": "CH",
+     "name": "Box 16a - Payer’s name",
+     "required": false
+    },
+    {
+     "column": "CI",
+     "name": "Payer’s Business or Entity Name Line 1",
+     "required": false
+    },
+    {
+     "column": "CJ",
+     "name": "Payer’s Business or Entity Name Line 2",
+     "required": false
+    },
+    {
+     "column": "CK",
+     "name": "Payer’s First Name",
+     "required": false
+    },
+    {
+     "column": "CL",
+     "name": "Payer’s Middle Name",
+     "required": false
+    },
+    {
+     "column": "CM",
+     "name": "Payer’s Last Name (Surname)",
+     "required": false
+    },
+    {
+     "column": "CN",
+     "name": "Payer’s Suffix",
+     "required": false
+    },
+    {
+     "column": "CO",
+     "name": "Additional Payer’s Name",
+     "required": false
+    },
+    {
+     "column": "CP",
+     "name": "Box 16b - Payer’s TIN",
+     "required": false
+    },
+    {
+     "column": "CQ",
+     "name": "Box 16c - Payer’s GIIN (?) Allowed special characters include the following: ! \" # $ % & ' ( ) + , - . / : ; < > = ? @ { | } ~ £ § Á É Í Ñ Ó × Ú Ü á é í ñ ó ú ü",
+     "required": true
+    },
+    {
+     "column": "CR",
+     "name": "Box 16d - Ch. 3 status code",
+     "required": false
+    },
+    {
+     "column": "CS",
+     "name": "Box 16e - Ch. 4 status code",
+     "required": false
+    },
+    {
+     "column": "CT",
+     "name": "State 1 - Box 17c - Select the state that applies to this payer.",
+     "required": false
+    },
+    {
+     "column": "CU",
+     "name": "State 1 - Box 17a - State income tax withheld",
+     "required": false
+    },
+    {
+     "column": "CV",
+     "name": "State 1 - Box 17b - State/Payer’s State Number",
+     "required": false
+    },
+    {
+     "column": "CW",
+     "name": "State 1 - State Income",
+     "required": false
+    },
+    {
+     "column": "CX",
+     "name": "State 1 - Local income tax withheld",
+     "required": false
+    },
+    {
+     "column": "CY",
+     "name": "State 1 - Special Data Entries",
+     "required": false
+    },
+    {
+     "column": "CZ",
+     "name": "State 2 - Select the state that applies to this payer.",
+     "required": false
+    },
+    {
+     "column": "DA",
+     "name": "State 2 - State Tax Withheld",
+     "required": false
+    },
+    {
+     "column": "DB",
+     "name": "State 2 - State/Payer state number",
+     "required": false
+    },
+    {
+     "column": "DC",
+     "name": "State 2 - State income",
+     "required": false
+    },
+    {
+     "column": "DD",
+     "name": "State 2 - Local income tax withheld",
+     "required": false
+    },
+    {
+     "column": "DE",
+     "name": "State 2 - Special Data Entries",
+     "required": false
+    }
+   ],
+   "source": "SRC-IRS-90 ty2025-template-formatting-guidelines.zip 1042-S Template Formatting Guidelines.pdf"
+  }
+ ]
+}

@@ -93,15 +93,18 @@ class TestPayeeTaxProfile(IntegrationTestCase):
 		supplier = make_supplier("_Test Payee B-Notice")
 		doc = frappe.get_doc("Payee Tax Profile", make_profile(supplier))
 		self.assertFalse(doc.backup_withholding)
-		doc.append("b_notices", {"received_on": "2026-10-01", "kind": "First"})
+		doc.append("b_notices", {"company": payee_company(), "received_on": "2026-10-01", "kind": "First"})
 		doc.save()
-		self.assertEqual((doc.backup_withholding, doc.backup_withholding_reason), (1, "B-notice"))
+		# DEC-052: the B-notice is a fact of the payer, so the profile box stays for payee facts.
+		self.assertEqual(doc.backup_withholding, 0)
+		self.assertTrue(payee_tax.needs_backup_withholding(self.company, "Supplier", supplier, DATE))
 		self.assertEqual(str(doc.b_notices[0].response_due), "2026-10-22")
 		doc.b_notices[0].resolved_on = "2026-10-20"
 		# The payee sent a new W-9 after the notice.
 		doc.signed_on = "2026-10-15"
 		doc.save()
 		self.assertEqual(doc.backup_withholding, 0)
+		self.assertFalse(payee_tax.needs_backup_withholding(self.company, "Supplier", supplier, DATE))
 
 
 class TestPayeeStatus(IntegrationTestCase):
@@ -303,12 +306,21 @@ class TestPayeeRulesOfReview2(IntegrationTestCase):
 	def test_second_b_notice_ends_only_with_a_tin_validation(self):
 		"""Pub 1281 question 19: after a second notice, a new W-9 does not end backup withholding."""
 		doc = frappe.get_doc("Payee Tax Profile", make_profile(make_supplier("_Test Payee Second Notice")))
-		doc.append("b_notices", {"received_on": "2026-10-01", "kind": "Second", "resolved_on": "2026-10-20"})
+		doc.append(
+			"b_notices",
+			{
+				"company": payee_company(),
+				"received_on": "2026-10-01",
+				"kind": "Second",
+				"resolved_on": "2026-10-20",
+			},
+		)
 		self.assertRaises(frappe.ValidationError, doc.save)
 		doc.reload()
 		doc.append(
 			"b_notices",
 			{
+				"company": payee_company(),
 				"received_on": "2026-10-01",
 				"kind": "Second",
 				"resolved_on": "2026-10-20",
@@ -368,7 +380,7 @@ class TestBNoticeRulesOfReview6(IntegrationTestCase):
 
 	def open_notice(self, name):
 		doc = frappe.get_doc("Payee Tax Profile", make_profile(make_supplier(name)))
-		doc.append("b_notices", {"received_on": "2026-10-01", "kind": "Second"})
+		doc.append("b_notices", {"company": payee_company(), "received_on": "2026-10-01", "kind": "Second"})
 		doc.save()
 		return doc
 
@@ -376,7 +388,8 @@ class TestBNoticeRulesOfReview6(IntegrationTestCase):
 		doc = self.open_notice("_Test Payee Notice W-8")
 		doc.form, doc.signed_on, doc.w8_country = "W-8BEN", "2026-11-01", "Germany"
 		doc.save()
-		self.assertEqual((doc.backup_withholding, doc.backup_withholding_reason), (1, "B-notice"))
+		self.assertEqual([row.kind for row in payee_tax.open_b_notices(doc, payee_company())], ["Second"])
+		self.assertTrue(payee_tax.needs_backup_withholding(payee_company(), "Supplier", doc.party, DATE))
 
 	def test_only_a_tax_manager_ends_or_removes_a_b_notice(self):
 		doc = self.open_notice("_Test Payee Notice Clerk")
@@ -387,7 +400,10 @@ class TestBNoticeRulesOfReview6(IntegrationTestCase):
 			doc.b_notices[0].validation_received = 1
 			doc.save()
 			doc.reload()
-			self.assertEqual((doc.b_notices[0].validation_received, doc.backup_withholding), (0, 1))
+			self.assertEqual(
+				(doc.b_notices[0].validation_received, len(payee_tax.open_b_notices(doc, payee_company()))),
+				(0, 1),
+			)
 			doc.set("b_notices", [])
 			self.assertRaises(frappe.ValidationError, doc.save)
 		finally:
@@ -395,10 +411,53 @@ class TestBNoticeRulesOfReview6(IntegrationTestCase):
 
 	def test_a_first_notice_ends_with_a_later_w9(self):
 		doc = frappe.get_doc("Payee Tax Profile", make_profile(make_supplier("_Test Payee First Notice")))
-		doc.append("b_notices", {"received_on": "2026-10-01", "kind": "First", "resolved_on": "2026-10-20"})
+		doc.append(
+			"b_notices",
+			{
+				"company": payee_company(),
+				"received_on": "2026-10-01",
+				"kind": "First",
+				"resolved_on": "2026-10-20",
+			},
+		)
 		self.assertRaises(frappe.ValidationError, doc.save)
 		doc.reload()
 		doc.signed_on = "2026-10-15"
-		doc.append("b_notices", {"received_on": "2026-10-01", "kind": "First", "resolved_on": "2026-10-20"})
+		doc.append(
+			"b_notices",
+			{
+				"company": payee_company(),
+				"received_on": "2026-10-01",
+				"kind": "First",
+				"resolved_on": "2026-10-20",
+			},
+		)
 		doc.save()
 		self.assertEqual(doc.backup_withholding, 0)
+
+
+class TestBNoticeOfOneCompany(IntegrationTestCase):
+	"""DEC-052: each company is its own payer, so a B-notice applies only to the company that got it."""
+
+	@classmethod
+	def setUpClass(cls):
+		super().setUpClass()
+		from usa_compliance.tests.utils import make_company
+
+		set_area("enable_payee_tax", True)
+		cls.first = make_company("_Test Payer One Co", abbr="_TP1")
+		cls.other = make_company("_Test Payer Other Co", abbr="_TP3")
+
+	def test_a_b_notice_applies_only_to_the_company_that_got_it(self):
+		supplier = make_supplier("_Test Payee Payer Notice")
+		doc = frappe.get_doc("Payee Tax Profile", make_profile(supplier))
+		doc.append("b_notices", {"company": self.first, "received_on": "2026-10-01", "kind": "First"})
+		doc.save()
+		self.assertTrue(payee_tax.needs_backup_withholding(self.first, "Supplier", supplier, DATE))
+		self.assertFalse(payee_tax.needs_backup_withholding(self.other, "Supplier", supplier, DATE))
+		self.assertEqual(
+			payee_tax.payee_status(self.first, "Supplier", supplier, DATE)["status"], "backup_withholding"
+		)
+		self.assertNotEqual(
+			payee_tax.payee_status(self.other, "Supplier", supplier, DATE).get("status"), "backup_withholding"
+		)

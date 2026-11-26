@@ -70,8 +70,18 @@ class TestAccountingSidebar(IntegrationTestCase):
 			self.assertIn("Test state link", labels(rows_for("United States")["Accounting"].rows))
 
 	def test_link_with_no_target_is_not_shown(self):
-		bases = rows_for("United States")
-		self.assertNotIn("1099 workbench", labels(bases["Accounting"].rows))
+		missing = workspace.link(
+			"Test missing report", "Report", "_Test No Such Report", "map-pin", "payee_tax"
+		)
+		present = workspace.link(
+			"Test present doctype", "DocType", "US Source Document", "map-pin", "payee_tax"
+		)
+		with patch.object(workspace, "APP_GROUPS", [("1099 and payees", "users-round", [missing, present])]):
+			workspace.sync_sidebar()
+			rows = labels(rows_for("United States")["Accounting"].rows)
+		self.assertNotIn("Test missing report", rows)
+		self.assertIn("Test present doctype", rows)
+		workspace.sync_sidebar()
 
 	def test_sync_is_idempotent_and_never_touches_core_rows(self):
 		"""WS-03: two syncs give the same rows; core rows keep their order and names."""

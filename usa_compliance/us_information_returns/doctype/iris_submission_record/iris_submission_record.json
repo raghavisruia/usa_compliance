@@ -1,0 +1,63 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-11-26 12:10:15.414672",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "form_record",
+  "record_id",
+  "status",
+  "errors"
+ ],
+ "fields": [
+  {
+   "fieldname": "form_record",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Form Record",
+   "options": "US 1099 Form Record",
+   "reqd": 1
+  },
+  {
+   "fieldname": "record_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Record ID",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "Set when IRIS accepts only some forms of the submission",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "\nAccepted\nRejected"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "errors",
+   "fieldtype": "Small Text",
+   "label": "Errors"
+  }
+ ],
+ "grid_page_length": 50,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-26 13:41:03.386913",
+ "modified_by": "Administrator",
+ "module": "US Information Returns",
+ "name": "IRIS Submission Record",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

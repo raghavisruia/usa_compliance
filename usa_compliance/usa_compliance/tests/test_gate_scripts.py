@@ -349,6 +349,19 @@ class TestCoreTestRules(UnitTestCase):
 			problems, ["app/tests/test_x.py: renamed to app/tests/test_y.py", "app/tests/test_z.py: deleted"]
 		)
 
+	def test_retired_tests_need_a_core_change_in_the_reason(self):
+		rules = self.rules()
+		status = ["D\tapp/tests/test_old.py", "D\tapp/tests/test_other.py"]
+		problems = rules.test_file_problems(
+			status,
+			str,
+			str,
+			{"app/tests/test_old.py": "C12 moves the report", "app/tests/test_other.py": "cleanup"},
+		)
+		self.assertEqual(
+			problems, ["app/tests/test_other.py: retired, but the reason names no spec core change (C<n>)"]
+		)
+
 	def test_each_changed_file_needs_a_covering_module(self):
 		rules = self.rules()
 		problems = rules.uncovered_files(

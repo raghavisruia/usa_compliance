@@ -18,6 +18,10 @@ def get_context(context):
 	if not request:
 		return context
 	context.party = request.party
+	context.company = request.company
 	context.form = w9_form()
 	context.state_codes = state_codes()
+	from usa_compliance.us_information_returns.copy_b import disclosure_items
+
+	context.disclosures = disclosure_items()
 	return context

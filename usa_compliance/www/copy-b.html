@@ -1,0 +1,12 @@
+{% extends "templates/web.html" %} {% block page_content %}
+<div class="copy-b-page">
+	{% if not valid %}
+	<p class="text-muted" data-state="invalid">
+		{{ _("This link is not valid or the form is no longer posted. Ask the payer for a paper
+		copy.") }}
+	</p>
+	{% else %}
+	<p class="text-muted">{{ _("Print this page or save it as a PDF from your browser.") }}</p>
+	{% include "templates/includes/copy_b.html" %} {% endif %}
+</div>
+{% endblock %}

@@ -27,10 +27,24 @@ def clear_app_keys():
 		frappe.defaults.clear_default(key)
 
 
+def restore_core_1099_field():
+	"""The custom field irs_1099 that install removed (MIG-01)."""
+	from frappe.custom.doctype.custom_field.custom_field import create_custom_field
+
+	from usa_compliance.install import CORE_1099_FIELD_KEY
+
+	definition = frappe.parse_json(frappe.db.get_default(CORE_1099_FIELD_KEY) or "null")
+	if definition and not frappe.db.exists("Custom Field", {"dt": "Supplier", "fieldname": "irs_1099"}):
+		keep = ("fieldname", "fieldtype", "label", "insert_after", "options", "default", "description")
+		create_custom_field("Supplier", {k: definition.get(k) for k in keep if definition.get(k) is not None})
+	frappe.defaults.clear_default(CORE_1099_FIELD_KEY)
+
+
 def remove_custom_fields():
 	from usa_compliance.custom_fields import get_custom_fields
 
 	# The core field irs_1099 comes back with the 1099 flags of the app.
+	restore_core_1099_field()
 	if frappe.db.has_column("Supplier", "irs_1099") and frappe.db.has_column("Supplier", "us_report_1099"):
 		supplier = frappe.qb.DocType("Supplier")
 		frappe.qb.update(supplier).set(supplier.irs_1099, supplier.us_report_1099).run()

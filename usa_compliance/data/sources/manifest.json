@@ -12,6 +12,116 @@
    "size": 15153
   },
   {
+   "source_id": "SRC-IRS-01",
+   "file": "data/sources/SRC-IRS-01/f1099nec.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1099nec.pdf",
+   "title": "Form 1099-NEC",
+   "revision": "Form 1099-NEC (Rev. 12-2026), final",
+   "retrieved_on": "2026-11-26",
+   "sha256": "68a8f00078be6dd6a4912cc4209df317b31840d5fe19560222d39df9f2f7ff49",
+   "size": 537467
+  },
+  {
+   "source_id": "SRC-IRS-02",
+   "file": "data/sources/SRC-IRS-02/f1099msc.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1099msc.pdf",
+   "title": "Form 1099-MISC",
+   "revision": "Form 1099-MISC (Rev. 12-2026), final",
+   "retrieved_on": "2026-11-26",
+   "sha256": "38051fe1cdce8fac5183a7e7b182b1a0de590dcfec3e4f66a156eba3f98943fa",
+   "size": 561788
+  },
+  {
+   "source_id": "SRC-IRS-03",
+   "file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "url": "https://www.irs.gov/pub/irs-prior/i1099mec--2025.pdf",
+   "title": "Instructions for Forms 1099-MISC and 1099-NEC (2025)",
+   "revision": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. April 2025), prior revision for tax year 2025",
+   "retrieved_on": "2026-11-26",
+   "sha256": "372a0f683aa10650889d4ddcbe96b33bc0998ab31fdbf6e36d2262e3f1542dce",
+   "size": 276259
+  },
+  {
+   "source_id": "SRC-IRS-03",
+   "file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf",
+   "title": "Instructions for Forms 1099-MISC and 1099-NEC",
+   "revision": "Instructions for Forms 1099-MISC and 1099-NEC (Rev. December 2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "883fb800e5100ff74a37fb0427d0c16c14031a2421a058254f71c66f8c03087e",
+   "size": 312867
+  },
+  {
+   "source_id": "SRC-IRS-04",
+   "file": "data/sources/SRC-IRS-04/f1099int.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1099int.pdf",
+   "title": "Form 1099-INT",
+   "revision": "Form 1099-INT (Rev. January 2024)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "ee7697c9b29374596fd9645b157b7312d121ae3c2f76bebf68908c3fc2b739e6",
+   "size": 538774
+  },
+  {
+   "source_id": "SRC-IRS-04",
+   "file": "data/sources/SRC-IRS-04/i1099int.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/i1099int.pdf",
+   "title": "Instructions for Forms 1099-INT and 1099-OID",
+   "revision": "Instructions for Forms 1099-INT and 1099-OID (Rev. January 2024)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "6f13ff025d4ab270ac53d9f1b60f7f354b1e558366b9d6bfd49cc60bf57fbc63",
+   "size": 196656
+  },
+  {
+   "source_id": "SRC-IRS-05",
+   "file": "data/sources/SRC-IRS-05/p1099.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/p1099.pdf",
+   "title": "Publication 1099",
+   "revision": "Publication 1099 (2026), General Instructions for Certain Information Returns",
+   "retrieved_on": "2026-11-26",
+   "sha256": "72136f4ec750020c80cc7da46d72f16a5ef1b2578faa89dc8aa45867e70342a7",
+   "size": 1449821
+  },
+  {
+   "source_id": "SRC-IRS-06",
+   "file": "data/sources/SRC-IRS-06/f1096.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1096.pdf",
+   "title": "Form 1096",
+   "revision": "Form 1096 (2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "4d70b0618592ab4e1f31fb2781a4fea5d18d957931a666562c79585266aa3e0b",
+   "size": 536390
+  },
+  {
+   "source_id": "SRC-IRS-07",
+   "file": "data/sources/SRC-IRS-07/f945.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/f945.pdf",
+   "title": "Form 945",
+   "revision": "Form 945 (2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "494ceb0ec6107097ba461ab14a41f9c0f2645bac67a895d53cb9ad355fac979e",
+   "size": 106274
+  },
+  {
+   "source_id": "SRC-IRS-07",
+   "file": "data/sources/SRC-IRS-07/i945.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/i945.pdf",
+   "title": "Instructions for Form 945",
+   "revision": "Instructions for Form 945 (2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "54e298c293be2de66716fccecc6f4373b52f84898ec7971e682e471199a6d702",
+   "size": 227331
+  },
+  {
+   "source_id": "SRC-IRS-08",
+   "file": "data/sources/SRC-IRS-08/i1042s.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/i1042s.pdf",
+   "title": "Instructions for Form 1042-S",
+   "revision": "Instructions for Form 1042-S (2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "e03f39898aaf35b752ea63adcca9f3894750ebe86cda37e2f73500b36b187802",
+   "size": 537686
+  },
+  {
    "source_id": "SRC-IRS-09",
    "file": "data/sources/SRC-IRS-09/fw9.pdf",
    "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
@@ -52,6 +162,49 @@
    "size": 300653
   },
   {
+   "source_id": "SRC-IRS-12",
+   "file": "data/sources/SRC-IRS-12/p1179.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/p1179.pdf",
+   "title": "Publication 1179",
+   "revision": "Publication 1179 (Rev. 07-2026), Rev. Proc. 2026-18",
+   "retrieved_on": "2026-11-26",
+   "sha256": "a9d9b1ba27df7fc63f93c1704599fca1b82613c1e586f03176531d039d89288a",
+   "size": 1032615
+  },
+  {
+   "source_id": "SRC-IRS-15",
+   "file": "data/sources/SRC-IRS-15/p5717.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/p5717.pdf",
+   "title": "Publication 5717",
+   "revision": "Publication 5717 (Rev. 9-2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "b76c560d724503f2ea57670924c848f01f7b753b22c309e4212df1f33e8dff11",
+   "size": 12498631,
+   "stored": false
+  },
+  {
+   "source_id": "SRC-IRS-15",
+   "file": "data/sources/SRC-IRS-15/p5717.pdf.pages.txt",
+   "url": "https://www.irs.gov/pub/irs-pdf/p5717.pdf",
+   "title": "Publication 5717",
+   "revision": "Publication 5717 (Rev. 9-2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "05c00577056e8fac11c7d776645c2ff6587d456f62b1cdfa3c2d14294b7e7288",
+   "size": 8356,
+   "stored": true,
+   "excerpt_of": "data/sources/SRC-IRS-15/p5717.pdf"
+  },
+  {
+   "source_id": "SRC-IRS-16",
+   "file": "data/sources/SRC-IRS-16/p5718.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/p5718.pdf",
+   "title": "Publication 5718",
+   "revision": "Publication 5718 (Rev. 11-2026)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "4d2b9f2c592e35488a199004ea436f7e51900016e24b7c4d7bc8cf7d4cf583bd",
+   "size": 3877696
+  },
+  {
    "source_id": "SRC-IRS-21",
    "file": "data/sources/SRC-IRS-21/p2108.pdf",
    "url": "https://www.irs.gov/pub/irs-pdf/p2108.pdf",
@@ -70,6 +223,16 @@
    "retrieved_on": "2026-11-26",
    "sha256": "c74878a71ce2ca68ed834475e0c78bde38cd6d8ef2d51879a45aeff05b75888d",
    "size": 808789
+  },
+  {
+   "source_id": "SRC-IRS-90",
+   "file": "data/sources/SRC-IRS-90/ty2025-template-formatting-guidelines.zip",
+   "url": "https://www.irs.gov/pub/irs-efile/ty2025-template-formatting-guidelines.zip",
+   "title": "IRIS CSV Template Formatting Guidelines TY2025",
+   "revision": "TY2025 IRIS CSV templates, updated 01/14/2026 (no TY2026 ZIP posted: X12)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "86842d0ea9302d6d624ae5ebc43f2de952dc35ae0a696522be3a9f1334e8c22e",
+   "size": 4900718
   },
   {
    "source_id": "SRC-IRS-92",

@@ -1,0 +1,312 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "hash",
+ "creation": "2026-11-26 12:10:14.905452",
+ "description": "One information return for one payee, as it was locked or filed. A correction is a new version; the original stays with its receipt.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "filing_year",
+  "company",
+  "tax_year",
+  "form",
+  "column_break_1",
+  "status",
+  "version",
+  "original",
+  "correction_kind",
+  "payee_section",
+  "payee_profile",
+  "party_type",
+  "party",
+  "legal_name",
+  "column_break_2",
+  "tin_type",
+  "tin",
+  "tin_masked",
+  "address",
+  "amounts_section",
+  "boxes",
+  "federal_withheld",
+  "column_break_3",
+  "state_rows",
+  "second_tin_notice",
+  "payer_tin",
+  "filing_section",
+  "record_id",
+  "submission",
+  "receipt_id",
+  "column_break_4",
+  "furnished_on",
+  "furnished_by",
+  "copy_b_token_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "filing_year",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Filing Year",
+   "options": "US 1099 Filing Year",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Tax Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "form",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Form",
+   "options": "1099-NEC\n1099-MISC\n1099-INT",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Ready",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Ready\nSent\nAccepted\nRejected\nCorrected",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "version",
+   "fieldtype": "Int",
+   "label": "Version",
+   "read_only": 1
+  },
+  {
+   "fieldname": "original",
+   "fieldtype": "Link",
+   "label": "Original Record",
+   "options": "US 1099 Form Record",
+   "read_only": 1
+  },
+  {
+   "fieldname": "correction_kind",
+   "fieldtype": "Select",
+   "label": "Correction",
+   "options": "\nAmount\nTIN or name\nZero",
+   "read_only": 1
+  },
+  {
+   "fieldname": "payee_section",
+   "fieldtype": "Section Break",
+   "label": "Recipient"
+  },
+  {
+   "fieldname": "payee_profile",
+   "fieldtype": "Link",
+   "label": "Payee Tax Profile",
+   "options": "Payee Tax Profile",
+   "read_only": 1
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "Party Type",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "in_standard_filter": 1,
+   "label": "Party",
+   "options": "party_type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "legal_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Recipient Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tin_type",
+   "fieldtype": "Data",
+   "label": "TIN Type",
+   "read_only": 1
+  },
+  {
+   "description": "The TIN as filed",
+   "fieldname": "tin",
+   "fieldtype": "Password",
+   "label": "TIN",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tin_masked",
+   "fieldtype": "Data",
+   "label": "TIN (masked)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amounts_section",
+   "fieldtype": "Section Break",
+   "label": "Amounts"
+  },
+  {
+   "description": "Box number and amount, as on the form",
+   "fieldname": "boxes",
+   "fieldtype": "Code",
+   "label": "Boxes",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "federal_withheld",
+   "fieldtype": "Currency",
+   "label": "Federal Income Tax Withheld",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "state_rows",
+   "fieldtype": "Code",
+   "label": "State Rows",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "second_tin_notice",
+   "fieldtype": "Check",
+   "label": "2nd TIN Notice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "filing_section",
+   "fieldtype": "Section Break",
+   "label": "Filing"
+  },
+  {
+   "fieldname": "record_id",
+   "fieldtype": "Data",
+   "label": "Record ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "submission",
+   "fieldtype": "Link",
+   "label": "IRIS Submission",
+   "options": "IRIS Submission",
+   "read_only": 1
+  },
+  {
+   "fieldname": "receipt_id",
+   "fieldtype": "Data",
+   "label": "Receipt ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "furnished_on",
+   "fieldtype": "Date",
+   "label": "Copy B Furnished On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "furnished_by",
+   "fieldtype": "Select",
+   "label": "Furnished By",
+   "options": "\nMail\nEmail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "copy_b_token_hash",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Copy B Token Hash",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "payer_tin",
+   "fieldtype": "Data",
+   "label": "Payer EIN",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-26 12:22:50.503944",
+ "modified_by": "Administrator",
+ "module": "US Information Returns",
+ "name": "US 1099 Form Record",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tax Manager",
+   "write": 1
+  },
+  {
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "legal_name,form,tax_year",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "legal_name",
+ "track_changes": 1
+}

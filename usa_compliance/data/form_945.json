@@ -1,0 +1,16 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-07.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-07.py",
+ "rows": [
+  {
+   "line": "2",
+   "label": "Backup withholding",
+   "source": "SRC-IRS-07 f945.pdf page 1 line 2"
+  },
+  {
+   "line": "3",
+   "label": "Total taxes. Add lines 1 and 2",
+   "source": "SRC-IRS-07 f945.pdf page 1 line 3"
+  }
+ ]
+}

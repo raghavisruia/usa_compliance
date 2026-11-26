@@ -138,7 +138,10 @@ def before_validate_payment_entry(doc, method=None):
 	if not applies(doc.company, "payee_tax"):
 		return
 	plan = withholding_plan(doc)
+	# The categories the app sets on a payment: those it made, backup withholding, and the category
+	# of each state rule (a site may have made them before the app, so the key alone is not enough).
 	app_categories = set(frappe.parse_json(frappe.db.get_default(APP_CATEGORIES_KEY) or "[]"))
+	app_categories |= {BACKUP_CATEGORY, *frappe.get_all(RULE, pluck="tax_withholding_category")}
 	if not plan:
 		if doc.tax_withholding_category in app_categories:
 			clear_withholding(doc)

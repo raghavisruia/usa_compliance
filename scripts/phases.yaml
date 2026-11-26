@@ -119,7 +119,7 @@ phases:
       - name: accounting-home-us
         route: /app/accounting-home
         users: [administrator, accounts_manager, accounts_user]
-        title: Accounting Home
+        title: Accounting home
         expect: [".body-sidebar .sidebar-item-label:text-is('Sales and receivables')", ".accounting-home-cards"]
         loading: {api: get_home, selector: "[data-state='loading']"}
         evaluate: "frappe.app.sidebar.dock_entry({link_type: 'Sidebar', link_to: 'Accounts', title: 'Accounts'}).label === 'Accounting'"
@@ -136,7 +136,7 @@ phases:
       - name: guided-setup
         route: /app/usa-compliance-setup
         users: [administrator]
-        title: Guided Setup
+        title: Guided setup
         expect: [".usa-setup"]
         loading: {api: get_state, selector: "[data-state='loading']"}
       - name: address-us
@@ -207,3 +207,68 @@ phases:
         expect: [".frappe-list"]
     golden: []
     blocked: []
+  P03:
+    title: Information returns
+    base: gate/P03-base
+    depends_on: [P02]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_information_returns
+      - usa_compliance.usa_compliance.tests.test_golden_iris
+      - usa_compliance.usa_compliance.tests.test_extractors
+      - usa_compliance.usa_compliance.tests.test_gate_scripts
+    core:
+      - app: erpnext
+        base: gate/core-base-erpnext
+        test_modules:
+          - erpnext.regional.united_states.test_united_states
+          - erpnext.regional.report.irs_1099.test_irs_1099
+          - erpnext.regional.united_states.test_us_accounting
+        covers:
+          erpnext/regional/report/irs_1099/irs_1099.py: [erpnext.regional.report.irs_1099.test_irs_1099]
+          erpnext/regional/report/irs_1099/irs_1099.js: ["ui:irs-1099-stub"]
+          erpnext/regional/print_format/irs_1099_form/irs_1099_form.json: [erpnext.regional.united_states.test_united_states]
+          erpnext/patches/v17_0/move_us_1099_items_to_usa_compliance.py: [erpnext.regional.united_states.test_united_states]
+        retired_tests:
+          erpnext/regional/report/irs_1099/test_irs_1099.py: "C12 moves the IRS 1099 report to USA Compliance; the stub test replaces the tests of the old report"
+          erpnext/regional/united_states/test_united_states.py: "C12 moves the field irs_1099 and the 1099 report out of core; MIG-03 removes exempt_from_sales_tax; new tests check the US setup and the backup patch"
+    sources: [SRC-IRS-01, SRC-IRS-02, SRC-IRS-03, SRC-IRS-04, SRC-IRS-05, SRC-IRS-06, SRC-IRS-07, SRC-IRS-08, SRC-IRS-15, SRC-IRS-16, SRC-IRS-90]
+    ui:
+      - name: workbench-1099
+        route: /app/1099-workbench
+        users: [tax_manager, accounts_manager]
+        title: 1099 workbench
+        expect: [".us-1099-cards", "[data-phase]"]
+        loading: {api: get_workbench, selector: "[data-state='loading']"}
+      - name: irs-1099-stub
+        route: /app/query-report/IRS%201099
+        users: [accounts_manager]
+        expect: [".page-content"]
+        evaluate: "frappe.query_reports['IRS 1099'] !== undefined"
+      - name: iris-submissions
+        route: /app/iris-submission
+        users: [tax_manager]
+        title: IRIS Submission
+        expect: [".frappe-list"]
+      - name: statements-1099-k
+        route: /app/us-1099-k-statement
+        users: [tax_manager, accounts_manager]
+        title: US 1099-K Statement
+        expect: [".frappe-list"]
+      - name: form-945-report
+        route: /app/query-report/Form%20945%20Backup%20Withholding?company=Ridgeline%20Outfitters%20Inc&tax_year=2026
+        users: [tax_manager]
+        expect: [".report-wrapper"]
+      - name: copy-b-link-invalid
+        route: /copy-b?token=not-a-token
+        users: [guest]
+        expect: ["[data-state='invalid']"]
+      - name: w9-disclosures
+        route: /w9?token=ui-check-w9-token
+        users: [guest]
+        expect: ["[data-disclosures]", "[data-disclosure='withdrawal']"]
+    golden:
+      - file: 2026/iris_1099_nec.csv
+        test_module: usa_compliance.usa_compliance.tests.test_golden_iris
+    blocked:
+      - {requirement: "INF-08 (IRIS CSV template of tax year 2026)", step: X12, what: "the CSV uses the TY2025 template columns until the IRS posts the TY2026 template; each file says so"}
+      - {requirement: "INF-15 (1042-S CSV of tax year 2026)", step: X12, what: "the 1042-S data is built; the CSV uses the TY2025 template until the TY2026 template is posted"}

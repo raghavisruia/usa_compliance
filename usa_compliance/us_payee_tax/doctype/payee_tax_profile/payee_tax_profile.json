@@ -36,6 +36,9 @@
   "treaty_rate",
   "foreign_tin",
   "expires_on",
+  "income_code_1042s",
+  "ch3_exemption_code",
+  "ch4_exemption_code",
   "address_section",
   "address_line1",
   "city",
@@ -55,6 +58,8 @@
   "delivery_section",
   "e_delivery_consent",
   "e_delivery_consent_on",
+  "e_delivery_company",
+  "e_delivery_disclosure",
   "column_break_delivery",
   "state_withholding_rule",
   "nonresident_state",
@@ -287,7 +292,7 @@
   },
   {
    "default": "0",
-   "description": "Set by the app from the W-9, the B-notices and the IRS notice",
+   "description": "Set by the app from the W-9 and the IRS notice. An open B-notice applies only to the company that got it (DEC-052)",
    "fieldname": "backup_withholding",
    "fieldtype": "Check",
    "in_list_view": 1,
@@ -299,7 +304,7 @@
    "fieldname": "backup_withholding_reason",
    "fieldtype": "Select",
    "label": "Reason",
-   "options": "\nNo TIN\nW-9 not signed\nB-notice\nIRS notice",
+   "options": "\nNo TIN\nW-9 not signed\nIRS notice",
    "read_only": 1
   },
   {
@@ -368,12 +373,48 @@
    "fieldtype": "Check",
    "label": "IRS Notice of Backup Withholding",
    "permlevel": 1
+  },
+  {
+   "description": "The disclosure the payee saw before the consent (Pub 1099, Electronic recipient statements)",
+   "fieldname": "e_delivery_disclosure",
+   "fieldtype": "Data",
+   "label": "Disclosure Shown",
+   "read_only": 1
+  },
+  {
+   "description": "Box 1 of Form 1042-S for payments to this payee (Instructions for Form 1042-S, Appendix A)",
+   "fieldname": "income_code_1042s",
+   "fieldtype": "Select",
+   "label": "Form 1042-S Income Code",
+   "options": "\n10 Industrial royalties\n12 Other royalties (for example, copyright, software, broadcasting, endorsement payments)\n14 Real property income and natural resources royalties\n17 Compensation for independent personal services\n23 Other income"
+  },
+  {
+   "description": "Box 3a when no tax is withheld (Appendix B)",
+   "fieldname": "ch3_exemption_code",
+   "fieldtype": "Select",
+   "label": "Chapter 3 Exemption Code",
+   "options": "\n01 Effectively connected income\n02 Exempt or reduced withholding under IRC\n03 Income is not from U.S. sources\n04 Exempt or reduced withholding under tax treaty"
+  },
+  {
+   "description": "Box 4a (Appendix B)",
+   "fieldname": "ch4_exemption_code",
+   "fieldtype": "Select",
+   "label": "Chapter 4 Exemption Code",
+   "options": "\n16 Excluded nonfinancial payment\n21 Other payment not subject to chapter 4 withholding"
+  },
+  {
+   "description": "Each company furnishes its own Copy B: the consent counts only for this company",
+   "fieldname": "e_delivery_company",
+   "fieldtype": "Link",
+   "label": "Consent Given To",
+   "options": "Company",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-26 11:50:09.155845",
+ "modified": "2026-11-26 14:08:27.231100",
  "modified_by": "Administrator",
  "module": "US Payee Tax",
  "name": "Payee Tax Profile",

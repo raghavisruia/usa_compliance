@@ -155,15 +155,23 @@ def base_test_ids(source: str) -> set[str]:
 	}
 
 
-def test_file_problems(name_status: list[str], read_old, read_new) -> list[str]:
+def test_file_problems(name_status: list[str], read_old, read_new, retired: dict | None = None) -> list[str]:
 	"""`name_status`: lines of `git diff -M --name-status <base>`. `read_old(path)` and
-	`read_new(path)` give the text of a file at the base and now."""
+	`read_new(path)` give the text of a file at the base and now. `retired`: {path: reason} of the
+	tests of a core feature that a spec core change removes; the reason must name it (C<n>)."""
+	import re
+
 	problems = []
 	for line in name_status:
 		parts = line.split("\t")
 		status, paths = parts[0], parts[1:]
 		old_path = paths[0]
 		if not is_test_file(old_path):
+			continue
+		reason = (retired or {}).get(old_path)
+		if reason is not None:
+			if not re.search(r"\bC\d+\b", reason):
+				problems.append(f"{old_path}: retired, but the reason names no spec core change (C<n>)")
 			continue
 		if status.startswith("D"):
 			problems.append(f"{old_path}: deleted")

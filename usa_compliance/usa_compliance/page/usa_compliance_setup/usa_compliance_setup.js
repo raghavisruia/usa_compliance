@@ -4,7 +4,7 @@ const METHOD = "usa_compliance.usa_compliance.page.usa_compliance_setup.usa_comp
 frappe.pages["usa-compliance-setup"].on_page_load = function (wrapper) {
 	const page = frappe.ui.make_app_page({
 		parent: wrapper,
-		title: __("Guided Setup"),
+		title: __("Guided setup"),
 		single_column: true,
 	});
 	new USASetup(page);
@@ -19,8 +19,14 @@ class USASetup {
 	}
 
 	load() {
-		this.$body.html(`<div class="usa-setup-skeleton" data-state="loading">
-			<div class="skeleton-card"></div><div class="skeleton-card"></div></div>`);
+		const $loading = $(
+			`<div class="usa-setup-layout" data-state="loading" aria-busy="true"></div>`
+		);
+		$loading.append(
+			frappe.ui.skeleton({ width: "200px", height: "120px" }),
+			frappe.ui.skeleton({ width: "100%", height: "240px" })
+		);
+		this.$body.empty().append($loading);
 		frappe
 			.call({ method: METHOD + "get_state", type: "GET", silent: true })
 			.then((r) => this.on_state(r.message))
@@ -43,13 +49,15 @@ class USASetup {
 	show_load_error(xhr) {
 		const text =
 			server_message(xhr) ||
-			__(
-				"The guided setup could not load. Only a user who can edit the Company can run it."
-			);
-		this.$body.html(
-			`<div class="usa-setup-empty" data-state="error">${frappe.utils.escape_html(
-				text
-			)}</div>`
+			__("Only a user who can edit the Company can run the guided setup.");
+		this.$body.empty().append(
+			frappe.ui
+				.empty_state({
+					icon: "triangle-alert",
+					title: __("The guided setup could not load."),
+					description: text,
+				})
+				.attr("data-state", "error")
 		);
 	}
 
@@ -65,27 +73,47 @@ class USASetup {
 		this.page.clear_primary_action();
 		this.page.clear_secondary_action();
 		if (!this.state.companies.length) {
-			this.$body.html(`<div class="usa-setup-empty" data-empty="no-company">
-				<p>${__(
-					"No company has the country United States. The US features apply only to such a company."
-				)}</p>
-				<a href="/app/company/new">${__("Create a company")}</a></div>`);
+			this.$body.empty().append(
+				frappe.ui
+					.empty_state({
+						icon: "building-2",
+						title: __("No company has the country United States."),
+						description: __("The US features apply only to such a company."),
+						actions: [
+							{
+								label: __("Create a company"),
+								variant: "solid",
+								onclick: () =>
+									frappe.new_doc("Company", { country: "United States" }),
+							},
+						],
+					})
+					.attr("data-empty", "no-company")
+			);
 			return;
 		}
 		if (this.step_index === "done") return this.render_done();
 		const step = this.state.steps[this.step_index];
-		const rail = this.state.steps
-			.map(
-				(s, i) => `<li class="${i === this.step_index ? "active" : ""}">
-					${this.current().steps[s.key] ? frappe.utils.icon("check", "sm") : ""}
-					<span>${frappe.utils.escape_html(s.label)}</span></li>`
-			)
-			.join("");
 		this.$body.html(`<div class="usa-setup-layout">
-			<ol class="usa-setup-rail">${rail}</ol>
-			<div class="usa-setup-step"><h4>${frappe.utils.escape_html(step.label)}</h4>
+			<div class="usa-setup-rail"></div>
+			<div class="usa-setup-step"><h4 class="text-lg-semibold">${frappe.utils.escape_html(
+				step.label
+			)}</h4>
 				<div class="usa-setup-company"></div><div class="usa-setup-fields"></div>
-				<div class="usa-setup-error text-danger small" data-error></div></div></div>`);
+				<div class="usa-setup-error text-sm text-ink-red-7" data-error></div></div></div>`);
+		this.$body.find(".usa-setup-rail").append(
+			frappe.ui.stepper({
+				orientation: "vertical",
+				label: __("Guided setup steps"),
+				current: this.step_index,
+				steps: this.state.steps.map((s) => ({ label: s.label })),
+				is_completed: (i) => Boolean(this.current().steps[this.state.steps[i].key]),
+				on_step_click: (i) => {
+					this.step_index = i;
+					this.render();
+				},
+			})
+		);
 		this.render_company_picker();
 		this["render_" + step.key]();
 		this.page.set_primary_action(__("Continue"), () => this["save_" + step.key]());
@@ -225,7 +253,7 @@ class USASetup {
 	}
 
 	field_error(control, text) {
-		$(`<div class="text-danger small usa-setup-field-error"></div>`)
+		$(`<div class="text-sm text-ink-red-7 usa-setup-field-error"></div>`)
 			.text(text)
 			.appendTo(control.$wrapper);
 	}
@@ -251,12 +279,13 @@ class USASetup {
 					: "";
 				const open = this.state.steps.filter((s) => !c.steps[s.key]).map((s) => s.label);
 				const left = open.length
-					? `<p class="text-muted small" data-open-steps>${__("Steps left: {0}", [
-							frappe.utils.escape_html(open.join(", ")),
-					  ])}</p>`
+					? `<p data-open-steps>${frappe.ui.badge.html({
+							label: __("Steps left: {0}", [open.join(", ")]),
+							theme: "amber",
+					  })}</p>`
 					: "";
 				return `<div class="usa-setup-card" data-company="${value(c.name)}">
-				<h5>${value(c.name)}</h5>${left}
+				<h5 class="text-lg-semibold">${value(c.name)}</h5>${left}
 				<dl>
 					<dt>${__("Tax Classification")}</dt><dd>${value(c.tax_classification)}</dd>
 					<dt>${__("Income Tax Return")}</dt><dd>${value(c.tax_return)}</dd>
@@ -266,24 +295,30 @@ class USASetup {
 			})
 			.join("");
 		this.$body.html(`<div class="usa-setup-done">
-			<h4>${this.is_done() ? frappe.utils.icon("check", "md") : ""} ${__("US setup")}</h4>
+			<h4 class="text-lg-semibold">${this.is_done() ? frappe.utils.icon("check", "md") : ""} ${__(
+			"US setup"
+		)}</h4>
 			<div class="usa-setup-cards">${cards}</div>
 			<div class="usa-setup-actions"></div></div>`);
 		const $actions = this.$body.find(".usa-setup-actions");
-		$(`<button class="btn btn-default btn-sm">${__("Edit configuration")}</button>`)
-			.appendTo($actions)
-			.on("click", () => {
-				this.step_index = 0;
-				this.render();
-			});
+		$actions.append(
+			frappe.ui.button({
+				label: __("Edit configuration"),
+				onclick: () => {
+					this.step_index = 0;
+					this.render();
+				},
+			})
+		);
 		if (this.state.us_terms_users && frappe.user.has_role("System Manager")) {
-			$(
-				`<button class="btn btn-default btn-sm" data-action="us-terms">${__(
-					"Use US terms for the users of US companies"
-				)}</button>`
-			)
-				.appendTo($actions)
-				.on("click", () => this.confirm_us_terms());
+			$actions.append(
+				frappe.ui
+					.button({
+						label: __("Use US terms for the users of US companies"),
+						onclick: () => this.confirm_us_terms(),
+					})
+					.attr("data-action", "us-terms")
+			);
 		}
 	}
 
@@ -296,9 +331,9 @@ class USASetup {
 			),
 			() =>
 				frappe.call({ method: METHOD + "apply_us_terms" }).then((r) => {
-					frappe.show_alert({
+					frappe.ui.toast({
 						message: __("{0} users now use US terms.", [r.message]),
-						indicator: "green",
+						type: "success",
 					});
 					this.load();
 				})

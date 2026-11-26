@@ -1,0 +1,169 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "format:IRIS-{tax_year}-{#####}",
+ "creation": "2026-11-26 12:10:15.903924",
+ "description": "One upload of 1099 forms to the IRS through IRIS (the CSV of the Taxpayer Portal, or A2A in P12), with its receipt and acknowledgement.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "tax_year",
+  "form",
+  "kind",
+  "column_break_1",
+  "channel",
+  "status",
+  "receipt_id",
+  "file",
+  "template_note",
+  "records_section",
+  "records",
+  "acknowledgement",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Tax Year",
+   "reqd": 1
+  },
+  {
+   "fieldname": "form",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Form",
+   "options": "1099-NEC\n1099-MISC\n1099-INT",
+   "reqd": 1
+  },
+  {
+   "default": "Original",
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Original\nCorrection",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "CSV",
+   "fieldname": "channel",
+   "fieldtype": "Select",
+   "label": "Channel",
+   "options": "CSV\nA2A",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nSent\nAccepted\nPartly accepted\nRejected",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "description": "The receipt ID that IRIS shows after the upload",
+   "fieldname": "receipt_id",
+   "fieldtype": "Data",
+   "label": "Receipt ID"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "CSV File",
+   "read_only": 1
+  },
+  {
+   "fieldname": "template_note",
+   "fieldtype": "Small Text",
+   "label": "Template",
+   "read_only": 1
+  },
+  {
+   "fieldname": "records_section",
+   "fieldtype": "Section Break",
+   "label": "Records"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "records",
+   "fieldtype": "Table",
+   "label": "Records",
+   "options": "IRIS Submission Record"
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "acknowledgement",
+   "fieldtype": "Code",
+   "label": "Acknowledgement",
+   "options": "JSON",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "IRIS Submission",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-26 13:41:03.744237",
+ "modified_by": "Administrator",
+ "module": "US Information Returns",
+ "name": "IRIS Submission",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tax Manager",
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "form",
+ "track_changes": 1
+}

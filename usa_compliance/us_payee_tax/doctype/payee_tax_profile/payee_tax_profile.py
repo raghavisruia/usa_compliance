@@ -31,14 +31,26 @@ class PayeeTaxProfile(Document):
 		address_line1: DF.Data | None
 		b_notices: DF.Table[USBNotice]
 		backup_withholding: DF.Check
-		backup_withholding_reason: DF.Literal["", "No TIN", "W-9 not signed", "B-notice", "IRS notice"]
+		backup_withholding_reason: DF.Literal["", "No TIN", "W-9 not signed", "IRS notice"]
 		business_name: DF.Data | None
+		ch3_exemption_code: DF.Literal[
+			"",
+			"01 Effectively connected income",
+			"02 Exempt or reduced withholding under IRC",
+			"03 Income is not from U.S. sources",
+			"04 Exempt or reduced withholding under tax treaty",
+		]
+		ch4_exemption_code: DF.Literal[
+			"", "16 Excluded nonfinancial payment", "21 Other payment not subject to chapter 4 withholding"
+		]
 		chapter3_status: DF.Data | None
 		chapter4_status: DF.Data | None
 		city: DF.Data | None
 		country: DF.Link | None
+		e_delivery_company: DF.Link | None
 		e_delivery_consent: DF.Check
 		e_delivery_consent_on: DF.Date | None
+		e_delivery_disclosure: DF.Data | None
 		exempt_payee_code: DF.Data | None
 		expires_on: DF.Date | None
 		fatca_code: DF.Data | None
@@ -58,6 +70,14 @@ class PayeeTaxProfile(Document):
 		form: DF.Literal["W-9", "W-8BEN", "W-8BEN-E"]
 		form_file: DF.Attach | None
 		has_foreign_owners: DF.Check
+		income_code_1042s: DF.Literal[
+			"",
+			"10 Industrial royalties",
+			"12 Other royalties (for example, copyright, software, broadcasting, endorsement payments)",
+			"14 Real property income and natural resources royalties",
+			"17 Compensation for independent personal services",
+			"23 Other income",
+		]
 		irs_notice: DF.Check
 		legal_name: DF.Data
 		nonresident_state: DF.Data | None
@@ -156,16 +176,13 @@ class PayeeTaxProfile(Document):
 			row.response_due = b_notice_dates(row.received_on)["send_by"] if row.received_on else None
 
 	def set_backup_withholding(self):
-		"""The box follows the facts, never a hand edit (the box and its reason are read-only):
-		the IRS notice (only a Tax Manager sets or clears it, permission level 1), then the W-9
-		rule of the payments (payee_tax.has_valid_w9), then an open B-notice."""
+		"""The box follows the facts of the payee, never a hand edit (the box and its reason are
+		read-only): the IRS notice (only a Tax Manager sets or clears it, permission level 1), then the
+		W-9 rule of the payments (payee_tax.has_valid_w9). An open B-notice is a fact of one payer, so
+		payer.open_b_notices decides it for each company (DEC-052)."""
 		if self.irs_notice:
 			# Whatever the form: only a Tax Manager ends an IRS notice.
 			self.backup_withholding, self.backup_withholding_reason = 1, "IRS notice"
-			return
-		if any(not b_notice_ended(row) for row in self.b_notices):
-			# Whatever the form: an open B-notice ends only as Pub 1281 says.
-			self.backup_withholding, self.backup_withholding_reason = 1, "B-notice"
 			return
 		if self.form != W9:
 			self.backup_withholding, self.backup_withholding_reason = 0, None

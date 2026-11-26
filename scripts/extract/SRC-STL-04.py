@@ -15,12 +15,22 @@ SOURCE = "SRC-STL-04"
 NOT_IN_APP_LIST = {"FM", "MH", "PW"}
 
 
-def main():
-	text = html_text(read_text(SOURCE, "28apb.htm"))
+def state_names(text: str | None = None) -> list[tuple[str, str]]:
+	"""[(name, code)] of the State/Possession table of the stored page. Other extractors that need
+	a state code load this function, so they read the stored source, not a data file."""
+	text = text or html_text(read_text(SOURCE, "28apb.htm"))
 	require(text, "State/Possession Abbreviation", SOURCE)
 	start = text.index("State/Possession Abbreviation") + len("State/Possession Abbreviation")
 	directional = text.index("Geographic Directional Abbreviation")
-	states = re.findall(r"([A-Z][A-Za-z. ]+?) ([A-Z]{2})(?= |$)", text[start:directional])
+	return [
+		(n.strip(), c)
+		for n, c in re.findall(r"([A-Z][A-Za-z. ]+?) ([A-Z]{2})(?= |$)", text[start:directional])
+	]
+
+
+def main():
+	text = html_text(read_text(SOURCE, "28apb.htm"))
+	states = state_names(text)
 	military_start = text.index("Military “State” Abbreviation") + len("Military “State” Abbreviation")
 	military_end = text.index("HELPFUL LINKS")
 	military = re.findall(

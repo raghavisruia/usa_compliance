@@ -1,0 +1,104 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-08.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-08.py",
+ "rows": [
+  {
+   "kind": "income",
+   "code": "10",
+   "text": "Industrial royalties",
+   "source": "SRC-IRS-08 i1042s.pdf page 39"
+  },
+  {
+   "kind": "income",
+   "code": "12",
+   "text": "Other royalties (for example, copyright, software, broadcasting, endorsement payments)",
+   "source": "SRC-IRS-08 i1042s.pdf page 39"
+  },
+  {
+   "kind": "income",
+   "code": "14",
+   "text": "Real property income and natural resources royalties",
+   "source": "SRC-IRS-08 i1042s.pdf page 39"
+  },
+  {
+   "kind": "income",
+   "code": "17",
+   "text": "Compensation for independent personal services",
+   "source": "SRC-IRS-08 i1042s.pdf page 39"
+  },
+  {
+   "kind": "income",
+   "code": "23",
+   "text": "Other income",
+   "source": "SRC-IRS-08 i1042s.pdf page 39"
+  },
+  {
+   "kind": "ch3_exemption",
+   "code": "01",
+   "text": "Effectively connected income",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "ch3_exemption",
+   "code": "02",
+   "text": "Exempt or reduced withholding under IRC",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "ch3_exemption",
+   "code": "03",
+   "text": "Income is not from U.S. sources",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "ch3_exemption",
+   "code": "04",
+   "text": "Exempt or reduced withholding under tax treaty",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "ch4_exemption",
+   "code": "16",
+   "text": "Excluded nonfinancial payment",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "ch4_exemption",
+   "code": "21",
+   "text": "Other payment not subject to chapter 4 withholding",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "ch3_status",
+   "code": "08",
+   "text": "Partnership other than withholding foreign partnership",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "ch3_status",
+   "code": "15",
+   "text": "Corporation",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "ch3_status",
+   "code": "16",
+   "text": "Individual",
+   "source": "SRC-IRS-08 i1042s.pdf page 40"
+  },
+  {
+   "kind": "agent_status",
+   "box": "12b",
+   "code": "15",
+   "text": "U.S. corporate withholding agent that is not a financial institution",
+   "source": "SRC-IRS-08 i1042s.pdf page 43 Appendix C"
+  },
+  {
+   "kind": "agent_status",
+   "box": "12c",
+   "code": "02",
+   "text": "U.S. corporate withholding agent that is not a financial institution",
+   "source": "SRC-IRS-08 i1042s.pdf page 43 Appendix C"
+  }
+ ]
+}

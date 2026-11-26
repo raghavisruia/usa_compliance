@@ -11,7 +11,7 @@ frappe.ui.form.on("Sanctions Screening", {
 			"orange"
 		);
 		if (!frappe.user.has_role("Tax Manager")) return;
-		frm.add_custom_button(__("Clear Match"), () => {
+		frm.add_custom_button(__("Clear match"), () => {
 			frappe.prompt(
 				{
 					fieldname: "reason",
@@ -26,7 +26,7 @@ frappe.ui.form.on("Sanctions Screening", {
 							args: { screening: frm.doc.name, reason },
 						})
 						.then(() => frm.reload_doc()),
-				__("Clear Match"),
+				__("Clear match"),
 				__("Clear")
 			);
 		});

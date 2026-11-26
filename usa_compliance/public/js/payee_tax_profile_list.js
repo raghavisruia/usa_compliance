@@ -6,31 +6,33 @@ frappe.listview_settings["Payee Tax Profile"] = {
 		if (frappe.model.can_create("W-9 Request")) {
 			listview.page.add_action_item(__("Request W-9s"), () => {
 				const names = listview.get_checked_items(true);
-				frappe
-					.call({
-						method: BASE + "doctype.w_9_request.w_9_request.request_w9s",
-						args: { parties: names },
-					})
-					.then((r) => {
-						const { sent, no_email } = r.message;
-						let message = __("{0} W-9 requests sent.", [sent.length]);
-						if (no_email.length) {
-							message +=
-								" " +
-								__(
-									"No email for: {0}. Add an email to each, then request again.",
-									[no_email.join(", ")]
-								);
-						}
-						frappe.msgprint({
-							title: __("Request W-9s"),
-							message: frappe.utils.escape_html(message),
-						});
-					});
+				with_requester((company) =>
+					frappe
+						.call({
+							method: BASE + "doctype.w_9_request.w_9_request.request_w9s",
+							args: { parties: names, company },
+						})
+						.then((r) => {
+							const { sent, no_email } = r.message;
+							let message = __("{0} W-9 requests sent.", [sent.length]);
+							if (no_email.length) {
+								message +=
+									" " +
+									__(
+										"No email for: {0}. Add an email to each, then request again.",
+										[no_email.join(", ")]
+									);
+							}
+							frappe.msgprint({
+								title: __("Request W-9s"),
+								message: frappe.utils.escape_html(message),
+							});
+						})
+				);
 			});
 		}
 		if (!frappe.user.has_role("Tax Manager")) return;
-		listview.page.add_menu_item(__("Download TIN Matching File"), () => {
+		listview.page.add_menu_item(__("Download TIN Matching file"), () => {
 			const names = listview.get_checked_items(true);
 			frappe
 				.call({
@@ -45,16 +47,16 @@ frappe.listview_settings["Payee Tax Profile"] = {
 					link.download = filename;
 					link.click();
 					URL.revokeObjectURL(link.href);
-					frappe.show_alert({
+					frappe.ui.toast({
 						message: __(
 							"{0} names in the file. Upload it on the IRS e-Services site.",
 							[count]
 						),
-						indicator: "blue",
+						type: "info",
 					});
 				});
 		});
-		listview.page.add_menu_item(__("Import TIN Matching Result"), () => {
+		listview.page.add_menu_item(__("Import TIN Matching result"), () => {
 			// The browser reads the file: the full TINs in it never become a File on the server.
 			const input = document.createElement("input");
 			input.type = "file";
@@ -69,12 +71,12 @@ frappe.listview_settings["Payee Tax Profile"] = {
 							args: { content },
 						})
 						.then((r) => {
-							frappe.show_alert({
+							frappe.ui.toast({
 								message: __("{0} profiles updated, {1} lines skipped.", [
 									r.message.updated,
 									r.message.skipped,
 								]),
-								indicator: "green",
+								type: "success",
 							});
 							listview.refresh();
 						})
@@ -84,3 +86,25 @@ frappe.listview_settings["Payee Tax Profile"] = {
 		});
 	},
 };
+
+// The company that requests the W-9: the one US company, else the user selects it.
+function with_requester(callback) {
+	frappe.db
+		.get_list("Company", { filters: { country: "United States" }, fields: ["name"], limit: 2 })
+		.then((rows) => {
+			if (rows.length === 1) return callback(rows[0].name);
+			frappe.prompt(
+				{
+					fieldname: "company",
+					fieldtype: "Link",
+					options: "Company",
+					label: __("Requested by"),
+					reqd: 1,
+					get_query: () => ({ filters: { country: "United States" } }),
+				},
+				(values) => callback(values.company),
+				__("Request W-9s"),
+				__("Send")
+			);
+		});
+}

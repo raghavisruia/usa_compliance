@@ -2,7 +2,7 @@
 frappe.ui.form.on("Payee Tax Profile", {
 	refresh(frm) {
 		if (frm.is_new() || !frm.doc.tin_masked || !frappe.user.has_role("Tax Manager")) return;
-		frm.add_custom_button(__("Show Full TIN"), () => {
+		frm.add_custom_button(__("Show full TIN"), () => {
 			frappe
 				.call({
 					method: "usa_compliance.us_payee_tax.payee_tax.get_full_tin",

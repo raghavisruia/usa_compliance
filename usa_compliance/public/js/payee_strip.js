@@ -49,29 +49,31 @@
 				);
 				frm.$wrapper.find("[data-action='request-w9']").on("click", (e) => {
 					e.preventDefault();
-					request_w9(party);
+					request_w9(frm, party);
 				});
 			});
 	}
 
-	function request_w9(party) {
-		frappe.call({ method: REQUEST, args: { parties: [party] } }).then((r) => {
-			const result = r.message;
-			if (result.sent.length) {
-				frappe.show_alert({
-					message: __("W-9 request sent to {0}.", [frappe.utils.escape_html(party)]),
-					indicator: "blue",
-				});
-			} else {
-				frappe.msgprint({
-					title: __("W-9 Request"),
-					message: __(
-						"{0} has no email. Add an email to the supplier or its contact, then request again.",
-						[frappe.utils.escape_html(party)]
-					),
-				});
-			}
-		});
+	function request_w9(frm, party) {
+		frappe
+			.call({ method: REQUEST, args: { parties: [party], company: frm.doc.company } })
+			.then((r) => {
+				const result = r.message;
+				if (result.sent.length) {
+					frappe.ui.toast({
+						message: __("W-9 request sent to {0}.", [frappe.utils.escape_html(party)]),
+						type: "info",
+					});
+				} else {
+					frappe.msgprint({
+						title: __("W-9 Request"),
+						message: __(
+							"{0} has no email. Add an email to the supplier or its contact, then request again.",
+							[frappe.utils.escape_html(party)]
+						),
+					});
+				}
+			});
 	}
 
 	const events = { refresh: show, company: show, posting_date: show };

@@ -71,3 +71,27 @@ def header(source_id):
 		"$comment": f"Built by scripts/extract/{source_id}.py. Do not edit.",
 		"extractor": f"scripts/extract/{source_id}.py",
 	}
+
+
+def poppler_page(source_id, name, page, layout=False):
+	"""The text of one page (1-based) of a stored PDF by pdftotext (poppler), with single spaces and
+	the hyphens of line breaks joined. For PDFs whose pypdf text splits words. With `layout`, the
+	lines keep the layout of the page (for a table beside a column of text)."""
+	import subprocess
+
+	if layout:
+		return subprocess.run(
+			["pdftotext", "-layout", "-f", str(page), "-l", str(page), source_path(source_id, name), "-"],
+			capture_output=True,
+			text=True,
+			check=True,
+		).stdout
+	text = subprocess.run(
+		["pdftotext", "-f", str(page), "-l", str(page), source_path(source_id, name), "-"],
+		capture_output=True,
+		text=True,
+		check=True,
+	).stdout
+	text = text.replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"')
+	text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
+	return re.sub(r"\s+", " ", text)

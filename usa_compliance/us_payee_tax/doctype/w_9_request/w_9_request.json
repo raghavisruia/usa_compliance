@@ -11,6 +11,7 @@
   "party_type",
   "party",
   "email",
+  "company",
   "status",
   "column_break_1",
   "sent_on",
@@ -116,12 +117,21 @@
    "fieldtype": "Data",
    "label": "Signed From (IP Address)",
    "read_only": 1
+  },
+  {
+   "description": "The company that asks for the W-9 (the requester). An e-delivery consent on the form is given to this company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Requested By",
+   "options": "Company",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-26 11:14:16.682108",
+ "modified": "2026-11-26 14:05:27.817962",
  "modified_by": "Administrator",
  "module": "US Payee Tax",
  "name": "W-9 Request",

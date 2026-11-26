@@ -7,6 +7,7 @@
  "editable_grid": 1,
  "engine": "InnoDB",
  "field_order": [
+  "company",
   "received_on",
   "kind",
   "response_due",
@@ -58,13 +59,22 @@
    "fieldtype": "Check",
    "label": "TIN Validation Received",
    "permlevel": 1
+  },
+  {
+   "description": "The company that got the notice. Backup withholding from it applies only to this company (DEC-052)",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
   }
  ],
  "grid_page_length": 50,
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-26 12:00:36.049897",
+ "modified": "2026-11-26 13:23:30.778439",
  "modified_by": "Administrator",
  "module": "US Payee Tax",
  "name": "US B-Notice",

@@ -45,6 +45,11 @@ def own_sources():
 	stack.enter_context(patch.object(sources, "load_manifest", return_value=MANIFEST))
 	stack.enter_context(patch.object(sources, "load_registry", return_value=REGISTRY))
 	real_load_data = sources.load_data
+	# The custom fields that install makes list the real 1099 boxes (their options commit with DDL).
+	from usa_compliance.us_information_returns import boxes
+
+	real_boxes = boxes.sourced_threshold_boxes()
+	stack.enter_context(patch.object(boxes, "sourced_threshold_boxes", return_value=real_boxes))
 	stack.enter_context(
 		patch.object(
 			sources,
@@ -64,6 +69,15 @@ def rights_in_json(doctype):
 
 
 class TestInstall(IntegrationTestCase):
+	@classmethod
+	def tearDownClass(cls):
+		# The install runs with test sources, and its DDL commits: the shipped values come back.
+		from usa_compliance.tax_year import sync_shipped_values
+
+		sync_shipped_values()
+		frappe.db.commit()  # nosemgrep
+		super().tearDownClass()
+
 	def setUp(self):
 		clear_tax_year_values("_test_install_value")
 
@@ -89,14 +103,15 @@ class TestInstall(IntegrationTestCase):
 		}
 
 	def test_uninstall_removes_only_the_roles_it_created(self):
-		user = frappe.get_doc(
-			{
-				"doctype": "User",
-				"email": "_test_usa_role@example.com",
-				"first_name": "Role",
-				"send_welcome_email": 0,
-			}
-		).insert(ignore_permissions=True)
+		email = "_test_usa_role@example.com"
+		# A DDL of another test may have committed the user of an earlier run.
+		user = (
+			frappe.get_doc("User", email)
+			if frappe.db.exists("User", email)
+			else frappe.get_doc(
+				{"doctype": "User", "email": email, "first_name": "Role", "send_welcome_email": 0}
+			).insert(ignore_permissions=True)
+		)
 		with patch.object(install, "APP_ROLES", (TEST_ROLE, "Tax Manager")):
 			frappe.db.set_default(install.CREATED_ROLES_KEY, "[]")
 			install.make_roles()

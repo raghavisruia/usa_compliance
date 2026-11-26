@@ -122,6 +122,11 @@ def submit_w9(
 			"signed_on": nowdate(),
 			"e_delivery_consent": frappe.utils.cint(e_delivery_consent),
 			"e_delivery_consent_on": nowdate() if frappe.utils.cint(e_delivery_consent) else None,
+			"e_delivery_disclosure": consent_disclosure(e_delivery_consent),
+			# Each company furnishes its own Copy B: the consent is given to the requester.
+			"e_delivery_company": request.company
+			if request.company and frappe.utils.cint(e_delivery_consent)
+			else None,
 		},
 		frappe.utils.cint(subject_to_backup_withholding),
 	)
@@ -146,5 +151,15 @@ def save_profile(request, values: dict, notified: int) -> str:
 	if notified:
 		doc.irs_notice = 1
 	doc.flags.ignore_permissions = True
+	# An older B-notice row may still wait for its company (patch b_notice_company); the payee's own
+	# W-9 must still save. The W-9 values are checked above.
+	doc.flags.ignore_mandatory = True
 	doc.save()
 	return doc.name
+
+
+def consent_disclosure(consent) -> str | None:
+	"""The disclosure version the payee saw: the web form shows it above the consent box."""
+	from usa_compliance.us_information_returns.copy_b import DISCLOSURE_VERSION
+
+	return DISCLOSURE_VERSION if frappe.utils.cint(consent) else None

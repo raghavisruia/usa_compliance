@@ -91,12 +91,14 @@ def check_core_tests(check, core, phase_name):
 
 
 def base_tests_of_changed_files(repo, entry):
-	"""{test module: base test IDs} of each changed existing test file of a core app."""
+	"""{test module: base test IDs} of each changed existing test file of a core app. A test file
+	that the phase retires (`retired_tests`, a spec core change) has no base tests to keep."""
 	base = entry.get("base", "develop")
+	retired = retired_tests_of(entry["app"])
 	out = {}
 	for line in git_lines(repo, "diff", "--name-status", "--diff-filter=M", base):
 		path = line.split("\t")[1]
-		if path.endswith(".py") and is_test_file(path):
+		if path.endswith(".py") and is_test_file(path) and path not in retired:
 			source = subprocess.run(
 				["git", "show", f"{base}:{path}"], cwd=repo, capture_output=True, text=True
 			).stdout
@@ -165,6 +167,33 @@ def ui_screens_of(phase_name):
 	return [screen["name"] for screen in CONFIG["phases"][phase_name].get("ui", [])]
 
 
+# {app: {test path: reason}} of all phases, filled by merged_core_map.
+RETIRED = {}
+
+
+def retired_tests_of(app):
+	merged_core_map(app)
+	return RETIRED.get(app, {})
+
+
+def merged_core_map(app):
+	"""The covers, test modules and UI screens of all phases for one core app. A core file that an
+	earlier phase changed stays changed against the base, and its cover is in that phase."""
+	covers, modules, screens = {}, set(), set()
+	for phase_name, phase in CONFIG["phases"].items():
+		for entry in phase.get("core", []):
+			if entry["app"] != app:
+				continue
+			# Retired tests of any phase stay retired against the base, like the covers.
+			entry_retired = entry.get("retired_tests", {})
+			RETIRED.setdefault(app, {}).update(entry_retired)
+			for path, cover in entry.get("covers", {}).items():
+				covers.setdefault(path, []).extend(c for c in cover if c not in covers.get(path, []))
+			modules.update(entry.get("test_modules", []))
+			screens.update(ui_screens_of(phase_name))
+	return covers, modules, screens
+
+
 def core_change_problems(repo, entry, ui_screens=()):
 	"""Changed existing core tests, and changed core files that no listed test module covers."""
 	base = entry.get("base", "develop")
@@ -178,11 +207,12 @@ def core_change_problems(repo, entry, ui_screens=()):
 			return fh.read()
 
 	name_status = git_lines(repo, "diff", "-M", "--name-status", base)
-	problems = test_file_problems(name_status, read_old, read_new)
+	problems = test_file_problems(name_status, read_old, read_new, retired_tests_of(entry["app"]))
 	if not entry.get("test_modules"):
 		problems.append(f"{entry['app']}: the phase lists no core test module")
+	covers, modules, screens = merged_core_map(entry["app"])
 	problems += uncovered_files(
-		core_changed_paths(repo, base), entry.get("covers", {}), entry.get("test_modules", []), ui_screens
+		core_changed_paths(repo, base), covers, sorted(modules), sorted(screens | set(ui_screens))
 	)
 	return problems
 

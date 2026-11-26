@@ -1,0 +1,136 @@
+- id: SRC-IRS-01
+  revision_seen: "Form 1099-NEC (Rev. 12-2026), final, stored. The draft (5/5/26) is replaced by the final form."
+  revision_rule: "\"Rev. MM-YYYY\" at the foot of each copy"
+  effective_rule: "The tax year of the revision and later (continuous use)"
+  extractor: scripts/extract/SRC-IRS-01.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/1099_forms.json]
+    code: [us_information_returns/boxes.py, us_information_returns/copy_b.py]
+    print_formats: [US 1099 Copy B]
+    tests: [US-INF-05]
+    docs: []
+- id: SRC-IRS-02
+  urls: ["https://www.irs.gov/pub/irs-pdf/f1099msc.pdf"]
+  revision_seen: "Form 1099-MISC (Rev. 12-2026), final, stored"
+  revision_rule: "\"Rev. MM-YYYY\" at the foot of each copy"
+  effective_rule: "The tax year of the revision and later (continuous use)"
+  extractor: scripts/extract/SRC-IRS-01.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/1099_forms.json]
+    code: [us_information_returns/boxes.py, us_information_returns/copy_b.py]
+    print_formats: [US 1099 Copy B]
+    tests: [INF-06]
+    docs: []
+- id: SRC-IRS-03
+  urls: ["https://www.irs.gov/pub/irs-pdf/i1099mec.pdf", "https://www.irs.gov/pub/irs-prior/i1099mec--2025.pdf"]
+  revision_seen: "Rev. December 2026 (tax year 2026) and Rev. April 2025 (tax year 2025), both stored"
+  revision_rule: "\"Rev. Month YYYY\" in the header"
+  effective_rule: "The tax year that the revision covers"
+  extractor: ""
+  used_by:
+    area: [information_returns]
+    data_files: [data/tax_year_values.json]
+    code: [us_information_returns/boxes.py]
+    print_formats: []
+    tests: [US-INF-01]
+    docs: []
+- id: SRC-IRS-04
+  revision_seen: "Form 1099-INT (Rev. January 2024) and its instructions (Rev. January 2024), stored"
+  revision_rule: "\"Rev. Month YYYY\" in the header"
+  effective_rule: "The tax year of the revision and later (continuous use)"
+  extractor: scripts/extract/SRC-IRS-01.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/1099_forms.json, data/tax_year_values.json]
+    code: [us_information_returns/boxes.py, us_information_returns/copy_b.py]
+    print_formats: [US 1099 Copy B]
+    tests: [INF-06]
+    docs: []
+- id: SRC-IRS-05
+  revision_seen: "Publication 1099 (2026), stored"
+  revision_rule: "The year in the title"
+  effective_rule: "The filing season of the year"
+  extractor: scripts/extract/SRC-IRS-05.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/pub_1099.json]
+    code: [us_information_returns/copy_b.py, us_information_returns/filing.py, us_information_returns/page/1099_workbench/1099_workbench.py]
+    print_formats: [US 1099 Copy B]
+    tests: [INF-09]
+    docs: []
+- id: SRC-IRS-06
+  revision_seen: "Form 1096 (2026), stored"
+  revision_rule: "The year on the form"
+  effective_rule: "The tax year on the form"
+  extractor: scripts/extract/SRC-IRS-06.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/form_1096.json]
+    code: [us_information_returns/copy_b.py]
+    print_formats: [US 1096 Worksheet]
+    tests: [INF-14]
+    docs: []
+- id: SRC-IRS-07
+  urls: ["https://www.irs.gov/pub/irs-pdf/f945.pdf", "https://www.irs.gov/pub/irs-pdf/i945.pdf"]
+  revision_seen: "Form 945 (2026) and its instructions, stored"
+  revision_rule: "The year on the form"
+  effective_rule: "The tax year on the form"
+  extractor: scripts/extract/SRC-IRS-07.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/form_945.json]
+    code: [us_information_returns/report/form_945_backup_withholding/form_945_backup_withholding.py]
+    print_formats: []
+    tests: [US-INF-04]
+    docs: []
+- id: SRC-IRS-08
+  urls: ["https://www.irs.gov/pub/irs-pdf/i1042s.pdf", "https://www.irs.gov/pub/irs-pdf/f1042s.pdf"]
+  revision_seen: "2026 Instructions for Form 1042-S, stored"
+  revision_rule: "The year in the title"
+  effective_rule: "The tax year in the title"
+  extractor: scripts/extract/SRC-IRS-08.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/form_1042s.json]
+    code: [us_information_returns/form_1042s.py]
+    print_formats: []
+    tests: [INF-15]
+    docs: []
+- id: SRC-IRS-15
+  revision_seen: "Publication 5717 (Rev. 9-2026); pages 4, 20, 28 and 41 stored as text (DEC-013)"
+  revision_rule: "\"Rev. M-YYYY\" on the cover"
+  effective_rule: "Applies from the revision date"
+  extractor: scripts/extract/SRC-IRS-15.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/iris_portal.json]
+    code: [us_information_returns/filing.py]
+    print_formats: []
+    tests: [INF-08]
+    docs: []
+- id: SRC-IRS-16
+  revision_seen: "Publication 5718 (Rev. 11-2026), stored"
+  revision_rule: "\"Rev. MM-YYYY\" on the cover"
+  effective_rule: "Applies from the revision date"
+  extractor: scripts/extract/SRC-IRS-16.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/cfsf_states.json]
+    code: [us_information_returns/filing.py]
+    print_formats: []
+    tests: [INF-11]
+    docs: []
+- id: SRC-IRS-90
+  revision_seen: "TY2025 ZIP updated 01/14/2026, stored (sha256 86842d0e...); no TY2026 ZIP posted on 26 Nov 2026 (X12)"
+  revision_rule: "The tax year in the file name of the ZIP"
+  effective_rule: "The tax year of the templates"
+  extractor: scripts/extract/SRC-IRS-90.py
+  used_by:
+    area: [information_returns]
+    data_files: [data/iris_csv_templates.json]
+    code: [us_information_returns/filing.py, us_information_returns/boxes.py]
+    print_formats: []
+    tests: [US-INF-05]
+    docs: []

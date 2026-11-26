@@ -8,7 +8,7 @@ sources:
   title: "Form 1099-NEC"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/f1099nec.pdf", "https://www.irs.gov/pub/irs-dft/f1099nec--dft.pdf"]
-  revision_seen: "Rev. December 2026 (12-2026). The final PDF slot only holds a notice that the revision is \"being developed\". The draft is dated 5/5/26."
+  revision_seen: Form 1099-NEC (Rev. 12-2026), final, stored. The draft (5/5/26) is replaced by the final form.
   access: "Free"
   format: "PDF"
   watch:
@@ -16,21 +16,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-01.py when the source feeds a data file
+  revision_rule: '"Rev. MM-YYYY" at the foot of each copy'
+  effective_rule: The tax year of the revision and later (continuous use)
+  extractor: scripts/extract/SRC-IRS-01.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
-    print_formats: []
-    tests: []
+    area: [information_returns]
+    data_files: [data/1099_forms.json]
+    code: [us_information_returns/boxes.py, us_information_returns/copy_b.py]
+    print_formats: [US 1099 Copy B]
+    tests: [US-INF-05]
     docs: []
 - id: SRC-IRS-02
   title: "Form 1099-MISC"
   issuer: "IRS"
-  urls: ["https://www.irs.gov/pub/irs-dft/f1099msc--dft.pdf"]
-  revision_seen: "Rev. December 2026 (draft 5/26/26). Final slot not yet posted."
+  urls: ['https://www.irs.gov/pub/irs-pdf/f1099msc.pdf']
+  revision_seen: Form 1099-MISC (Rev. 12-2026), final, stored
   access: "Free"
   format: "PDF"
   watch:
@@ -38,21 +38,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-02.py when the source feeds a data file
+  revision_rule: '"Rev. MM-YYYY" at the foot of each copy'
+  effective_rule: The tax year of the revision and later (continuous use)
+  extractor: scripts/extract/SRC-IRS-01.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
-    print_formats: []
-    tests: []
+    area: [information_returns]
+    data_files: [data/1099_forms.json]
+    code: [us_information_returns/boxes.py, us_information_returns/copy_b.py]
+    print_formats: [US 1099 Copy B]
+    tests: [INF-06]
     docs: []
 - id: SRC-IRS-03
   title: "Instructions for 1099-MISC and 1099-NEC (i1099mec)"
   issuer: "IRS"
-  urls: ["https://www.irs.gov/instructions/i1099mec", "https://www.irs.gov/pub/irs-pdf/i1099mec.pdf"]
-  revision_seen: "Rev. December 2026, final, continuous use"
+  urls: ['https://www.irs.gov/pub/irs-pdf/i1099mec.pdf', 'https://www.irs.gov/pub/irs-prior/i1099mec--2025.pdf']
+  revision_seen: Rev. December 2026 (tax year 2026) and Rev. April 2025 (tax year 2025), both stored
   access: "Free"
   format: "HTML, PDF"
   watch:
@@ -60,21 +60,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-03.py when the source feeds a data file
+  revision_rule: '"Rev. Month YYYY" in the header'
+  effective_rule: The tax year that the revision covers
+  extractor: ''
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    area: [information_returns]
+    data_files: [data/tax_year_values.json]
+    code: [us_information_returns/boxes.py]
     print_formats: []
-    tests: []
+    tests: [US-INF-01]
     docs: []
 - id: SRC-IRS-04
   title: "Form 1099-INT and instructions (i1099int)"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/f1099int.pdf", "https://www.irs.gov/pub/irs-pdf/i1099int.pdf", "https://www.irs.gov/pub/irs-dft/i1099int--dft.pdf"]
-  revision_seen: "Form: Rev. January 2024 (continuous use). Instructions: final Rev. 1-2024. Draft Rev. 12-2026 is posted."
+  revision_seen: Form 1099-INT (Rev. January 2024) and its instructions (Rev. January 2024), stored
   access: "Free"
   format: "PDF"
   watch:
@@ -82,21 +82,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-04.py when the source feeds a data file
+  revision_rule: '"Rev. Month YYYY" in the header'
+  effective_rule: The tax year of the revision and later (continuous use)
+  extractor: scripts/extract/SRC-IRS-01.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
-    print_formats: []
-    tests: []
+    area: [information_returns]
+    data_files: [data/1099_forms.json, data/tax_year_values.json]
+    code: [us_information_returns/boxes.py, us_information_returns/copy_b.py]
+    print_formats: [US 1099 Copy B]
+    tests: [INF-06]
     docs: []
 - id: SRC-IRS-05
   title: "General Instructions for Certain Information Returns"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/p1099.pdf", "https://www.irs.gov/publications/p1099"]
-  revision_seen: "2026 edition, now issued as **Publication 1099**"
+  revision_seen: Publication 1099 (2026), stored
   access: "Free"
   format: "PDF, HTML"
   watch:
@@ -104,21 +104,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-05.py when the source feeds a data file
+  revision_rule: The year in the title
+  effective_rule: The filing season of the year
+  extractor: scripts/extract/SRC-IRS-05.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
-    print_formats: []
-    tests: []
+    area: [information_returns]
+    data_files: [data/pub_1099.json]
+    code: [us_information_returns/copy_b.py, us_information_returns/filing.py, us_information_returns/page/1099_workbench/1099_workbench.py]
+    print_formats: [US 1099 Copy B]
+    tests: [INF-09]
     docs: []
 - id: SRC-IRS-06
   title: "Form 1096"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/f1096.pdf", "https://www.irs.gov/pub/irs-dft/f1096--dft.pdf"]
-  revision_seen: "2026 form (created 12/15/25)"
+  revision_seen: Form 1096 (2026), stored
   access: "Free"
   format: "PDF (red Copy A for filing)"
   watch:
@@ -126,21 +126,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-06.py when the source feeds a data file
+  revision_rule: The year on the form
+  effective_rule: The tax year on the form
+  extractor: scripts/extract/SRC-IRS-06.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
-    print_formats: []
-    tests: []
+    area: [information_returns]
+    data_files: [data/form_1096.json]
+    code: [us_information_returns/copy_b.py]
+    print_formats: [US 1096 Worksheet]
+    tests: [INF-14]
     docs: []
 - id: SRC-IRS-07
   title: "Form 945 and instructions"
   issuer: "IRS"
-  urls: ["https://www.irs.gov/pub/irs-pdf/f945.pdf", "https://www.irs.gov/pub/irs-pdf/i945.pdf"]
-  revision_seen: "2026 (form created 5/6/26)"
+  urls: ['https://www.irs.gov/pub/irs-pdf/f945.pdf', 'https://www.irs.gov/pub/irs-pdf/i945.pdf']
+  revision_seen: Form 945 (2026) and its instructions, stored
   access: "Free"
   format: "PDF"
   watch:
@@ -148,21 +148,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-07.py when the source feeds a data file
+  revision_rule: The year on the form
+  effective_rule: The tax year on the form
+  extractor: scripts/extract/SRC-IRS-07.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    area: [information_returns]
+    data_files: [data/form_945.json]
+    code: [us_information_returns/report/form_945_backup_withholding/form_945_backup_withholding.py]
     print_formats: []
-    tests: []
+    tests: [US-INF-04]
     docs: []
 - id: SRC-IRS-08
   title: "Form 1042-S and instructions"
   issuer: "IRS"
-  urls: ["https://www.irs.gov/pub/irs-pdf/f1042s.pdf", "https://www.irs.gov/pub/irs-pdf/i1042s.pdf"]
-  revision_seen: "2026 (form created 9/4/26)"
+  urls: ['https://www.irs.gov/pub/irs-pdf/i1042s.pdf', 'https://www.irs.gov/pub/irs-pdf/f1042s.pdf']
+  revision_seen: 2026 Instructions for Form 1042-S, stored
   access: "Free"
   format: "PDF"
   watch:
@@ -170,15 +170,15 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-08.py when the source feeds a data file
+  revision_rule: The year in the title
+  effective_rule: The tax year in the title
+  extractor: scripts/extract/SRC-IRS-08.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    area: [information_returns]
+    data_files: [data/form_1042s.json]
+    code: [us_information_returns/form_1042s.py]
     print_formats: []
-    tests: []
+    tests: [INF-15]
     docs: []
 - id: SRC-IRS-09
   title: "Form W-9 and instructions for the requester"
@@ -316,7 +316,7 @@ sources:
   title: "Pub 5717: IRIS Taxpayer Portal user guide"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/p5717.pdf"]
-  revision_seen: "Rev. 9-2026 (Processing Year 2027)"
+  revision_seen: Publication 5717 (Rev. 9-2026); pages 4, 20, 28 and 41 stored as text (DEC-013)
   access: "Free"
   format: "PDF"
   watch:
@@ -324,21 +324,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-15.py when the source feeds a data file
+  revision_rule: '"Rev. M-YYYY" on the cover'
+  effective_rule: Applies from the revision date
+  extractor: scripts/extract/SRC-IRS-15.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    area: [information_returns]
+    data_files: [data/iris_portal.json]
+    code: [us_information_returns/filing.py]
     print_formats: []
-    tests: []
+    tests: [INF-08]
     docs: []
 - id: SRC-IRS-16
   title: "Pub 5718: IRIS A2A specifications"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/p5718.pdf"]
-  revision_seen: "Rev. 11-2026 (TY2026 / PY2027)"
+  revision_seen: Publication 5718 (Rev. 11-2026), stored
   access: "Free"
   format: "PDF"
   watch:
@@ -346,15 +346,15 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-16.py when the source feeds a data file
+  revision_rule: '"Rev. MM-YYYY" on the cover'
+  effective_rule: Applies from the revision date
+  extractor: scripts/extract/SRC-IRS-16.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    area: [information_returns]
+    data_files: [data/cfsf_states.json]
+    code: [us_information_returns/filing.py]
     print_formats: []
-    tests: []
+    tests: [INF-11]
     docs: []
 - id: SRC-IRS-17
   title: "IRIS XML schemas and business rules (A2A)"
@@ -1482,7 +1482,7 @@ sources:
   title: "IRIS CSV Template Formatting Guidelines (one ZIP of PDFs for each tax year)"
   issuer: "IRS"
   urls: ["https://www.irs.gov/filing/e-file-forms-1099-with-iris", "https://www.irs.gov/pub/irs-efile/ty2025-template-formatting-guidelines.zip"]
-  revision_seen: "TY2025, updated 01/14/2026 (sha256 86842d0ea9302d6d624ae5ebc43f2de952dc35ae0a696522be3a9f1334e8c22e, 37 PDFs); TY2026 not posted on 26 Nov 2026"
+  revision_seen: TY2025 ZIP updated 01/14/2026, stored (sha256 86842d0e...); no TY2026 ZIP posted on 26 Nov 2026 (X12)
   access: "Free"
   format: "ZIP of PDF"
   watch:
@@ -1491,15 +1491,15 @@ sources:
     calendar_events: [iris_new_tax_year, irs_final_forms]
     noise_rules: []
     index_url: "https://www.irs.gov/filing/e-file-forms-1099-with-iris"
-  revision_rule: "Tax year in the link text and the ZIP name"
-  effective_rule: "Applies to returns of that tax year"
+  revision_rule: The tax year in the file name of the ZIP
+  effective_rule: The tax year of the templates
   # Planned in the seed, built in P03: extractor scripts/extract/SRC-IRS-90.py (PDF tables to
   # data/iris_csv/<tax_year>/<form>.json), code information_returns/iris_csv.py.
-  extractor: ""
+  extractor: scripts/extract/SRC-IRS-90.py
   used_by:
     area: [information_returns]
-    data_files: []
-    code: []
+    data_files: [data/iris_csv_templates.json]
+    code: [us_information_returns/filing.py, us_information_returns/boxes.py]
     print_formats: []
     tests: [US-INF-05]
     docs: []

@@ -1,0 +1,114 @@
+{%- set c = copy_b_context(doc) -%}
+<div class="us-copy-b">
+	<style>
+		.us-copy-b {
+			font-family: Helvetica, Arial, sans-serif;
+			font-size: 9pt;
+			color: #000;
+		}
+		.us-copy-b table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+		.us-copy-b td {
+			border: 1px solid #000;
+			padding: 4px 6px;
+			vertical-align: top;
+		}
+		.us-copy-b .head td {
+			border: none;
+			padding: 0 0 6px 0;
+		}
+		.us-copy-b .label {
+			font-size: 7.5pt;
+		}
+		.us-copy-b .amount {
+			text-align: right;
+			font-weight: bold;
+		}
+		.us-copy-b .instructions {
+			page-break-before: always;
+			column-count: 2;
+			column-gap: 16px;
+			font-size: 7.5pt;
+		}
+		.us-copy-b .instructions p {
+			margin: 0 0 4px 0;
+		}
+		.us-copy-b .legend {
+			font-size: 8pt;
+			margin-top: 6px;
+		}
+	</style>
+	<table class="head">
+		<tr>
+			<td>
+				{% if c.corrected %}<b>CORRECTED</b><br />{% endif %}<b
+					>Form {{ c.texts.revision }}</b
+				><br />{{ c.texts.title }}
+			</td>
+			<td style="text-align: center">
+				OMB No. {{ c.texts.omb }}<br />For calendar year <b>{{ c.tax_year }}</b>
+			</td>
+			<td style="text-align: right">
+				<b>Copy B<br />For Recipient</b><br />Department of the Treasury - Internal Revenue
+				Service
+			</td>
+		</tr>
+	</table>
+	<table>
+		<tr>
+			<td style="width: 50%">
+				<div class="label">
+					PAYER'S name, street address, city or town, state, ZIP code, and telephone no.
+				</div>
+				{{ c.payer.name | e }}<br />{{ (c.payer.address_line1 or "") | e }} {{
+				(c.payer.address_line2 or "") | e }}<br />{{ (c.payer.city or "") | e }}, {{
+				c.payer.state }} {{ c.payer.zip }}<br />{{ (c.payer.phone or "") | e }}
+			</td>
+			<td>
+				<div class="label">PAYER'S TIN</div>
+				{{ c.payer.tin }}
+			</td>
+			<td>
+				<div class="label">RECIPIENT'S TIN</div>
+				{{ c.recipient_tin or "" }}
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+				<div class="label">
+					RECIPIENT'S name, street address, city or town, state, ZIP code
+				</div>
+				{{ c.recipient_name | e }}<br />{{ (c.recipient_address or "") | e | replace("\n",
+				"<br />") }}
+			</td>
+		</tr>
+		<tr>
+			<td colspan="3">
+				<div class="label">Account number (see instructions)</div>
+				{{ c.account_number or "" }}
+			</td>
+		</tr>
+		{%- for b in c.boxes %}
+		<tr>
+			<td colspan="2"><div class="label">{{ b.box }} {{ b.label | e }}</div></td>
+			<td class="amount">{% if b.kind == "amount" %}{{ c.money(b.amount) }}{% endif %}</td>
+		</tr>
+		{%- endfor %} {%- for s in c.states %}
+		<tr>
+			<td colspan="3">
+				State {{ s.state }} {{ s.state_id or "" }}: state income {{ c.money(s.income) }},
+				state tax withheld {{ c.money(s.tax) }}
+			</td>
+		</tr>
+		{%- endfor %}
+	</table>
+	<div class="legend">{{ c.texts.legend }}</div>
+	<div class="instructions" data-instructions>
+		<b>Instructions for Recipient</b>
+		{%- for paragraph in c.texts.instructions %}
+		<p>{{ paragraph | e }}</p>
+		{%- endfor %}
+	</div>
+</div>

@@ -1,0 +1,62 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-05.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-05.py",
+ "rows": [
+  {
+   "key": "paper_copy_without_consent",
+   "text": "If the recipient does not consent to receive the statement electronically, a paper copy will be provided.",
+   "source": "SRC-IRS-05 p1099.pdf page 20 Consent"
+  },
+  {
+   "key": "scope_and_duration",
+   "text": "The scope and duration of the consent.",
+   "source": "SRC-IRS-05 p1099.pdf page 20 Consent"
+  },
+  {
+   "key": "paper_copy_after_consent",
+   "text": "How to obtain a paper copy after giving consent.",
+   "source": "SRC-IRS-05 p1099.pdf page 20 Consent"
+  },
+  {
+   "key": "withdrawal",
+   "text": "How to withdraw the consent.",
+   "source": "SRC-IRS-05 p1099.pdf page 20 Consent"
+  },
+  {
+   "key": "termination",
+   "text": "Notice of termination.",
+   "source": "SRC-IRS-05 p1099.pdf page 20 Consent"
+  },
+  {
+   "key": "update_information",
+   "text": "Procedures to update the recipient's information.",
+   "source": "SRC-IRS-05 p1099.pdf page 20 Consent"
+  },
+  {
+   "key": "hardware_and_software",
+   "text": "A description of the hardware and software required to access, print, and retain a statement",
+   "source": "SRC-IRS-05 p1099.pdf page 20 Consent"
+  }
+ ],
+ "tables": {
+  "tcc": [
+   {
+    "business_days": 45,
+    "source": "SRC-IRS-05 p1099.pdf page 1 What's New"
+   }
+  ],
+  "posting": [
+   {
+    "available_until": "10-15",
+    "source": "SRC-IRS-05 p1099.pdf page 20 Format, posting, and notification"
+   }
+  ],
+  "tin_truncation": [
+   {
+    "payee_tin": "may be truncated on Copy B",
+    "filer_tin": "may not be truncated on any form",
+    "source": "SRC-IRS-05 p1099.pdf page 16 Truncating payee's TIN on payee statements"
+   }
+  ]
+ }
+}
