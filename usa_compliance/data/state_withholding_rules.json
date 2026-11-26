@@ -1,0 +1,14 @@
+{
+ "$comment": "Built by scripts/extract/SRC-STL-06.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-STL-06.py",
+ "rows": [
+  {
+   "state": "CA",
+   "income": "Services performed in the state",
+   "rate_percent": 7,
+   "threshold": 1500,
+   "threshold_period": "calendar year",
+   "source": "SRC-STL-06 1017.html question 13 and question 10"
+  }
+ ]
+}

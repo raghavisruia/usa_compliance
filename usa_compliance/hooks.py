@@ -318,8 +318,45 @@ after_migrate = "usa_compliance.install.after_migrate"
 before_uninstall = "usa_compliance.uninstall.before_uninstall"
 
 # US locale on standard forms (us_locale.py); each handler starts with the scope check.
+PAYEE = "usa_compliance.us_payee_tax"
+
 doc_events = {
 	"Address": {"validate": "usa_compliance.us_locale.validate_address"},
-	"Company": {"validate": "usa_compliance.us_locale.validate_company"},
+	"Company": {
+		"validate": "usa_compliance.us_locale.validate_company",
+		"on_update": f"{PAYEE}.payee_tax.setup_new_company",
+		"on_trash": f"{PAYEE}.sanctions.clear_scope_cache",
+	},
+	"Payment Entry": {
+		"before_validate": f"{PAYEE}.withholding.before_validate_payment_entry",
+		"before_submit": [
+			f"{PAYEE}.withholding.check_withholding_account",
+			f"{PAYEE}.sanctions.check_payment_hold",
+		],
+	},
+	"Journal Entry": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
+	"Purchase Invoice": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
+	"Supplier": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
+	"Customer": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
 }
-doctype_js = {"Address": "public/js/address.js", "Company": "public/js/company.js"}
+
+extend_bootinfo = "usa_compliance.boot.extend_bootinfo"
+
+scheduler_events = {
+	"daily": [
+		f"{PAYEE}.sanctions.refresh_list",
+		f"{PAYEE}.doctype.w_9_request.w_9_request.expire_requests",
+		f"{PAYEE}.payee_tax.alert_w8_expiry",
+	],
+	"weekly_long": [f"{PAYEE}.sanctions.screen_all"],
+}
+doctype_js = {
+	"Address": "public/js/address.js",
+	"Company": "public/js/company.js",
+	"Purchase Invoice": "public/js/payee_strip.js",
+	"Payment Entry": "public/js/payee_strip.js",
+}
+doctype_list_js = {
+	"Payee Tax Profile": "public/js/payee_tax_profile_list.js",
+	"Supplier": "public/js/supplier_list.js",
+}

@@ -1,0 +1,34 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-22.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-22.py",
+ "rows": [
+  {
+   "rule": "send_b_notice",
+   "days": 15,
+   "kind": "business",
+   "from": "receipt of the CP2100 or CP2100A",
+   "source": "SRC-IRS-22 p1281.pdf page 9 question 15"
+  },
+  {
+   "rule": "begin_backup_withholding",
+   "days": 30,
+   "kind": "business",
+   "from": "receipt of the CP2100 or CP2100A",
+   "source": "SRC-IRS-22 p1281.pdf page 9 question 19"
+  },
+  {
+   "rule": "stop_backup_withholding",
+   "days": 30,
+   "kind": "calendar",
+   "from": "receipt of the Form W-9",
+   "source": "SRC-IRS-22 p1281.pdf page 9 question 19"
+  },
+  {
+   "rule": "stop_after_second_notice",
+   "days": 30,
+   "kind": "calendar",
+   "from": "receipt of a TIN validation from the SSA or the IRS",
+   "source": "SRC-IRS-22 p1281.pdf page 9 question 19"
+  }
+ ]
+}

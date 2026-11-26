@@ -1,0 +1,93 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "field:ent_num",
+ "creation": "2026-11-26 10:21:14.633602",
+ "description": "One name of the OFAC Specially Designated Nationals list, with its alternate names. The app downloads the list each day.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "ent_num",
+  "entry_name",
+  "entry_type",
+  "program",
+  "aliases",
+  "list_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "ent_num",
+   "fieldtype": "Data",
+   "label": "Entry Number",
+   "read_only": 1,
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "entry_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "length": 350,
+   "read_only": 1
+  },
+  {
+   "fieldname": "entry_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "program",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Program",
+   "read_only": 1
+  },
+  {
+   "fieldname": "aliases",
+   "fieldtype": "Small Text",
+   "label": "Alternate Names",
+   "read_only": 1
+  },
+  {
+   "fieldname": "list_date",
+   "fieldtype": "Date",
+   "label": "List Date",
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-26 11:14:17.210670",
+ "modified_by": "Administrator",
+ "module": "US Payee Tax",
+ "name": "US Sanctions Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Tax Manager"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "entry_name",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "entry_name",
+ "track_changes": 1
+}

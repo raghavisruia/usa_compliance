@@ -1,0 +1,20 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-10.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-10.py",
+ "rows": [
+  {
+   "form": "W-8BEN",
+   "revision": "Rev. October 2021",
+   "expires_after_years": 3,
+   "expires_on": "last day of the calendar year",
+   "source": "SRC-IRS-10 iw8ben.pdf page 3 Expiration of Form W-8BEN"
+  },
+  {
+   "form": "W-8BEN-E",
+   "revision": "Rev. October 2021",
+   "expires_after_years": 3,
+   "expires_on": "last day of the calendar year",
+   "source": "SRC-IRS-11 iw8bene.pdf page 4 Expiration of Form W-8BEN-E"
+  }
+ ]
+}

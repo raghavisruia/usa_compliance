@@ -1,0 +1,93 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-09.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-09.py",
+ "rows": [
+  {
+   "classification": "Individual/sole proprietor",
+   "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+  },
+  {
+   "classification": "C corporation",
+   "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+  },
+  {
+   "classification": "S corporation",
+   "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+  },
+  {
+   "classification": "Partnership",
+   "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+  },
+  {
+   "classification": "Trust/estate",
+   "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+  },
+  {
+   "classification": "LLC",
+   "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+  },
+  {
+   "classification": "Other",
+   "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+  }
+ ],
+ "tables": {
+  "form": [
+   {
+    "revision": "Rev. March 2024",
+    "source": "SRC-IRS-09 fw9.pdf page 1"
+   }
+  ],
+  "line_3b": [
+   {
+    "text": "If on line 3a you checked \"Partnership\" or \"Trust/estate,\" or checked \"LLC\" and entered \"P\" as its tax classification, and you are providing this form to a partnership, trust, or estate in which you have an ownership interest, check this box if you have any foreign partners, owners, or beneficiaries.",
+    "source": "SRC-IRS-09 fw9.pdf page 1 line 3b"
+   }
+  ],
+  "llc_codes": [
+   {
+    "code": "C",
+    "meaning": "C corporation",
+    "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+   },
+   {
+    "code": "S",
+    "meaning": "S corporation",
+    "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+   },
+   {
+    "code": "P",
+    "meaning": "Partnership",
+    "source": "SRC-IRS-09 fw9.pdf page 1 line 3a"
+   }
+  ],
+  "certification": [
+   {
+    "text": "Under penalties of perjury, I certify that:",
+    "source": "SRC-IRS-09 fw9.pdf page 1 Part II"
+   },
+   {
+    "text": "1. The number shown on this form is my correct taxpayer identification number (or I am waiting for a number to be issued to me); and",
+    "source": "SRC-IRS-09 fw9.pdf page 1 Part II"
+   },
+   {
+    "text": "2. I am not subject to backup withholding because (a) I am exempt from backup withholding, or (b) I have not been notified by the Internal Revenue Service (IRS) that I am subject to backup withholding as a result of a failure to report all interest or dividends, or (c) the IRS has notified me that I am no longer subject to backup withholding; and",
+    "source": "SRC-IRS-09 fw9.pdf page 1 Part II"
+   },
+   {
+    "text": "3. I am a U.S. citizen or other U.S. person (defined below); and",
+    "source": "SRC-IRS-09 fw9.pdf page 1 Part II"
+   },
+   {
+    "text": "4. The FATCA code(s) entered on this form (if any) indicating that I am exempt from FATCA reporting is correct.",
+    "source": "SRC-IRS-09 fw9.pdf page 1 Part II"
+   }
+  ],
+  "backup_withholding": [
+   {
+    "rate_percent": 24,
+    "source": "SRC-IRS-09 iw9.pdf page 1 Reminders"
+   }
+  ]
+ }
+}

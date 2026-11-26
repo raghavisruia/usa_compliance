@@ -177,6 +177,9 @@ def check_extractor(pkg, sid, extractor, data_files):
 		if result.returncode != 0:
 			return [f"{sid}: extractor failed: {result.stderr.decode()[-400:]}"]
 		for data_file in data_files:
+			if data_file in HAND_KEPT_DATA:
+				# Kept by hand (DEC-019): no extractor writes it; its rows cite their source.
+				continue
 			built = os.path.join(out, data_file)
 			shipped = os.path.join(pkg, data_file)
 			if not os.path.exists(built):

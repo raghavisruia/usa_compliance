@@ -52,7 +52,7 @@ APP_GROUPS = [
 			link("IRS filings", "DocType", "IRIS Submission", "upload", "payee_tax"),
 			link("Copy B, 1096 and 945", "Report", "Form 945 Backup Withholding", "printer", "payee_tax"),
 			link("1099-K reconciliation", "Report", "1099-K Reconciliation", "scale", "payee_tax"),
-			link("Sanctions screening", "Page", "sanctions-screening", "shield-check", "payee_tax"),
+			link("Sanctions screening", "DocType", "Sanctions Screening", "shield-check", "payee_tax"),
 		],
 	),
 	(

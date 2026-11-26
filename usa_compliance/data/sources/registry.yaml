@@ -184,7 +184,7 @@ sources:
   title: "Form W-9 and instructions for the requester"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/fw9.pdf", "https://www.irs.gov/pub/irs-pdf/iw9.pdf", "https://www.irs.gov/pub/irs-dft/fw9--dft.pdf"]
-  revision_seen: "Final: Rev. March 2024. Draft: Rev. June 2026 (created 5/1/26)."
+  revision_seen: 'Final: Rev. March 2024 (stored). Draft: Rev. June 2026 (created 5/1/26), not used until final.'
   access: "Free"
   format: "PDF"
   watch:
@@ -192,21 +192,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-09.py when the source feeds a data file
+  revision_rule: '"Rev. Month YYYY" in the form header'
+  effective_rule: A final revision applies from its revision date; a draft never applies
+  extractor: scripts/extract/SRC-IRS-09.py
   used_by:
     area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    data_files: [data/w9_form.json, data/tax_year_values.json]
+    code: [us_payee_tax/w9_portal.py, us_payee_tax/withholding.py, www/w9.html]
     print_formats: []
-    tests: []
+    tests: [US-PTP-01, US-PTP-02]
     docs: []
 - id: SRC-IRS-10
   title: "Form W-8BEN"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/fw8ben.pdf", "https://www.irs.gov/pub/irs-pdf/iw8ben.pdf"]
-  revision_seen: "Rev. October 2021"
+  revision_seen: Instructions Rev. October 2021 (stored)
   access: "Free"
   format: "PDF"
   watch:
@@ -214,21 +214,21 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-10.py when the source feeds a data file
+  revision_rule: '"Rev. Month YYYY" in the header of the instructions'
+  effective_rule: Applies from the revision date
+  extractor: scripts/extract/SRC-IRS-10.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    area: [payee_tax]
+    data_files: [data/w8_forms.json]
+    code: [us_payee_tax/payee_tax.py]
     print_formats: []
-    tests: []
+    tests: [PTP-06]
     docs: []
 - id: SRC-IRS-11
   title: "Form W-8BEN-E"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/fw8bene.pdf", "https://www.irs.gov/pub/irs-pdf/iw8bene.pdf", "https://www.irs.gov/forms-pubs/about-form-w-8-ben-e"]
-  revision_seen: "Rev. October 2021 (form and instructions)"
+  revision_seen: Instructions Rev. October 2021 (stored)
   access: "Free"
   format: "PDF"
   watch:
@@ -236,15 +236,15 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-11.py when the source feeds a data file
+  revision_rule: '"Rev. Month YYYY" in the header of the instructions'
+  effective_rule: Applies from the revision date
+  extractor: scripts/extract/SRC-IRS-10.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    area: [payee_tax]
+    data_files: [data/w8_forms.json]
+    code: [us_payee_tax/payee_tax.py]
     print_formats: []
-    tests: []
+    tests: [PTP-06]
     docs: []
 - id: SRC-IRS-12
   title: "Pub 1179: rules for substitute forms"
@@ -445,32 +445,32 @@ sources:
     tests: []
     docs: []
 - id: SRC-IRS-21
-  title: "TIN Matching program (Pub 2108-A)"
+  title: Publication 2108, Federal Agency TIN Matching Program
   issuer: "IRS"
-  urls: ["https://www.irs.gov/tax-professionals/taxpayer-identification-number-tin-matching"]
-  revision_seen: "Live page. Pub 2108-A has no public PDF on irs.gov: `/pub/irs-pdf/p2108a.pdf` returned 404 [V]."
-  access: "**Login** (IRS e-Services)"
-  format: "Web, bulk .txt upload"
+  urls: ['https://www.irs.gov/pub/irs-pdf/p2108.pdf', 'https://www.irs.gov/tax-professionals/taxpayer-identification-number-tin-matching']
+  revision_seen: Publication 2108 (Revision 11-2024), stored. It replaces Pub 2108-A.
+  access: Free (the matching itself needs an IRS e-Services login)
+  format: PDF
   watch:
-    method: manual_login
-    frequency: daily
+    method: http_pdf
+    frequency: monthly
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-21.py when the source feeds a data file
+  revision_rule: '"Revision MM-YYYY" on the cover'
+  effective_rule: Applies from the revision date
+  extractor: scripts/extract/SRC-IRS-21.py
   used_by:
     area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    data_files: [data/tin_matching.json]
+    code: [us_payee_tax/tin_matching.py]
     print_formats: []
-    tests: []
+    tests: [PTP-05]
     docs: []
 - id: SRC-IRS-22
   title: "Backup withholding and B-notices (Pub 1281)"
   issuer: "IRS"
   urls: ["https://www.irs.gov/pub/irs-pdf/p1281.pdf", "https://www.irs.gov/businesses/small-businesses-self-employed/backup-withholding-b-program"]
-  revision_seen: "Rev. 12-2023 (current)"
+  revision_seen: Publication 1281 (Rev. 12-2023), stored
   access: "Free"
   format: "PDF"
   watch:
@@ -478,15 +478,15 @@ sources:
     frequency: daily
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-IRS-22.py when the source feeds a data file
+  revision_rule: '"Rev. MM-YYYY" on the cover'
+  effective_rule: Applies from the revision date
+  extractor: scripts/extract/SRC-IRS-22.py
   used_by:
-    area: [information_returns, payee_tax]
-    data_files: []
-    code: []
+    area: [payee_tax]
+    data_files: [data/b_notice_rules.json]
+    code: [us_payee_tax/payee_tax.py, us_payee_tax/doctype/payee_tax_profile/payee_tax_profile.py]
     print_formats: []
-    tests: []
+    tests: [PTP-04]
     docs: []
 - id: SRC-IRS-23
   title: "Form 8300 and instructions"
@@ -1129,8 +1129,8 @@ sources:
 - id: SRC-BNK-12
   title: "OFAC SDN and Consolidated lists"
   issuer: "US Treasury, OFAC"
-  urls: ["https://sanctionslist.ofac.treas.gov/Home/index.html", "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/<FILE>`", "https://ofac.treasury.gov/faqs/topic/1636"]
-  revision_seen: "Latest publication folder seen: 2026-11-20 [V]"
+  urls: ['https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/dat_spec.txt', 'https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV', 'https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV', 'https://sanctionslist.ofac.treas.gov/Home/index.html']
+  revision_seen: dat_spec.txt stored (no revision date; the SHA-256 is the revision). The SDN files change each publication and are data, not a source file.
   access: "Free"
   format: "CSV, XML, Advanced XML, PIP, DEL, FF"
   watch:
@@ -1138,15 +1138,15 @@ sources:
     frequency: weekly
     calendar_events: []      # fill from calendar.yaml (for example irs_draft_forms, irs_inflation_rev_proc)
     noise_rules: []          # regexes of text to ignore in the diff (footers, dates of page builds)
-  revision_rule: ""          # how to read the revision mark (for example "Rev. MM-YYYY in the form header")
-  effective_rule: ""         # how to derive the effective date of a new version
-  extractor: ""              # scripts/extract/SRC-BNK-12.py when the source feeds a data file
+  revision_rule: The SHA-256 of dat_spec.txt
+  effective_rule: Applies from the date OFAC posts the file
+  extractor: scripts/extract/SRC-BNK-12.py
   used_by:
-    area: [us_banking]
-    data_files: []
-    code: []
+    area: [payee_tax, us_banking]
+    data_files: [data/ofac_sdn_format.json]
+    code: [us_payee_tax/sanctions.py]
     print_formats: []
-    tests: []
+    tests: [US-PTP-03]
     docs: []
 - id: SRC-SST-01
   title: "SST rate and boundary files"
@@ -1562,4 +1562,33 @@ sources:
     print_formats: []
     tests:
     - US-LOC-04
+    docs: []
+- id: SRC-STL-06
+  title: FTB Publication 1017, Resident and Nonresident Withholding Guidelines
+  issuer: California Franchise Tax Board
+  urls:
+  - https://www.ftb.ca.gov/forms/misc/1017.html
+  official_domains:
+  - www.ftb.ca.gov
+  revision_seen: 'Revised: 02/2026 (stored)'
+  access: Free
+  format: HTML
+  watch:
+    method: http_html
+    frequency: monthly
+    calendar_events: []
+    noise_rules: []
+  revision_rule: '"Revised: MM/YYYY" on the page'
+  effective_rule: Applies from the revision date
+  extractor: scripts/extract/SRC-STL-06.py
+  used_by:
+    area:
+    - payee_tax
+    data_files:
+    - data/state_withholding_rules.json
+    code:
+    - us_payee_tax/withholding.py
+    print_formats: []
+    tests:
+    - US-PTP-04
     docs: []

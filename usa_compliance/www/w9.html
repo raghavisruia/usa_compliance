@@ -1,0 +1,231 @@
+{% extends "templates/web.html" %} {% block page_content %}
+<div class="w9-page">
+	<h1>{{ _("Form W-9") }}</h1>
+	{% if not valid %}
+	<p class="text-muted" data-state="invalid">
+		{{ _("This link is used or expired. Ask the sender for a new W-9 link.") }}
+	</p>
+	{% else %}
+	<p class="text-muted">
+		{{ _("Request for Taxpayer Identification Number and Certification") }} ({{ form.revision
+		}}). {{ _("Requested for") }} {{ party | e }}.
+	</p>
+	<form class="w9-form" data-token="{{ token }}" novalidate>
+		<div class="form-group">
+			<label for="legal_name">{{ _("1 Name of entity/individual") }} *</label>
+			<input
+				class="form-control"
+				id="legal_name"
+				name="legal_name"
+				autocomplete="name"
+				required
+			/>
+		</div>
+		<div class="form-group">
+			<label for="business_name"
+				>{{ _("2 Business name/disregarded entity name, if different") }}</label
+			>
+			<input class="form-control" id="business_name" name="business_name" />
+		</div>
+		<fieldset class="form-group">
+			<legend>{{ _("3a Federal tax classification") }} *</legend>
+			{% for box in form.classifications %}
+			<div class="form-check">
+				<input
+					class="form-check-input"
+					type="radio"
+					name="classification"
+					id="class_{{ loop.index }}"
+					value="{{ box }}"
+				/>
+				<label class="form-check-label" for="class_{{ loop.index }}">{{ box }}</label>
+			</div>
+			{% endfor %}
+			<label for="other_classification" class="mt-2"
+				>{{ _("Other: write the classification") }}</label
+			>
+			<input class="form-control" id="other_classification" name="other_classification" />
+			<label for="llc_code" class="mt-2">{{ _("LLC tax classification") }}</label>
+			<select class="form-control" id="llc_code" name="llc_code">
+				<option value=""></option>
+				{% for row in form.llc_codes %}
+				<option value="{{ row.code }}">{{ row.code }} = {{ row.meaning }}</option>
+				{% endfor %}
+			</select>
+		</fieldset>
+		<div class="form-check mb-3">
+			<input
+				class="form-check-input"
+				type="checkbox"
+				id="has_foreign_owners"
+				name="has_foreign_owners"
+				value="1"
+			/>
+			<label class="form-check-label" for="has_foreign_owners">3b {{ form.line_3b }}</label>
+		</div>
+		<div class="row">
+			<div class="form-group col-sm-6">
+				<label for="exempt_payee_code">{{ _("4 Exempt payee code (if any)") }}</label>
+				<input class="form-control" id="exempt_payee_code" name="exempt_payee_code" />
+			</div>
+			<div class="form-group col-sm-6">
+				<label for="fatca_code"
+					>{{ _("Exemption from FATCA reporting code (if any)") }}</label
+				>
+				<input class="form-control" id="fatca_code" name="fatca_code" />
+			</div>
+		</div>
+		<div class="form-group">
+			<label for="address_line1"
+				>{{ _("5 Address (number, street, and apt. or suite no.)") }} *</label
+			>
+			<input
+				class="form-control"
+				id="address_line1"
+				name="address_line1"
+				autocomplete="address-line1"
+			/>
+		</div>
+		<div class="row">
+			<div class="form-group col-sm-6">
+				<label for="city">{{ _("6 City") }} *</label>
+				<input class="form-control" id="city" name="city" autocomplete="address-level2" />
+			</div>
+			<div class="form-group col-sm-3">
+				<label for="state">{{ _("State") }}</label>
+				<select class="form-control" id="state" name="state">
+					<option value=""></option>
+					{% for code, name in state_codes.items() %}
+					<option value="{{ code }}">{{ code }} {{ name }}</option>
+					{% endfor %}
+				</select>
+			</div>
+			<div class="form-group col-sm-3">
+				<label for="pincode">{{ _("ZIP code") }}</label>
+				<input
+					class="form-control"
+					id="pincode"
+					name="pincode"
+					autocomplete="postal-code"
+				/>
+			</div>
+		</div>
+		<fieldset class="form-group">
+			<legend>{{ _("Part I Taxpayer Identification Number (TIN)") }} *</legend>
+			<select
+				class="form-control mb-2"
+				id="tin_type"
+				name="tin_type"
+				aria-label="{{ _('TIN type') }}"
+			>
+				<option value="SSN">{{ _("Social security number (SSN)") }}</option>
+				<option value="ITIN">
+					{{ _("Individual taxpayer identification number (ITIN)") }}
+				</option>
+				<option value="EIN">{{ _("Employer identification number (EIN)") }}</option>
+			</select>
+			<input
+				class="form-control"
+				id="tin_value"
+				name="tin_value"
+				autocomplete="off"
+				inputmode="numeric"
+				aria-label="{{ _('TIN') }}"
+			/>
+		</fieldset>
+		<fieldset class="form-group">
+			<legend>{{ _("Part II Certification") }}</legend>
+			{% for text in form.certification %}
+			<p class="small">{{ text }}</p>
+			{% endfor %}
+			<div class="form-check">
+				<input
+					class="form-check-input"
+					type="checkbox"
+					id="subject_to_backup_withholding"
+					name="subject_to_backup_withholding"
+					value="1"
+				/>
+				<label class="form-check-label" for="subject_to_backup_withholding"
+					>{{ _("Cross out item 2: the IRS notified me that I am currently subject to
+					backup withholding.") }}</label
+				>
+			</div>
+			<div class="form-check">
+				<input
+					class="form-check-input"
+					type="checkbox"
+					id="certified"
+					name="certified"
+					value="1"
+				/>
+				<label class="form-check-label" for="certified"
+					>{{ _("I certify the statements above under penalties of perjury.") }} *</label
+				>
+			</div>
+			<label for="signed_name" class="mt-2"
+				>{{ _("Signature (type your full name)") }} *</label
+			>
+			<input class="form-control" id="signed_name" name="signed_name" autocomplete="name" />
+		</fieldset>
+		<div class="form-check mb-3">
+			<input
+				class="form-check-input"
+				type="checkbox"
+				id="e_delivery_consent"
+				name="e_delivery_consent"
+				value="1"
+			/>
+			<label class="form-check-label" for="e_delivery_consent"
+				>{{ _("I consent to receive my Form 1099 electronically.") }}</label
+			>
+		</div>
+		<p class="text-danger small" data-error role="alert"></p>
+		<button type="submit" class="btn btn-primary">{{ _("Sign and send") }}</button>
+	</form>
+	<p class="w9-done text-muted" data-state="done" hidden></p>
+	{% endif %}
+</div>
+{% endblock %} {% block script %}
+<script>
+	frappe.ready(() => {
+		const form = document.querySelector(".w9-form");
+		if (!form) return;
+		form.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const data = Object.fromEntries(new FormData(form).entries());
+			const error = form.querySelector("[data-error]");
+			error.textContent = "";
+			frappe
+				.call({
+					method: "usa_compliance.us_payee_tax.w9_portal.submit_w9",
+					args: { token: form.dataset.token, certified: 0, ...data },
+					type: "POST",
+					freeze: true,
+					silent: true,
+				})
+				.then((r) => {
+					form.hidden = true;
+					const done = document.querySelector("[data-state='done']");
+					done.textContent = r.message.message;
+					done.hidden = false;
+				})
+				.catch((xhr) => {
+					let text = "";
+					try {
+						const messages = JSON.parse(
+							(xhr.responseJSON || {})._server_messages || "[]"
+						);
+						const plain = (html) =>
+							new DOMParser().parseFromString(html, "text/html").body.textContent;
+						text = messages.map((m) => plain(JSON.parse(m).message)).join(" ");
+					} catch (e) {
+						text = "";
+					}
+					error.textContent =
+						text || "{{ _('The form could not be sent. Try again.') }}";
+				});
+		});
+	});
+</script>
+{% endblock %}

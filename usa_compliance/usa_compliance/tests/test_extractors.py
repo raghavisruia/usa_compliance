@@ -21,6 +21,11 @@ REPO = os.path.dirname(sources.APP_PATH)
 
 def extract(source_id):
 	"""Run scripts/extract/<source_id>.py into a temporary folder and return the rows it wrote."""
+	return extract_file(source_id)["rows"]
+
+
+def extract_file(source_id):
+	"""Run scripts/extract/<source_id>.py into a temporary folder and return the file it wrote."""
 	with tempfile.TemporaryDirectory() as out:
 		result = subprocess.run(
 			[sys.executable, "-I", os.path.join(REPO, "scripts", "extract", f"{source_id}.py"), "--out", out],
@@ -31,7 +36,7 @@ def extract(source_id):
 			raise AssertionError(result.stderr)
 		written = [os.path.join(root, f) for root, _d, files in os.walk(out) for f in files]
 		with open(written[0]) as built:
-			return json.load(built)["rows"]
+			return json.load(built)
 
 
 class TestExtractors(UnitTestCase):
@@ -65,3 +70,62 @@ class TestExtractors(UnitTestCase):
 		forms = {r["classification"]: r["return_form"] for r in extract("SRC-ITR-01")}
 		self.assertEqual(forms["S corporation"], "Form 1120-S")
 		self.assertEqual(forms["Sole proprietorship"], "Schedule C (Form 1040)")
+
+
+class TestPayeeTaxExtractors(UnitTestCase):
+	@source("SRC-IRS-09")
+	def test_w9_form(self):
+		data = extract_file("SRC-IRS-09")
+		self.assertEqual(
+			[r["classification"] for r in data["rows"]],
+			[
+				"Individual/sole proprietor",
+				"C corporation",
+				"S corporation",
+				"Partnership",
+				"Trust/estate",
+				"LLC",
+				"Other",
+			],
+		)
+		self.assertEqual([r["code"] for r in data["tables"]["llc_codes"]], ["C", "S", "P"])
+		self.assertEqual(data["tables"]["backup_withholding"][0]["rate_percent"], 24)
+		certification = [r["text"] for r in data["tables"]["certification"]]
+		self.assertEqual(len(certification), 5)
+		self.assertTrue(certification[0].startswith("Under penalties of perjury"))
+		self.assertTrue(certification[2].startswith("2. I am not subject to backup withholding"))
+
+	@source("SRC-IRS-10", "SRC-IRS-11")
+	def test_w8_expiry_rule(self):
+		rows = {r["form"]: r for r in extract("SRC-IRS-10")}
+		self.assertEqual(set(rows), {"W-8BEN", "W-8BEN-E"})
+		self.assertEqual({r["expires_after_years"] for r in rows.values()}, {3})
+
+	@source("SRC-IRS-21")
+	def test_tin_matching_format(self):
+		data = extract_file("SRC-IRS-21")
+		self.assertEqual([r["code"] for r in data["rows"]], list(range(9)))
+		self.assertEqual(data["rows"][0]["meaning"], "Name/TIN combination matches IRS records")
+		bulk = data["tables"]["bulk_file"][0]
+		self.assertEqual((bulk["delimiter"], bulk["name_length"], bulk["max_records"]), (";", 40, 100000))
+		self.assertEqual(bulk["tin_types"], {"EIN": 1, "SSN": 2, "Unknown": 3})
+
+	@source("SRC-IRS-22")
+	def test_b_notice_rules(self):
+		rows = {r["rule"]: (r["days"], r["kind"]) for r in extract("SRC-IRS-22")}
+		self.assertEqual(rows["send_b_notice"], (15, "business"))
+		self.assertEqual(rows["begin_backup_withholding"], (30, "business"))
+		self.assertEqual(rows["stop_backup_withholding"], (30, "calendar"))
+
+	@source("SRC-BNK-12")
+	def test_ofac_sdn_format(self):
+		data = extract_file("SRC-BNK-12")
+		files = {r["file"]: r for r in data["rows"]}
+		self.assertEqual(files["SDN.CSV"]["columns"][:4], ["ent_num", "SDN_Name", "SDN_Type", "Program"])
+		self.assertEqual(files["ALT.CSV"]["columns"][3], "alt_name")
+		self.assertEqual(data["tables"]["null"][0]["value"], "-0-")
+
+	@source("SRC-STL-06")
+	def test_california_nonresident_withholding(self):
+		row = extract("SRC-STL-06")[0]
+		self.assertEqual((row["state"], row["rate_percent"], row["threshold"]), ("CA", 7, 1500))

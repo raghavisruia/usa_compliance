@@ -6,6 +6,9 @@ company (or a US address). install.py creates them, uninstall.py removes exactly
 
 US_ADDRESS = "eval:doc.country=='United States'"
 US_COMPANY = "eval:doc.country=='United States'"
+# A party has no company: its fields show when the site has a US company with the payee area on
+# (frappe.boot.usa_compliance, set by usa_compliance.boot).
+US_PAYEE_AREA = "eval:(frappe.boot.usa_compliance || {}).payee_tax"
 
 
 def get_custom_fields() -> dict:
@@ -74,12 +77,41 @@ def get_custom_fields() -> dict:
 				"depends_on": US_COMPANY,
 			},
 		],
+		"Supplier": [
+			{
+				"fieldname": "us_report_1099",
+				"fieldtype": "Check",
+				"label": "Report on Form 1099",
+				"insert_after": "tax_id",
+				"depends_on": US_PAYEE_AREA,
+				"description": "The payments to this supplier go on Form 1099. Without a signed W-9, backup withholding applies.",
+			},
+			{
+				"fieldname": "us_payee_tax_profile",
+				"fieldtype": "Link",
+				"options": "Payee Tax Profile",
+				"label": "Payee Tax Profile",
+				"read_only": 1,
+				"no_copy": 1,
+				"insert_after": "us_report_1099",
+				"depends_on": US_PAYEE_AREA,
+			},
+		],
 	}
 
 
 # A US address shows the USPS code field in place of the free-text State field. The State field
 # still shows while no code is set, so a name that maps to no code stays visible.
+# The core field irs_1099 of the ERPNext US setup is replaced by us_report_1099 (spec 6.2); install
+# copies its values.
 PROPERTY_SETTERS = [
+	{
+		"doctype": "Supplier",
+		"fieldname": "irs_1099",
+		"property": "hidden",
+		"property_type": "Check",
+		"value": "1",
+	},
 	{
 		"doctype": "Address",
 		"fieldname": "state",

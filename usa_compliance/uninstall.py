@@ -15,10 +15,25 @@ def before_uninstall():
 	remove_custom_fields()
 	remove_property_setters()
 	restore_print_defaults()
+	clear_app_keys()
+
+
+def clear_app_keys():
+	"""The defaults that the app keeps, so that a new install starts again."""
+	from usa_compliance.install import COPIED_1099_KEY
+	from usa_compliance.us_payee_tax.withholding import APP_CATEGORIES_KEY
+
+	for key in (COPIED_1099_KEY, APP_CATEGORIES_KEY):
+		frappe.defaults.clear_default(key)
 
 
 def remove_custom_fields():
 	from usa_compliance.custom_fields import get_custom_fields
+
+	# The core field irs_1099 comes back with the 1099 flags of the app.
+	if frappe.db.has_column("Supplier", "irs_1099") and frappe.db.has_column("Supplier", "us_report_1099"):
+		supplier = frappe.qb.DocType("Supplier")
+		frappe.qb.update(supplier).set(supplier.irs_1099, supplier.us_report_1099).run()
 
 	# The encrypted EIN of each company is kept in __Auth, not in the field.
 	frappe.db.delete("__Auth", {"doctype": "Company", "fieldname": "us_ein"})
@@ -48,6 +63,7 @@ def remove_property_setters():
 def restore_old_property_setters():
 	from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
+	from usa_compliance.custom_fields import PROPERTY_SETTERS
 	from usa_compliance.install import OLD_PROPERTY_SETTERS_KEY, WRITTEN_PROPERTY_SETTERS_KEY
 
 	for key, value in frappe.parse_json(frappe.db.get_default(OLD_PROPERTY_SETTERS_KEY) or "{}").items():
@@ -55,7 +71,11 @@ def restore_old_property_setters():
 		current = {"doc_type": doctype, "field_name": fieldname, "property": prop}
 		# Only where the app value was still in place (and is now removed); an admin value stays.
 		if not frappe.db.exists("Property Setter", current):
-			make_property_setter(doctype, fieldname, prop, value, "Code", validate_fields_for_doctype=False)
+			kind = next(
+				(ps.get("property_type", "Code") for ps in PROPERTY_SETTERS if ps["fieldname"] == fieldname),
+				"Code",
+			)
+			make_property_setter(doctype, fieldname, prop, value, kind, validate_fields_for_doctype=False)
 	frappe.defaults.clear_default(OLD_PROPERTY_SETTERS_KEY)
 	frappe.defaults.clear_default(WRITTEN_PROPERTY_SETTERS_KEY)
 

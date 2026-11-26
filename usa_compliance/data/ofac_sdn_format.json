@@ -1,0 +1,45 @@
+{
+ "$comment": "Built by scripts/extract/SRC-BNK-12.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-BNK-12.py",
+ "rows": [
+  {
+   "file": "SDN.CSV",
+   "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+   "columns": [
+    "ent_num",
+    "SDN_Name",
+    "SDN_Type",
+    "Program",
+    "Title",
+    "Call_Sign",
+    "Vess_type",
+    "Tonnage",
+    "GRT",
+    "Vess_flag",
+    "Vess_owner",
+    "Remarks"
+   ],
+   "source": "SRC-BNK-12 dat_spec.txt FORMAT SDN CSV, main table"
+  },
+  {
+   "file": "ALT.CSV",
+   "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV",
+   "columns": [
+    "ent_num",
+    "alt_num",
+    "alt_type",
+    "alt_name",
+    "alt_remarks"
+   ],
+   "source": "SRC-BNK-12 dat_spec.txt FORMAT SDN CSV, alternate identity table"
+  }
+ ],
+ "tables": {
+  "null": [
+   {
+    "value": "-0-",
+    "source": "SRC-BNK-12 dat_spec.txt null values"
+   }
+  ]
+ }
+}

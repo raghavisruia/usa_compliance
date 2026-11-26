@@ -47,3 +47,27 @@ def write(data_file, payload):
 	with open(path, "w", encoding="utf-8") as fh:
 		json.dump(payload, fh, indent=1, ensure_ascii=False)
 		fh.write("\n")
+
+
+def pdf_page(source_id, name, page):
+	"""The text of one page (1-based) of a stored PDF, with single spaces. Uses pypdf, so run the
+	extractor in the bench Python."""
+	import logging
+
+	import pypdf
+
+	logging.disable(logging.WARNING)
+	reader = pypdf.PdfReader(source_path(source_id, name))
+	text = reader.pages[page - 1].extract_text() or ""
+	return re.sub(
+		r"\s+",
+		" ",
+		text.replace("\u2018", "'").replace("\u2019", "'").replace("\u201c", '"').replace("\u201d", '"'),
+	)
+
+
+def header(source_id):
+	return {
+		"$comment": f"Built by scripts/extract/{source_id}.py. Do not edit.",
+		"extractor": f"scripts/extract/{source_id}.py",
+	}

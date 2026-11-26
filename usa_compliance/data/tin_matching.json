@@ -1,0 +1,70 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-21.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-21.py",
+ "rows": [
+  {
+   "code": 0,
+   "meaning": "Name/TIN combination matches IRS records",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  },
+  {
+   "code": 1,
+   "meaning": "Missing TIN or TIN not 9-digit numeric",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  },
+  {
+   "code": 2,
+   "meaning": "TIN not currently issued",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  },
+  {
+   "code": 3,
+   "meaning": "Name/TIN combination does NOT match IRS records",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  },
+  {
+   "code": 4,
+   "meaning": "Invalid request (i.e., contains alphas, special characters)",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  },
+  {
+   "code": 5,
+   "meaning": "Duplicate request",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  },
+  {
+   "code": 6,
+   "meaning": "(Matched on SSN), when the TIN type is (3), unknown, and a matching TIN and name control is found only on the NAP DM1 database",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  },
+  {
+   "code": 7,
+   "meaning": "(Matched on EIN), when the TIN type is (3), unknown, and a matching TIN and name control is found only on the EIN N/C database",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  },
+  {
+   "code": 8,
+   "meaning": "(Matched on SSN and EIN), when the TIN type is (3), unknown, and a matching TIN and name control is found on both the NAP DM1 and the EIN N/C databases",
+   "source": "SRC-IRS-21 p2108.pdf page 10 question 9"
+  }
+ ],
+ "tables": {
+  "bulk_file": [
+   {
+    "delimiter": ";",
+    "tin_types": {
+     "EIN": 1,
+     "SSN": 2,
+     "Unknown": 3
+    },
+    "tin_digits": 9,
+    "name_length": 40,
+    "account_length": 20,
+    "max_records": 100000,
+    "name_characters": "letters, digits, spaces, hyphens and ampersands",
+    "file_name": "no special characters; only the dot of the .txt extension (page 13 question 18)",
+    "source": "SRC-IRS-21 p2108.pdf page 12 question 16"
+   }
+  ]
+ }
+}

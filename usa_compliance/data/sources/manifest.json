@@ -2,6 +2,76 @@
  "$comment": "Each fetched source file: source_id, file (path relative to the usa_compliance package), url, title, revision, retrieved_on, sha256, size. Spec section 10.2, MNT-02.",
  "files": [
   {
+   "source_id": "SRC-BNK-12",
+   "file": "data/sources/SRC-BNK-12/dat_spec.txt",
+   "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/dat_spec.txt",
+   "title": "OFAC SDN List data specification",
+   "revision": "SDN data specification, SHA-256 of the file",
+   "retrieved_on": "2026-11-26",
+   "sha256": "8fc7ea2019b5430fe63b64da2ff636c4c8185ce57230fb6ae8a7c4bb33508382",
+   "size": 15153
+  },
+  {
+   "source_id": "SRC-IRS-09",
+   "file": "data/sources/SRC-IRS-09/fw9.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+   "title": "Form W-9",
+   "revision": "Form W-9 (Rev. March 2024)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+   "size": 140815
+  },
+  {
+   "source_id": "SRC-IRS-09",
+   "file": "data/sources/SRC-IRS-09/iw9.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/iw9.pdf",
+   "title": "Instructions for the Requester of Form W-9",
+   "revision": "Instructions for the Requester of Form W-9 (Rev. March 2024)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "ec609a8bf9fac7da593355a57e49e0aa4d569eaceca3a7a84255104d864b1c34",
+   "size": 189808
+  },
+  {
+   "source_id": "SRC-IRS-10",
+   "file": "data/sources/SRC-IRS-10/iw8ben.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/iw8ben.pdf",
+   "title": "Instructions for Form W-8BEN",
+   "revision": "Instructions for Form W-8BEN (Rev. October 2021)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "b655c9e4c18772fab6cef12ec5fdb19a9e183b982c6ec0e2bb1578862e042cd1",
+   "size": 195248
+  },
+  {
+   "source_id": "SRC-IRS-11",
+   "file": "data/sources/SRC-IRS-11/iw8bene.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/iw8bene.pdf",
+   "title": "Instructions for Form W-8BEN-E",
+   "revision": "Instructions for Form W-8BEN-E (Rev. October 2021)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "5fd61a52533b8c9d6a8254dfb6f4a46637e4fd80d8dccf6f498516f9b322c746",
+   "size": 300653
+  },
+  {
+   "source_id": "SRC-IRS-21",
+   "file": "data/sources/SRC-IRS-21/p2108.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/p2108.pdf",
+   "title": "Publication 2108, Federal Agency TIN Matching Program",
+   "revision": "Publication 2108 (Revision 11-2024)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "00919cf7d513206d466c4a6fd7e3417db50af808ef9472b3ac95383d8144cadb",
+   "size": 1042233
+  },
+  {
+   "source_id": "SRC-IRS-22",
+   "file": "data/sources/SRC-IRS-22/p1281.pdf",
+   "url": "https://www.irs.gov/pub/irs-pdf/p1281.pdf",
+   "title": "Publication 1281, Backup Withholding for Missing and Incorrect Name/TIN(s)",
+   "revision": "Publication 1281 (Rev. 12-2023)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "c74878a71ce2ca68ed834475e0c78bde38cd6d8ef2d51879a45aeff05b75888d",
+   "size": 808789
+  },
+  {
    "source_id": "SRC-IRS-92",
    "file": "data/sources/SRC-IRS-92/how-eins-are-assigned-and-valid-ein-prefixes.html",
    "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-eins-are-assigned-and-valid-ein-prefixes",
@@ -93,6 +163,16 @@
    "retrieved_on": "2026-11-26",
    "sha256": "0a9439ca68d0b476e7628f4b02d47296a8d613277ce57c30c3b5dfa89c587ddf",
    "size": 40427
+  },
+  {
+   "source_id": "SRC-STL-06",
+   "file": "data/sources/SRC-STL-06/1017.html",
+   "url": "https://www.ftb.ca.gov/forms/misc/1017.html",
+   "title": "FTB Publication 1017, Resident and Nonresident Withholding Guidelines",
+   "revision": "FTB Publication 1017, Revised 02/2026",
+   "retrieved_on": "2026-11-26",
+   "sha256": "e442341062978a98c5ad342beba60c83b5022a7d7ac5af184f2bd680b3716804",
+   "size": 148154
   }
  ]
 }

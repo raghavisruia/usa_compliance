@@ -25,7 +25,8 @@ def read_app_file(path: str, mode: str = "r"):
 	real = os.path.realpath(path)
 	if os.path.commonpath([real, APP_PATH]) != APP_PATH:
 		raise ValueError(f"{path} is outside the usa_compliance package")
-	with open(real, mode) as fh:  # nosemgrep: frappe-security-file-traversal (path checked above)
+	# The path is checked above, so the file-traversal rule does not apply.
+	with open(real, mode) as fh:  # nosemgrep
 		return fh.read()
 
 

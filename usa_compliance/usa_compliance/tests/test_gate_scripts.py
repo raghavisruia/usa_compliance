@@ -262,6 +262,17 @@ class TestReadinessCheck(UnitTestCase):
 		)
 		self.assertProblem("extractor output differs from data/values.json")
 
+	def test_hand_kept_file_needs_no_extractor_output(self):
+		"""DEC-019: an extractor's source may also tag a row of the hand-kept tax_year_values.json."""
+		self.tree.write(
+			"data/tax_year_values.json",
+			json.dumps({"extractor": None, "rows": [{"key": "k", "source": "SRC-TST-1 p.1"}]}).encode(),
+		)
+		self.tree.registry[0]["used_by"]["data_files"].append("data/tax_year_values.json")
+		self.tree.save()
+		code, out = self.tree.run("check_readiness.py", "SRC-TST-1", "--no-lint")
+		self.assertEqual(code, 0, out)
+
 	def test_golden_file_needs_a_sidecar(self):
 		self.tree.write("tests/golden/2026/file.txt", b"golden")
 		self.assertProblem("no build-method sidecar")

@@ -1,0 +1,79 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-11-26 10:21:07.695891",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "received_on",
+  "kind",
+  "response_due",
+  "resolved_on",
+  "validation_received",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "received_on",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Received On",
+   "reqd": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Kind",
+   "options": "First\nSecond",
+   "reqd": 1
+  },
+  {
+   "description": "From the IRS rule for the kind of notice (Pub 1281)",
+   "fieldname": "response_due",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Response Due",
+   "read_only": 1
+  },
+  {
+   "fieldname": "resolved_on",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Resolved On",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.kind=='Second'",
+   "description": "After a second B-notice, only a TIN validation from the SSA or the IRS ends backup withholding (Pub 1281)",
+   "fieldname": "validation_received",
+   "fieldtype": "Check",
+   "label": "TIN Validation Received",
+   "permlevel": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-11-26 12:00:36.049897",
+ "modified_by": "Administrator",
+ "module": "US Payee Tax",
+ "name": "US B-Notice",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

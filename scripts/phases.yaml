@@ -155,3 +155,55 @@ phases:
         evaluate: "frappe.search.utils.get_doctypes('bill').some(r => r.match === 'Purchase Invoice')"
     golden: []
     blocked: []
+  P02:
+    title: Payee tax
+    base: gate/P02-base
+    depends_on: [P01]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_payee_tax
+      - usa_compliance.usa_compliance.tests.test_withholding
+      - usa_compliance.usa_compliance.tests.test_w9_request
+      - usa_compliance.usa_compliance.tests.test_w9_endpoint
+      - usa_compliance.usa_compliance.tests.test_sanctions
+      - usa_compliance.usa_compliance.tests.test_tin_matching
+      - usa_compliance.usa_compliance.tests.test_extractors
+    core: []
+    sources: [SRC-IRS-09, SRC-IRS-10, SRC-IRS-11, SRC-IRS-21, SRC-IRS-22, SRC-BNK-12, SRC-STL-06]
+    ui:
+      - name: payee-profiles
+        route: /app/payee-tax-profile
+        users: [administrator, tax_manager, accounts_manager, accounts_user]
+        title: Payee Tax Profile
+        expect: [".frappe-list"]
+        expect_for:
+          accounts_manager: [".page-actions .primary-action:visible"]
+        absent_for:
+          accounts_user: [".page-actions .primary-action:visible"]
+      - name: payment-without-w9
+        route: /app/payment-entry/new?payment_type=Pay&party_type=Supplier&party=UI%20Check%20Payee%20Without%20W-9&company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-payee-status='no_w9']"]
+      - name: bill-without-w9
+        route: /app/purchase-invoice/new?supplier=UI%20Check%20Payee%20Without%20W-9&company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-payee-status='no_w9']"]
+      - name: w9-form
+        route: /w9?token=ui-check-w9-token
+        users: [guest]
+        expect: [".w9-form", "#tin_value"]
+      - name: w9-link-expired
+        route: /w9?token=not-a-token
+        users: [guest]
+        expect: ["[data-state='invalid']"]
+      - name: sanctions-screening
+        route: /app/sanctions-screening
+        users: [tax_manager, accounts_user]
+        title: Sanctions Screening
+        expect: [".frappe-list"]
+      - name: state-withholding-rules
+        route: /app/us-state-withholding-rule
+        users: [tax_manager]
+        title: US State Withholding Rule
+        expect: [".frappe-list"]
+    golden: []
+    blocked: []

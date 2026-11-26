@@ -19,6 +19,7 @@ def after_install():
 def after_migrate():
 	from usa_compliance.sources import sync_source_documents
 	from usa_compliance.tax_year import sync_shipped_values
+	from usa_compliance.us_payee_tax.withholding import setup_withholding
 	from usa_compliance.workspace import sync_sidebar
 
 	make_roles()
@@ -27,7 +28,21 @@ def after_migrate():
 	sync_shipped_values()
 	make_custom_fields()
 	set_us_print_defaults()
+	copy_core_1099_flags()
+	frappe.db.add_unique("Payee Tax Profile", ["party_type", "party"], constraint_name="unique_party")
+	setup_withholding()
 	sync_sidebar()
+
+
+def copy_core_1099_flags():
+	"""Spec 6.2: us_report_1099 replaces the core field irs_1099 of the ERPNext US setup. Once, on
+	the first install or migrate with the field: a supplier with the core flag gets the app flag. A
+	later change of the app flag stays; the core field stays, hidden."""
+	if frappe.db.get_default(COPIED_1099_KEY):
+		return
+	if frappe.db.has_column("Supplier", "irs_1099") and frappe.db.has_column("Supplier", "us_report_1099"):
+		frappe.db.set_value("Supplier", {"irs_1099": 1, "us_report_1099": 0}, "us_report_1099", 1)
+		frappe.db.set_default(COPIED_1099_KEY, "1")
 
 
 def make_custom_fields():
@@ -67,7 +82,7 @@ def make_property_setters():
 			ps["fieldname"],
 			ps["property"],
 			ps["value"],
-			"Code",
+			ps.get("property_type", "Code"),
 			validate_fields_for_doctype=False,
 		)
 	frappe.db.set_default(OLD_PROPERTY_SETTERS_KEY, frappe.as_json(old))
@@ -75,6 +90,7 @@ def make_property_setters():
 
 
 CHANGED_DEFAULTS_KEY = "usa_compliance_changed_defaults"
+COPIED_1099_KEY = "usa_compliance_copied_irs_1099"
 # The property setters of the admin that install replaced, put back by uninstall.
 OLD_PROPERTY_SETTERS_KEY = "usa_compliance_old_property_setters"
 # The property setters that install wrote once; a later change of the admin stays.

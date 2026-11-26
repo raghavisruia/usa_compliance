@@ -25,6 +25,8 @@ USERS = {
 	"accounts_user": "ui.accountsuser@example.com",
 	"india_user": "ui.india@example.com",
 	"us_terms_user": "ui.usterms@example.com",
+	# A visitor who is not logged in, for the public pages (the W-9 form).
+	"guest": None,
 }
 WIDTHS = (1440, 1280, 390)
 THEMES = ("light", "dark")
@@ -35,10 +37,11 @@ def check_screen(browser, base_url, screen, user_key, out_dir):
 	problems = []
 	email = USERS[user_key]
 	context = browser.new_context(viewport={"width": 1440, "height": 900})
-	resp = context.request.post(f"{base_url}/api/method/login", form={"usr": email, "pwd": PASSWORD})
-	if not resp.ok:
-		context.close()
-		return [f"{screen['name']} {user_key}: login failed ({resp.status})"], 0
+	if email:
+		resp = context.request.post(f"{base_url}/api/method/login", form={"usr": email, "pwd": PASSWORD})
+		if not resp.ok:
+			context.close()
+			return [f"{screen['name']} {user_key}: login failed ({resp.status})"], 0
 	page = context.new_page()
 	errors = []
 	page.on("console", lambda m: m.type == "error" and errors.append(m.text))

@@ -1,0 +1,96 @@
+- id: SRC-IRS-09
+  revision_seen: "Final: Rev. March 2024 (stored). Draft: Rev. June 2026 (created 5/1/26), not used until final."
+  revision_rule: "\"Rev. Month YYYY\" in the form header"
+  effective_rule: "A final revision applies from its revision date; a draft never applies"
+  extractor: scripts/extract/SRC-IRS-09.py
+  used_by:
+    area: [information_returns, payee_tax]
+    data_files: [data/w9_form.json, data/tax_year_values.json]
+    code: [us_payee_tax/w9_portal.py, us_payee_tax/withholding.py, www/w9.html]
+    print_formats: []
+    tests: [US-PTP-01, US-PTP-02]
+    docs: []
+- id: SRC-IRS-10
+  revision_seen: "Instructions Rev. October 2021 (stored)"
+  revision_rule: "\"Rev. Month YYYY\" in the header of the instructions"
+  effective_rule: "Applies from the revision date"
+  extractor: scripts/extract/SRC-IRS-10.py
+  used_by:
+    area: [payee_tax]
+    data_files: [data/w8_forms.json]
+    code: [us_payee_tax/payee_tax.py]
+    print_formats: []
+    tests: [PTP-06]
+    docs: []
+- id: SRC-IRS-11
+  revision_seen: "Instructions Rev. October 2021 (stored)"
+  revision_rule: "\"Rev. Month YYYY\" in the header of the instructions"
+  effective_rule: "Applies from the revision date"
+  extractor: scripts/extract/SRC-IRS-10.py
+  used_by:
+    area: [payee_tax]
+    data_files: [data/w8_forms.json]
+    code: [us_payee_tax/payee_tax.py]
+    print_formats: []
+    tests: [PTP-06]
+    docs: []
+- id: SRC-IRS-21
+  title: "Publication 2108, Federal Agency TIN Matching Program"
+  urls: ["https://www.irs.gov/pub/irs-pdf/p2108.pdf", "https://www.irs.gov/tax-professionals/taxpayer-identification-number-tin-matching"]
+  revision_seen: "Publication 2108 (Revision 11-2024), stored. It replaces Pub 2108-A."
+  access: "Free (the matching itself needs an IRS e-Services login)"
+  format: "PDF"
+  revision_rule: "\"Revision MM-YYYY\" on the cover"
+  effective_rule: "Applies from the revision date"
+  extractor: scripts/extract/SRC-IRS-21.py
+  used_by:
+    area: [information_returns, payee_tax]
+    data_files: [data/tin_matching.json]
+    code: [us_payee_tax/tin_matching.py]
+    print_formats: []
+    tests: [PTP-05]
+    docs: []
+- id: SRC-IRS-22
+  revision_seen: "Publication 1281 (Rev. 12-2023), stored"
+  revision_rule: "\"Rev. MM-YYYY\" on the cover"
+  effective_rule: "Applies from the revision date"
+  extractor: scripts/extract/SRC-IRS-22.py
+  used_by:
+    area: [payee_tax]
+    data_files: [data/b_notice_rules.json]
+    code: [us_payee_tax/payee_tax.py, us_payee_tax/doctype/payee_tax_profile/payee_tax_profile.py]
+    print_formats: []
+    tests: [PTP-04]
+    docs: []
+- id: SRC-BNK-12
+  urls: ["https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/dat_spec.txt", "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV", "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV", "https://sanctionslist.ofac.treas.gov/Home/index.html"]
+  revision_seen: "dat_spec.txt stored (no revision date; the SHA-256 is the revision). The SDN files change each publication and are data, not a source file."
+  revision_rule: "The SHA-256 of dat_spec.txt"
+  effective_rule: "Applies from the date OFAC posts the file"
+  extractor: scripts/extract/SRC-BNK-12.py
+  used_by:
+    area: [payee_tax, us_banking]
+    data_files: [data/ofac_sdn_format.json]
+    code: [us_payee_tax/sanctions.py]
+    print_formats: []
+    tests: [US-PTP-03]
+    docs: []
+- id: SRC-STL-06
+  title: "FTB Publication 1017, Resident and Nonresident Withholding Guidelines"
+  issuer: "California Franchise Tax Board"
+  urls: ["https://www.ftb.ca.gov/forms/misc/1017.html"]
+  official_domains: [www.ftb.ca.gov]
+  revision_seen: "Revised: 02/2026 (stored)"
+  access: "Free"
+  format: "HTML"
+  watch: {method: http_html, frequency: monthly, calendar_events: [], noise_rules: []}
+  revision_rule: "\"Revised: MM/YYYY\" on the page"
+  effective_rule: "Applies from the revision date"
+  extractor: scripts/extract/SRC-STL-06.py
+  used_by:
+    area: [payee_tax]
+    data_files: [data/state_withholding_rules.json]
+    code: [us_payee_tax/withholding.py]
+    print_formats: []
+    tests: [US-PTP-04]
+    docs: []

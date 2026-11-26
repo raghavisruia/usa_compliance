@@ -1,0 +1,180 @@
+- name: US B-Notice
+  module: US Payee Tax
+  istable: 1
+  fields:
+    - [received_on, Date, Received On, {reqd: 1, in_list_view: 1}]
+    - [kind, Select, Kind, {reqd: 1, in_list_view: 1, options: "First\nSecond"}]
+    - [response_due, Date, Response Due, {read_only: 1, in_list_view: 1, description: "From the IRS rule for the kind of notice (Pub 1281)"}]
+    - [resolved_on, Date, Resolved On, {in_list_view: 1, permlevel: 1}]
+    - [validation_received, Check, TIN Validation Received, {permlevel: 1, depends_on: "eval:doc.kind=='Second'", description: "After a second B-notice, only a TIN validation from the SSA or the IRS ends backup withholding (Pub 1281)"}]
+    - [notes, Small Text, Notes]
+
+- name: US State Withholding Rule
+  module: US Payee Tax
+  autoname: field:rule_name
+  fields:
+    - [rule_name, Data, Rule Name, {reqd: 1, unique: 1}]
+    - [state, Data, State, {reqd: 1, in_list_view: 1, description: "2-letter USPS code of the state that taxes the service"}]
+    - [rate_percent, Percent, Rate, {reqd: 1, in_list_view: 1, description: "From the state source (see Source Tag)"}]
+    - [threshold, Currency, Yearly Threshold, {description: "Withholding starts once the payments of the calendar year pass this amount"}]
+    - [column_break_1, Column Break, ""]
+    - [tax_withholding_category, Link, Tax Withholding Category, {options: Tax Withholding Category}]
+    - [source, Data, Source Tag, {read_only: 1}]
+  permissions:
+    - [System Manager, {write: 1, create: 1, delete: 1, export: 1, report: 1}]
+    - [Tax Manager, {write: 1, create: 1, delete: 1, export: 1, report: 1}]
+    - [Accounts Manager, {report: 1}]
+
+- name: US Sanctions Entry
+  module: US Payee Tax
+  autoname: field:ent_num
+  title_field: entry_name
+  search_fields: entry_name
+  description: One name of the OFAC Specially Designated Nationals list, with its alternate names. The app downloads the list each day.
+  fields:
+    - [ent_num, Data, Entry Number, {reqd: 1, unique: 1, read_only: 1}]
+    - [entry_name, Data, Name, {read_only: 1, in_list_view: 1, length: 350}]
+    - [entry_type, Data, Type, {read_only: 1, in_list_view: 1}]
+    - [program, Data, Program, {read_only: 1, in_list_view: 1}]
+    - [aliases, Small Text, Alternate Names, {read_only: 1}]
+    - [list_date, Date, List Date, {read_only: 1, search_index: 1}]
+  permissions:
+    - [System Manager, {report: 1, delete: 1}]
+    - [Tax Manager, {report: 1}]
+
+- name: US Service Log
+  module: USA Compliance
+  autoname: hash
+  title_field: service
+  sort_field: creation
+  description: One call of the app to an outside service (OFAC download, IRIS, USPS), with its request, response, user, time and duration.
+  fields:
+    - [service, Data, Service, {read_only: 1, in_list_view: 1, in_standard_filter: 1}]
+    - [url, Data, URL, {read_only: 1, length: 500}]
+    - [status, Select, Status, {options: "Success\nFailed", read_only: 1, in_list_view: 1, in_standard_filter: 1}]
+    - [column_break_1, Column Break, ""]
+    - [user, Link, User, {options: User, read_only: 1}]
+    - [started_at, Datetime, Started At, {read_only: 1, in_list_view: 1}]
+    - [duration, Float, Duration (seconds), {read_only: 1}]
+    - [section_break_request, Section Break, Request and Response]
+    - [request, Code, Request, {read_only: 1}]
+    - [response, Code, Response, {read_only: 1, description: "The first 4,096 characters"}]
+  permissions:
+    - [System Manager, {delete: 1, report: 1}]
+    - [Tax Manager, {report: 1}]
+
+- name: Payee Tax Profile
+  module: US Payee Tax
+  autoname: hash
+  title_field: legal_name
+  search_fields: party,legal_name,business_name
+  allow_rename: 0
+  description: The tax status of one payee, from its signed W-9 or W-8. The 1099 forms, backup withholding and state withholding read it.
+  fields:
+    - [party_section, Section Break, Payee]
+    - [party_type, Select, Party Type, {reqd: 1, set_only_once: 1, options: "Supplier\nEmployee\nShareholder", default: Supplier, in_standard_filter: 1}]
+    - [party, Dynamic Link, Party, {reqd: 1, set_only_once: 1, options: party_type, in_list_view: 1, in_standard_filter: 1, search_index: 1}]
+    - [legal_name, Data, Name (as on the tax return), {reqd: 1, in_list_view: 1}]
+    - [business_name, Data, Business Name]
+    - [column_break_party, Column Break, ""]
+    - [form, Select, Form, {reqd: 1, options: "W-9\nW-8BEN\nW-8BEN-E", default: W-9, in_list_view: 1, in_standard_filter: 1}]
+    - [signed_on, Date, Signed On]
+    - [form_file, Attach, Signed Form]
+    - [w9_section, Section Break, W-9, {depends_on: "eval:doc.form=='W-9'"}]
+    - [federal_tax_classification, Select, Federal Tax Classification, {options: "\nIndividual/sole proprietor\nC corporation\nS corporation\nPartnership\nTrust/estate\nLLC (C corporation)\nLLC (S corporation)\nLLC (partnership)\nOther"}]
+    - [other_classification, Data, Other Classification, {depends_on: "eval:doc.federal_tax_classification=='Other'", description: "The classification the payee wrote next to Other (line 3a)"}]
+    - [has_foreign_owners, Check, Foreign Partners Owners or Beneficiaries, {description: "Line 3b of Form W-9"}]
+    - [exempt_payee_code, Data, Exempt Payee Code]
+    - [fatca_code, Data, FATCA Exemption Code]
+    - [column_break_w9, Column Break, ""]
+    - [tin_type, Select, TIN Type, {options: "\nEIN\nSSN\nITIN"}]
+    - [tin, Password, TIN, {description: "Shown in full only to a Tax Manager"}]
+    - [tin_masked, Data, TIN (masked), {read_only: 1, in_list_view: 1}]
+    - [w8_section, Section Break, W-8, {depends_on: "eval:doc.form!='W-9'"}]
+    - [w8_country, Link, Country of Residence, {options: Country}]
+    - [chapter3_status, Data, Chapter 3 Status]
+    - [chapter4_status, Data, Chapter 4 Status]
+    - [column_break_w8, Column Break, ""]
+    - [treaty_article, Data, Treaty Article]
+    - [treaty_rate, Percent, Treaty Rate]
+    - [foreign_tin, Data, Foreign TIN]
+    - [expires_on, Date, Expires On, {read_only: 1, description: "The end of the third calendar year after the signature (W-8 instructions)"}]
+    - [address_section, Section Break, Address]
+    - [address_line1, Data, Address Line 1]
+    - [city, Data, City]
+    - [state, Data, State]
+    - [column_break_address, Column Break, ""]
+    - [pincode, Data, ZIP Code]
+    - [country, Link, Country, {options: Country, default: United States}]
+    - [match_section, Section Break, TIN Matching and Backup Withholding]
+    - [tin_match_status, Select, TIN Match Status, {read_only: 1, permlevel: 1, options: "\nNot checked\nMatched\nNot matched\nNot issued\nInvalid request", default: Not checked, in_standard_filter: 1}]
+    - [tin_match_date, Date, TIN Match Date, {read_only: 1, permlevel: 1}]
+    - [tin_match_code, Data, TIN Match Code, {read_only: 1, permlevel: 1}]
+    - [column_break_match, Column Break, ""]
+    - [backup_withholding, Check, Backup Withholding, {read_only: 1, in_list_view: 1, in_standard_filter: 1, description: "Set by the app from the W-9, the B-notices and the IRS notice"}]
+    - [backup_withholding_reason, Select, Reason, {read_only: 1, options: "\nNo TIN\nW-9 not signed\nB-notice\nIRS notice"}]
+    - [irs_notice, Check, IRS Notice of Backup Withholding, {permlevel: 1, description: "The IRS notified that this payee is subject to backup withholding (or the payee crossed out item 2 of the W-9). Only a Tax Manager can change it."}]
+    - [b_notices, Table, B-Notices, {options: US B-Notice}]
+    - [delivery_section, Section Break, Delivery and State]
+    - [e_delivery_consent, Check, Consent to Electronic 1099]
+    - [e_delivery_consent_on, Date, Consent Date]
+    - [column_break_delivery, Column Break, ""]
+    - [state_withholding_rule, Link, State Withholding Rule, {options: US State Withholding Rule}]
+    - [nonresident_state, Data, Resident State, {description: "The 2-letter state of residence of the payee"}]
+    - [w8_alerted_on, Date, Expiry Alert Sent On, {read_only: 1, hidden: 1}]
+  permissions:
+    - [System Manager, {write: 1, create: 1, delete: 1, export: 1, report: 1}]
+    - [Tax Manager, {write: 1, create: 1, delete: 1, export: 1, report: 1}]
+    - [Accounts Manager, {write: 1, create: 1, report: 1}]
+    - [Accounts User, {report: 1}]
+    - [System Manager, {permlevel: 1, write: 1}]
+    - [Tax Manager, {permlevel: 1, write: 1}]
+    - [Accounts Manager, {permlevel: 1}]
+    - [Accounts User, {permlevel: 1}]
+
+- name: W-9 Request
+  module: US Payee Tax
+  autoname: hash
+  title_field: party
+  fields:
+    - [party_type, Select, Party Type, {reqd: 1, options: "Supplier\nEmployee\nShareholder", default: Supplier}]
+    - [party, Dynamic Link, Party, {reqd: 1, options: party_type, in_list_view: 1}]
+    - [email, Data, Email, {reqd: 1, options: Email, in_list_view: 1}]
+    - [status, Select, Status, {options: "Sent\nSigned\nExpired", default: Sent, read_only: 1, in_list_view: 1, in_standard_filter: 1}]
+    - [column_break_1, Column Break, ""]
+    - [sent_on, Datetime, Sent On, {read_only: 1}]
+    - [expires_on, Datetime, Expires On, {read_only: 1}]
+    - [signed_profile, Link, Payee Tax Profile, {options: Payee Tax Profile, read_only: 1}]
+    - [token_hash, Data, Token Hash, {hidden: 1, read_only: 1, unique: 1}]
+    - [signed_section, Section Break, Signature, {depends_on: "eval:doc.status=='Signed'"}]
+    - [signed_name, Data, Signed By (Name), {read_only: 1}]
+    - [signed_at, Datetime, Signed At, {read_only: 1}]
+    - [column_break_signed, Column Break, ""]
+    - [signed_ip, Data, Signed From (IP Address), {read_only: 1}]
+  permissions:
+    - [System Manager, {write: 1, create: 1, delete: 1, export: 1, report: 1}]
+    - [Tax Manager, {write: 1, create: 1, delete: 1, export: 1, report: 1}]
+    - [Accounts Manager, {create: 1, report: 1}]
+
+- name: Sanctions Screening
+  module: US Payee Tax
+  autoname: hash
+  title_field: party
+  fields:
+    - [party_type, Select, Party Type, {reqd: 1, options: "Supplier\nCustomer\nEmployee", default: Supplier, read_only: 1}]
+    - [party, Dynamic Link, Party, {reqd: 1, options: party_type, read_only: 1, in_list_view: 1, in_standard_filter: 1, search_index: 1}]
+    - [screened_name, Data, Screened Name, {read_only: 1}]
+    - [list_date, Date, List Date, {read_only: 1}]
+    - [result, Select, Result, {options: "No match\nPossible match", read_only: 1, in_list_view: 1, in_standard_filter: 1}]
+    - [column_break_1, Column Break, ""]
+    - [score, Float, Score, {read_only: 1}]
+    - [status, Select, Status, {options: "Cleared\nOn hold", read_only: 1, in_list_view: 1, in_standard_filter: 1}]
+    - [cleared_by, Link, Cleared By, {options: User, read_only: 1}]
+    - [reason, Small Text, Reason for Clearing]
+    - [matched_section, Section Break, Matched Entry]
+    - [matched_entry, Code, Matched Entry, {options: JSON, read_only: 1}]
+  permissions:
+    - [System Manager, {write: 1, delete: 1, report: 1}]
+    - [Tax Manager, {write: 1, report: 1}]
+    - [Accounts Manager, {report: 1}]
+    - [Accounts User, {}]

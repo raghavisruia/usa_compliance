@@ -1,5 +1,18 @@
 {
-  "$comment": "US Tax Year Value rows that the app ships (spec section 11). Each row: key, jurisdiction, tax_year or effective_from, value_type, value, unit, source ('<SRC-ID> <section>'), confirmed, notes. The phase that first uses a key adds its rows.",
-  "extractor": null,
-  "rows": []
+ "$comment": "US Tax Year Value rows that the app ships (spec section 11). Each row: key, jurisdiction, tax_year or effective_from, value_type, value, unit, source ('<SRC-ID> <section>'), confirmed, notes. The phase that first uses a key adds its rows.",
+ "extractor": null,
+ "rows": [
+  {
+   "key": "backup_withholding_rate",
+   "jurisdiction": "",
+   "effective_from": "2024-03-01",
+   "value_type": "Percent",
+   "value": 24,
+   "unit": "%",
+   "source": "SRC-IRS-09 iw9.pdf page 1 Reminders, Backup withholding rate",
+   "source_file": "data/sources/SRC-IRS-09/iw9.pdf",
+   "confirmed": 1,
+   "notes": "The rate that the March 2024 revision of the Instructions for the Requester of Form W-9 states. The row starts at that revision; a later revision with another rate adds a row."
+  }
+ ]
 }
