@@ -29,6 +29,8 @@ class TestAccountingSidebar(IntegrationTestCase):
 	def setUp(self):
 		for field in SWITCHES:
 			set_area(field, True)
+		# The app ships the US sidebar (DEC-060); install makes it.
+		workspace.make_us_sidebar()
 		workspace.sync_sidebar()
 
 	def tearDown(self):
@@ -175,3 +177,65 @@ class TestUSWords(IntegrationTestCase):
 		frappe.translate.clear_cache()
 		self.assertEqual(frappe.translate.get_all_translations("en-US").get("Purchase Invoice"), "Bill")
 		self.assertNotEqual(frappe.translate.get_all_translations("en").get("Purchase Invoice"), "Bill")
+
+
+class TestUSSidebarOfTheApp(IntegrationTestCase):
+	"""DEC-060: the app ships the US "Accounting" sidebar (it was core change C14)."""
+
+	def test_us_company_gets_the_us_accounting_sidebar(self):
+		from unittest.mock import patch
+
+		from frappe.desk.doctype.sidebar.sidebar import get_sidebar_bases
+
+		from usa_compliance.workspace import make_us_sidebar
+
+		make_us_sidebar()
+		with patch("frappe.desk.doctype.sidebar.sidebar.get_desk_country", return_value="United States"):
+			bases = get_sidebar_bases(["Accounts"])
+		self.assertIn("Accounting", bases)
+		self.assertNotIn("Accounts", bases)
+		core = ["Sales and receivables", "Purchases and payables", "Banking", "Accounting", "Other", "Setup"]
+		groups = [
+			row.label for row in bases["Accounting"].rows if row.type == "Section Break" and row.label in core
+		]
+		self.assertEqual(groups, core)
+		self.assertEqual(
+			frappe.db.get_value("Sidebar", "Accounting", ["standard", "app"]), (0, "usa_compliance")
+		)
+		with patch("frappe.desk.doctype.sidebar.sidebar.get_desk_country", return_value="India"):
+			self.assertNotIn("Accounting", get_sidebar_bases(["Accounts"]))
+
+	def test_us_sidebar_keeps_each_link_of_the_accounts_sidebar(self):
+		"""A user of a US company loses no link of the core Accounts sidebar."""
+		import json
+
+		from usa_compliance.workspace import US_SIDEBAR_FILE
+
+		key = ("link_type", "link_to", "url", "filters")
+
+		def links(path):
+			with open(path) as fh:
+				rows = json.load(fh)["items"]
+			return {tuple(r.get(k) for k in key) for r in rows if r.get("type") == "Link"}
+
+		core = frappe.get_app_path("erpnext", "accounts", "sidebar", "accounts", "accounts.json")
+		self.assertEqual(links(core) - links(US_SIDEBAR_FILE), set())
+
+	def test_a_new_link_of_the_app_file_reaches_an_existing_sidebar(self):
+		"""A link new in the app file is added on migrate; a link an admin removed stays removed."""
+		workspace.make_us_sidebar()
+		doc = frappe.get_doc("Sidebar", "Accounting")
+		doc.items = [r for r in doc.items if r.link_to not in ("Cheque", "Cheque Book")]
+		doc.save(ignore_permissions=True)
+		workspace.make_us_sidebar()
+		links = [r.link_to for r in frappe.get_doc("Sidebar", "Accounting").items]
+		self.assertNotIn("Cheque", links)  # removed by an admin, shipped before
+		shipped = frappe.parse_json(frappe.db.get_default(workspace.SHIPPED_LINKS_KEY))
+		frappe.db.set_default(
+			workspace.SHIPPED_LINKS_KEY,
+			frappe.as_json([k for k in shipped if not k.startswith("DocType:Cheque Book:")]),
+		)
+		workspace.make_us_sidebar()  # Cheque Book is new to the app file now
+		links = [r.link_to for r in frappe.get_doc("Sidebar", "Accounting").items]
+		self.assertIn("Cheque Book", links)
+		self.assertNotIn("Cheque", links)

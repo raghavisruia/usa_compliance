@@ -20,7 +20,7 @@ def after_migrate():
 	from usa_compliance.sources import sync_source_documents
 	from usa_compliance.tax_year import sync_shipped_values
 	from usa_compliance.us_payee_tax.withholding import setup_withholding
-	from usa_compliance.workspace import sync_sidebar
+	from usa_compliance.workspace import make_us_sidebar, sync_sidebar
 
 	make_roles()
 	save_default_settings()
@@ -31,6 +31,7 @@ def after_migrate():
 	copy_core_1099_flags()
 	frappe.db.add_unique("Payee Tax Profile", ["party_type", "party"], constraint_name="unique_party")
 	setup_withholding()
+	make_us_sidebar()
 	sync_sidebar()
 
 

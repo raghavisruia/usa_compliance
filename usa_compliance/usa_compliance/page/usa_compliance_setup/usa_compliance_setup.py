@@ -8,13 +8,15 @@ import frappe
 from frappe import _
 
 from usa_compliance import tin
-from usa_compliance.scope import US_COUNTRY, is_us_company
+from usa_compliance.scope import US_COUNTRY, area_enabled, is_us_company
 from usa_compliance.sources import load_data
+from usa_compliance.us_banking import checks
 from usa_compliance.us_locale import state_codes, tax_return_of
 
 STEPS = [
 	{"key": "company", "label": "Company"},
 	{"key": "tax_ids", "label": "Tax IDs and address"},
+	{"key": "checks", "label": "Checks", "area": "checks"},
 ]
 US_TERMS_LANGUAGE = "en-US"
 
@@ -48,11 +50,17 @@ def get_state() -> dict:
 				"steps": {
 					"company": bool(doc.get("us_tax_classification")),
 					"tax_ids": bool(doc.get("us_ein_masked") and address),
+					"checks": checks.checks_state(name)["done"],
 				},
+				"checks": checks.checks_state(name),
 			}
 		)
 	return {
-		"steps": [{**step, "label": _(step["label"])} for step in STEPS],
+		"steps": [
+			{"key": step["key"], "label": _(step["label"])}
+			for step in STEPS
+			if not step.get("area") or area_enabled(step["area"])
+		],
 		"companies": companies,
 		"classifications": [row["classification"] for row in load_data("tax_classifications")["rows"]],
 		"state_codes": [{"value": code, "label": f"{code} {name}"} for code, name in state_codes().items()],

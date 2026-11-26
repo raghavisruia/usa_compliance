@@ -217,6 +217,91 @@ class USASetup {
 		this.call("save_tax_ids_step", { company: this.company, ...values });
 	}
 
+	render_checks() {
+		const $f = this.$body.find(".usa-setup-fields");
+		const state = this.current().checks || { bank_accounts: [] };
+		const first = state.bank_accounts[0] || {};
+		if (!state.bank_accounts.length) {
+			$f.append(
+				frappe.ui.empty_state({
+					icon: "landmark",
+					title: __("This company has no bank account yet."),
+					description: __(
+						"Add the bank account that you write checks from, then come back to this step."
+					),
+					actions: [
+						{
+							label: __("Add bank account"),
+							onclick: () =>
+								frappe.new_doc("Bank Account", {
+									company: this.company,
+									is_company_account: 1,
+								}),
+						},
+					],
+				})
+			);
+			this.fields = {};
+			return;
+		}
+		this.fields = {
+			bank_account: this.make_control($f, {
+				fieldtype: "Select",
+				label: __("Bank Account"),
+				reqd: 1,
+				options: state.bank_accounts.map((a) => a.name),
+				default: first.name,
+				// The values of the chosen bank account, so one account's numbers never go to another
+				change: () => {
+					const name = this.fields.bank_account.get_value();
+					const account = state.bank_accounts.find((a) => a.name === name) || {};
+					this.fields.check_stock.set_value(account.us_check_stock || "");
+					this.fields.routing_number.set_value(account.us_routing_number || "");
+					this.fields.micr_on_us.set_value(account.us_micr_on_us || "");
+				},
+			}),
+			check_stock: this.make_control($f, {
+				fieldtype: "Select",
+				label: __("Check Stock"),
+				reqd: 1,
+				options: ["", "Pre-printed", "Blank"],
+				default: first.us_check_stock || "",
+				description: __(
+					"Blank stock prints the MICR line too, so it needs the routing number and the MICR on-us field."
+				),
+			}),
+			routing_number: this.make_control($f, {
+				fieldtype: "Data",
+				label: __("ABA Routing Number"),
+				default: first.us_routing_number || "",
+			}),
+			micr_on_us: this.make_control($f, {
+				fieldtype: "Data",
+				label: __("MICR On-Us Field"),
+				default: first.us_micr_on_us || "",
+				description: __(
+					"The account number as the bank prints it in the MICR line. Ask the bank for it."
+				),
+			}),
+			first_check_no: this.make_control($f, {
+				fieldtype: "Data",
+				label: __("First Check Number"),
+				description: __(
+					"The number of the next blank check, or of the first check of the pre-printed book."
+				),
+			}),
+		};
+	}
+
+	save_checks() {
+		if (!this.fields.bank_account) return;
+		if (this.missing()) return;
+		const values = {};
+		for (const [key, control] of Object.entries(this.fields))
+			values[key] = control.get_value() || "";
+		this.call("save_checks_step", { company: this.company, ...values });
+	}
+
 	missing() {
 		this.clear_errors();
 		const empty = Object.values(this.fields).filter((c) => c.df.reqd && !c.get_value());
@@ -227,7 +312,15 @@ class USASetup {
 	call(method, args) {
 		this.clear_errors();
 		frappe
-			.call({ method: METHOD + method, args: args, freeze: true, silent: true })
+			.call({
+				method:
+					method === "save_checks_step"
+						? "usa_compliance.us_banking.checks.save_checks_step"
+						: METHOD + method,
+				args: args,
+				freeze: true,
+				silent: true,
+			})
 			.then(() => {
 				// After the last step: the next company with steps left, else the done screen.
 				const last = this.step_index + 1 >= this.state.steps.length;

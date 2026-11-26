@@ -342,6 +342,7 @@ doc_events = {
 		],
 	},
 	"Journal Entry": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
+	"Bank Account": {"validate": "usa_compliance.us_banking.checks.validate_bank_account"},
 	"Purchase Invoice": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
 	"Supplier": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
 	"Customer": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
@@ -349,11 +350,15 @@ doc_events = {
 
 extend_bootinfo = "usa_compliance.boot.extend_bootinfo"
 
+# The MICR line and the stale text of a US check (core cheque layout, C4)
+cheque_print_context = ["usa_compliance.us_banking.checks.cheque_print_context"]
+
 scheduler_events = {
 	"daily": [
 		f"{PAYEE}.sanctions.refresh_list",
 		f"{PAYEE}.doctype.w_9_request.w_9_request.expire_requests",
 		f"{PAYEE}.payee_tax.alert_w8_expiry",
+		"usa_compliance.us_banking.checks.remind_stop_payments",
 	],
 	"weekly_long": [f"{PAYEE}.sanctions.screen_all"],
 }
@@ -362,6 +367,7 @@ doctype_js = {
 	"Company": "public/js/company.js",
 	"Purchase Invoice": "public/js/payee_strip.js",
 	"Payment Entry": "public/js/payee_strip.js",
+	"Cheque": "public/js/cheque.js",
 }
 doctype_list_js = {
 	"Payee Tax Profile": "public/js/payee_tax_profile_list.js",

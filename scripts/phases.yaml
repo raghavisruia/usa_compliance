@@ -111,7 +111,6 @@ phases:
           erpnext/setup/utils.py: [erpnext.regional.united_states.test_us_accounting]
           erpnext/accounts/page/accounting_home/accounting_home.css: ["ui:accounting-home-us"]
           erpnext/accounts/page/accounting_home/accounting_home.json: [erpnext.regional.united_states.test_us_accounting]
-          erpnext/accounts/sidebar/accounting/accounting.json: [erpnext.regional.united_states.test_us_accounting]
           erpnext/patches.txt: [erpnext.regional.united_states.test_us_accounting]
           erpnext/regional/united_states/en_us_translations.csv: [erpnext.regional.united_states.test_us_accounting]
     sources: [SRC-STL-04, SRC-STL-05, SRC-IRS-92, SRC-IRS-93, SRC-ITR-01, SRC-ITR-02, SRC-ITR-03, SRC-ITR-04]
@@ -272,3 +271,102 @@ phases:
     blocked:
       - {requirement: "INF-08 (IRIS CSV template of tax year 2026)", step: X12, what: "the CSV uses the TY2025 template columns until the IRS posts the TY2026 template; each file says so"}
       - {requirement: "INF-15 (1042-S CSV of tax year 2026)", step: X12, what: "the 1042-S data is built; the CSV uses the TY2025 template until the TY2026 template is posted"}
+  P04:
+    title: Checks on PR 61363
+    base: gate/P04-base
+    depends_on: [P01]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_checks
+      - usa_compliance.usa_compliance.tests.test_setup_page
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_extractors
+      - usa_compliance.usa_compliance.tests.test_gate_scripts
+    core:
+      - app: erpnext
+        base: gate/core-base-erpnext
+        test_modules:
+          - erpnext.accounts.doctype.cheque.test_cheque
+          - erpnext.accounts.doctype.cheque_book.test_cheque_book
+          - erpnext.accounts.doctype.cheque_print_template.test_cheque_layout
+          - erpnext.accounts.doctype.cheque_print_template.test_cheque_print_template
+          - erpnext.accounts.doctype.payment_entry.test_payment_entry
+          - erpnext.accounts.doctype.payment_ledger_entry.test_payment_ledger_entry
+          - erpnext.accounts.doctype.gl_entry.test_gl_entry
+          - erpnext.regional.united_states.test_us_accounting
+        covers:
+          erpnext/accounts/doctype/bank_account/bank_account.json: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/accounts/doctype/cheque/cheque.json: [erpnext.accounts.doctype.cheque.test_cheque]
+          erpnext/accounts/doctype/cheque/cheque.py: [erpnext.accounts.doctype.cheque.test_cheque]
+          erpnext/accounts/doctype/cheque/cheque_payment.py: [erpnext.accounts.doctype.cheque.test_cheque]
+          erpnext/accounts/doctype/cheque/cheque.js: ["ui:cheque-list"]
+          erpnext/accounts/doctype/cheque/cheque_list.js: ["ui:cheque-list"]
+          erpnext/accounts/doctype/cheque_book/cheque_book.json: [erpnext.accounts.doctype.cheque_book.test_cheque_book]
+          erpnext/accounts/doctype/cheque_book/cheque_book.py: [erpnext.accounts.doctype.cheque_book.test_cheque_book, erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/accounts/doctype/cheque_book/cheque_book.js: ["ui:cheque-book-new"]
+          erpnext/accounts/doctype/cheque_signature/cheque_signature.json: [erpnext.accounts.doctype.cheque.test_cheque, erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/accounts/doctype/cheque_signature/cheque_signature.py: [erpnext.accounts.doctype.cheque.test_cheque]
+          erpnext/accounts/doctype/cheque_print_offset/cheque_print_offset.json: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/accounts/doctype/cheque_print_offset/cheque_print_offset.py: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/accounts/doctype/cheque_print_template/cheque_layout.html: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout, "ui:check-print"]
+          erpnext/accounts/doctype/cheque_print_template/cheque_layout.py: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/accounts/doctype/cheque_print_template/cheque_print_template.py: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout, erpnext.accounts.doctype.cheque_print_template.test_cheque_print_template]
+          erpnext/accounts/doctype/cheque_print_template/cheque_print_template.json: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/accounts/doctype/cheque_print_template/cheque_print_template.js: ["ui:cheque-print-template-new"]
+          erpnext/accounts/doctype/mode_of_payment/mode_of_payment.json: [erpnext.accounts.doctype.cheque.test_cheque]
+          erpnext/accounts/doctype/mode_of_payment/mode_of_payment.py: [erpnext.accounts.doctype.cheque.test_cheque]
+          erpnext/accounts/doctype/payment_entry/payment_entry.json: [erpnext.accounts.doctype.cheque.test_cheque, erpnext.accounts.doctype.payment_entry.test_payment_entry]
+          erpnext/accounts/doctype/payment_entry/payment_entry.py: [erpnext.accounts.doctype.cheque.test_cheque, erpnext.accounts.doctype.payment_entry.test_payment_entry]
+          erpnext/accounts/doctype/payment_entry/payment_entry.js: ["ui:payment-entry-new"]
+          erpnext/accounts/doctype/payment_entry/payment_entry_list.js: ["ui:payment-entry-list"]
+          erpnext/accounts/general_ledger.py: [erpnext.accounts.doctype.cheque.test_cheque, erpnext.accounts.doctype.gl_entry.test_gl_entry, erpnext.accounts.doctype.payment_ledger_entry.test_payment_ledger_entry]
+          erpnext/accounts/sidebar/accounts/accounts.json: [erpnext.accounts.doctype.cheque_book.test_cheque_book]
+          erpnext/accounts/utils.py: [erpnext.accounts.doctype.cheque.test_cheque, erpnext.accounts.doctype.payment_ledger_entry.test_payment_ledger_entry]
+          erpnext/accounts/doctype/bank_account/bank_account.py: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/hooks.py: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/patches.txt: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/patches/v17_0/add_cheque_signer_role.py: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/setup/install.py: [erpnext.accounts.doctype.cheque_print_template.test_cheque_layout]
+          erpnext/regional/united_states/en_us_translations.csv: [erpnext.regional.united_states.test_us_accounting]
+    sources: [SRC-BNK-10, SRC-BNK-13]
+    ui:
+      - name: print-checks
+        route: /app/print-checks?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager, accounts_user]
+        title: Print checks
+        expect: ["[data-empty]"]
+        loading: {api: get_print_queue, selector: "[data-state='loading']"}
+      - name: check-register
+        route: /app/query-report/Check%20Register?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        title: Check Register
+        expect: [".layout-main-section"]
+      - name: check-print
+        route: /printview?doctype=Payment%20Entry&name=UI-CHECK-PAY-0001&format=US%20Voucher%2C%20Check%20on%20Top
+        users: [accounts_manager]
+        expect: [".cheque-page", ".cheque-copy", ".cheque-stub-table"]
+      - name: cheque-list
+        route: /app/cheque
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: cheque-book-new
+        route: /app/cheque-book/new
+        users: [accounts_manager]
+        expect: [".form-layout"]
+      - name: cheque-print-template-new
+        route: /app/cheque-print-template/new
+        users: [administrator]
+        expect: [".form-layout"]
+      - name: payment-entry-list
+        route: /app/payment-entry
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: payment-entry-new
+        route: /app/payment-entry/new
+        users: [accounts_manager]
+        expect: [".form-layout"]
+    golden:
+      - file: 2026/micr_line.txt
+        test_module: usa_compliance.usa_compliance.tests.test_checks
+    blocked:
+      - {requirement: "CHK-10 (MICR line positions and E-13B font)", step: X3, what: "the MICR line, its symbols and field order are built and tested; its positions on the check and the E-13B font follow ANSI X9.100-160-1, which the owner buys; the golden line US-CHK-05 is PROVISIONAL"}
+      - {requirement: "CHK-01 (positions from measured voucher stock and #10 envelope)", step: X4, what: "the layouts, stubs, remittance page and printer offsets are built and tested; the US voucher template has PROVISIONAL positions until the owner measures Intuit-compatible stock and prints on 2 printers"}

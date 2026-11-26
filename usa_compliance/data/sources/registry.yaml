@@ -1100,9 +1100,9 @@ sources:
   used_by:
     area: [us_banking]
     data_files: []
-    code: []
+    code: [us_banking/checks.py]
     print_formats: []
-    tests: []
+    tests: [US-CHK-05]
     docs: []
 - id: SRC-BNK-11
   title: "Positive Pay file formats"
@@ -1147,6 +1147,28 @@ sources:
     code: [us_payee_tax/sanctions.py]
     print_formats: []
     tests: [US-PTP-03]
+    docs: []
+- id: SRC-BNK-13
+  title: "UCC Article 4: 4-403 (stop payment) and 4-404 (check more than six months old)"
+  issuer: "Uniform Law Commission and ALI (text published by Cornell LII)"
+  urls: ["https://www.law.cornell.edu/ucc/4/4-403", "https://www.law.cornell.edu/ucc/4/4-404"]
+  revision_seen: "UCC Article 4 as published by Cornell LII, stored 2026-11-26"
+  access: "Free"
+  format: "HTML"
+  watch:
+    method: http_html
+    frequency: monthly
+    calendar_events: []
+    noise_rules: []
+  revision_rule: "The text of the sections; a change of the six-month periods is a new version"
+  effective_rule: "From the date of the change in the state's adoption"
+  extractor: scripts/extract/SRC-BNK-13.py
+  used_by:
+    area: [us_banking]
+    data_files: [data/check_rules.json]
+    code: [us_banking/checks.py]
+    print_formats: []
+    tests: [CHK-12, CHK-13]
     docs: []
 - id: SRC-SST-01
   title: "SST rate and boundary files"

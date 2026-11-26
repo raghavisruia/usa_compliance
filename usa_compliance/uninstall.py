@@ -7,11 +7,12 @@ from usa_compliance.install import CREATED_ROLES_KEY
 
 def before_uninstall():
 	from usa_compliance.tax_year import REMOVED_KEY
-	from usa_compliance.workspace import remove_rows
+	from usa_compliance.workspace import remove_rows, remove_us_sidebar
 
 	remove_created_roles()
 	frappe.defaults.clear_default(REMOVED_KEY)
 	remove_rows()
+	remove_us_sidebar()
 	remove_custom_fields()
 	remove_property_setters()
 	restore_print_defaults()

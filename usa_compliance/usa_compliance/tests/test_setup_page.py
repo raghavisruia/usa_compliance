@@ -32,7 +32,10 @@ class TestGuidedSetup(IntegrationTestCase):
 		self.assertEqual(card["tax_return"], "Form 1120-S")
 		self.assertEqual(card["ein_masked"], "**-***4567")
 		self.assertEqual(card["address"]["us_state_code"], "CO")
-		self.assertEqual(card["steps"], {"company": True, "tax_ids": True})
+		# Later phases add steps (P04: checks); the two steps of this test are complete.
+		self.assertEqual(
+			{k: card["steps"][k] for k in ("company", "tax_ids")}, {"company": True, "tax_ids": True}
+		)
 
 	def test_step_again_updates_the_same_address(self):
 		setup.save_tax_ids_step(US_CO, "04-1234567", "1700 Lincoln St", "Denver", "CO", "80203")

@@ -12,6 +12,26 @@
    "size": 15153
   },
   {
+   "source_id": "SRC-BNK-13",
+   "file": "data/sources/SRC-BNK-13/ucc-4-403.html",
+   "url": "https://www.law.cornell.edu/ucc/4/4-403",
+   "title": "UCC 4-403: Customer's right to stop payment",
+   "revision": "UCC Article 4 (as published by Cornell LII, retrieved 2026-11-26)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "38b28aea0f2c0d66c7cc4930b7c02ff30e3a6143e8d71489cda9a12ac09a4e5b",
+   "size": 27878
+  },
+  {
+   "source_id": "SRC-BNK-13",
+   "file": "data/sources/SRC-BNK-13/ucc-4-404.html",
+   "url": "https://www.law.cornell.edu/ucc/4/4-404",
+   "title": "UCC 4-404: Bank not obliged to pay check more than six months old",
+   "revision": "UCC Article 4 (as published by Cornell LII, retrieved 2026-11-26)",
+   "retrieved_on": "2026-11-26",
+   "sha256": "fa457fdb89ce222fbe3f27e1682fa952f7eb3d4a1dffc1c1e9f3e59a5cbda3a5",
+   "size": 26429
+  },
+  {
    "source_id": "SRC-IRS-01",
    "file": "data/sources/SRC-IRS-01/f1099nec.pdf",
    "url": "https://www.irs.gov/pub/irs-pdf/f1099nec.pdf",

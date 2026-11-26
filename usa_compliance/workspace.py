@@ -12,6 +12,8 @@ document save, so the `modified` time of the ERPNext fixture does not change and
 ERPNext still imports.
 """
 
+import os
+
 import frappe
 
 from usa_compliance.scope import AREAS, area_enabled
@@ -104,6 +106,7 @@ CORE_GROUP_LINKS = {
 		("Write a check", link("Print checks", "Page", "print-checks", "printer", "checks")),
 	],
 	"Banking": [
+		(None, link("Check register", "Report", "Check Register", "notebook-pen", "checks")),
 		(None, link("Positive Pay", "Page", "positive-pay", "shield-check", "checks")),
 		(None, link("ACH returns", "DocType", "ACH Return", "repeat", "ach")),
 		(
@@ -234,6 +237,63 @@ def app_group_rows(sidebar, settings=None):
 			out.append(group_row(sidebar, label, icon))
 			out += [link_row(sidebar, item) for item in shown]
 	return out
+
+
+US_SIDEBAR = "Accounting"
+US_SIDEBAR_FILE = os.path.join(os.path.dirname(__file__), "sidebar_data", "us_accounting_sidebar.json")
+
+
+def make_us_sidebar():
+	"""DEC-060: the app ships the US "Accounting" sidebar of module Accounts (region United States);
+	core keeps the regional sidebar mechanism. Made once; a later edit by an admin stays, and a link
+	new in the app file is added."""
+	shipped = frappe.get_file_json(US_SIDEBAR_FILE)
+	keys = [link_key(row) for row in shipped["items"] if row.get("type") == "Link"]
+	if frappe.db.exists("Sidebar", US_SIDEBAR):
+		add_new_links(shipped, keys)
+	else:
+		doc = frappe.get_doc({"doctype": "Sidebar", **shipped})
+		doc.standard = 0
+		doc.app = "usa_compliance"
+		doc.insert(ignore_permissions=True)
+	frappe.db.set_default(SHIPPED_LINKS_KEY, frappe.as_json(keys))
+
+
+SHIPPED_LINKS_KEY = "usa_compliance_us_sidebar_links"
+
+
+def link_key(row) -> str:
+	return f"{row.get('link_type')}:{row.get('link_to')}:{row.get('url') or ''}"
+
+
+def add_new_links(shipped: dict, keys: list[str]):
+	"""A link that a newer app file adds reaches an existing sidebar, after the link before it; a link
+	that an admin removed stays removed (it was in the file before)."""
+	before = set(frappe.parse_json(frappe.db.get_default(SHIPPED_LINKS_KEY) or "null") or keys)
+	new = [row for row in shipped["items"] if row.get("type") == "Link" and link_key(row) not in before]
+	if not new:
+		return
+	doc = frappe.get_doc("Sidebar", US_SIDEBAR)
+	have = {link_key(row) for row in doc.items}
+	for row in new:
+		if link_key(row) in have:
+			continue
+		position = shipped["items"].index(row)
+		previous = next(
+			(link_key(r) for r in reversed(shipped["items"][:position]) if r.get("type") == "Link"), None
+		)
+		index = next((i + 1 for i, r in enumerate(doc.items) if link_key(r) == previous), len(doc.items))
+		child = doc.append("items", row)
+		doc.items.remove(child)
+		doc.items.insert(index, child)
+	for idx, row in enumerate(doc.items, 1):
+		row.idx = idx
+	doc.save(ignore_permissions=True)
+
+
+def remove_us_sidebar():
+	if frappe.db.exists("Sidebar", {"name": US_SIDEBAR, "app": "usa_compliance", "standard": 0}):
+		frappe.delete_doc("Sidebar", US_SIDEBAR, ignore_permissions=True, force=True)
 
 
 def sync_sidebar(settings=None):

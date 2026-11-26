@@ -29,6 +29,7 @@ def make_ui_fixtures():
 	for email, roles, company, language in USERS.values():
 		make_user(email, roles, company, language)
 	make_payee_fixtures()
+	make_check_fixtures()
 	# The gate runs this once, outside a request, before a browser reads the users.
 	frappe.db.commit()  # nosemgrep
 
@@ -98,3 +99,113 @@ def make_user(email, roles, company, language):
 	user.save(ignore_permissions=True)
 	frappe.defaults.set_user_default("company", company, email)
 	update_password(email, PASSWORD)
+
+
+UI_CHECK_PAYMENT = "UI-CHECK-PAY-0001"
+
+
+def make_check_fixtures():
+	"""A US bank account on blank stock with a cheque book, the US voucher layout and its print format,
+	and one check payment with a fixed name: the print view of the check (P04, CHK-01 to CHK-04)."""
+	from erpnext.accounts.doctype.cheque_print_template.cheque_print_template import (
+		create_or_update_cheque_print_format,
+	)
+
+	from usa_compliance.us_banking import checks
+
+	ledger = frappe.db.get_value("Account", {"company": US_COMPANY, "account_name": "UI Check Bank Ledger"})
+	if not ledger:
+		parent = frappe.db.get_value(
+			"Account", {"company": US_COMPANY, "account_name": "Bank Accounts", "is_group": 1}
+		)
+		ledger = (
+			frappe.get_doc(
+				{
+					"doctype": "Account",
+					"account_name": "UI Check Bank Ledger",
+					"account_type": "Bank",
+					"parent_account": parent,
+					"company": US_COMPANY,
+				}
+			)
+			.insert(ignore_permissions=True)
+			.name
+		)
+	if not frappe.db.exists("Bank", "UI Check Bank"):
+		frappe.get_doc({"doctype": "Bank", "bank_name": "UI Check Bank"}).insert(ignore_permissions=True)
+	bank_account = frappe.db.get_value("Bank Account", {"account": ledger, "is_company_account": 1})
+	if not bank_account:
+		bank_account = (
+			frappe.get_doc(
+				{
+					"doctype": "Bank Account",
+					"account_name": "UI Check Account",
+					"bank": "UI Check Bank",
+					"is_company_account": 1,
+					"company": US_COMPANY,
+					"account": ledger,
+					"us_routing_number": "123456780",
+					"us_check_stock": "Blank",
+					"us_micr_on_us": "1234567890",
+				}
+			)
+			.insert(ignore_permissions=True)
+			.name
+		)
+	if not frappe.db.exists("Cheque Book", {"bank_account": bank_account, "docstatus": 1}):
+		book = frappe.get_doc(
+			{
+				"doctype": "Cheque Book",
+				"bank_account": bank_account,
+				"cheque_start_no": "009001",
+				"cheque_end_no": "009050",
+			}
+		).insert(ignore_permissions=True)
+		book.submit()
+	checks.make_us_template()
+	if not frappe.db.exists("Print Format", checks.US_TEMPLATE):
+		create_or_update_cheque_print_format(checks.US_TEMPLATE)
+	if frappe.db.exists("Payment Entry", UI_CHECK_PAYMENT):
+		return
+	for mode in checks.CHECK_MODES:
+		if frappe.db.exists("Mode of Payment", mode):
+			frappe.db.set_value("Mode of Payment", mode, "requires_cheque_book", 1)
+	from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
+
+	bill = frappe.get_doc(
+		{
+			"doctype": "Purchase Invoice",
+			"company": US_COMPANY,
+			"supplier": UI_PAYEE,
+			"posting_date": "2026-11-02",
+			"set_posting_time": 1,
+			"bill_no": "UI-BILL-1",
+			"items": [
+				{
+					"item_name": "UI check service",
+					"description": "UI check service",
+					"qty": 1,
+					"rate": 1250.5,
+					"uom": "Nos",
+					"expense_account": frappe.db.get_value(
+						"Account", {"company": US_COMPANY, "root_type": "Expense", "is_group": 0}
+					),
+				}
+			],
+		}
+	).insert(ignore_permissions=True)
+	bill.submit()
+	payment = get_payment_entry("Purchase Invoice", bill.name)
+	payment.update(
+		{
+			"paid_from": ledger,
+			"bank_account": bank_account,
+			"mode_of_payment": "Check" if frappe.db.exists("Mode of Payment", "Check") else "Cheque",
+			"cheque_book": frappe.db.get_value("Cheque Book", {"bank_account": bank_account, "docstatus": 1}),
+			"reference_no": None,
+			"reference_date": "2026-11-02",
+			"posting_date": "2026-11-02",
+		}
+	)
+	payment.insert(ignore_permissions=True, set_name=UI_CHECK_PAYMENT)
+	payment.submit()

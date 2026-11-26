@@ -1,0 +1,18 @@
+{
+ "$comment": "Built by scripts/extract/SRC-BNK-13.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-BNK-13.py",
+ "rows": [
+  {
+   "key": "stop_payment_months",
+   "value": 6,
+   "text": "A stop-payment order is effective for six months",
+   "source": "SRC-BNK-13 ucc-4-403.html (b)"
+  },
+  {
+   "key": "stale_check_months",
+   "value": 6,
+   "text": "which is presented more than six months after its date",
+   "source": "SRC-BNK-13 ucc-4-404.html"
+  }
+ ]
+}
