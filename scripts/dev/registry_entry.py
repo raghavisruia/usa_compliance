@@ -1,19 +1,20 @@
-"""Fill the fields of one registry entry in data/sources/registry.yaml, and keep the comments.
+"""Fill the fields of one registry entry in registry.yaml of region us (compliance-maintenance, DEC-063),
+and keep the comments.
 
-Usage: python scripts/dev/registry_entry.py <spec.yaml>
+Usage: python scripts/dev/registry_entry.py <spec.yaml> [--region <region folder>]
 The spec is a list of {id, and the fields to set}. An id that is not in the registry is added at
 the end, with the fields of the spec. Used by each phase to record its sources (MNT-01).
 """
 
+import argparse
 import os
 import re
 import sys
 
 import yaml
 
-REGISTRY = os.path.join(
-	os.path.dirname(__file__), "..", "..", "usa_compliance", "data", "sources", "registry.yaml"
-)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from maintenance_paths import region_dir, registry_path
 
 
 def dump_value(value):
@@ -55,14 +56,19 @@ def update(text, spec):
 
 
 def main():
-	with open(sys.argv[1]) as fh:
+	parser = argparse.ArgumentParser()
+	parser.add_argument("spec")
+	parser.add_argument("--region", default=None)
+	args = parser.parse_args()
+	registry = registry_path(args.region or region_dir())
+	with open(args.spec) as fh:
 		specs = yaml.safe_load(fh)
-	with open(REGISTRY) as fh:
+	with open(registry) as fh:
 		text = fh.read()
 	for spec in specs:
 		text = update(text, dict(spec))
 	yaml.safe_load(text)
-	with open(REGISTRY, "w") as fh:
+	with open(registry, "w") as fh:
 		fh.write(text)
 
 

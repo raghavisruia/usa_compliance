@@ -1,7 +1,8 @@
 """Shared helpers of the extractors (MNT-03). Deterministic: no network, no clock, no LLM.
 
 Each extractor: `python -I scripts/extract/<SRC-ID>.py --out <dir>` writes its data files at their
-package paths under <dir>. With no --out it writes into the package.
+package paths under <dir>. With no --out it writes into the package. The stored sources are read from
+the region folder of compliance-maintenance (scripts/maintenance_paths.py, DEC-063).
 """
 
 import argparse
@@ -9,13 +10,17 @@ import html
 import json
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import maintenance_paths
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PKG = os.path.join(REPO, "usa_compliance")
 
 
 def source_path(source_id, name):
-	return os.path.join(PKG, "data", "sources", source_id, name)
+	return maintenance_paths.source_path(source_id, name)
 
 
 def read_text(source_id, name):

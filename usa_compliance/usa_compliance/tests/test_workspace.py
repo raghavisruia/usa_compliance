@@ -60,7 +60,7 @@ class TestAccountingSidebar(IntegrationTestCase):
 	def test_area_off_removes_its_group_and_on_brings_it_back(self):
 		"""US-WS-02: switching the area off removes its links on settings save; on again: back."""
 		test_link = workspace.link(
-			"Test state link", "DocType", "US Source Document", "map-pin", "state_local"
+			"Test state link", "DocType", "US Tax Year Value", "map-pin", "state_local"
 		)
 		groups = [("State and local", "map-pin", [test_link])]
 		with patch.object(workspace, "APP_GROUPS", groups):
@@ -76,7 +76,7 @@ class TestAccountingSidebar(IntegrationTestCase):
 			"Test missing report", "Report", "_Test No Such Report", "map-pin", "payee_tax"
 		)
 		present = workspace.link(
-			"Test present doctype", "DocType", "US Source Document", "map-pin", "payee_tax"
+			"Test present doctype", "DocType", "US Tax Year Value", "map-pin", "payee_tax"
 		)
 		with patch.object(workspace, "APP_GROUPS", [("1099 and payees", "users-round", [missing, present])]):
 			workspace.sync_sidebar()

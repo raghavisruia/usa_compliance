@@ -9,22 +9,23 @@ from usa_compliance import install, sources, uninstall
 from usa_compliance.tests import rules
 from usa_compliance.tests.utils import clear_tax_year_values
 
-P00_DOCTYPES = ("US Tax Year Value", "US Source Document", "USA Compliance Settings")
+P00_DOCTYPES = ("US Tax Year Value", "USA Compliance Settings")
 TEST_ROLE = "_Test USA Compliance Role"
 SHA = "cd" * 32
-MANIFEST = [
-	{
-		"source_id": "SRC-IRS-01",
-		"file": "data/sources/SRC-IRS-01/test.pdf",
-		"url": "https://www.irs.gov/pub/irs-pdf/f1099nec.pdf",
-		"title": "Test form",
-		"revision": "Rev. 12-2026",
-		"retrieved_on": "2026-11-26",
-		"sha256": SHA,
-		"size": 10,
-	}
-]
-REGISTRY = [{"id": "SRC-IRS-01", "title": "Test form", "issuer": "Test issuer", "used_by": {"area": ["x"]}}]
+CITATIONS = {
+	"rows": [
+		{
+			"source_id": "SRC-IRS-01",
+			"title": "Test form",
+			"issuer": "Test issuer",
+			"revision": "Rev. 12-2026",
+			"url": "https://www.irs.gov/pub/irs-pdf/f1099nec.pdf",
+			"sha256": SHA,
+			"retrieved_on": "2026-11-26",
+			"superseded": False,
+		}
+	]
+}
 DATA = {
 	"rows": [
 		{
@@ -40,10 +41,9 @@ DATA = {
 
 
 def own_sources():
-	"""Patch the shipped source files with the rows of this test."""
+	"""Patch the shipped values and citations with the rows of this test."""
 	stack = ExitStack()
-	stack.enter_context(patch.object(sources, "load_manifest", return_value=MANIFEST))
-	stack.enter_context(patch.object(sources, "load_registry", return_value=REGISTRY))
+	own = {"tax_year_values": DATA, "source_citations": CITATIONS}
 	real_load_data = sources.load_data
 	# The custom fields that install makes list the real 1099 boxes (their options commit with DDL).
 	from usa_compliance.us_information_returns import boxes
@@ -54,18 +54,21 @@ def own_sources():
 		patch.object(
 			sources,
 			"load_data",
-			side_effect=lambda name: DATA if name == "tax_year_values" else real_load_data(name),
+			side_effect=lambda name: own[name] if name in own else real_load_data(name),
 		)
 	)
 	return stack
 
 
-def rights_in_json(doctype):
-	path = os.path.join(
+def rights_json_path(doctype):
+	return os.path.join(
 		frappe.get_app_path("usa_compliance", "usa_compliance", "doctype", frappe.scrub(doctype)),
 		f"{frappe.scrub(doctype)}.json",
 	)
-	return {p["role"]: p for p in rules.load_json(path)["permissions"]}
+
+
+def rights_in_json(doctype):
+	return {p["role"]: p for p in rules.load_json(rights_json_path(doctype))["permissions"]}
 
 
 class TestInstall(IntegrationTestCase):
@@ -96,13 +99,16 @@ class TestInstall(IntegrationTestCase):
 			install.after_migrate()
 			install.after_migrate()
 			self.assertEqual(first, self.snapshot())
-		self.assertEqual(first["source_document"], 1)
+		self.assertEqual(first["cited"], 1)
 		self.assertEqual(first["value"], 1)
 
 	def snapshot(self):
 		return {
 			"roles": frappe.db.count("Role", {"name": ("in", install.APP_ROLES)}),
-			"source_document": frappe.db.count("US Source Document", {"name": f"SRC-IRS-01-{SHA[:8]}"}),
+			"cited": frappe.db.count(
+				"US Tax Year Value",
+				{"key": "_test_install_value", "source_id": "SRC-IRS-01", "source_revision": "Rev. 12-2026"},
+			),
 			"value": frappe.db.count("US Tax Year Value", {"key": "_test_install_value", "from_app": 1}),
 		}
 
@@ -137,8 +143,8 @@ class TestInstall(IntegrationTestCase):
 		self.assertEqual(frappe.db.get_singles_dict("USA Compliance Settings").get("modified"), modified)
 
 	def test_rights_in_the_doctype_files(self):
-		"""Section 4.5: only Tax Manager and System Manager edit tax year values, no role edits a
-		source document, and the Accounts roles never write settings."""
+		"""Section 4.5: only Tax Manager and System Manager edit tax year values, no role edits the
+		citation of a value, and the Accounts roles never write settings."""
 		for doctype in P00_DOCTYPES:
 			for role in ("Accounts User", "Accounts Manager"):
 				perm = rights_in_json(doctype).get(role, {})
@@ -147,8 +153,9 @@ class TestInstall(IntegrationTestCase):
 					(0, 0, 0),
 					f"{role} on {doctype}",
 				)
-		for role, perm in rights_in_json("US Source Document").items():
-			self.assertFalse(perm.get("write") or perm.get("create"), role)
+		fields = {f["fieldname"]: f for f in rules.load_json(rights_json_path("US Tax Year Value"))["fields"]}
+		for fieldname in ("source_id", "source_title", "source_revision", "source_url"):
+			self.assertEqual(fields[fieldname].get("read_only"), 1, fieldname)
 		self.assertEqual(rights_in_json("US Tax Year Value")["Tax Manager"].get("write"), 1)
 
 

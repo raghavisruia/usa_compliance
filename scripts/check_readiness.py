@@ -1,7 +1,10 @@
 """Maintenance readiness checks of the gate (spec section 20.2, MNT-01 to MNT-07).
 
 Usage: python scripts/check_readiness.py [<comma-separated SRC-IDs of the phase>] [--package <folder>]
-1. registry.yaml is valid against schema/registry.schema.json.
+       [--region <folder>]
+The registry and the stored sources live in the region folder of compliance-maintenance (DEC-063,
+scripts/maintenance_paths.py).
+1. registry.yaml is valid against schemas/registry.schema.json of compliance-maintenance.
 2. Each source of the phase, and each source that a data row or a code path is tagged with, has a
    registry entry whose used_by is not empty and names each tagged file.
 3. Each extractor of the registry rebuilds its data files byte for byte from the stored source.
@@ -29,6 +32,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 PKG = os.path.join(REPO, "usa_compliance")
 sys.path.insert(0, REPO)
+sys.path.insert(0, HERE)
+
+from maintenance_paths import ENV as MAINTENANCE_ENV
+from maintenance_paths import region_dir, registry_path, schema_path
 
 from scripts.artifacts import index
 from usa_compliance.tests import rules
@@ -41,21 +48,24 @@ def main():
 	parser = argparse.ArgumentParser()
 	parser.add_argument("phase_sources", nargs="?", default="")
 	parser.add_argument("--package", default=PKG)
+	parser.add_argument("--region", default=None)
 	parser.add_argument("--no-lint", action="store_true")
 	args = parser.parse_args()
 	phase_sources = [s for s in args.phase_sources.split(",") if s]
-	problems, summary = readiness(args.package, phase_sources, lint=not args.no_lint)
+	region = args.region or region_dir()
+	problems, summary = readiness(args.package, phase_sources, lint=not args.no_lint, region=region)
 	for p in problems:
 		print("  " + p)
 	print(summary)
 	return 1 if problems else 0
 
 
-def readiness(pkg, phase_sources, lint=True):
+def readiness(pkg, phase_sources, lint=True, region=None):
 	problems = []
-	with open(os.path.join(pkg, "data", "sources", "registry.yaml")) as fh:
+	region = region or region_dir()
+	with open(registry_path(region)) as fh:
 		registry = yaml.safe_load(fh)["sources"]
-	with open(os.path.join(pkg, "data", "sources", "schema", "registry.schema.json")) as fh:
+	with open(schema_path("registry.schema.json", region)) as fh:
 		schema = json.load(fh)
 	by_id = {}
 	validator = jsonschema.Draft202012Validator(schema)
@@ -81,7 +91,7 @@ def readiness(pkg, phase_sources, lint=True):
 	for entry in registry:
 		if entry.get("extractor"):
 			data_files = entry.get("used_by", {}).get("data_files", [])
-			problems += check_extractor(pkg, entry["id"], entry["extractor"], data_files)
+			problems += check_extractor(pkg, entry["id"], entry["extractor"], data_files, region)
 	if lint:
 		problems += rules.all_yearly_literals()
 	problems += golden_problems(pkg)
@@ -114,8 +124,7 @@ def unextracted_data(pkg, registry):
 	}
 	problems = []
 	data = os.path.join(pkg, "data")
-	for root, dirs, files in os.walk(data):
-		dirs[:] = [d for d in dirs if os.path.join(root, d) != os.path.join(data, "sources")]
+	for root, _dirs, files in os.walk(data):
 		for name in files:
 			if not name.endswith(".json"):
 				continue
@@ -154,9 +163,10 @@ def used_by_problems(source_ids, by_id, tags):
 	return problems
 
 
-def check_extractor(pkg, sid, extractor, data_files):
-	"""Run the extractor in a copy that holds only the scripts and the stored sources, so that it
-	cannot copy a shipped data file, and compare each data file byte for byte."""
+def check_extractor(pkg, sid, extractor, data_files, region):
+	"""Run the extractor in a copy that holds only the scripts and the stored sources of the region
+	(a maintenance folder that the copy names in $COMPLIANCE_MAINTENANCE_PATH), so that it cannot
+	copy a shipped data file, and compare each data file byte for byte."""
 	import shutil
 
 	repo = os.path.dirname(pkg)
@@ -168,12 +178,15 @@ def check_extractor(pkg, sid, extractor, data_files):
 	with tempfile.TemporaryDirectory() as tmp:
 		copy = os.path.join(tmp, "repo")
 		shutil.copytree(os.path.join(repo, "scripts"), os.path.join(copy, "scripts"))
-		shutil.copytree(
-			os.path.join(pkg, "data", "sources"), os.path.join(copy, "usa_compliance", "data", "sources")
-		)
+		maintenance = os.path.join(tmp, "maintenance")
+		region_copy = os.path.join(maintenance, "regions", "us")
+		os.makedirs(region_copy)
+		if os.path.isdir(os.path.join(region, "sources")):
+			shutil.copytree(os.path.join(region, "sources"), os.path.join(region_copy, "sources"))
 		out = os.path.join(tmp, "out")
 		cmd = [sys.executable, "-I", os.path.join(copy, extractor), "--out", out]
-		result = subprocess.run(cmd, capture_output=True, cwd=copy)
+		env = {**os.environ, MAINTENANCE_ENV: maintenance}
+		result = subprocess.run(cmd, capture_output=True, cwd=copy, env=env)
 		if result.returncode != 0:
 			return [f"{sid}: extractor failed: {result.stderr.decode()[-400:]}"]
 		for data_file in data_files:

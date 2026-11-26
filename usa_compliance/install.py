@@ -17,14 +17,12 @@ def after_install():
 
 
 def after_migrate():
-	from usa_compliance.sources import sync_source_documents
 	from usa_compliance.tax_year import sync_shipped_values
 	from usa_compliance.us_payee_tax.withholding import setup_withholding
 	from usa_compliance.workspace import make_us_sidebar, sync_sidebar
 
 	make_roles()
 	save_default_settings()
-	sync_source_documents()
 	sync_shipped_values()
 	make_custom_fields()
 	set_us_print_defaults()

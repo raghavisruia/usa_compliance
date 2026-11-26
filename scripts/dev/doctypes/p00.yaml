@@ -1,33 +1,3 @@
-- name: US Source Document
-  module: USA Compliance
-  autoname: field:document_id
-  allow_rename: 0
-  title_field: title
-  show_title_field_in_link: 1
-  search_fields: register_id,title,revision
-  sort_field: retrieved_on
-  description: An official file (form, instructions, schema, template, table) of its issuer, with the date the app fetched it and its SHA-256. Each tax year value and rule of the app names its source here.
-  fields:
-    - [document_id, Data, Document ID, {reqd: 1, unique: 1, read_only: 1, description: "Register ID and the first 8 characters of the SHA-256"}]
-    - [register_id, Data, Register ID, {read_only: 1, reqd: 1, in_list_view: 1, in_standard_filter: 1, search_index: 1}]
-    - [title, Data, Title, {read_only: 1, in_list_view: 1}]
-    - [issuer, Data, Issuer, {read_only: 1, in_standard_filter: 1}]
-    - [revision, Data, Revision, {read_only: 1, in_list_view: 1}]
-    - [column_break_1, Column Break, ""]
-    - [url, Data, URL, {read_only: 1, options: URL}]
-    - [retrieved_on, Date, Retrieved On, {read_only: 1, in_list_view: 1}]
-    - [sha256, Data, SHA-256, {read_only: 1, length: 64}]
-    - [size, Int, Size (bytes), {read_only: 1}]
-    - [path, Data, Path in the App, {read_only: 1, description: "Where the app keeps its copy of the file"}]
-    - [superseded, Check, Superseded, {read_only: 1, in_list_view: 1, in_standard_filter: 1, description: "On: the app no longer ships this file. The row stays, because values of older tax years cite it."}]
-    - [section_break_used, Section Break, Used By]
-    - [used_by, Small Text, Used By, {read_only: 1, description: "The areas, data, code and tests of the app that use this source"}]
-  permissions:
-    - [System Manager, {report: 1, export: 1, delete: 1}]
-    - [Tax Manager, {report: 1, export: 1}]
-    - [Accounts Manager, {report: 1}]
-    - [Accounts User, {}]
-
 - name: US Tax Year Value
   module: USA Compliance
   autoname: hash
@@ -48,7 +18,10 @@
     - [section_break_value, Section Break, Value]
     - [value, JSON, Value, {reqd: 1}]
     - [section_break_source, Section Break, Source]
-    - [source_document, Link, Source Document, {options: US Source Document}]
+    - [source_id, Data, Source ID, {read_only: 1, in_standard_filter: 1, description: "The ID of the official source in the source registry of the app"}]
+    - [source_title, Data, Source Title, {read_only: 1}]
+    - [source_revision, Data, Source Revision, {read_only: 1}]
+    - [source_url, Data, Source URL, {read_only: 1, options: URL}]
     - [source_section, Data, Section of the Source, {description: "Page, section, table or line of the source that states the value"}]
     - [notes, Small Text, Notes]
     - [shipped_value, Small Text, Value Shipped by the App, {read_only: 1, depends_on: shipped_value, description: "The app ships another value for this row. The row keeps your edit. Compare the two, then edit the row or delete it to get the shipped value at the next migrate."}]

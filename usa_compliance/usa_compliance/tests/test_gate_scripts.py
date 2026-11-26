@@ -2,8 +2,9 @@
 
 The fixture tags are split into two literals, so that the tag scan of the real app does not see them.
 
-Each test builds a small package tree in a temporary folder with one fault, runs the script on it
-with --package, and asserts the problem line. The shipped data of the app is not read.
+Each test builds a small package tree and a region folder of compliance-maintenance (DEC-063) in a
+temporary folder with one fault, runs the script on them with --package and --region, and asserts
+the problem line. The shipped data of the app is not read.
 """
 
 import hashlib
@@ -18,7 +19,11 @@ import yaml
 from frappe.tests import UnitTestCase
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-SCHEMA = os.path.join(REPO, "usa_compliance", "data", "sources", "schema")
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+import build_citations
+import maintenance_paths
+
+SCHEMA = os.path.join(maintenance_paths.maintenance_root(), "schemas")
 CODE_TAG = "# " + "SRC:"
 TEST_TAG = "@" + "source"
 EXTRACTOR = """import argparse, json, os
@@ -33,8 +38,10 @@ class Tree:
 	def __init__(self):
 		self.root = tempfile.mkdtemp()
 		self.pkg = os.path.join(self.root, "usa_compliance")
-		os.makedirs(os.path.join(self.pkg, "data", "sources", "SRC-TST-1"))
-		shutil.copytree(SCHEMA, os.path.join(self.pkg, "data", "sources", "schema"))
+		self.region = os.path.join(self.root, "maintenance", "regions", "us")
+		os.makedirs(os.path.join(self.region, "sources", "SRC-TST-1"))
+		os.makedirs(os.path.join(self.pkg, "data"))
+		shutil.copytree(SCHEMA, os.path.join(self.root, "maintenance", "schemas"))
 		self.registry = [
 			{
 				"id": "SRC-TST-1",
@@ -47,8 +54,8 @@ class Tree:
 				"used_by": {"data_files": ["data/values.json"], "code": ["logic.py"], "tests": ["T-1"]},
 			}
 		]
-		self.write("data/sources/SRC-TST-1/form.pdf", b"form bytes")
-		self.manifest = [self.manifest_row("data/sources/SRC-TST-1/form.pdf", b"form bytes")]
+		self.write_source("sources/SRC-TST-1/form.pdf", b"form bytes")
+		self.manifest = [self.manifest_row("sources/SRC-TST-1/form.pdf", b"form bytes")]
 		self.write(
 			"data/values.json", json.dumps({"rows": [{"value": 1, "source": "SRC-TST-1 p.1"}]}).encode()
 		)
@@ -77,13 +84,29 @@ class Tree:
 		with open(path, "wb") as fh:
 			fh.write(content)
 
+	def write_source(self, rel, content):
+		"""A file of the region folder (relative to regions/us/)."""
+		path = os.path.join(self.region, rel)
+		os.makedirs(os.path.dirname(path), exist_ok=True)
+		with open(path, "wb") as fh:
+			fh.write(content)
+
 	def save(self):
-		self.write("data/sources/manifest.json", json.dumps({"files": self.manifest}).encode())
-		self.write("data/sources/registry.yaml", yaml.safe_dump({"sources": self.registry}).encode())
+		self.write_source("manifest.json", json.dumps({"files": self.manifest}).encode())
+		self.write_source("registry.yaml", yaml.safe_dump({"sources": self.registry}).encode())
+		self.write("data/source_citations.json", build_citations.render(self.region).encode())
 
 	def run(self, script, *args):
 		result = subprocess.run(
-			[sys.executable, os.path.join(REPO, "scripts", script), *args, "--package", self.pkg],
+			[
+				sys.executable,
+				os.path.join(REPO, "scripts", script),
+				*args,
+				"--package",
+				self.pkg,
+				"--region",
+				self.region,
+			],
 			capture_output=True,
 			text=True,
 		)
@@ -110,12 +133,12 @@ class TestSourceCheck(UnitTestCase):
 		self.assertEqual(code, 0, out)
 
 	def test_sha_mismatch(self):
-		self.tree.write("data/sources/SRC-TST-1/form.pdf", b"changed")
-		self.assertProblem("SHA-256 of data/sources/SRC-TST-1/form.pdf does not match")
+		self.tree.write_source("sources/SRC-TST-1/form.pdf", b"changed")
+		self.assertProblem("SHA-256 of sources/SRC-TST-1/form.pdf does not match")
 
 	def test_unlisted_file(self):
-		self.tree.write("data/sources/SRC-TST-1/extra.pdf", b"x")
-		self.assertProblem("data/sources/SRC-TST-1/extra.pdf: no manifest row")
+		self.tree.write_source("sources/SRC-TST-1/extra.pdf", b"x")
+		self.assertProblem("sources/SRC-TST-1/extra.pdf: no manifest row")
 
 	def test_row_without_tag(self):
 		self.tree.write("data/values.json", json.dumps({"rows": [{"value": 1}]}).encode())
@@ -139,7 +162,7 @@ class TestSourceCheck(UnitTestCase):
 	def test_file_outside_its_folder(self):
 		self.tree.manifest[0]["file"] = "data/values.json"
 		self.tree.save()
-		self.assertProblem("is not under data/sources/SRC-TST-1/")
+		self.assertProblem("is not under sources/SRC-TST-1/")
 
 	def test_bad_shipped_tax_year_row(self):
 		rows = [
@@ -209,7 +232,7 @@ class TestSourceCheck(UnitTestCase):
 				"value": 1,
 				"source": "SRC-TST-1 x",
 				"confirmed": True,
-				"source_file": "data/sources/SRC-TST-1/typo.pdf",
+				"source_file": "sources/SRC-TST-1/typo.pdf",
 			},
 		]
 		self.tree.write("data/tax_year_values.json", json.dumps({"rows": rows}).encode())
@@ -217,14 +240,27 @@ class TestSourceCheck(UnitTestCase):
 		self.assertEqual(code, 1, out)
 		self.assertIn("tax_year_not_integer", out)
 		self.assertIn("date_not_iso", out)
-		self.assertIn("source_file data/sources/SRC-TST-1/typo.pdf is not a manifest file", out)
+		self.assertIn("source_file sources/SRC-TST-1/typo.pdf is not a manifest file", out)
 
 	def test_unstored_file_needs_an_excerpt(self):
 		self.tree.manifest.append(
-			{**self.tree.manifest_row("data/sources/SRC-TST-1/big.pdf", b"big"), "stored": False}
+			{**self.tree.manifest_row("sources/SRC-TST-1/big.pdf", b"big"), "stored": False}
 		)
 		self.tree.save()
 		self.assertProblem("is not stored and has no stored excerpt")
+
+	def test_citations_must_be_current(self):
+		"""DEC-063: data/source_citations.json is the build of the region's registry and manifest."""
+		self.tree.manifest[0]["revision"] = "Rev. 2"
+		self.tree.write_source("manifest.json", json.dumps({"files": self.tree.manifest}).encode())
+		self.assertProblem("data/source_citations.json: not current")
+
+	def test_citation_rows_need_no_source_tag(self):
+		with open(os.path.join(self.tree.pkg, "data", "source_citations.json")) as fh:
+			rows = json.load(fh)["rows"]
+		self.assertEqual([(r["source_id"], r["revision"]) for r in rows], [("SRC-TST-1", "Rev. 1")])
+		code, out = self.tree.run("check_sources.py")
+		self.assertEqual(code, 0, out)
 
 
 class TestReadinessCheck(UnitTestCase):
@@ -261,6 +297,24 @@ class TestReadinessCheck(UnitTestCase):
 			"data/values.json", json.dumps({"rows": [{"value": 2, "source": "SRC-TST-1 p.1"}]}).encode()
 		)
 		self.assertProblem("extractor output differs from data/values.json")
+
+	def test_extractor_reads_the_region_sources(self):
+		"""DEC-063: the extractor reads the stored sources of the region from its temporary copy."""
+		with open(os.path.join(self.tree.root, "scripts", "extract", "SRC-TST-1.py"), "w") as fh:
+			fh.write(
+				"import argparse, json, os\n"
+				"p = argparse.ArgumentParser(); p.add_argument('--out'); out = p.parse_args().out\n"
+				"src = os.path.join(os.environ['COMPLIANCE_MAINTENANCE_PATH'], 'regions', 'us', 'sources')\n"
+				"value = len(open(os.path.join(src, 'SRC-TST-1', 'form.pdf'), 'rb').read())\n"
+				"os.makedirs(os.path.join(out, 'data'), exist_ok=True)\n"
+				"with open(os.path.join(out, 'data', 'values.json'), 'w') as fh:\n"
+				"    json.dump({'rows': [{'value': value, 'source': 'SRC-TST-1 p.1'}]}, fh)\n"
+			)
+		self.tree.write(
+			"data/values.json", json.dumps({"rows": [{"value": 10, "source": "SRC-TST-1 p.1"}]}).encode()
+		)
+		code, out = self.tree.run("check_readiness.py", "SRC-TST-1", "--no-lint")
+		self.assertEqual(code, 0, out)
 
 	def test_hand_kept_file_needs_no_extractor_output(self):
 		"""DEC-019: an extractor's source may also tag a row of the hand-kept tax_year_values.json."""

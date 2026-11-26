@@ -1,13 +1,18 @@
 """Source check of the gate (spec section 10.3). Exit code 0 when all rules hold.
 
-Usage: python scripts/check_sources.py [--package <usa_compliance package folder>]
-1. Each file under data/sources/<SRC-ID>/ has a manifest row with a matching SHA-256 and size.
-2. Each manifest row has all its keys, names a file under data/sources/<its SRC-ID>/ that exists,
+Usage: python scripts/check_sources.py [--package <usa_compliance package folder>] [--region <folder>]
+
+The sources live in the compliance-maintenance repository (DEC-063): the region folder holds
+registry.yaml, manifest.json and sources/<SRC-ID>/<files> (see scripts/maintenance_paths.py).
+1. Each file under sources/<SRC-ID>/ of the region has a manifest row with a matching SHA-256 and size.
+2. Each manifest row has all its keys, names a file under sources/<its SRC-ID>/ that exists,
    and a source ID of the registry. A row with "stored": false records a file that is not kept
    in the repository (DEC-013): it needs a stored excerpt row that names it in "excerpt_of".
-3. Each row of each data JSON file (data/ and its subfolders, except data/sources/) has a `source`
-   tag whose ID has a manifest row. A data file has `rows` (a list) or `tables` (a dict of lists).
+3. Each row of each data JSON file (data/ and its subfolders) has a `source` tag whose ID has a
+   manifest row. A data file has `rows` (a list) or `tables` (a dict of lists).
+   data/source_citations.json is exempt: its rows are the citations themselves (`source_id`).
 4. Each shipped US Tax Year Value row has a fetched source, or confirmed false and a note.
+5. data/source_citations.json is byte for byte the output of scripts/build_citations.py.
 """
 
 import argparse
@@ -20,7 +25,12 @@ import yaml
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
-META_FILES = {"manifest.json", "registry.yaml"}
+sys.path.insert(0, os.path.join(REPO, "scripts"))
+
+from build_citations import DATA_FILE as CITATIONS_FILE
+from build_citations import render as render_citations
+from maintenance_paths import manifest_path, region_dir, registry_path
+
 DATA_KEYS = {"$comment", "extractor", "rows", "tables"}
 MANIFEST_KEYS = ("source_id", "file", "url", "revision", "retrieved_on", "sha256", "size")
 
@@ -33,7 +43,7 @@ def sha256(path):
 	return h.hexdigest()
 
 
-def manifest_problems(pkg, manifest, registry):
+def manifest_problems(region, manifest, registry):
 	problems = []
 	excerpts = {
 		row.get("excerpt_of") for row in manifest if row.get("excerpt_of") and row.get("stored", True)
@@ -43,7 +53,7 @@ def manifest_problems(pkg, manifest, registry):
 		if missing:
 			problems.append(f"manifest row {i}: missing {', '.join(missing)}")
 			continue
-		folder = os.path.join("data", "sources", row["source_id"]) + os.sep
+		folder = os.path.join("sources", row["source_id"]) + os.sep
 		if not os.path.normpath(row["file"]).startswith(folder):
 			problems.append(f"manifest: {row['file']} is not under {folder}")
 			continue
@@ -53,7 +63,7 @@ def manifest_problems(pkg, manifest, registry):
 			if row["file"] not in excerpts:
 				problems.append(f"manifest: {row['file']} is not stored and has no stored excerpt")
 			continue
-		path = os.path.join(pkg, row["file"])
+		path = os.path.join(region, row["file"])
 		if not os.path.exists(path):
 			problems.append(f"manifest: {row['file']} does not exist")
 			continue
@@ -64,19 +74,15 @@ def manifest_problems(pkg, manifest, registry):
 	return problems
 
 
-def unlisted_files(pkg, manifest):
-	sources = os.path.join(pkg, "data", "sources")
+def unlisted_files(region, manifest):
+	sources = os.path.join(region, "sources")
 	listed = {row.get("file") for row in manifest}
 	problems = []
 	for root, _dirs, files in os.walk(sources):
-		if os.path.relpath(root, sources).split(os.sep)[0] == "schema":
-			continue
 		for name in files:
 			if name.startswith("."):
 				continue
-			rel = os.path.relpath(os.path.join(root, name), pkg)
-			if root == sources and name in META_FILES:
-				continue
+			rel = os.path.relpath(os.path.join(root, name), region)
 			if rel not in listed:
 				problems.append(f"{rel}: no manifest row")
 	return problems
@@ -84,9 +90,8 @@ def unlisted_files(pkg, manifest):
 
 def data_files(pkg):
 	data = os.path.join(pkg, "data")
-	sources = os.path.join(data, "sources")
 	for root, dirs, files in os.walk(data):
-		dirs[:] = sorted(d for d in dirs if os.path.join(root, d) != sources)
+		dirs[:] = sorted(dirs)
 		for name in sorted(files):
 			if not name.startswith("."):
 				yield os.path.join(root, name)
@@ -114,8 +119,10 @@ def data_problems(pkg, registry, fetched, manifest_files):
 		rel = os.path.relpath(path, pkg)
 		if not path.endswith(".json"):
 			problems.append(
-				f"{rel}: a data file is JSON with source tags; keep other files under data/sources/"
+				f"{rel}: a data file is JSON with source tags; keep source files in compliance-maintenance"
 			)
+			continue
+		if rel == CITATIONS_FILE:
 			continue
 		with open(path) as fh:
 			data = json.load(fh)
@@ -173,15 +180,28 @@ def tax_year_row_problems(rel, i, row, seen, manifest_files):
 	return problems
 
 
+def citation_problems(pkg, region):
+	path = os.path.join(pkg, CITATIONS_FILE)
+	if not os.path.exists(path):
+		return [f"{CITATIONS_FILE}: missing (run scripts/build_citations.py)"]
+	with open(path, encoding="utf-8") as fh:
+		if fh.read() != render_citations(region):
+			return [f"{CITATIONS_FILE}: not current (run scripts/build_citations.py)"]
+	return []
+
+
 def main():
 	parser = argparse.ArgumentParser()
 	parser.add_argument("--package", default=os.path.join(REPO, "usa_compliance"))
-	pkg = parser.parse_args().package
-	with open(os.path.join(pkg, "data", "sources", "manifest.json")) as fh:
+	parser.add_argument("--region", default=None)
+	args = parser.parse_args()
+	pkg, region = args.package, args.region or region_dir()
+	with open(manifest_path(region)) as fh:
 		manifest = json.load(fh)["files"]
-	with open(os.path.join(pkg, "data", "sources", "registry.yaml")) as fh:
+	with open(registry_path(region)) as fh:
 		registry = {s["id"] for s in yaml.safe_load(fh)["sources"]}
-	problems = manifest_problems(pkg, manifest, registry) + unlisted_files(pkg, manifest)
+	problems = manifest_problems(region, manifest, registry) + unlisted_files(region, manifest)
+	problems += citation_problems(pkg, region)
 	fetched = {row.get("source_id") for row in manifest}
 	manifest_files = {row.get("file"): row.get("source_id") for row in manifest}
 	found, data_rows = data_problems(pkg, registry, fetched, manifest_files)

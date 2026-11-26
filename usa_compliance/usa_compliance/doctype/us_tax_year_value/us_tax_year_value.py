@@ -26,8 +26,11 @@ class USTaxYearValue(Document):
 		key: DF.Data
 		notes: DF.SmallText | None
 		shipped_value: DF.SmallText | None
-		source_document: DF.Link | None
+		source_id: DF.Data | None
+		source_revision: DF.Data | None
 		source_section: DF.Data | None
+		source_title: DF.Data | None
+		source_url: DF.Data | None
 		tax_year: DF.Int
 		unit: DF.Data | None
 		value: DF.JSON
@@ -43,7 +46,10 @@ class USTaxYearValue(Document):
 		"value",
 		"value_type",
 		"unit",
-		"source_document",
+		"source_id",
+		"source_title",
+		"source_revision",
+		"source_url",
 		"source_section",
 		"confirmed",
 		"notes",

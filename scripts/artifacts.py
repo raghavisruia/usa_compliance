@@ -12,7 +12,7 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PKG = os.path.join(REPO, "usa_compliance")
 TEXT_EXT = (".py", ".js", ".json", ".html", ".md", ".yaml", ".csv", ".txt", ".vue")
-SKIP_DIRS = ("node_modules", "__pycache__", "dist", "sources")
+SKIP_DIRS = ("node_modules", "__pycache__", "dist")
 ID = r"SRC-[A-Z]+-[0-9]+"
 DATA_TAG = re.compile(r'"source":\s*"(' + ID + r")\b")
 CODE_TAG = re.compile(r"(?:#|//)\s*SRC:([^\n]*)")

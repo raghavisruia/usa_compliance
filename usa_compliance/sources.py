@@ -1,9 +1,11 @@
-"""Source registry, manifest and source-derived data (spec section 10, MNT-01, MNT-02).
+"""Source-derived data and source citations (spec section 10, MNT-01, MNT-02, DEC-063).
 
-- `data/sources/registry.yaml`: each official source, its watch method and what uses it.
-- `data/sources/manifest.json`: each fetched file, with URL, revision, date, SHA-256 and size.
+A site keeps no source file, manifest or registry: they live in the compliance-maintenance
+repository, and only the scripts read them.
 - `data/*.json`: data that the app derives from a source. Each row has a `source` tag:
   "<SRC-ID> <section>".
+- `data/source_citations.json`: the citation of each fetched source, built by
+  scripts/build_citations.py.
 """
 
 import copy
@@ -11,13 +13,8 @@ import functools
 import json
 import os
 
-import frappe
-
 APP_PATH = os.path.dirname(os.path.realpath(__file__))
 DATA_PATH = os.path.join(APP_PATH, "data")
-SOURCES_PATH = os.path.join(DATA_PATH, "sources")
-MANIFEST_FILE = os.path.join(SOURCES_PATH, "manifest.json")
-REGISTRY_FILE = os.path.join(SOURCES_PATH, "registry.yaml")
 
 
 def read_app_file(path: str, mode: str = "r"):
@@ -28,16 +25,6 @@ def read_app_file(path: str, mode: str = "r"):
 	# The path is checked above, so the file-traversal rule does not apply.
 	with open(real, mode) as fh:  # nosemgrep
 		return fh.read()
-
-
-def load_manifest() -> list[dict]:
-	return json.loads(read_app_file(MANIFEST_FILE))["files"]
-
-
-def load_registry() -> list[dict]:
-	import yaml
-
-	return yaml.safe_load(read_app_file(REGISTRY_FILE))["sources"]
 
 
 def load_data(name: str) -> dict:
@@ -57,62 +44,16 @@ def source_id_of(tag: str) -> str:
 	return tag.split()[0]
 
 
-def document_id(entry: dict) -> str:
-	return f"{entry['source_id']}-{entry['sha256'][:8]}"
-
-
-def document_for_source(
-	source_id: str, manifest: list[dict] | None = None, file: str | None = None
-) -> str | None:
-	"""The US Source Document of a source: of the named file, else of its newest fetched file."""
-	entries = [
-		e for e in (manifest if manifest is not None else load_manifest()) if e["source_id"] == source_id
-	]
-	if file:
-		entries = [e for e in entries if e["file"] == file]
-	entries = [e for e in entries if e.get("stored", True)] or entries
-	if not entries:
-		return None
-	newest = max(entries, key=lambda e: e["retrieved_on"])
-	return document_id(newest)
-
-
-def used_by_text(used_by: dict) -> str:
-	"""The registry use of a source as short lines: "data files: a.json, b.json"."""
-	lines = []
-	for key in ("area", "data_files", "code", "print_formats", "tests", "docs"):
-		if used_by.get(key):
-			lines.append(f"{key.replace('_', ' ')}: {', '.join(used_by[key])}")
-	return "\n".join(lines)
-
-
-def sync_source_documents():
-	"""Create or update one US Source Document for each manifest entry (idempotent)."""
-	registry = {s["id"]: s for s in load_registry()}
-	manifest = load_manifest()
-	shipped = {document_id(entry) for entry in manifest}
-	for name in frappe.get_all("US Source Document", {"superseded": 0}, pluck="name"):
-		if name not in shipped:
-			frappe.db.set_value("US Source Document", name, "superseded", 1, update_modified=False)
-	for entry in manifest:
-		name = document_id(entry)
-		source = registry.get(entry["source_id"], {})
-		values = {
-			"register_id": entry["source_id"],
-			"title": entry.get("title") or source.get("title"),
-			"issuer": source.get("issuer"),
-			"url": entry["url"],
-			"revision": entry.get("revision"),
-			"retrieved_on": entry["retrieved_on"],
-			"sha256": entry["sha256"],
-			"size": entry["size"],
-			"path": entry["file"],
-			"used_by": used_by_text(source.get("used_by") or {}),
-			"superseded": 0,
-		}
-		if frappe.db.exists("US Source Document", name):
-			frappe.db.set_value("US Source Document", name, values, update_modified=False)
-		else:
-			frappe.get_doc({"doctype": "US Source Document", "document_id": name, **values}).insert(
-				ignore_permissions=True
-			)
+def citation(source_id: str, file: str | None = None) -> dict | None:
+	"""The citation of a source (title, issuer, revision, URL, SHA-256) from
+	data/source_citations.json: of the named file (a manifest path, "sources/<SRC-ID>/<name>"), else
+	of the newest file of the source. None for a source or file that is not fetched."""
+	for row in load_data("source_citations")["rows"]:
+		if row["source_id"] != source_id:
+			continue
+		files = row.pop("files", [])
+		if not file:
+			return row
+		named = next((f for f in files if f["file"] == file), None)
+		return {**row, **named} if named else None
+	return None

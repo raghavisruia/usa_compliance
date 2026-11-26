@@ -19,7 +19,10 @@
   "section_break_value",
   "value",
   "section_break_source",
-  "source_document",
+  "source_id",
+  "source_title",
+  "source_revision",
+  "source_url",
   "source_section",
   "notes",
   "shipped_value",
@@ -98,12 +101,6 @@
    "label": "Source"
   },
   {
-   "fieldname": "source_document",
-   "fieldtype": "Link",
-   "label": "Source Document",
-   "options": "US Source Document"
-  },
-  {
    "description": "Page, section, table or line of the source that states the value",
    "fieldname": "source_section",
    "fieldtype": "Data",
@@ -129,12 +126,39 @@
    "fieldtype": "Small Text",
    "label": "Value Shipped by the App",
    "read_only": 1
+  },
+  {
+   "description": "The ID of the official source in the source registry of the app",
+   "fieldname": "source_id",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Source ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_title",
+   "fieldtype": "Data",
+   "label": "Source Title",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_revision",
+   "fieldtype": "Data",
+   "label": "Source Revision",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source URL",
+   "options": "URL",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-26 06:36:05.275654",
+ "modified": "2026-11-26 16:40:17.919391",
  "modified_by": "Administrator",
  "module": "USA Compliance",
  "name": "US Tax Year Value",

@@ -5,21 +5,20 @@ import frappe
 from frappe.tests import IntegrationTestCase
 
 from usa_compliance import sources
-from usa_compliance.tax_year import REMOVED_KEY, sync_shipped_values
+from usa_compliance.tax_year import REMOVED_KEY, get_value, sync_shipped_values
 from usa_compliance.tests.utils import clear_tax_year_values
 
 FAKE_SHA = "ab" * 32
-ENTRY = {
+CITATION = {
 	"source_id": "SRC-IRS-01",
-	"file": "data/sources/SRC-IRS-01/test.pdf",
-	"url": "https://www.irs.gov/pub/irs-pdf/f1099nec.pdf",
 	"title": "Test form",
+	"issuer": "Test issuer",
 	"revision": "Rev. 12-2026",
-	"retrieved_on": "2026-11-26",
+	"url": "https://www.irs.gov/pub/irs-pdf/f1099nec.pdf",
 	"sha256": FAKE_SHA,
-	"size": 10,
+	"retrieved_on": "2026-11-26",
+	"superseded": False,
 }
-REGISTRY = [{"id": "SRC-IRS-01", "title": "Test form", "issuer": "Test issuer", "used_by": {"area": ["x"]}}]
 
 
 def row(key, value, source="SRC-IRS-01 box 1", confirmed=True):
@@ -33,49 +32,55 @@ def row(key, value, source="SRC-IRS-01 box 1", confirmed=True):
 	}
 
 
+def own_data(values, citations=()):
+	"""Patch the shipped data: the tax year values and the citations of this test."""
+	files = {"tax_year_values": values, "source_citations": {"rows": list(citations)}}
+	return patch.object(sources, "load_data", side_effect=lambda name: files[name])
+
+
 class TestSources(IntegrationTestCase):
 	def setUp(self):
 		clear_tax_year_values("_test_shipped_a", "_test_shipped_b")
 		frappe.defaults.clear_default(REMOVED_KEY)
 
-	def test_sync_source_documents_is_idempotent(self):
-		with (
-			patch.object(sources, "load_manifest", return_value=[ENTRY]),
-			patch.object(sources, "load_registry", return_value=REGISTRY),
-		):
-			sources.sync_source_documents()
-			sources.sync_source_documents()
-		name = f"SRC-IRS-01-{FAKE_SHA[:8]}"
-		self.assertEqual(frappe.db.count("US Source Document", {"name": name}), 1)
-		doc = frappe.get_doc("US Source Document", name)
-		self.assertEqual(doc.issuer, "Test issuer")
-		self.assertEqual(doc.sha256, FAKE_SHA)
+	def test_citation_of_a_shipped_source(self):
+		"""DEC-063: the site reads each citation from data/source_citations.json, not from a source file."""
+		cited = sources.citation("SRC-IRS-01")
+		self.assertEqual(cited["source_id"], "SRC-IRS-01")
+		self.assertTrue(cited["url"].startswith("https://"))
+		self.assertEqual(len(cited["sha256"]), 64)
+		self.assertIsNone(sources.citation("SRC-NONE-0"))
+		with own_data({"rows": []}, [CITATION]):
+			self.assertEqual(sources.citation("SRC-IRS-01")["issuer"], "Test issuer")
 
-	def test_shipped_value_links_its_source(self):
+	def test_site_keeps_no_source_file(self):
+		"""DEC-063: the package ships no source file, manifest or registry."""
+		self.assertFalse(os.path.exists(os.path.join(sources.DATA_PATH, "sources")))
+		self.assertFalse(frappe.db.exists("DocType", "US Source Document"))
+
+	def test_shipped_value_carries_its_citation(self):
 		data = {"rows": [row("_test_shipped_a", 2000), row("_test_shipped_b", 5, "SRC-IRS-02 box 2")]}
-		with (
-			patch.object(sources, "load_manifest", return_value=[ENTRY]),
-			patch.object(sources, "load_registry", return_value=REGISTRY),
-			patch.object(sources, "load_data", return_value=data),
-		):
-			sources.sync_source_documents()
+		with own_data(data, [CITATION]):
 			sync_shipped_values()
 			sync_shipped_values()
 		a = frappe.get_all("US Tax Year Value", {"key": "_test_shipped_a"}, ["*"])
 		b = frappe.get_all("US Tax Year Value", {"key": "_test_shipped_b"}, ["*"])
 		self.assertEqual(len(a), 1)
-		self.assertEqual(a[0].source_document, f"SRC-IRS-01-{FAKE_SHA[:8]}")
+		self.assertEqual(
+			(a[0].source_id, a[0].source_title, a[0].source_revision, a[0].source_url),
+			("SRC-IRS-01", "Test form", "Rev. 12-2026", CITATION["url"]),
+		)
 		self.assertEqual(a[0].confirmed, 1)
 		self.assertEqual(a[0].source_section, "box 1")
+		self.assertEqual(b[0].source_id, "SRC-IRS-02")
 		self.assertEqual(b[0].confirmed, 0, "a source with no fetched file gives an unconfirmed row")
 		self.assertTrue(b[0].notes)
+		value = get_value("_test_shipped_a", "2026-06-30")
+		self.assertEqual((value.source_id, value.source_url), ("SRC-IRS-01", CITATION["url"]))
 
 	def test_user_edit_survives_sync(self):
 		data = {"rows": [row("_test_shipped_a", 2000)]}
-		with (
-			patch.object(sources, "load_manifest", return_value=[]),
-			patch.object(sources, "load_data", return_value=data),
-		):
+		with own_data(data):
 			sync_shipped_values()
 			doc = frappe.get_last_doc("US Tax Year Value", {"key": "_test_shipped_a"})
 			doc.value = "2100"
@@ -86,20 +91,16 @@ class TestSources(IntegrationTestCase):
 	def test_dropped_shipped_row_is_removed(self):
 		two = {"rows": [row("_test_shipped_a", 1), row("_test_shipped_b", 2)]}
 		one = {"rows": two["rows"][:1]}
-		with patch.object(sources, "load_manifest", return_value=[]):
-			with patch.object(sources, "load_data", return_value=two):
-				sync_shipped_values()
-			with patch.object(sources, "load_data", return_value=one):
-				sync_shipped_values()
+		with own_data(two):
+			sync_shipped_values()
+		with own_data(one):
+			sync_shipped_values()
 		self.assertTrue(frappe.db.exists("US Tax Year Value", {"key": "_test_shipped_a"}))
 		self.assertFalse(frappe.db.exists("US Tax Year Value", {"key": "_test_shipped_b"}))
 
 	def test_user_deleted_row_stays_deleted(self):
 		data = {"rows": [row("_test_shipped_a", 2000)]}
-		with (
-			patch.object(sources, "load_manifest", return_value=[]),
-			patch.object(sources, "load_data", return_value=data),
-		):
+		with own_data(data):
 			sync_shipped_values()
 			frappe.get_last_doc("US Tax Year Value", {"key": "_test_shipped_a"}).delete()
 			sync_shipped_values()
@@ -107,10 +108,7 @@ class TestSources(IntegrationTestCase):
 
 	def test_user_row_shows_the_shipped_value(self):
 		data = {"rows": [row("_test_shipped_a", 2000)]}
-		with (
-			patch.object(sources, "load_manifest", return_value=[]),
-			patch.object(sources, "load_data", return_value=data),
-		):
+		with own_data(data):
 			sync_shipped_values()
 			doc = frappe.get_last_doc("US Tax Year Value", {"key": "_test_shipped_a"})
 			doc.value = "2100"
@@ -124,36 +122,64 @@ class TestSources(IntegrationTestCase):
 			ValueError, sources.read_app_file, os.path.join(sources.APP_PATH, "..", "README.md")
 		)
 
-	def test_dropped_source_document_is_kept_as_superseded(self):
-		"""A row of an older tax year keeps its source: the document stays, marked superseded."""
-		with (
-			patch.object(sources, "load_manifest", return_value=[ENTRY]),
-			patch.object(sources, "load_registry", return_value=REGISTRY),
-		):
-			sources.sync_source_documents()
-		with (
-			patch.object(sources, "load_manifest", return_value=[]),
-			patch.object(sources, "load_registry", return_value=REGISTRY),
-		):
-			sources.sync_source_documents()
-		name = f"SRC-IRS-01-{FAKE_SHA[:8]}"
-		self.assertEqual(frappe.db.get_value("US Source Document", name, "superseded"), 1)
+	def test_citation_changes_with_a_new_revision(self):
+		"""A new fetched file of a source: the next sync cites its revision on the shipped row."""
+		data = {"rows": [row("_test_shipped_a", 600)]}
+		with own_data(data, [CITATION]):
+			sync_shipped_values()
+		newer = {**CITATION, "revision": "Rev. 1-2027", "sha256": "ef" * 32}
+		with own_data(data, [newer]):
+			sync_shipped_values()
+		cited = frappe.db.get_value("US Tax Year Value", {"key": "_test_shipped_a"}, "source_revision")
+		self.assertEqual(cited, "Rev. 1-2027")
 
 	def test_row_can_name_its_source_file(self):
 		"""MNT-06: a 2025 row cites the 2025 file, not the newest file of the source."""
 		old = {
-			**ENTRY,
-			"file": "data/sources/SRC-IRS-01/2025.pdf",
+			"file": "sources/SRC-IRS-01/2025.pdf",
+			"title": "Test form (2025)",
+			"revision": "Rev. 1-2025",
+			"url": "https://www.irs.gov/pub/irs-prior/f1099nec--2025.pdf",
 			"sha256": "ef" * 32,
 			"retrieved_on": "2025-11-01",
 		}
+		with_files = {**CITATION, "files": [old]}
 		data = {"rows": [{**row("_test_shipped_a", 600), "tax_year": 2025, "source_file": old["file"]}]}
-		with (
-			patch.object(sources, "load_manifest", return_value=[ENTRY, old]),
-			patch.object(sources, "load_registry", return_value=REGISTRY),
-			patch.object(sources, "load_data", return_value=data),
-		):
-			sources.sync_source_documents()
+		with own_data(data, [with_files]):
 			sync_shipped_values()
-		cited = frappe.db.get_value("US Tax Year Value", {"key": "_test_shipped_a"}, "source_document")
-		self.assertEqual(cited, f"SRC-IRS-01-{'ef' * 4}")
+			self.assertNotIn("files", sources.citation("SRC-IRS-01"))
+			self.assertIsNone(sources.citation("SRC-IRS-01", "sources/SRC-IRS-01/none.pdf"))
+		cited = frappe.db.get_value(
+			"US Tax Year Value", {"key": "_test_shipped_a"}, ["source_revision", "source_url"], as_dict=True
+		)
+		self.assertEqual((cited.source_revision, cited.source_url), ("Rev. 1-2025", old["url"]))
+
+	def test_patch_copies_the_old_citation(self):
+		"""DEC-063 patch: a row that linked a US Source Document gets the citation of its source."""
+		if not frappe.db.has_column("US Tax Year Value", "source_document"):
+			self.skipTest("the site has no source_document column (a new site)")
+		from usa_compliance.patches.v1_0 import remove_source_documents
+
+		doc = frappe.get_doc(
+			{
+				"doctype": "US Tax Year Value",
+				"key": "_test_shipped_a",
+				"tax_year": 2026,
+				"value_type": "Currency",
+				"value": "600",
+			}
+		).insert(ignore_permissions=True)
+		frappe.db.sql(
+			"update `tabUS Tax Year Value` set source_document=%s where name=%s",
+			(f"SRC-IRS-01-{FAKE_SHA[:8]}", doc.name),
+		)
+		with patch.object(remove_source_documents, "citation", return_value=CITATION):
+			remove_source_documents.execute()
+		cited = frappe.db.get_value(
+			"US Tax Year Value", doc.name, ["source_id", "source_title", "source_url"], as_dict=True
+		)
+		self.assertEqual(
+			(cited.source_id, cited.source_title, cited.source_url),
+			("SRC-IRS-01", "Test form", CITATION["url"]),
+		)
+		self.assertFalse(frappe.db.exists("DocType", "US Source Document"))

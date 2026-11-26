@@ -1,4 +1,4 @@
-exclude: '(node_modules|usa_compliance/data/sources/)'
+exclude: '(node_modules|usa_compliance/data/source_citations\.json)'
 default_stages: [pre-commit]
 fail_fast: false
 

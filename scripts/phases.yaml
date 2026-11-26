@@ -45,13 +45,6 @@ phases:
         absent_for:
           accounts_manager: [".page-actions .primary-action:visible"]
           accounts_user: [".page-actions .primary-action:visible"]
-      - name: source-documents-empty
-        route: /app/us-source-document?register_id=SRC-NONE-0
-        users: [administrator, tax_manager, accounts_manager, accounts_user]
-        title: US Source Document
-        expect: [".frappe-list"]
-        empty: ".frappe-list .no-result"
-        absent: [".page-actions .primary-action:visible"]
     golden: []
     blocked: []
   P01:

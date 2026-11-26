@@ -27,7 +27,7 @@ class TaxYearValue:
 	tax_year: int | None
 	effective_from: date | None
 	confirmed: bool
-	source_document: str | None
+	source_id: str | None
 	source_url: str | None
 	warnings: list[str] = field(default_factory=list)
 
@@ -48,7 +48,7 @@ def get_value(key: str, on_date, jurisdiction: str = "") -> TaxYearValue:
 	rows = frappe.get_all(
 		DOCTYPE,
 		filters={"key": key, "jurisdiction": jurisdiction or ("is", "not set")},
-		fields=["name", "value", "tax_year", "effective_from", "confirmed", "source_document"],
+		fields=["name", "value", "tax_year", "effective_from", "confirmed", "source_id", "source_url"],
 	)
 	if not rows:
 		frappe.throw(
@@ -66,10 +66,8 @@ def get_value(key: str, on_date, jurisdiction: str = "") -> TaxYearValue:
 		tax_year=row.tax_year or None,
 		effective_from=getdate(row.effective_from) if row.effective_from else None,
 		confirmed=bool(row.confirmed),
-		source_document=row.source_document,
-		source_url=frappe.db.get_value("US Source Document", row.source_document, "url")
-		if row.source_document
-		else None,
+		source_id=row.source_id or None,
+		source_url=row.source_url or None,
 	)
 	if not covers:
 		result.warnings.append(
@@ -104,21 +102,21 @@ def _row_start(row) -> date:
 def sync_shipped_values():
 	"""Create or update the rows of data/tax_year_values.json (idempotent, on install and migrate).
 
-	A shipped row links to the US Source Document of its source. With no fetched file for the
-	source, the row is not confirmed and has a note. A row that a user edited keeps the edit.
+	A shipped row carries the citation of its source (data/source_citations.json, DEC-063). With no
+	fetched file for the source, the row is not confirmed and has a note. A row that a user edited
+	keeps the edit.
 	"""
-	from usa_compliance.sources import load_data, load_manifest
+	from usa_compliance.sources import load_data
 
-	manifest = load_manifest()
 	rows = load_data("tax_year_values")["rows"]
 	for spec in rows:
-		sync_row(spec, manifest)
+		sync_row(spec)
 	remove_unshipped_values({row_identity(spec) for spec in rows})
 
 
-def sync_row(spec: dict, manifest: list[dict]):
+def sync_row(spec: dict):
 	"""Create or update the stored row of one shipped row, unless a user owns the stored row."""
-	from usa_compliance.sources import document_for_source, source_id_of
+	from usa_compliance.sources import citation, source_id_of
 
 	filters = {
 		"key": spec["key"],
@@ -132,7 +130,8 @@ def sync_row(spec: dict, manifest: list[dict]):
 	if existing and not existing[0].from_app:
 		note_shipped_value(existing[0], spec)
 		return
-	source_document = document_for_source(source_id_of(spec["source"]), manifest, spec.get("source_file"))
+	source_id = source_id_of(spec["source"])
+	cited = citation(source_id, spec.get("source_file")) or {}
 	doc = frappe.get_doc(DOCTYPE, existing[0].name) if existing else frappe.new_doc(DOCTYPE)
 	doc.update(
 		{
@@ -143,11 +142,14 @@ def sync_row(spec: dict, manifest: list[dict]):
 			"value_type": spec["value_type"],
 			"value": frappe.as_json(spec["value"]),
 			"unit": spec.get("unit"),
-			"source_document": source_document,
+			"source_id": source_id,
+			"source_title": cited.get("title"),
+			"source_revision": cited.get("revision"),
+			"source_url": cited.get("url"),
 			"source_section": " ".join(spec["source"].split()[1:]),
-			"confirmed": 1 if (spec.get("confirmed") and source_document) else 0,
+			"confirmed": 1 if (spec.get("confirmed") and cited) else 0,
 			"notes": spec.get("notes")
-			or (None if source_document else f"The source {spec['source']} is not fetched yet."),
+			or (None if cited else f"The source {spec['source']} is not fetched yet."),
 			"from_app": 1,
 		}
 	)

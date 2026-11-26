@@ -10,7 +10,7 @@
    "value": 24,
    "unit": "%",
    "source": "SRC-IRS-09 iw9.pdf page 1 Reminders, Backup withholding rate",
-   "source_file": "data/sources/SRC-IRS-09/iw9.pdf",
+   "source_file": "sources/SRC-IRS-09/iw9.pdf",
    "confirmed": 1,
    "notes": "The rate that the March 2024 revision of the Instructions for the Requester of Form W-9 states. The row starts at that revision; a later revision with another rate adds a row."
   },
@@ -22,7 +22,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-NEC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -33,7 +33,7 @@
    "value": 2000,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-NEC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -44,7 +44,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -55,7 +55,7 @@
    "value": 10,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -66,7 +66,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -77,7 +77,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -88,7 +88,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -99,7 +99,7 @@
    "value": 10,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -110,7 +110,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -121,7 +121,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -132,7 +132,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -143,7 +143,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec--2025.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec--2025.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec--2025.pdf",
    "confirmed": 1
   },
   {
@@ -154,7 +154,7 @@
    "value": 2000,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -165,7 +165,7 @@
    "value": 10,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -176,7 +176,7 @@
    "value": 2000,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -187,7 +187,7 @@
    "value": 0,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1,
    "notes": "Box 5: any fishing boat proceeds (no amount)"
   },
@@ -199,7 +199,7 @@
    "value": 2000,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -210,7 +210,7 @@
    "value": 10,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -221,7 +221,7 @@
    "value": 2000,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -232,7 +232,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -243,7 +243,7 @@
    "value": 2000,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -254,7 +254,7 @@
    "value": 2000,
    "unit": "USD",
    "source": "SRC-IRS-03 i1099mec.pdf, Specific Instructions for Form 1099-MISC",
-   "source_file": "data/sources/SRC-IRS-03/i1099mec.pdf",
+   "source_file": "sources/SRC-IRS-03/i1099mec.pdf",
    "confirmed": 1
   },
   {
@@ -265,7 +265,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-04 i1099int.pdf, File Form 1099-INT (interest paid in the course of a trade or business)",
-   "source_file": "data/sources/SRC-IRS-04/i1099int.pdf",
+   "source_file": "sources/SRC-IRS-04/i1099int.pdf",
    "confirmed": 1,
    "notes": "The instructions (Rev. January 2024) give $10, or $600 for interest paid in the course of a trade or business; the app's payers pay in the course of their business. Check at the next revision"
   },
@@ -277,7 +277,7 @@
    "value": 600,
    "unit": "USD",
    "source": "SRC-IRS-04 i1099int.pdf, File Form 1099-INT (interest paid in the course of a trade or business)",
-   "source_file": "data/sources/SRC-IRS-04/i1099int.pdf",
+   "source_file": "sources/SRC-IRS-04/i1099int.pdf",
    "confirmed": 1,
    "notes": "The instructions (Rev. January 2024) give $10, or $600 for interest paid in the course of a trade or business; the app's payers pay in the course of their business. Check at the next revision"
   }

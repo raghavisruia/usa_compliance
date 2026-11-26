@@ -33,13 +33,14 @@ class TestRules(UnitTestCase):
 		self.assertIn("title:", rules.call_text(ok, ok.index("(") + 1))
 
 	def test_pre_commit_never_changes_a_stored_source(self):
-		"""L-007: a hook that trims whitespace would change the SHA-256 of a stored source."""
+		"""L-007: a hook that trims whitespace would change a file that is checked byte for byte. The
+		stored sources live in compliance-maintenance (DEC-063); the built citation file is checked."""
 		import os
 
 		config = os.path.join(rules.REPO, ".pre-commit-config.yaml")
 		with open(config) as fh:
 			first_line = fh.readline()
-		self.assertIn("usa_compliance/data/sources/", first_line)
+		self.assertIn("usa_compliance/data/source_citations", first_line)
 
 	def test_custom_field_rule(self):
 		fields = {"Supplier": [{"fieldname": "tax_id_x", "fieldtype": "Data"}]}
