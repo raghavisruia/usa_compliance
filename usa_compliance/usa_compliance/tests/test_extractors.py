@@ -34,7 +34,7 @@ def extract_file(source_id):
 		)
 		if result.returncode != 0:
 			raise AssertionError(result.stderr)
-		written = [os.path.join(root, f) for root, _d, files in os.walk(out) for f in files]
+		written = sorted(os.path.join(root, f) for root, _d, files in os.walk(out) for f in files)
 		with open(written[0]) as built:
 			return json.load(built)
 

@@ -1,0 +1,23 @@
+{
+ "$comment": "Built by scripts/extract/SRC-ITR-07.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-ITR-07.py",
+ "tables": {
+  "rules": [
+   {
+    "rule": "negative_years",
+    "value": 1,
+    "source": "SRC-ITR-07 i3115.pdf page 9 line 25: The section 481(a) adjustment period is generally 1 tax year (year of change) for a negative section 481(a) adjustment and 4 tax years (year of change and next 3 tax years) for a positive section 481(a) adjustment."
+   },
+   {
+    "rule": "positive_years",
+    "value": 4,
+    "source": "SRC-ITR-07 i3115.pdf page 9 line 25: The section 481(a) adjustment period is generally 1 tax year (year of change) for a negative section 481(a) adjustment and 4 tax years (year of change and next 3 tax years) for a positive section 481(a) adjustment."
+   },
+   {
+    "rule": "one_year_election_below",
+    "value": 50000,
+    "source": "SRC-ITR-07 i3115.pdf page 10 line 28: An applicant may elect a 1-year section 481(a) adjustment period for a positive section 481(a) adjustment that is less than $50,000."
+   }
+  ]
+ }
+}

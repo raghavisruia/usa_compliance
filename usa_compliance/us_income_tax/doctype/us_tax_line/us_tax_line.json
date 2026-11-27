@@ -1,0 +1,147 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Income Tax",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "US Tax Line",
+ "autoname": "field:code",
+ "naming_rule": "By fieldname",
+ "title_field": "caption",
+ "search_fields": "caption,form,section",
+ "show_title_field_in_link": 1,
+ "track_changes": 1,
+ "description": "A line of a US business income tax return that an account maps to (TAX-01). Made from the IRS forms (SRC-ITR-01 to SRC-ITR-05); do not edit.",
+ "field_order": [
+  "code",
+  "form",
+  "part",
+  "line",
+  "column_break_a",
+  "caption",
+  "section",
+  "normal_balance",
+  "tax_year",
+  "classifications",
+  "source_document"
+ ],
+ "fields": [
+  {
+   "fieldname": "code",
+   "fieldtype": "Data",
+   "label": "Code",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "form",
+   "fieldtype": "Data",
+   "label": "Form",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "part",
+   "fieldtype": "Data",
+   "label": "Part",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "line",
+   "fieldtype": "Data",
+   "label": "Line",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "caption",
+   "fieldtype": "Data",
+   "label": "Caption",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section",
+   "fieldtype": "Select",
+   "label": "Section",
+   "options": "Income\nCost of goods sold\nDeductions\nAssets\nLiabilities and equity",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "normal_balance",
+   "fieldtype": "Select",
+   "label": "Normal Balance",
+   "options": "Debit\nCredit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Int",
+   "label": "Form Year",
+   "read_only": 1
+  },
+  {
+   "fieldname": "classifications",
+   "fieldtype": "Small Text",
+   "label": "Tax Classifications",
+   "read_only": 1,
+   "description": "The classifications whose return uses the line, one on each line."
+  },
+  {
+   "fieldname": "source_document",
+   "fieldtype": "Small Text",
+   "label": "Source",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Tax Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "in_create": 1
+}

@@ -636,3 +636,105 @@ phases:
     golden: []
     blocked:
       - {requirement: "ST-09 (TaxJar provider live tests)", step: X10, what: "the provider interface, the manual provider and the TaxJar adapter (nexus list, exemption types, exempt regions of the TaxJar app) are built and tested with the TaxJar data as the app stores it; the quote, commit, void, refund and exemption calls of the TaxJar adapter (the exemption of a certificate sent to the TaxJar app, and the order of the TaxJar app's own invoice hooks after the exemption) are not built against the TaxJar API and app until the owner gives a TaxJar Professional sandbox"}
+  P08:
+    title: Income tax and US statements
+    base: gate/P08-base
+    depends_on: [P01]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_income_tax
+      - usa_compliance.usa_compliance.tests.test_locale
+      - usa_compliance.usa_compliance.tests.test_extractors
+      - usa_compliance.usa_compliance.tests.test_sources
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_setup_page
+      - usa_compliance.usa_compliance.tests.test_install
+    core:
+      - app: erpnext
+        base: gate/core-base-erpnext
+        test_modules:
+          - erpnext.accounts.cash_basis.tests.test_settings
+          - erpnext.accounts.cash_basis.tests.test_advisories
+          - erpnext.accounts.cash_basis.tests.test_calculation_api
+          - erpnext.accounts.cash_basis.tests.test_calculation_sales
+          - erpnext.accounts.cash_basis.tests.test_calculation_purchase
+          - erpnext.accounts.cash_basis.tests.test_calculation_other
+          - erpnext.accounts.cash_basis.tests.test_calculation_deferred
+          - erpnext.accounts.cash_basis.tests.test_calculation_review
+          - erpnext.accounts.cash_basis.tests.test_calculation_settlements
+          - erpnext.accounts.cash_basis.tests.test_calculation_advances
+          - erpnext.accounts.cash_basis.tests.test_dimensions
+          - erpnext.accounts.cash_basis.tests.test_journal_treatment
+          - erpnext.accounts.doctype.financial_report_template.test_compare_columns
+          - erpnext.accounts.doctype.financial_report_template.test_financial_report_engine
+          - erpnext.accounts.doctype.financial_report_template.test_financial_report_template
+        covers:
+          erpnext/accounts/cash_basis/__init__.py: [erpnext.accounts.cash_basis.tests.test_settings, erpnext.accounts.cash_basis.tests.test_advisories, erpnext.accounts.cash_basis.tests.test_calculation_api]
+          erpnext/accounts/cash_basis/adjustments.py: [erpnext.accounts.cash_basis.tests.test_calculation_other, erpnext.accounts.cash_basis.tests.test_calculation_api]
+          erpnext/accounts/cash_basis/calculation.py: [erpnext.accounts.cash_basis.tests.test_calculation_api, erpnext.accounts.cash_basis.tests.test_calculation_sales, erpnext.accounts.cash_basis.tests.test_calculation_purchase]
+          erpnext/accounts/cash_basis/deferrals.py: [erpnext.accounts.cash_basis.tests.test_calculation_deferred]
+          erpnext/accounts/cash_basis/exceptions.py: [erpnext.accounts.cash_basis.tests.test_calculation_review]
+          erpnext/accounts/cash_basis/filters.py: [erpnext.accounts.cash_basis.tests.test_dimensions]
+          erpnext/accounts/cash_basis/obligations.py: [erpnext.accounts.cash_basis.tests.test_calculation_settlements]
+          erpnext/accounts/cash_basis/queries.py: [erpnext.accounts.cash_basis.tests.test_calculation_sales]
+          erpnext/accounts/cash_basis/settings.py: [erpnext.accounts.cash_basis.tests.test_settings]
+          erpnext/accounts/cash_basis/settlements.py: [erpnext.accounts.cash_basis.tests.test_calculation_settlements, erpnext.accounts.cash_basis.tests.test_calculation_advances]
+          erpnext/accounts/doctype/gl_entry/gl_entry.py: [erpnext.accounts.cash_basis.tests.test_journal_treatment]
+          erpnext/accounts/doctype/journal_entry/journal_entry.js: ["ui:journal-entry-new"]
+          erpnext/accounts/doctype/journal_entry/journal_entry.json: [erpnext.accounts.cash_basis.tests.test_journal_treatment]
+          erpnext/accounts/doctype/journal_entry/journal_entry.py: [erpnext.accounts.cash_basis.tests.test_journal_treatment]
+          erpnext/accounts/doctype/payment_ledger_entry/payment_ledger_entry.py: [erpnext.accounts.cash_basis.tests.test_calculation_settlements]
+          erpnext/setup/doctype/company/company.js: ["ui:company-us"]
+          erpnext/setup/doctype/company/company.json: [erpnext.accounts.cash_basis.tests.test_settings]
+          erpnext/setup/doctype/company/company.py: [erpnext.accounts.cash_basis.tests.test_settings]
+          erpnext/startup/boot.py: [erpnext.accounts.cash_basis.tests.test_settings]
+          erpnext/hooks.py: [erpnext.accounts.cash_basis.tests.test_settings]
+          erpnext/patches.txt: [erpnext.accounts.cash_basis.tests.test_calculation_settlements, erpnext.accounts.doctype.financial_report_template.test_compare_columns]
+          erpnext/patches/v16_0/add_payment_ledger_index_for_cash_basis.py: [erpnext.accounts.cash_basis.tests.test_calculation_settlements]
+          erpnext/patches/v16_0/sync_us_financial_report_templates.py: [erpnext.accounts.doctype.financial_report_template.test_compare_columns]
+          erpnext/accounts/doctype/financial_report_template/compare_columns.py: [erpnext.accounts.doctype.financial_report_template.test_compare_columns]
+          erpnext/accounts/doctype/financial_report_template/financial_report_engine.py: [erpnext.accounts.doctype.financial_report_template.test_compare_columns, erpnext.accounts.doctype.financial_report_template.test_financial_report_engine]
+          erpnext/accounts/doctype/financial_report_template/financial_report_template.json: [erpnext.accounts.doctype.financial_report_template.test_compare_columns, erpnext.accounts.doctype.financial_report_template.test_financial_report_template]
+          erpnext/accounts/doctype/financial_report_template/financial_report_template.py: [erpnext.accounts.doctype.financial_report_template.test_compare_columns, erpnext.accounts.doctype.financial_report_template.test_financial_report_template]
+          erpnext/regional/financial_report_template/us_profit_and_loss/us_profit_and_loss.json: [erpnext.accounts.doctype.financial_report_template.test_compare_columns]
+          erpnext/regional/financial_report_template/us_balance_sheet/us_balance_sheet.json: [erpnext.accounts.doctype.financial_report_template.test_compare_columns]
+          erpnext/accounts/report/profit_and_loss_statement/profit_and_loss_statement.js: ["ui:profit-and-loss-us"]
+          erpnext/accounts/report/balance_sheet/balance_sheet.js: ["ui:balance-sheet-us"]
+          erpnext/public/js/financial_statements.js: ["ui:profit-and-loss-us", "ui:balance-sheet-us"]
+    sources: [SRC-ITR-01, SRC-ITR-02, SRC-ITR-03, SRC-ITR-04, SRC-ITR-05, SRC-ITR-07, SRC-IRS-25]
+    ui:
+      - name: tax-lines
+        route: /app/tax-lines
+        users: [accounts_manager, accounts_user]
+        title: Tax lines
+        expect: [".us-tax-lines"]
+      - name: us-tax-lines-list
+        route: /app/us-tax-line
+        users: [accounts_manager]
+        title: US Tax Line
+        expect: [".frappe-list"]
+      - name: book-tax-worksheet
+        route: /app/query-report/Book-Tax%20Worksheet
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Book-Tax Worksheet'] !== undefined"
+      - name: accounting-method-change
+        route: /app/query-report/Accounting%20Method%20Change
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Accounting Method Change'] !== undefined"
+      - name: company-us
+        route: /app/company/Ridgeline%20Outfitters%20Inc
+        users: [administrator]
+        expect: [".form-layout"]
+      - name: journal-entry-new
+        route: /app/journal-entry/new?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        expect: [".form-layout"]
+      - name: profit-and-loss-us
+        route: /app/query-report/Profit%20and%20Loss%20Statement?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        evaluate: "frappe.query_report && frappe.query_report.get_filter('compare_to') !== undefined"
+      - name: balance-sheet-us
+        route: /app/query-report/Balance%20Sheet?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        evaluate: "frappe.query_report && frappe.query_report.get_filter('compare_to') !== undefined"
+    golden: []
+    blocked: []

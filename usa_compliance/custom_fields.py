@@ -12,6 +12,13 @@ US_PAYEE_AREA = "eval:(frappe.boot.usa_compliance || {}).payee_tax"
 US_CHECKS_AREA = "eval:(frappe.boot.usa_compliance || {}).checks && doc.is_company_account"
 US_ACH_AREA = "eval:(frappe.boot.usa_compliance || {}).ach"
 US_SALES_TAX_AREA = "eval:(frappe.boot.usa_compliance || {}).sales_tax"
+US_INCOME_TAX_AREA = "eval:(frappe.boot.usa_compliance || {}).income_tax"
+# An account of a US company, with the income tax area on
+US_INCOME_TAX_ACCOUNT = (
+	"eval:(frappe.boot.usa_compliance || {}).income_tax && "
+	"((frappe.boot.usa_compliance || {}).us_companies || []).includes(doc.company)"
+)
+US_INCOME_TAX_COMPANY = "eval:doc.country=='United States' && (frappe.boot.usa_compliance || {}).income_tax"
 US_ACH_COMPANY = "eval:(frappe.boot.usa_compliance || {}).ach && doc.is_company_account"
 US_ACH_PARTY = "eval:(frappe.boot.usa_compliance || {}).ach && !doc.is_company_account"
 # The routing number: of a company account for checks or ACH, of a party account for ACH
@@ -29,6 +36,9 @@ def get_custom_fields() -> dict:
 
 	boxes = "\n" + "\n".join(box_options())
 	classifications = [row["classification"] for row in load_data("tax_classifications")["rows"]]
+	from usa_compliance.us_income_tax.book_tax import tag_options
+
+	book_tax_tags = tag_options()
 	fields = {
 		"Address": [
 			{
@@ -213,6 +223,38 @@ def get_custom_fields() -> dict:
 				"insert_after": "us_ein",
 				"depends_on": US_COMPANY,
 			},
+			{
+				"fieldname": "us_method_section",
+				"fieldtype": "Section Break",
+				"label": "Accounting Method",
+				"insert_after": "us_ein_masked",
+				"depends_on": US_INCOME_TAX_COMPANY,
+				"collapsible": 1,
+			},
+			{
+				"fieldname": "us_method_change_year",
+				"fieldtype": "Int",
+				"label": "Year of Method Change",
+				"insert_after": "us_method_section",
+				"depends_on": US_INCOME_TAX_COMPANY,
+				"description": "The first tax year of a change of the accounting method (Form 3115).",
+			},
+			{
+				"fieldname": "us_form_3115_state",
+				"fieldtype": "Select",
+				"label": "Form 3115",
+				"options": "\nNot needed\nPrepared\nFiled",
+				"insert_after": "us_method_change_year",
+				"depends_on": US_INCOME_TAX_COMPANY,
+			},
+			{
+				"fieldname": "us_inventory_cash_method",
+				"fieldtype": "Check",
+				"label": "Inventory as Materials and Supplies (Section 471(c))",
+				"insert_after": "us_form_3115_state",
+				"depends_on": "eval:doc.country=='United States' && (frappe.boot.usa_compliance || {}).inventory_cash_method",
+				"description": "Shown when the core has the cash basis inventory (C13).",
+			},
 		],
 		"Account": [
 			{
@@ -223,6 +265,33 @@ def get_custom_fields() -> dict:
 				"insert_after": "account_type",
 				"depends_on": US_PAYEE_AREA,
 				"description": "Payments of bills booked to this account go in this box of the 1099 form of the supplier. A bill line can override it.",
+			},
+			{
+				"fieldname": "us_tax_line",
+				"fieldtype": "Link",
+				"label": "US Tax Line",
+				"options": "US Tax Line",
+				"insert_after": "us_1099_box",
+				"depends_on": US_INCOME_TAX_ACCOUNT,
+				"description": "The line of the company's federal income tax return that the balance of this account goes on.",
+			},
+			{
+				"fieldname": "us_book_tax_tag",
+				"fieldtype": "Select",
+				"label": "Book-Tax Difference",
+				"options": "\n" + "\n".join(book_tax_tags),
+				"insert_after": "us_tax_line",
+				"depends_on": US_INCOME_TAX_ACCOUNT,
+				"description": "The line of Schedule M-1 or M-2 that the amount of this account goes on.",
+			},
+			{
+				"fieldname": "us_book_tax_percent",
+				"fieldtype": "Percent",
+				"label": "Book-Tax Part",
+				"default": "100",
+				"insert_after": "us_book_tax_tag",
+				"depends_on": "eval:doc.us_book_tax_tag",
+				"description": "The part of the amount that is a difference, for example 50 for meals. Empty or 0 is all of it.",
 			},
 		],
 		"Purchase Invoice Item": [

@@ -31,8 +31,15 @@ def after_migrate():
 	setup_withholding()
 	make_positive_pay_presets()
 	make_nexus_rules()
+	make_tax_lines()
 	make_us_sidebar()
 	sync_sidebar()
+
+
+def make_tax_lines():
+	from usa_compliance.us_income_tax.tax_lines import sync_tax_lines
+
+	sync_tax_lines()
 
 
 def make_nexus_rules():

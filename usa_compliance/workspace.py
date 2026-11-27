@@ -62,11 +62,11 @@ APP_GROUPS = [
 		"Income tax",
 		"calculator",
 		[
-			link("Trial balance by tax line", "Report", "Tax Line Trial Balance", "sigma", "income_tax"),
-			link("Book-tax differences", "Report", "Book-Tax Differences", "scale", "income_tax"),
+			link("Tax lines", "Page", "tax-lines", "sigma", "income_tax"),
+			link("Book-tax differences", "Report", "Book-Tax Worksheet", "scale", "income_tax"),
 			link("Tax depreciation", "Report", "Tax Depreciation Schedule", "calculator", "tax_depreciation"),
 			link("Forms 4562 and 4797", "Report", "Form 4562", "file-text", "tax_depreciation"),
-			link("Method change", "Report", "Form 3115 Worksheet", "repeat", "income_tax"),
+			link("Method change", "Report", "Accounting Method Change", "repeat", "income_tax"),
 		],
 	),
 	(

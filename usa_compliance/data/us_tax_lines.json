@@ -1,0 +1,2726 @@
+{
+ "$comment": "Built by scripts/extract/SRC-ITR-05.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-ITR-05.py",
+ "tables": {
+  "lines": [
+   {
+    "code": "1120 1a",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "1a",
+    "caption": "Gross receipts or sales",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 1a: Gross receipts or sales"
+   },
+   {
+    "code": "1120 1b",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "1b",
+    "caption": "Returns and allowances",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 1b: Returns and allowances"
+   },
+   {
+    "code": "1120 2",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "2",
+    "caption": "Cost of goods sold (attach Form 1125-A)",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 2: Cost of goods sold (attach Form 1125-A)"
+   },
+   {
+    "code": "1120 4",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "4",
+    "caption": "Dividends and inclusions",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 4: Dividends and inclusions"
+   },
+   {
+    "code": "1120 5",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "5",
+    "caption": "Interest",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 5: Interest"
+   },
+   {
+    "code": "1120 6",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "6",
+    "caption": "Gross rents",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 6: Gross rents"
+   },
+   {
+    "code": "1120 7",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "7",
+    "caption": "Gross royalties",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 7: Gross royalties"
+   },
+   {
+    "code": "1120 8",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "8",
+    "caption": "Capital gain net income",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 8: Capital gain net income"
+   },
+   {
+    "code": "1120 9",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "9",
+    "caption": "Net gain or (loss) from Form 4797",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 9: Net gain or (loss) from Form 4797"
+   },
+   {
+    "code": "1120 10",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "10",
+    "caption": "Other income",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 10: Other income"
+   },
+   {
+    "code": "1120 12",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "12",
+    "caption": "Compensation of officers",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 12: Compensation of officers"
+   },
+   {
+    "code": "1120 13",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "13",
+    "caption": "Salaries and wages (less employment credits)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 13: Salaries and wages (less employment credits)"
+   },
+   {
+    "code": "1120 14",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "14",
+    "caption": "Repairs and maintenance",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 14: Repairs and maintenance"
+   },
+   {
+    "code": "1120 15",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "15",
+    "caption": "Bad debts",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 15: Bad debts"
+   },
+   {
+    "code": "1120 16",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "16",
+    "caption": "Rents",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 16: Rents"
+   },
+   {
+    "code": "1120 17",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "17",
+    "caption": "Taxes and licenses",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 17: Taxes and licenses"
+   },
+   {
+    "code": "1120 18",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "18",
+    "caption": "Interest (see instructions)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 18: Interest (see instructions)"
+   },
+   {
+    "code": "1120 19",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "19",
+    "caption": "Charitable contributions",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 19: Charitable contributions"
+   },
+   {
+    "code": "1120 20",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "20",
+    "caption": "Depreciation from Form 4562",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 20: Depreciation from Form 4562"
+   },
+   {
+    "code": "1120 21",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "21",
+    "caption": "Depletion",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 21: Depletion"
+   },
+   {
+    "code": "1120 22",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "22",
+    "caption": "Advertising",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 22: Advertising"
+   },
+   {
+    "code": "1120 23",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "23",
+    "caption": "Pension, profit-sharing, etc., plans",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 23: Pension, profit-sharing, etc., plans"
+   },
+   {
+    "code": "1120 24",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "24",
+    "caption": "Employee benefit programs",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 24: Employee benefit programs"
+   },
+   {
+    "code": "1120 25",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "25",
+    "caption": "Energy efficient commercial buildings deduction",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 25: Energy efficient commercial buildings deduction"
+   },
+   {
+    "code": "1120 26",
+    "form": "Form 1120",
+    "part": "Page 1",
+    "line": "26",
+    "caption": "Other deductions (attach statement)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 1 line 26: Other deductions (attach statement)"
+   },
+   {
+    "code": "1120-S 1a",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "1a",
+    "caption": "Gross receipts or sales",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 1a: Gross receipts or sales"
+   },
+   {
+    "code": "1120-S 1b",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "1b",
+    "caption": "Less returns and allowances",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 1b: Less returns and allowances"
+   },
+   {
+    "code": "1120-S 2",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "2",
+    "caption": "Cost of goods sold (attach Form 1125-A)",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 2: Cost of goods sold (attach Form 1125-A)"
+   },
+   {
+    "code": "1120-S 4",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "4",
+    "caption": "Net gain (loss) from Form 4797",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 4: Net gain (loss) from Form 4797"
+   },
+   {
+    "code": "1120-S 5",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "5",
+    "caption": "Other income (loss)",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 5: Other income (loss)"
+   },
+   {
+    "code": "1120-S 7",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "7",
+    "caption": "Compensation of officers",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 7: Compensation of officers"
+   },
+   {
+    "code": "1120-S 8",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "8",
+    "caption": "Salaries and wages (less employment credits)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 8: Salaries and wages (less employment credits)"
+   },
+   {
+    "code": "1120-S 9",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "9",
+    "caption": "Repairs and maintenance",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 9: Repairs and maintenance"
+   },
+   {
+    "code": "1120-S 10",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "10",
+    "caption": "Bad debts",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 10: Bad debts"
+   },
+   {
+    "code": "1120-S 11",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "11",
+    "caption": "Rents",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 11: Rents"
+   },
+   {
+    "code": "1120-S 12",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "12",
+    "caption": "Taxes and licenses",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 12: Taxes and licenses"
+   },
+   {
+    "code": "1120-S 13",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "13",
+    "caption": "Interest (see instructions)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 13: Interest (see instructions)"
+   },
+   {
+    "code": "1120-S 14",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "14",
+    "caption": "Depreciation from Form 4562",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 14: Depreciation from Form 4562"
+   },
+   {
+    "code": "1120-S 15",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "15",
+    "caption": "Depletion (do not deduct oil and gas depletion)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 15: Depletion (do not deduct oil and gas depletion)"
+   },
+   {
+    "code": "1120-S 16",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "16",
+    "caption": "Advertising",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 16: Advertising"
+   },
+   {
+    "code": "1120-S 17",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "17",
+    "caption": "Pension, profit-sharing, etc., plans",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 17: Pension, profit-sharing, etc., plans"
+   },
+   {
+    "code": "1120-S 18",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "18",
+    "caption": "Employee benefit programs",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 18: Employee benefit programs"
+   },
+   {
+    "code": "1120-S 19",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "19",
+    "caption": "Energy efficient commercial buildings deduction",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 19: Energy efficient commercial buildings deduction"
+   },
+   {
+    "code": "1120-S 20",
+    "form": "Form 1120-S",
+    "part": "Page 1",
+    "line": "20",
+    "caption": "Other deductions (attach statement)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 1 line 20: Other deductions (attach statement)"
+   },
+   {
+    "code": "1065 1a",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "1a",
+    "caption": "Gross receipts or sales",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 1a: Gross receipts or sales"
+   },
+   {
+    "code": "1065 1b",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "1b",
+    "caption": "Less returns and allowances",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 1b: Less returns and allowances"
+   },
+   {
+    "code": "1065 2",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "2",
+    "caption": "Cost of goods sold (attach Form 1125-A)",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 2: Cost of goods sold (attach Form 1125-A)"
+   },
+   {
+    "code": "1065 4",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "4",
+    "caption": "Ordinary income (loss) from other partnerships, estates, and trusts",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 4: Ordinary income (loss) from other partnerships, estates, and trusts"
+   },
+   {
+    "code": "1065 5",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "5",
+    "caption": "Net farm profit (loss)",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 5: Net farm profit (loss)"
+   },
+   {
+    "code": "1065 6",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "6",
+    "caption": "Net gain (loss) from Form 4797",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 6: Net gain (loss) from Form 4797"
+   },
+   {
+    "code": "1065 7",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "7",
+    "caption": "Other income (loss)",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 7: Other income (loss)"
+   },
+   {
+    "code": "1065 9",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "9",
+    "caption": "Salaries and wages (other than to partners)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 9: Salaries and wages (other than to partners)"
+   },
+   {
+    "code": "1065 10",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "10",
+    "caption": "Guaranteed payments to partners",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 10: Guaranteed payments to partners"
+   },
+   {
+    "code": "1065 11",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "11",
+    "caption": "Repairs and maintenance",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 11: Repairs and maintenance"
+   },
+   {
+    "code": "1065 12",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "12",
+    "caption": "Bad debts",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 12: Bad debts"
+   },
+   {
+    "code": "1065 13",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "13",
+    "caption": "Rent",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 13: Rent"
+   },
+   {
+    "code": "1065 14",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "14",
+    "caption": "Taxes and licenses",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 14: Taxes and licenses"
+   },
+   {
+    "code": "1065 15",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "15",
+    "caption": "Interest (see instructions)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 15: Interest (see instructions)"
+   },
+   {
+    "code": "1065 16a",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "16a",
+    "caption": "Depreciation (if required, attach Form 4562)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 16a: Depreciation (if required, attach Form 4562)"
+   },
+   {
+    "code": "1065 17",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "17",
+    "caption": "Depletion (Do not deduct oil and gas depletion.)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 17: Depletion (Do not deduct oil and gas depletion.)"
+   },
+   {
+    "code": "1065 18",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "18",
+    "caption": "Retirement plans, etc.",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 18: Retirement plans, etc."
+   },
+   {
+    "code": "1065 19",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "19",
+    "caption": "Employee benefit programs",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 19: Employee benefit programs"
+   },
+   {
+    "code": "1065 20",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "20",
+    "caption": "Energy efficient commercial buildings deduction",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 20: Energy efficient commercial buildings deduction"
+   },
+   {
+    "code": "1065 21",
+    "form": "Form 1065",
+    "part": "Page 1",
+    "line": "21",
+    "caption": "Other deductions (attach statement)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 1 line 21: Other deductions (attach statement)"
+   },
+   {
+    "code": "Sch C 1",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "1",
+    "caption": "Gross receipts or sales",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 1: Gross receipts or sales"
+   },
+   {
+    "code": "Sch C 2",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "2",
+    "caption": "Returns and allowances",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 2: Returns and allowances"
+   },
+   {
+    "code": "Sch C 4",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "4",
+    "caption": "Cost of goods sold (from line 42)",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 4: Cost of goods sold (from line 42)"
+   },
+   {
+    "code": "Sch C 6",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "6",
+    "caption": "Other income, including federal and state gasoline or fuel tax credit or refund",
+    "section": "Income",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 6: Other income, including federal and state gasoline or fuel tax credit or refund"
+   },
+   {
+    "code": "Sch C 8",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "8",
+    "caption": "Advertising",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 8: Advertising"
+   },
+   {
+    "code": "Sch C 9",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "9",
+    "caption": "Car and truck expenses",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 9: Car and truck expenses"
+   },
+   {
+    "code": "Sch C 10",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "10",
+    "caption": "Commissions and fees",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 10: Commissions and fees"
+   },
+   {
+    "code": "Sch C 11",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "11",
+    "caption": "Contract labor",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 11: Contract labor"
+   },
+   {
+    "code": "Sch C 12",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "12",
+    "caption": "Depletion",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 12: Depletion"
+   },
+   {
+    "code": "Sch C 13",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "13",
+    "caption": "Depreciation and section 179",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 13: Depreciation and section 179"
+   },
+   {
+    "code": "Sch C 14",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "14",
+    "caption": "Employee benefit programs",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 14: Employee benefit programs"
+   },
+   {
+    "code": "Sch C 15",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "15",
+    "caption": "Insurance (other than health)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 15: Insurance (other than health)"
+   },
+   {
+    "code": "Sch C 16a",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "16a",
+    "caption": "Mortgage (paid to banks, etc.)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 16a: Mortgage (paid to banks, etc.)"
+   },
+   {
+    "code": "Sch C 16b",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "16b",
+    "caption": "Vehicle loan",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 16b: Vehicle loan"
+   },
+   {
+    "code": "Sch C 16c",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "16c",
+    "caption": "Other",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 16c: Other"
+   },
+   {
+    "code": "Sch C 17",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "17",
+    "caption": "Legal and professional services",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 17: Legal and professional services"
+   },
+   {
+    "code": "Sch C 18",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "18",
+    "caption": "Office expense",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 18: Office expense"
+   },
+   {
+    "code": "Sch C 19",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "19",
+    "caption": "Pension and profit-sharing plans",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 19: Pension and profit-sharing plans"
+   },
+   {
+    "code": "Sch C 20a",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "20a",
+    "caption": "Vehicles, machinery, and equipment",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 20a: Vehicles, machinery, and equipment"
+   },
+   {
+    "code": "Sch C 20b",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "20b",
+    "caption": "Other business property",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 20b: Other business property"
+   },
+   {
+    "code": "Sch C 21",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "21",
+    "caption": "Repairs and maintenance",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 21: Repairs and maintenance"
+   },
+   {
+    "code": "Sch C 22",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "22",
+    "caption": "Supplies (not included in Part III)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 22: Supplies (not included in Part III)"
+   },
+   {
+    "code": "Sch C 23",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "23",
+    "caption": "Taxes and licenses",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 23: Taxes and licenses"
+   },
+   {
+    "code": "Sch C 24a",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "24a",
+    "caption": "Travel",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 24a: Travel"
+   },
+   {
+    "code": "Sch C 24b",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "24b",
+    "caption": "Deductible meals",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 24b: Deductible meals"
+   },
+   {
+    "code": "Sch C 25",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "25",
+    "caption": "Utilities",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 25: Utilities"
+   },
+   {
+    "code": "Sch C 26",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "26",
+    "caption": "Wages (less employment credits)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 26: Wages (less employment credits)"
+   },
+   {
+    "code": "Sch C 27a",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "27a",
+    "caption": "Energy efficient commercial",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 27a: Energy efficient commercial"
+   },
+   {
+    "code": "Sch C 27b",
+    "form": "Schedule C (Form 1040)",
+    "part": "Page 1",
+    "line": "27b",
+    "caption": "Other expenses (from line 48)",
+    "section": "Deductions",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Sole proprietorship"
+    ],
+    "tax_year": 2026,
+    "source": "SRC-ITR-04 f1040sc.pdf page 1 line 27b: Other expenses (from line 48)"
+   },
+   {
+    "code": "1125-A 1",
+    "form": "Form 1125-A",
+    "part": "Form 1125-A",
+    "line": "1",
+    "caption": "Inventory at beginning of year",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation",
+     "S corporation",
+     "Partnership"
+    ],
+    "tax_year": 2024,
+    "source": "SRC-ITR-05 f1125a.pdf page 1 line 1: Inventory at beginning of year"
+   },
+   {
+    "code": "1125-A 2",
+    "form": "Form 1125-A",
+    "part": "Form 1125-A",
+    "line": "2",
+    "caption": "Purchases",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation",
+     "S corporation",
+     "Partnership"
+    ],
+    "tax_year": 2024,
+    "source": "SRC-ITR-05 f1125a.pdf page 1 line 2: Purchases"
+   },
+   {
+    "code": "1125-A 3",
+    "form": "Form 1125-A",
+    "part": "Form 1125-A",
+    "line": "3",
+    "caption": "Cost of labor",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation",
+     "S corporation",
+     "Partnership"
+    ],
+    "tax_year": 2024,
+    "source": "SRC-ITR-05 f1125a.pdf page 1 line 3: Cost of labor"
+   },
+   {
+    "code": "1125-A 4",
+    "form": "Form 1125-A",
+    "part": "Form 1125-A",
+    "line": "4",
+    "caption": "Additional section 263A costs",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation",
+     "S corporation",
+     "Partnership"
+    ],
+    "tax_year": 2024,
+    "source": "SRC-ITR-05 f1125a.pdf page 1 line 4: Additional section 263A costs"
+   },
+   {
+    "code": "1125-A 5",
+    "form": "Form 1125-A",
+    "part": "Form 1125-A",
+    "line": "5",
+    "caption": "Other costs",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation",
+     "S corporation",
+     "Partnership"
+    ],
+    "tax_year": 2024,
+    "source": "SRC-ITR-05 f1125a.pdf page 1 line 5: Other costs"
+   },
+   {
+    "code": "1125-A 7",
+    "form": "Form 1125-A",
+    "part": "Form 1125-A",
+    "line": "7",
+    "caption": "Inventory at end of year",
+    "section": "Cost of goods sold",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation",
+     "S corporation",
+     "Partnership"
+    ],
+    "tax_year": 2024,
+    "source": "SRC-ITR-05 f1125a.pdf page 1 line 7: Inventory at end of year"
+   },
+   {
+    "code": "1120 L1",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "1",
+    "caption": "Cash",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 1: Cash"
+   },
+   {
+    "code": "1120 L2a",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "2a",
+    "caption": "Trade notes and accounts receivable",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 2a: Trade notes and accounts receivable"
+   },
+   {
+    "code": "1120 L2b",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "2b",
+    "caption": "Less allowance for bad debts",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 2b: Less allowance for bad debts"
+   },
+   {
+    "code": "1120 L3",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "3",
+    "caption": "Inventories",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 3: Inventories"
+   },
+   {
+    "code": "1120 L4",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "4",
+    "caption": "U.S. government obligations",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 4: U.S. government obligations"
+   },
+   {
+    "code": "1120 L5",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "5",
+    "caption": "Tax-exempt securities",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 5: Tax-exempt securities"
+   },
+   {
+    "code": "1120 L6",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "6",
+    "caption": "Other current assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 6: Other current assets"
+   },
+   {
+    "code": "1120 L7",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "7",
+    "caption": "Loans to shareholders",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 7: Loans to shareholders"
+   },
+   {
+    "code": "1120 L8",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "8",
+    "caption": "Mortgage and real estate loans",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 8: Mortgage and real estate loans"
+   },
+   {
+    "code": "1120 L9",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "9",
+    "caption": "Other investments",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 9: Other investments"
+   },
+   {
+    "code": "1120 L10a",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "10a",
+    "caption": "Buildings and other depreciable assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 10a: Buildings and other depreciable assets"
+   },
+   {
+    "code": "1120 L10b",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "10b",
+    "caption": "Less accumulated depreciation",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 10b: Less accumulated depreciation"
+   },
+   {
+    "code": "1120 L11a",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "11a",
+    "caption": "Depletable assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 11a: Depletable assets"
+   },
+   {
+    "code": "1120 L11b",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "11b",
+    "caption": "Less accumulated depletion",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 11b: Less accumulated depletion"
+   },
+   {
+    "code": "1120 L12",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "12",
+    "caption": "Land (net of any amortization)",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 12: Land (net of any amortization)"
+   },
+   {
+    "code": "1120 L13a",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "13a",
+    "caption": "Intangible assets (amortizable only)",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 13a: Intangible assets (amortizable only)"
+   },
+   {
+    "code": "1120 L13b",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "13b",
+    "caption": "Less accumulated amortization",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 13b: Less accumulated amortization"
+   },
+   {
+    "code": "1120 L14",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "14",
+    "caption": "Other assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 14: Other assets"
+   },
+   {
+    "code": "1120 L16",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "16",
+    "caption": "Accounts payable",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 16: Accounts payable"
+   },
+   {
+    "code": "1120 L17",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "17",
+    "caption": "Mortgages, notes, bonds payable in less than 1 year",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 17: Mortgages, notes, bonds payable in less than 1 year"
+   },
+   {
+    "code": "1120 L18",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "18",
+    "caption": "Other current liabilities",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 18: Other current liabilities"
+   },
+   {
+    "code": "1120 L19",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "19",
+    "caption": "Loans from shareholders",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 19: Loans from shareholders"
+   },
+   {
+    "code": "1120 L20",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "20",
+    "caption": "Mortgages, notes, bonds payable in 1 year or more",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 20: Mortgages, notes, bonds payable in 1 year or more"
+   },
+   {
+    "code": "1120 L21",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "21",
+    "caption": "Other liabilities",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 21: Other liabilities"
+   },
+   {
+    "code": "1120 L22a",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "22a",
+    "caption": "Preferred stock",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 22a: Preferred stock"
+   },
+   {
+    "code": "1120 L22b",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "22b",
+    "caption": "Common stock",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 22b: Common stock"
+   },
+   {
+    "code": "1120 L23",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "23",
+    "caption": "Additional paid-in capital",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 23: Additional paid-in capital"
+   },
+   {
+    "code": "1120 L24",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "24",
+    "caption": "Retained earnings—Appropriated",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 24: Retained earnings—Appropriated"
+   },
+   {
+    "code": "1120 L25",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "25",
+    "caption": "Retained earnings—Unappropriated",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 25: Retained earnings—Unappropriated"
+   },
+   {
+    "code": "1120 L26",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "26",
+    "caption": "Adjustments to shareholders' equity",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 26: Adjustments to shareholders' equity"
+   },
+   {
+    "code": "1120 L27",
+    "form": "Form 1120",
+    "part": "Schedule L",
+    "line": "27",
+    "caption": "Less cost of treasury stock",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "C corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-01 f1120.pdf page 6 line 27: Less cost of treasury stock"
+   },
+   {
+    "code": "1120-S L1",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "1",
+    "caption": "Cash",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 1: Cash"
+   },
+   {
+    "code": "1120-S L2a",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "2a",
+    "caption": "Trade notes and accounts receivable",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 2a: Trade notes and accounts receivable"
+   },
+   {
+    "code": "1120-S L2b",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "2b",
+    "caption": "Less allowance for bad debts",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 2b: Less allowance for bad debts"
+   },
+   {
+    "code": "1120-S L3",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "3",
+    "caption": "Inventories",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 3: Inventories"
+   },
+   {
+    "code": "1120-S L4",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "4",
+    "caption": "U.S. government obligations",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 4: U.S. government obligations"
+   },
+   {
+    "code": "1120-S L5",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "5",
+    "caption": "Tax-exempt securities",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 5: Tax-exempt securities"
+   },
+   {
+    "code": "1120-S L6",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "6",
+    "caption": "Other current assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 6: Other current assets"
+   },
+   {
+    "code": "1120-S L7",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "7",
+    "caption": "Loans to shareholders",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 7: Loans to shareholders"
+   },
+   {
+    "code": "1120-S L8",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "8",
+    "caption": "Mortgage and real estate loans",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 8: Mortgage and real estate loans"
+   },
+   {
+    "code": "1120-S L9",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "9",
+    "caption": "Other investments",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 9: Other investments"
+   },
+   {
+    "code": "1120-S L10a",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "10a",
+    "caption": "Buildings and other depreciable assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 10a: Buildings and other depreciable assets"
+   },
+   {
+    "code": "1120-S L10b",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "10b",
+    "caption": "Less accumulated depreciation",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 10b: Less accumulated depreciation"
+   },
+   {
+    "code": "1120-S L11a",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "11a",
+    "caption": "Depletable assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 11a: Depletable assets"
+   },
+   {
+    "code": "1120-S L11b",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "11b",
+    "caption": "Less accumulated depletion",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 11b: Less accumulated depletion"
+   },
+   {
+    "code": "1120-S L12",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "12",
+    "caption": "Land (net of any amortization)",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 12: Land (net of any amortization)"
+   },
+   {
+    "code": "1120-S L13a",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "13a",
+    "caption": "Intangible assets (amortizable only)",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 13a: Intangible assets (amortizable only)"
+   },
+   {
+    "code": "1120-S L13b",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "13b",
+    "caption": "Less accumulated amortization",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 13b: Less accumulated amortization"
+   },
+   {
+    "code": "1120-S L14",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "14",
+    "caption": "Other assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 14: Other assets"
+   },
+   {
+    "code": "1120-S L16",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "16",
+    "caption": "Accounts payable",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 16: Accounts payable"
+   },
+   {
+    "code": "1120-S L17",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "17",
+    "caption": "Mortgages, notes, bonds payable in less than 1 year",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 17: Mortgages, notes, bonds payable in less than 1 year"
+   },
+   {
+    "code": "1120-S L18",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "18",
+    "caption": "Other current liabilities",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 18: Other current liabilities"
+   },
+   {
+    "code": "1120-S L19",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "19",
+    "caption": "Loans from shareholders",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 19: Loans from shareholders"
+   },
+   {
+    "code": "1120-S L20",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "20",
+    "caption": "Mortgages, notes, bonds payable in 1 year or more",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 20: Mortgages, notes, bonds payable in 1 year or more"
+   },
+   {
+    "code": "1120-S L21",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "21",
+    "caption": "Other liabilities",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 21: Other liabilities"
+   },
+   {
+    "code": "1120-S L22",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "22",
+    "caption": "Capital stock",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 22: Capital stock"
+   },
+   {
+    "code": "1120-S L23",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "23",
+    "caption": "Additional paid-in capital",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 23: Additional paid-in capital"
+   },
+   {
+    "code": "1120-S L24",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "24",
+    "caption": "Retained earnings",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 24: Retained earnings"
+   },
+   {
+    "code": "1120-S L25",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "25",
+    "caption": "Adjustments to shareholders' equity",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 25: Adjustments to shareholders' equity"
+   },
+   {
+    "code": "1120-S L26",
+    "form": "Form 1120-S",
+    "part": "Schedule L",
+    "line": "26",
+    "caption": "Less cost of treasury stock",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "S corporation"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-02 f1120s.pdf page 4 line 26: Less cost of treasury stock"
+   },
+   {
+    "code": "1065 L1",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "1",
+    "caption": "Cash",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 1: Cash"
+   },
+   {
+    "code": "1065 L2a",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "2a",
+    "caption": "Trade notes and accounts receivable",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 2a: Trade notes and accounts receivable"
+   },
+   {
+    "code": "1065 L2b",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "2b",
+    "caption": "Less allowance for bad debts",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 2b: Less allowance for bad debts"
+   },
+   {
+    "code": "1065 L3",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "3",
+    "caption": "Inventories",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 3: Inventories"
+   },
+   {
+    "code": "1065 L4",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "4",
+    "caption": "U.S. Government obligations",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 4: U.S. Government obligations"
+   },
+   {
+    "code": "1065 L5",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "5",
+    "caption": "Tax-exempt securities",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 5: Tax-exempt securities"
+   },
+   {
+    "code": "1065 L6",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "6",
+    "caption": "Other current assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 6: Other current assets"
+   },
+   {
+    "code": "1065 L7a",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "7a",
+    "caption": "Loans to partners (or persons related to partners)",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 7a: Loans to partners (or persons related to partners)"
+   },
+   {
+    "code": "1065 L7b",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "7b",
+    "caption": "Mortgage and real estate loans",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 7b: Mortgage and real estate loans"
+   },
+   {
+    "code": "1065 L8",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "8",
+    "caption": "Other investments",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 8: Other investments"
+   },
+   {
+    "code": "1065 L9a",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "9a",
+    "caption": "Buildings and other depreciable assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 9a: Buildings and other depreciable assets"
+   },
+   {
+    "code": "1065 L9b",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "9b",
+    "caption": "Less accumulated depreciation",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 9b: Less accumulated depreciation"
+   },
+   {
+    "code": "1065 L10a",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "10a",
+    "caption": "Depletable assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 10a: Depletable assets"
+   },
+   {
+    "code": "1065 L10b",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "10b",
+    "caption": "Less accumulated depletion",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 10b: Less accumulated depletion"
+   },
+   {
+    "code": "1065 L11",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "11",
+    "caption": "Land (net of any amortization)",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 11: Land (net of any amortization)"
+   },
+   {
+    "code": "1065 L12a",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "12a",
+    "caption": "Intangible assets (amortizable only)",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 12a: Intangible assets (amortizable only)"
+   },
+   {
+    "code": "1065 L12b",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "12b",
+    "caption": "Less accumulated amortization",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 12b: Less accumulated amortization"
+   },
+   {
+    "code": "1065 L13",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "13",
+    "caption": "Other assets",
+    "section": "Assets",
+    "normal_balance": "Debit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 13: Other assets"
+   },
+   {
+    "code": "1065 L15",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "15",
+    "caption": "Accounts payable",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 15: Accounts payable"
+   },
+   {
+    "code": "1065 L16",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "16",
+    "caption": "Mortgages, notes, bonds payable in less than 1 year",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 16: Mortgages, notes, bonds payable in less than 1 year"
+   },
+   {
+    "code": "1065 L17",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "17",
+    "caption": "Other current liabilities",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 17: Other current liabilities"
+   },
+   {
+    "code": "1065 L18",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "18",
+    "caption": "All nonrecourse loans",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 18: All nonrecourse loans"
+   },
+   {
+    "code": "1065 L19a",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "19a",
+    "caption": "Loans from partners (or persons related to partners)",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 19a: Loans from partners (or persons related to partners)"
+   },
+   {
+    "code": "1065 L19b",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "19b",
+    "caption": "Mortgages, notes, bonds payable in 1 year or more",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 19b: Mortgages, notes, bonds payable in 1 year or more"
+   },
+   {
+    "code": "1065 L20",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "20",
+    "caption": "Other liabilities",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 20: Other liabilities"
+   },
+   {
+    "code": "1065 L21",
+    "form": "Form 1065",
+    "part": "Schedule L",
+    "line": "21",
+    "caption": "Partners' capital accounts",
+    "section": "Liabilities and equity",
+    "normal_balance": "Credit",
+    "classifications": [
+     "Partnership"
+    ],
+    "tax_year": 2025,
+    "source": "SRC-ITR-03 f1065.pdf page 6 line 21: Partners' capital accounts"
+   }
+  ],
+  "schedule_m1": [
+   {
+    "line": "2",
+    "caption": "Federal income tax per books",
+    "effect": "add",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 2: Federal income tax per books"
+   },
+   {
+    "line": "3",
+    "caption": "Excess of capital losses over capital gains",
+    "effect": "add",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 3: Excess of capital losses over capital gains"
+   },
+   {
+    "line": "4",
+    "caption": "Income subject to tax not recorded on books",
+    "effect": "add",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 4: Income subject to tax not recorded on books"
+   },
+   {
+    "line": "5",
+    "caption": "Expenses recorded on books this year not deducted on this return (itemize)",
+    "effect": "add",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 5: Expenses recorded on books this year not deducted on this return (itemize)"
+   },
+   {
+    "line": "5a",
+    "caption": "Depreciation",
+    "effect": "add",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 5a: Depreciation"
+   },
+   {
+    "line": "5b",
+    "caption": "Charitable contributions",
+    "effect": "add",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 5b: Charitable contributions"
+   },
+   {
+    "line": "5c",
+    "caption": "Travel and entertainment",
+    "effect": "add",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 5c: Travel and entertainment"
+   },
+   {
+    "line": "7",
+    "caption": "Income recorded on books this year not included on this return (itemize)",
+    "effect": "subtract",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 7: Income recorded on books this year not included on this return (itemize)"
+   },
+   {
+    "line": "7a",
+    "caption": "Tax-exempt interest",
+    "effect": "subtract",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 7a: Tax-exempt interest"
+   },
+   {
+    "line": "8",
+    "caption": "Deductions on this return not charged against book income this year (itemize)",
+    "effect": "subtract",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 8: Deductions on this return not charged against book income this year (itemize)"
+   },
+   {
+    "line": "8a",
+    "caption": "Depreciation",
+    "effect": "subtract",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 8a: Depreciation"
+   },
+   {
+    "line": "8b",
+    "caption": "Charitable contributions",
+    "effect": "subtract",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-1 line 8b: Charitable contributions"
+   }
+  ],
+  "schedule_m2": [
+   {
+    "line": "1",
+    "caption": "Balance at beginning of year",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-2 line 1: Balance at beginning of year"
+   },
+   {
+    "line": "2",
+    "caption": "Net income (loss) per books",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-2 line 2: Net income (loss) per books"
+   },
+   {
+    "line": "3",
+    "caption": "Other increases",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-2 line 3: Other increases"
+   },
+   {
+    "line": "5a",
+    "caption": "Cash",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-2 line 5a: Cash"
+   },
+   {
+    "line": "5b",
+    "caption": "Stock",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-2 line 5b: Stock"
+   },
+   {
+    "line": "5c",
+    "caption": "Property",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-2 line 5c: Property"
+   },
+   {
+    "line": "6",
+    "caption": "Other decreases",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-2 line 6: Other decreases"
+   },
+   {
+    "line": "8",
+    "caption": "Balance at end of year",
+    "source": "SRC-ITR-01 f1120.pdf page 6 Schedule M-2 line 8: Balance at end of year"
+   }
+  ]
+ }
+}

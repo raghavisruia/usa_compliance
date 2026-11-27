@@ -292,6 +292,18 @@
    "source_file": "sources/SRC-BNK-01/ach-file-layout.txt",
    "confirmed": 1,
    "notes": "Each Same Day ACH entry is less than or equal to this amount (not for IAT). The excerpt read on 2026-11-27 states the limit but not the date it took effect, so the row starts on 2026-01-01 (DEC-075)."
+  },
+  {
+   "key": "gross_receipts_test_448c",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 32000000,
+   "unit": "USD",
+   "source": "SRC-IRS-25 rp-25-32.pdf section 3.30, Limitation on Use of Cash Method of Accounting",
+   "source_file": "sources/SRC-IRS-25/rp-25-32.pdf",
+   "confirmed": 1,
+   "notes": "For taxable years beginning in 2026, a corporation or partnership meets the gross receipts test of section 448(c) if its average annual gross receipts for the 3 prior taxable years do not exceed $32,000,000."
   }
  ]
 }

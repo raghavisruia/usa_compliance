@@ -562,6 +562,26 @@
    ]
   },
   {
+   "source_id": "SRC-IRS-25",
+   "title": "rp-25-32.pdf",
+   "issuer": "IRS",
+   "revision": "Seen 2026-11-28",
+   "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+   "sha256": "e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-IRS-25/rp-25-32.pdf",
+     "title": "rp-25-32.pdf",
+     "revision": "Seen 2026-11-28",
+     "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+     "sha256": "e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
    "source_id": "SRC-IRS-90",
    "title": "IRIS CSV Template Formatting Guidelines TY2025",
    "issuer": "IRS",
@@ -706,6 +726,54 @@
      "url": "https://www.irs.gov/pub/irs-pdf/f1040sc.pdf",
      "sha256": "cc44e7d1150e54d991835814c1191f60a32617730ca9e50e6f532b51293a86b4",
      "retrieved_on": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-ITR-05",
+   "title": "f1125a.pdf",
+   "issuer": "IRS",
+   "revision": "Seen 2026-11-28",
+   "url": "https://www.irs.gov/pub/irs-pdf/f1125a.pdf",
+   "sha256": "447270f7a058c5b8e3f3e31853bf2bf97470ccc0f5f07359fbcd5ec6a23be5c2",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-ITR-05/f1125a.pdf",
+     "title": "f1125a.pdf",
+     "revision": "Seen 2026-11-28",
+     "url": "https://www.irs.gov/pub/irs-pdf/f1125a.pdf",
+     "sha256": "447270f7a058c5b8e3f3e31853bf2bf97470ccc0f5f07359fbcd5ec6a23be5c2",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-ITR-07",
+   "title": "f3115.pdf",
+   "issuer": "IRS",
+   "revision": "Seen 2026-11-28",
+   "url": "https://www.irs.gov/pub/irs-pdf/f3115.pdf",
+   "sha256": "cdfcb43e61467926acab03c5da3d7c21111c35b0e6208ee183b4fe2de636cd2c",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-ITR-07/f3115.pdf",
+     "title": "f3115.pdf",
+     "revision": "Seen 2026-11-28",
+     "url": "https://www.irs.gov/pub/irs-pdf/f3115.pdf",
+     "sha256": "cdfcb43e61467926acab03c5da3d7c21111c35b0e6208ee183b4fe2de636cd2c",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-ITR-07/i3115.pdf",
+     "title": "i3115.pdf",
+     "revision": "Seen 2026-11-28",
+     "url": "https://www.irs.gov/pub/irs-pdf/i3115.pdf",
+     "sha256": "aa1999be0a8b79ef5ef28c45fdf1d6f2b2c91beb6c6b8c4f4f7b8cd9b72d38df",
+     "retrieved_on": "2026-11-27"
     }
    ]
   },

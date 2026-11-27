@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "links": [],
+ "modified": "2026-11-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Income Tax",
+ "owner": "Administrator",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "name": "US Book Tax Adjustment",
+ "autoname": "hash",
+ "title_field": "description",
+ "description": "A book-tax difference that no account carries, for the Schedule M-1 worksheet (TAX-06).",
+ "field_order": [
+  "company",
+  "tax_year",
+  "m1_line",
+  "column_break_a",
+  "amount",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Int",
+   "label": "Tax Year",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "m1_line",
+   "fieldtype": "Select",
+   "label": "Schedule Line",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "\n2 Federal income tax per books\n3 Excess of capital losses over capital gains\n4 Income subject to tax not recorded on books\n5 Expenses recorded on books this year not deducted on this return (itemize)\n5a Depreciation\n5b Charitable contributions\n5c Travel and entertainment\n7 Income recorded on books this year not included on this return (itemize)\n7a Tax-exempt interest\n8 Deductions on this return not charged against book income this year (itemize)\n8a Depreciation\n8b Charitable contributions\nM-2 3 Other increases\nM-2 6 Other decreases",
+   "description": "The line of Schedule M-1 or M-2 (Form 1120) that the amount goes on."
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "in_list_view": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description",
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Tax Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ]
+}

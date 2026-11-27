@@ -65,3 +65,11 @@ def main():
 
 if __name__ == "__main__":
 	main()
+	# The tax lines of the same forms (data/us_tax_lines.json) are built by SRC-ITR-05.py, which reads
+	# Forms 1120, 1120-S, 1065, Schedule C and 1125-A; it runs here too, so each source of the file
+	# has an extractor that writes it.
+	import runpy
+
+	runpy.run_path(
+		os.path.join(os.path.dirname(os.path.abspath(__file__)), "SRC-ITR-05.py"), run_name="__main__"
+	)

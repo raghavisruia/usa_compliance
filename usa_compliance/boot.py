@@ -1,6 +1,7 @@
 import frappe
 
 from usa_compliance.scope import US_COUNTRY, area_enabled
+from usa_compliance.us_income_tax.method_change import inventory_cash_method_available
 
 
 def extend_bootinfo(bootinfo):
@@ -12,4 +13,10 @@ def extend_bootinfo(bootinfo):
 		"checks": has_us_company and area_enabled("checks"),
 		"ach": has_us_company and area_enabled("ach"),
 		"sales_tax": has_us_company and area_enabled("sales_tax"),
+		"income_tax": has_us_company and area_enabled("income_tax"),
+		"inventory_cash_method": has_us_company and inventory_cash_method_available(),
+		# The fields of an account show for an account of a US company only
+		"us_companies": frappe.get_all("Company", filters={"country": US_COUNTRY}, pluck="name")
+		if has_us_company
+		else [],
 	}

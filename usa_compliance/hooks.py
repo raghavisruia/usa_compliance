@@ -330,7 +330,11 @@ PAYEE = "usa_compliance.us_payee_tax"
 doc_events = {
 	"Address": {"validate": "usa_compliance.us_locale.validate_address"},
 	"Company": {
-		"validate": "usa_compliance.us_locale.validate_company",
+		"validate": [
+			"usa_compliance.us_locale.validate_company",
+			"usa_compliance.us_income_tax.method_change.validate_company",
+			"usa_compliance.us_income_tax.tax_lines.validate_company",
+		],
 		"on_update": f"{PAYEE}.payee_tax.setup_new_company",
 		"on_trash": f"{PAYEE}.sanctions.clear_scope_cache",
 	},
@@ -349,6 +353,7 @@ doc_events = {
 			"usa_compliance.us_banking.ach.validate_bank_account",
 		],
 	},
+	"Account": {"validate": "usa_compliance.us_income_tax.tax_lines.validate_account"},
 	"Purchase Invoice": {
 		"before_submit": f"{PAYEE}.sanctions.check_payment_hold",
 		"validate": "usa_compliance.us_sales_tax.use_tax.validate_purchase_invoice",
@@ -418,7 +423,8 @@ scheduler_events = {
 }
 doctype_js = {
 	"Address": "public/js/address.js",
-	"Company": "public/js/company.js",
+	"Company": ["public/js/company.js", "public/js/company_income_tax.js"],
+	"Account": "public/js/account_tax_line.js",
 	"Purchase Invoice": ["public/js/payee_strip.js", "public/js/use_tax_strip.js"],
 	"Payment Entry": "public/js/payee_strip.js",
 	"Cheque": "public/js/cheque.js",
