@@ -1,0 +1,23 @@
+{
+ "$comment": "Built by scripts/extract/SRC-SST-06.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-SST-06.py",
+ "tables": {
+  "states": [
+   {
+    "state": "WA",
+    "condition": "The books of account are regularly kept on a cash receipts basis.",
+    "source": "SRC-SST-06 wa-wac-458-20-199.htm: Method one, cash basis. A taxpayer may file excise tax returns in each reporting period with figures based upon cash receipts only if the taxpayer's books of account are regularly kept on a cash receipts basis."
+   },
+   {
+    "state": "KY",
+    "condition": "The records are kept on a cash basis; a change of method needs the written consent of the department.",
+    "source": "SRC-SST-06 ky-103-kar-31-011.html: if the retailer maintains his records on a cash basis and accounts for cash collections rather than sales transactions, he may elect to use that method in reporting his sales and use tax liability"
+   },
+   {
+    "state": "MN",
+    "condition": "The election follows the method of the income tax return unless the department permits another.",
+    "source": "SRC-SST-06 mn-8130-1800.html: on the cash basis as the consideration is received; or § B. on the accrual basis as sales are made."
+   }
+  ]
+ }
+}

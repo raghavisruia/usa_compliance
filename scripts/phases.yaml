@@ -580,3 +580,59 @@ phases:
     golden: []
     blocked:
       - {requirement: "BNK-06 (lockbox file layouts of the banks)", step: X1, what: "the Lockbox Import reads a CSV of payer, check number, amount and remittance text, matches open invoices, keeps a review queue and posts the matched lines; the lockbox file layout of each bank is not shipped until the owner obtains the bank's specification"}
+  P07:
+    title: Sales and use tax
+    base: gate/P07-base
+    depends_on: [P01]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_sales_tax
+      - usa_compliance.usa_compliance.tests.test_extractors
+      - usa_compliance.usa_compliance.tests.test_sources
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_setup_page
+      - usa_compliance.usa_compliance.tests.test_install
+    core: []
+    sources: [SRC-SST-03, SRC-SST-04, SRC-SST-05, SRC-SST-06]
+    ui:
+      - name: exemption-certificates
+        route: /app/exemption-certificate
+        users: [accounts_manager, accounts_user]
+        title: Exemption Certificate
+        expect: [".frappe-list"]
+      - name: exemption-certificate-new
+        route: /app/exemption-certificate/new
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-fieldname='reason']"]
+      - name: tax-registration-new
+        route: /app/tax-registration/new
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-fieldname='reporting_basis']"]
+      - name: sales-tax-returns
+        route: /app/sales-tax-return
+        users: [accounts_manager, accounts_user]
+        title: Sales Tax Return
+        expect: [".frappe-list"]
+      - name: use-tax-review
+        route: /app/use-tax-review
+        users: [accounts_manager, accounts_user]
+        title: Use tax review
+        expect: [".us-use-tax"]
+      - name: sales-tax-liability
+        route: /app/query-report/Sales%20Tax%20Liability
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Sales Tax Liability'] !== undefined"
+      - name: economic-nexus
+        route: /app/query-report/Economic%20Nexus
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Economic Nexus'] !== undefined"
+      - name: sales-invoice-new
+        route: /app/sales-invoice/new?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        expect: [".form-layout"]
+      - name: purchase-invoice-new
+        route: /app/purchase-invoice/new?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        expect: [".form-layout"]
+    golden: []
+    blocked:
+      - {requirement: "ST-09 (TaxJar provider live tests)", step: X10, what: "the provider interface, the manual provider and the TaxJar adapter (nexus list, exemption types, exempt regions of the TaxJar app) are built and tested with the TaxJar data as the app stores it; the quote, commit, void, refund and exemption calls of the TaxJar adapter (the exemption of a certificate sent to the TaxJar app, and the order of the TaxJar app's own invoice hooks after the exemption) are not built against the TaxJar API and app until the owner gives a TaxJar Professional sandbox"}

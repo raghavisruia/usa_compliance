@@ -11,4 +11,5 @@ def extend_bootinfo(bootinfo):
 		"payee_tax": has_us_company and area_enabled("payee_tax"),
 		"checks": has_us_company and area_enabled("checks"),
 		"ach": has_us_company and area_enabled("ach"),
+		"sales_tax": has_us_company and area_enabled("sales_tax"),
 	}

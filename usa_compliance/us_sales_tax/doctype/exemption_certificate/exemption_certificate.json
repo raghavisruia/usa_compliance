@@ -1,0 +1,205 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "company",
+  "reason",
+  "certificate_number",
+  "form",
+  "column_break_dates",
+  "issued_on",
+  "expires_on",
+  "status",
+  "renewal_requested_on",
+  "received",
+  "single_use",
+  "sales_invoice",
+  "states_section",
+  "states",
+  "file_section",
+  "file",
+  "taxjar_exemption_type",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1,
+   "description": "The seller: the company that the customer gives the certificate to."
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "Reason",
+   "options": "\nFederal government\nState or local government\nTribal government\nForeign diplomat\nCharitable organization\nReligious organization\nResale\nAgricultural production\nIndustrial production or manufacturing\nDirect pay permit\nDirect mail\nOther\nEducational organization",
+   "reqd": 1,
+   "description": "Section 4 of SSTGB Form F0003 (SRC-SST-03). The MTC uniform certificate is for resale only (SRC-SST-04)."
+  },
+  {
+   "fieldname": "certificate_number",
+   "fieldtype": "Data",
+   "label": "Certificate Number"
+  },
+  {
+   "fieldname": "form",
+   "fieldtype": "Select",
+   "label": "Form",
+   "options": "SST F0003\nMTC uniform\nState form",
+   "reqd": 1,
+   "description": "SST F0003 and the MTC uniform certificate are stored sources (SRC-SST-03, SRC-SST-04)."
+  },
+  {
+   "fieldname": "column_break_dates",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "issued_on",
+   "fieldtype": "Date",
+   "label": "Issued On",
+   "reqd": 1
+  },
+  {
+   "fieldname": "expires_on",
+   "fieldtype": "Date",
+   "label": "Expires On",
+   "description": "Empty: no expiry date on the certificate."
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not received\nValid\nExpiring\nExpired",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "From the dates: Expiring 60 days before the expiry."
+  },
+  {
+   "fieldname": "renewal_requested_on",
+   "fieldtype": "Date",
+   "label": "Renewal Requested On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "received",
+   "fieldtype": "Check",
+   "label": "Certificate Received",
+   "default": "0",
+   "in_list_view": 1,
+   "description": "Only a certificate that you have exempts an invoice. A draft from the TaxJar data waits until you have it."
+  },
+  {
+   "fieldname": "single_use",
+   "fieldtype": "Check",
+   "label": "Single Use",
+   "description": "The certificate covers one invoice only."
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "depends_on": "single_use",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "states_section",
+   "fieldtype": "Section Break",
+   "label": "States"
+  },
+  {
+   "fieldname": "states",
+   "fieldtype": "Table",
+   "label": "States",
+   "options": "Exemption Certificate State",
+   "reqd": 1
+  },
+  {
+   "fieldname": "file_section",
+   "fieldtype": "Section Break",
+   "label": "Certificate"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "Certificate File"
+  },
+  {
+   "fieldname": "taxjar_exemption_type",
+   "fieldtype": "Data",
+   "label": "TaxJar Exemption Type",
+   "read_only": 1,
+   "description": "Set when the draft comes from the TaxJar data of the customer (MIG-02)."
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Sales Tax",
+ "name": "Exemption Certificate",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "EXC-.#####",
+ "naming_rule": "Expression",
+ "title_field": "customer",
+ "description": "A customer's sales tax exemption certificate (ST-01): an invoice to a state that it covers, on a date that it is valid, is exempt in that state."
+}

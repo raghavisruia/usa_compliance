@@ -1,0 +1,260 @@
+"""Sales tax liability by state and jurisdiction (ST-04), on the reporting basis of each
+registration (ST-06), with marketplace sales apart (ST-07) and self-assessed use tax (ST-03).
+
+Accrual basis: the invoices of the period. Cash basis (a registration with basis Cash, in a state
+whose rule allows it, SRC-SST-06): the part of each invoice that was paid in the period, pro rata
+(tax on a part payment is the same part of the invoice tax). The payments are read from the
+Payment Ledger; P08 moves this to the core settlement events of the cash basis feature.
+"""
+
+import frappe
+from frappe.query_builder.functions import Sum
+from frappe.utils import flt, getdate
+
+from usa_compliance.sources import load_data
+from usa_compliance.us_sales_tax.exemption import sales_tax_accounts, ship_to_states
+from usa_compliance.us_sales_tax.use_tax import SELF_ASSESSED, use_tax_states
+
+USE_TAX = "Use tax"
+
+
+def cash_basis_states() -> set[str]:
+	return {row["state"] for row in load_data("sales_tax_cash_basis_states")["tables"]["states"]}
+
+
+def registrations(company: str, from_date=None, to_date=None) -> dict:
+	"""{state: registration} of the sales and use tax registrations of the company that are in
+	force in the period (a later registration of a state replaces an earlier one)."""
+	filters = {"company": company, "tax_type": "Sales and use"}
+	if to_date:
+		filters["start_date"] = ["<=", to_date]
+	found = {}
+	for row in frappe.get_all(
+		"Tax Registration",
+		filters=filters,
+		fields=["name", "state", "reporting_basis", "start_date", "end_date"],
+		order_by="start_date asc, creation asc",
+	):
+		if from_date and row.end_date and getdate(row.end_date) < getdate(from_date):
+			continue
+		found[row.state] = row
+	return found
+
+
+def basis_of(registration) -> str:
+	if registration and registration.reporting_basis == "Cash" and registration.state in cash_basis_states():
+		return "Cash"
+	return "Accrual"
+
+
+def paid_in_period(company: str, from_date, to_date) -> dict:
+	"""{Sales Invoice: cash received in the period}. Only payments count: a Payment Entry, a
+	Journal Entry with a line on a bank or cash account (a credit card payment is cash when it
+	reaches a bank or cash account), and the payment of a POS invoice on its date. A credit note allocated to an invoice, a reconciliation against a credit note, or a
+	write-off moves no cash. A refund paid against a credit note is cash out: it counts on the
+	credit note (a negative invoice), so the tax of the refund goes back in its period."""
+	ple, jea, acc = (
+		frappe.qb.DocType("Payment Ledger Entry"),
+		frappe.qb.DocType("Journal Entry Account"),
+		frappe.qb.DocType("Account"),
+	)
+	cash_journals = (
+		frappe.qb.from_(jea)
+		.join(acc)
+		.on(acc.name == jea.account)
+		.select(jea.parent)
+		.where(acc.account_type.isin(("Bank", "Cash")))
+	)
+	paid = {
+		name: -flt(amount)
+		for name, amount in (
+			frappe.qb.from_(ple)
+			.select(ple.against_voucher_no, Sum(ple.amount))
+			.where(ple.company == company)
+			.where(ple.against_voucher_type == "Sales Invoice")
+			.where(ple.voucher_no != ple.against_voucher_no)
+			.where(
+				(ple.voucher_type == "Payment Entry")
+				| ((ple.voucher_type == "Journal Entry") & ple.voucher_no.isin(cash_journals))
+			)
+			.where(ple.delinked == 0)
+			.where(ple.posting_date.between(from_date, to_date))
+			.groupby(ple.against_voucher_no)
+			.run()
+		)
+	}
+	# A POS invoice is paid when it is made: its own payments, less the change given back
+	for pos in frappe.get_all(
+		"Sales Invoice",
+		filters={
+			"company": company,
+			"docstatus": 1,
+			"is_pos": 1,
+			"posting_date": ["between", [from_date, to_date]],
+		},
+		fields=["name", "base_paid_amount", "base_change_amount"],
+	):
+		paid[pos.name] = flt(paid.get(pos.name)) + flt(pos.base_paid_amount) - flt(pos.base_change_amount)
+	return paid
+
+
+def add(rows: dict, key: tuple, **amounts):
+	row = rows.setdefault(
+		key,
+		{
+			"state": key[0],
+			"jurisdiction": key[1],
+			"basis": key[2],
+			"account": key[3],
+			"gross_sales": 0.0,
+			"exempt_sales": 0.0,
+			"marketplace_sales": 0.0,
+			"taxable_sales": 0.0,
+			"tax": 0.0,
+		},
+	)
+	for field, value in amounts.items():
+		row[field] = flt(row[field] + flt(value), 2)
+
+
+def liability(company: str, from_date, to_date, state: str | None = None, registration=None) -> list[dict]:
+	"""The lines of the period. `registration` (of a return) gives the basis of its state."""
+	from_date, to_date = getdate(from_date), getdate(to_date)
+	regs = registrations(company, from_date, to_date)
+	if registration:
+		regs[registration.state] = registration
+	cash = {code for code, reg in regs.items() if basis_of(reg) == "Cash"}
+	rows = {}
+	invoice = frappe.qb.DocType("Sales Invoice")
+	fields = (
+		invoice.name,
+		invoice.posting_date,
+		invoice.base_net_total,
+		invoice.base_grand_total,
+		invoice.base_rounded_total,
+		invoice.shipping_address_name,
+		invoice.customer_address,
+		invoice.us_exemption_certificate,
+		invoice.us_marketplace_sale,
+	)
+	base = (
+		frappe.qb.from_(invoice)
+		.select(*fields)
+		.where(invoice.company == company)
+		.where(invoice.docstatus == 1)
+	)
+	# An accrual state takes the invoices of the period; a cash state the part paid in the period
+	chosen = [
+		("Accrual", inv, 1.0)
+		for inv in base.where(invoice.posting_date.between(from_date, to_date)).run(as_dict=True)
+	]
+	paid = paid_in_period(company, from_date, to_date) if cash else {}
+	if paid:
+		for inv in base.where(invoice.name.isin(list(paid))).run(as_dict=True):
+			# The share of the amount due (the rounded total when the invoice is rounded)
+			due = flt(inv.base_rounded_total) or flt(inv.base_grand_total)
+			share = min(max(paid[inv.name] / due, 0.0), 1.0) if due else 0.0
+			chosen.append(("Cash", inv, share))
+	codes = ship_to_states([inv for _basis, inv, _share in chosen])
+	taxes_of = invoice_taxes(company, sorted({inv.name for _basis, inv, _share in chosen}))
+	for basis, inv, share in chosen:
+		code = codes.get(inv.name) or ""
+		if state and code != state:
+			continue
+		# An invoice of a cash state counts by its payments only; of an accrual state by its date
+		if basis != ("Cash" if code in cash else "Accrual") or not share:
+			continue
+		net = flt(inv.base_net_total) * share
+		if inv.us_marketplace_sale:
+			add(rows, (code, "", basis, ""), gross_sales=net, marketplace_sales=net)
+			continue
+		if inv.us_exemption_certificate:
+			add(rows, (code, "", basis, ""), gross_sales=net, exempt_sales=net)
+			continue
+		taxed = taxes_of.get(inv.name, [])
+		add(rows, (code, "", basis, ""), gross_sales=net, taxable_sales=net if taxed else 0)
+		for tax in taxed:
+			add(
+				rows,
+				(code, tax.description or tax.account_head, basis, tax.account_head),
+				tax=flt(tax.base_tax_amount_after_discount_amount) * share,
+			)
+	add_use_tax(rows, company, from_date, to_date, state)
+	return sorted(rows.values(), key=lambda r: (r["state"], r["jurisdiction"], r["account"]))
+
+
+def invoice_taxes(company: str, names: list[str]) -> dict:
+	"""{invoice: its sales tax rows} with one query for each 1000 invoices. Only the rows on the
+	sales tax accounts count (freight and other charges are not sales tax)."""
+	accounts = sorted(sales_tax_accounts(company))
+	found = {}
+	if not accounts:
+		return found
+	for start in range(0, len(names), 1000):
+		for row in frappe.get_all(
+			"Sales Taxes and Charges",
+			filters={
+				"parenttype": "Sales Invoice",
+				"parent": ["in", names[start : start + 1000]],
+				"account_head": ["in", accounts],
+				"base_tax_amount_after_discount_amount": ["!=", 0],
+			},
+			fields=["parent", "description", "account_head", "base_tax_amount_after_discount_amount"],
+			order_by="parent, idx",
+		):
+			found.setdefault(row.parent, []).append(row)
+	return found
+
+
+def add_use_tax(rows, company, from_date, to_date, state):
+	"""Self-assessed use tax of the period (US-ST-02): one line for each state, on the Use Tax
+	Payable account of the company."""
+	account = frappe.get_cached_value("Company", company, "us_use_tax_payable_account") or ""
+	invoices = frappe.get_all(
+		"Purchase Invoice",
+		filters={
+			"company": company,
+			"docstatus": 1,
+			"us_use_tax_state": SELF_ASSESSED,
+			"posting_date": ["between", [from_date, to_date]],
+		},
+		fields=["name", "company", "shipping_address", "us_use_tax_amount"],
+	)
+	codes = use_tax_states(invoices)
+	for pi in invoices:
+		code = codes.get(pi.name) or ""
+		if state and code != state:
+			continue
+		add(rows, (code, USE_TAX, "Accrual", account), tax=pi.us_use_tax_amount)
+
+
+def payment_entries(company: str):
+	"""The Journal Entries that pay sales tax returns of the company (Record payment)."""
+	ret = frappe.qb.DocType("Sales Tax Return")
+	return (
+		frappe.qb.from_(ret)
+		.select(ret.payment_journal_entry)
+		.where(ret.company == company)
+		.where(ret.payment_journal_entry.isnotnull())
+	)
+
+
+def tie_out(company: str, from_date, to_date, accounts: list[str]) -> float:
+	"""The tax that the period put on the tax payable accounts: the credits of the period less the
+	debits (credit notes, an undone use tax), leaving out the payments of returns to the agency.
+	The report should equal it."""
+	if not accounts:
+		return 0.0
+	gl = frappe.qb.DocType("GL Entry")
+	rows = (
+		frappe.qb.from_(gl)
+		.select(Sum(gl.credit), Sum(gl.debit))
+		.where(gl.company == company)
+		.where(gl.account.isin(accounts))
+		.where(gl.is_cancelled == 0)
+		.where(gl.posting_date.between(from_date, to_date))
+		.where((gl.voucher_type != "Journal Entry") | gl.voucher_no.notin(payment_entries(company)))
+		.run()
+	)
+	credit, debit = (flt(rows[0][0]), flt(rows[0][1])) if rows else (0.0, 0.0)
+	return flt(credit - debit, 2)

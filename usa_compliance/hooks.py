@@ -349,7 +349,22 @@ doc_events = {
 			"usa_compliance.us_banking.ach.validate_bank_account",
 		],
 	},
-	"Purchase Invoice": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
+	"Purchase Invoice": {
+		"before_submit": f"{PAYEE}.sanctions.check_payment_hold",
+		"validate": "usa_compliance.us_sales_tax.use_tax.validate_purchase_invoice",
+		"before_cancel": "usa_compliance.us_sales_tax.use_tax.before_cancel_purchase_invoice",
+		"on_submit": "usa_compliance.us_sales_tax.use_tax.on_submit_purchase_invoice",
+		"on_cancel": "usa_compliance.us_sales_tax.use_tax.on_cancel_purchase_invoice",
+	},
+	# The POS Invoice mode of the till is not exempted (DEC-161): a warning for an exempt customer
+	"POS Invoice": {"validate": "usa_compliance.us_sales_tax.exemption.warn_pos_invoice"},
+	"Sales Invoice": {
+		"before_validate": "usa_compliance.us_sales_tax.exemption.before_validate_sales_invoice",
+		"validate": "usa_compliance.us_sales_tax.exemption.validate_sales_invoice",
+		"before_cancel": "usa_compliance.us_sales_tax.exemption.before_cancel_sales_invoice",
+		"on_submit": "usa_compliance.us_sales_tax.exemption.on_submit_sales_invoice",
+		"on_cancel": "usa_compliance.us_sales_tax.exemption.on_cancel_sales_invoice",
+	},
 	"Supplier": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
 	# A check that a Positive Pay file reported can still be voided: it goes in the next file (PP-03)
 	"Cheque": {"before_cancel": "usa_compliance.us_banking.positive_pay.allow_void_of_reported_cheque"},
@@ -397,18 +412,27 @@ scheduler_events = {
 		f"{PAYEE}.payee_tax.alert_w8_expiry",
 		"usa_compliance.us_banking.checks.remind_stop_payments",
 		"usa_compliance.us_banking.positive_pay.make_scheduled_files",
+		"usa_compliance.us_sales_tax.exemption.update_statuses",
 	],
 	"weekly_long": [f"{PAYEE}.sanctions.screen_all"],
 }
 doctype_js = {
 	"Address": "public/js/address.js",
 	"Company": "public/js/company.js",
-	"Purchase Invoice": "public/js/payee_strip.js",
+	"Purchase Invoice": ["public/js/payee_strip.js", "public/js/use_tax_strip.js"],
 	"Payment Entry": "public/js/payee_strip.js",
 	"Cheque": "public/js/cheque.js",
 	"Bank Account": "public/js/bank_account.js",
+	"Sales Invoice": "public/js/sales_tax_strip.js",
 }
 doctype_list_js = {
 	"Payee Tax Profile": "public/js/payee_tax_profile_list.js",
 	"Supplier": "public/js/supplier_list.js",
 }
+
+# Core Accounting home: the filing calendar of the tax registrations and the sales tax items (ST-05)
+accounting_home_due_dates = ["usa_compliance.us_sales_tax.registration.home_due_dates"]
+accounting_home_attention = ["usa_compliance.us_sales_tax.registration.home_attention"]
+
+# ST-01: the certificates of a customer on its form
+override_doctype_dashboards = {"Customer": "usa_compliance.us_sales_tax.customer_dashboard.get_dashboard"}

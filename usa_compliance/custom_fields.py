@@ -11,6 +11,7 @@ US_COMPANY = "eval:doc.country=='United States'"
 US_PAYEE_AREA = "eval:(frappe.boot.usa_compliance || {}).payee_tax"
 US_CHECKS_AREA = "eval:(frappe.boot.usa_compliance || {}).checks && doc.is_company_account"
 US_ACH_AREA = "eval:(frappe.boot.usa_compliance || {}).ach"
+US_SALES_TAX_AREA = "eval:(frappe.boot.usa_compliance || {}).sales_tax"
 US_ACH_COMPANY = "eval:(frappe.boot.usa_compliance || {}).ach && doc.is_company_account"
 US_ACH_PARTY = "eval:(frappe.boot.usa_compliance || {}).ach && !doc.is_company_account"
 # The routing number: of a company account for checks or ACH, of a party account for ACH
@@ -28,7 +29,7 @@ def get_custom_fields() -> dict:
 
 	boxes = "\n" + "\n".join(box_options())
 	classifications = [row["classification"] for row in load_data("tax_classifications")["rows"]]
-	return {
+	fields = {
 		"Address": [
 			{
 				"fieldname": "us_state_code",
@@ -40,7 +41,122 @@ def get_custom_fields() -> dict:
 				"description": "The 2-letter code of USPS Publication 28. It also sets the State field.",
 			},
 		],
+		"Sales Invoice": [
+			{
+				"fieldname": "us_sales_tax_section",
+				"fieldtype": "Section Break",
+				"label": "US Sales Tax",
+				"insert_after": "taxes",
+				"depends_on": US_SALES_TAX_AREA,
+				"collapsible": 1,
+			},
+			{
+				"fieldname": "us_marketplace_sale",
+				"fieldtype": "Check",
+				"label": "Marketplace Facilitator Sale",
+				"insert_after": "us_sales_tax_section",
+				"depends_on": US_SALES_TAX_AREA,
+				"description": "A marketplace facilitator collects the tax of this sale: no tax is charged, and the sale shows as a marketplace sale.",
+			},
+			{
+				"fieldname": "us_exemption_certificate",
+				"fieldtype": "Link",
+				"options": "Exemption Certificate",
+				"label": "Exemption Certificate Used",
+				"read_only": 1,
+				"no_copy": 1,
+				"insert_after": "us_marketplace_sale",
+				"depends_on": "eval:doc.us_exemption_certificate",
+			},
+			{
+				"fieldname": "us_removed_taxes",
+				"fieldtype": "Long Text",
+				"label": "Sales Tax Rows Removed",
+				"hidden": 1,
+				"read_only": 1,
+				"no_copy": 1,
+				"insert_after": "us_exemption_certificate",
+				"description": "The sales tax rows that an exemption or a marketplace sale removed, so they come back when the invoice is taxable again.",
+			},
+		],
+		"Purchase Invoice": [
+			{
+				"fieldname": "us_use_tax_section",
+				"fieldtype": "Section Break",
+				"label": "US Use Tax",
+				"insert_after": "taxes",
+				"depends_on": "eval:(frappe.boot.usa_compliance || {}).sales_tax && doc.us_use_tax_state",
+				"collapsible": 1,
+			},
+			{
+				"fieldname": "us_use_tax_state",
+				"fieldtype": "Select",
+				"label": "Use Tax",
+				"options": "\nNot reviewed\nSelf-assessed\nNot taxable",
+				"read_only": 1,
+				"no_copy": 1,
+				"insert_after": "us_use_tax_section",
+				"depends_on": US_SALES_TAX_AREA,
+				"in_standard_filter": 1,
+			},
+			{
+				"fieldname": "us_use_tax_amount",
+				"fieldtype": "Currency",
+				"label": "Use Tax Amount",
+				"read_only": 1,
+				"no_copy": 1,
+				"insert_after": "us_use_tax_state",
+				"depends_on": US_SALES_TAX_AREA,
+			},
+			{
+				"fieldname": "us_use_tax_base",
+				"fieldtype": "Currency",
+				"label": "Use Tax Base",
+				"read_only": 1,
+				"no_copy": 1,
+				"hidden": 1,
+				"insert_after": "us_use_tax_amount",
+				"description": "The net amount that the use tax was assessed on (the goods kept at the assessment).",
+			},
+			{
+				"fieldname": "us_use_tax_entry",
+				"fieldtype": "Link",
+				"options": "Journal Entry",
+				"label": "Use Tax Journal Entry",
+				"read_only": 1,
+				"no_copy": 1,
+				"depends_on": US_SALES_TAX_AREA,
+				"insert_after": "us_use_tax_amount",
+			},
+		],
 		"Company": [
+			{
+				"fieldname": "us_use_tax_payable_account",
+				"fieldtype": "Link",
+				"options": "Account",
+				"label": "Use Tax Payable Account",
+				"insert_after": "us_deposits_saved",
+				"depends_on": US_COMPANY,
+				"description": "The liability account that self-assessed use tax is credited to.",
+			},
+			{
+				"fieldname": "us_use_tax_expense_account",
+				"fieldtype": "Link",
+				"options": "Account",
+				"label": "Use Tax Expense Account",
+				"insert_after": "us_use_tax_payable_account",
+				"depends_on": US_COMPANY,
+				"description": "The expense account of the use tax on stock items and fixed assets (their own accounts are the stock-received or asset accounts).",
+			},
+			{
+				"fieldname": "us_sales_tax_provider",
+				"fieldtype": "Select",
+				"label": "US Sales Tax Provider",
+				"options": "\nManual\nTaxJar",
+				"insert_after": "us_use_tax_expense_account",
+				"depends_on": US_COMPANY,
+				"description": "Empty: TaxJar when the TaxJar app is installed, else Manual (a rate you enter).",
+			},
 			{
 				"fieldname": "us_deposits_saved",
 				"fieldtype": "Check",
@@ -243,6 +359,7 @@ def get_custom_fields() -> dict:
 			},
 		],
 	}
+	return fields
 
 
 def ach_bank_fields() -> list[dict]:

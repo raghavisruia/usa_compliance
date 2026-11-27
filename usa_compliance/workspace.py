@@ -38,6 +38,7 @@ APP_GROUPS = [
 		"percent",
 		[
 			link("Sales tax liability", "Report", "Sales Tax Liability", "scale", "sales_tax"),
+			link("Sales tax returns", "DocType", "Sales Tax Return", "file-check", "sales_tax"),
 			link("Tax registrations", "DocType", "Tax Registration", "file-badge", "sales_tax"),
 			link("Exemption certificates", "DocType", "Exemption Certificate", "shield-check", "sales_tax"),
 			link("Use tax review", "Page", "use-tax-review", "list-checks", "sales_tax"),

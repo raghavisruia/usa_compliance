@@ -710,6 +710,110 @@
    ]
   },
   {
+   "source_id": "SRC-SST-03",
+   "title": "SST Certificate of Exemption (F0003)",
+   "issuer": "SSTGB",
+   "revision": "Revised 12/21/2021",
+   "url": "https://www.streamlinedsalestax.org/docs/default-source/forms/exemption-certificateb926a7ab4a0d43e1ad4fe8eb19e79cbb.pdf",
+   "sha256": "0cfe6a48a4f26e6d54605589e0199856505de891b2a23dbc7e1ef99f4cb7dd22",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-SST-03/sst-f0003-certificate-of-exemption.pdf",
+     "title": "SST Certificate of Exemption (F0003)",
+     "revision": "Revised 12/21/2021",
+     "url": "https://www.streamlinedsalestax.org/docs/default-source/forms/exemption-certificateb926a7ab4a0d43e1ad4fe8eb19e79cbb.pdf",
+     "sha256": "0cfe6a48a4f26e6d54605589e0199856505de891b2a23dbc7e1ef99f4cb7dd22",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-SST-04",
+   "title": "MTC Uniform Sales and Use Tax Resale Certificate (Multijurisdiction)",
+   "issuer": "Multistate Tax Commission",
+   "revision": "Revised October 14, 2022",
+   "url": "https://www.mtc.gov/wp-content/uploads/2023/01/Unif-Resale-Cert-revised-10-14-22.pdf",
+   "sha256": "d87afa0904676a16ea77cb4c8ffebac6da4d5b5937656cd56d98b6fd20d2c853",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-SST-04/mtc-uniform-resale-certificate.pdf",
+     "title": "MTC Uniform Sales and Use Tax Resale Certificate (Multijurisdiction)",
+     "revision": "Revised October 14, 2022",
+     "url": "https://www.mtc.gov/wp-content/uploads/2023/01/Unif-Resale-Cert-revised-10-14-22.pdf",
+     "sha256": "d87afa0904676a16ea77cb4c8ffebac6da4d5b5937656cd56d98b6fd20d2c853",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-SST-05",
+   "title": "NY: Registration requirement for businesses with no physical presence in New York State",
+   "issuer": "Each state DOR. SST for member states.",
+   "revision": "Seen 2026-11-28",
+   "url": "https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm",
+   "sha256": "5ad26f931ad8f75ac5e2d1001fe9d301c028b89f49b258a494d11c51c08ace76",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-SST-05/ny-nexus.htm",
+     "title": "NY: Registration requirement for businesses with no physical presence in New York State",
+     "revision": "Seen 2026-11-28",
+     "url": "https://www.tax.ny.gov/pubs_and_bulls/publications/sales/nexus.htm",
+     "sha256": "5ad26f931ad8f75ac5e2d1001fe9d301c028b89f49b258a494d11c51c08ace76",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-SST-05/remote-seller-state-guidance.html",
+     "title": "SST Governing Board: Remote Seller State Guidance (economic nexus thresholds of each state)",
+     "revision": "page as read 2026-11-28",
+     "url": "https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs/remote-seller-state-guidance",
+     "sha256": "b1e6009aa779a57314807fff5c4d070cd35649f629877cc4cb64beec4914d014",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-SST-06",
+   "title": "Kentucky 103 KAR 31:011 Methods of accounting for and remitting tax",
+   "issuer": "Each state DOR",
+   "revision": "as read 2026-11-28",
+   "url": "https://apps.legislature.ky.gov/law/kar/titles/103/031/011/",
+   "sha256": "a8ea48c5930a70798a794b6988f9dddbbb5091e5195a4a86a11b9886499227e7",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-SST-06/ky-103-kar-31-011.html",
+     "title": "Kentucky 103 KAR 31:011 Methods of accounting for and remitting tax",
+     "revision": "as read 2026-11-28",
+     "url": "https://apps.legislature.ky.gov/law/kar/titles/103/031/011/",
+     "sha256": "a8ea48c5930a70798a794b6988f9dddbbb5091e5195a4a86a11b9886499227e7",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-SST-06/mn-8130-1800.html",
+     "title": "Minnesota Rules 8130.1800 Reporting basis",
+     "revision": "version 2014-01-18",
+     "url": "https://www.revisor.mn.gov/rules/8130.1800/version/2014-01-18T09:50:01-06:00",
+     "sha256": "92e6817eb0c1701b862023080480bd9e4dfdaab8ca6f09a0162c42e61737acbc",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-SST-06/wa-wac-458-20-199.htm",
+     "title": "Washington WAC 458-20-199 Accounting methods",
+     "revision": "WAC archive 2024",
+     "url": "https://lawfilesext.leg.wa.gov/Law/WACArchive/2024/htm/WAC%20458%20-%2020%20%20CHAPTER/WAC%20458%20-%2020%20-199.htm",
+     "sha256": "e24fe4d2f9408457b52e3047d6b0662d9bfb905efa5129e6610c1789a1201279",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
    "source_id": "SRC-STL-04",
    "title": "USPS Publication 28, Appendix B: Two-Letter State and Possession Abbreviations",
    "issuer": "USPS",

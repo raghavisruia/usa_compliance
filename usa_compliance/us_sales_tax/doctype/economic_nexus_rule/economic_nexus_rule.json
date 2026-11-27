@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "state",
+  "amount_threshold",
+  "amount_comparison",
+  "count_threshold",
+  "join",
+  "period_rule",
+  "marketplace_included",
+  "effective_from",
+  "source_document"
+ ],
+ "fields": [
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State",
+   "options": "\nAL\nAK\nAS\nAZ\nAR\nCA\nCO\nCT\nDE\nDC\nFL\nGA\nGU\nHI\nID\nIL\nIN\nIA\nKS\nKY\nLA\nME\nMD\nMA\nMI\nMN\nMS\nMO\nMT\nNE\nNV\nNH\nNJ\nNM\nNY\nNC\nND\nMP\nOH\nOK\nOR\nPA\nPR\nRI\nSC\nSD\nTN\nTX\nUT\nVT\nVI\nVA\nWA\nWV\nWI\nWY\nAE\nAP\nAA",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount_threshold",
+   "fieldtype": "Currency",
+   "label": "Sales Threshold",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount_comparison",
+   "fieldtype": "Select",
+   "label": "Comparison",
+   "options": ">\n>=",
+   "default": ">"
+  },
+  {
+   "fieldname": "count_threshold",
+   "fieldtype": "Int",
+   "label": "Transaction Threshold",
+   "in_list_view": 1,
+   "description": "0: no transaction threshold."
+  },
+  {
+   "fieldname": "join",
+   "fieldtype": "Select",
+   "label": "Join",
+   "options": "\nor\nand",
+   "description": "How the two thresholds combine."
+  },
+  {
+   "fieldname": "period_rule",
+   "fieldtype": "Select",
+   "label": "Period",
+   "options": "Previous or current calendar year\nPrevious calendar year\nPrevious 12 months\nPreceding four sales tax quarters\nNot stated",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "marketplace_included",
+   "fieldtype": "Check",
+   "label": "Marketplace Sales Count"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From"
+  },
+  {
+   "fieldname": "source_document",
+   "fieldtype": "Small Text",
+   "label": "Source",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Sales Tax",
+ "name": "Economic Nexus Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "field:state",
+ "naming_rule": "By fieldname",
+ "description": "The economic nexus threshold of a state (ST-08), from the state rows of SRC-SST-05."
+}

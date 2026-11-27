@@ -1,0 +1,183 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 08:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "state",
+  "tax_type",
+  "registration_number",
+  "column_break_filing",
+  "frequency",
+  "due_day",
+  "reporting_basis",
+  "start_date",
+  "end_date",
+  "local_filing",
+  "filed_by",
+  "agency",
+  "accounts_section",
+  "accounts",
+  "vendor_discount_account"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Select",
+   "label": "State",
+   "options": "\nAL\nAK\nAS\nAZ\nAR\nCA\nCO\nCT\nDE\nDC\nFL\nGA\nGU\nHI\nID\nIL\nIN\nIA\nKS\nKY\nLA\nME\nMD\nMA\nMI\nMN\nMS\nMO\nMT\nNE\nNV\nNH\nNJ\nNM\nNY\nNC\nND\nMP\nOH\nOK\nOR\nPA\nPR\nRI\nSC\nSD\nTN\nTX\nUT\nVT\nVI\nVA\nWA\nWV\nWI\nWY\nAE\nAP\nAA",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "tax_type",
+   "fieldtype": "Select",
+   "label": "Tax Type",
+   "options": "Sales and use\nCorporate income\nFranchise\nWithholding\nGross receipts",
+   "reqd": 1,
+   "default": "Sales and use",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "label": "Registration Number"
+  },
+  {
+   "fieldname": "column_break_filing",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Filing Frequency",
+   "options": "Monthly\nQuarterly\nSemiannual\nAnnual",
+   "reqd": 1,
+   "default": "Monthly"
+  },
+  {
+   "fieldname": "due_day",
+   "fieldtype": "Int",
+   "label": "Due Day",
+   "default": "20",
+   "description": "The day of the month after the period on which the return is due, as the state's notice of registration says."
+  },
+  {
+   "fieldname": "reporting_basis",
+   "fieldtype": "Select",
+   "label": "Reporting Basis",
+   "options": "Accrual\nCash",
+   "default": "Accrual",
+   "reqd": 1,
+   "description": "Cash only for a state whose rule allows it (SRC-SST-06)."
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "local_filing",
+   "fieldtype": "Check",
+   "label": "Local Filing",
+   "description": "The state has local returns to file apart from the state return."
+  },
+  {
+   "fieldname": "filed_by",
+   "fieldtype": "Select",
+   "label": "Filed By",
+   "options": "Self\nTaxJar AutoFile\nOther",
+   "default": "Self"
+  },
+  {
+   "fieldname": "agency",
+   "fieldtype": "Link",
+   "label": "Tax Agency (Supplier)",
+   "options": "Supplier",
+   "description": "The supplier that a sales tax payment goes to."
+  },
+  {
+   "fieldname": "accounts_section",
+   "fieldtype": "Section Break",
+   "label": "Tax Payable Accounts"
+  },
+  {
+   "fieldname": "accounts",
+   "fieldtype": "Table",
+   "label": "Accounts",
+   "options": "Tax Registration Account",
+   "description": "The liability report ties to the balance of these accounts."
+  },
+  {
+   "fieldname": "vendor_discount_account",
+   "fieldtype": "Link",
+   "label": "Vendor discount account",
+   "options": "Account",
+   "description": "The income account for the discount the state lets the seller keep for filing on time."
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 08:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Sales Tax",
+ "name": "Tax Registration",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "TXR-.#####",
+ "naming_rule": "Expression",
+ "title_field": "state",
+ "description": "A tax registration of a company in a state (ST-05, SL-04), with its filing calendar."
+}

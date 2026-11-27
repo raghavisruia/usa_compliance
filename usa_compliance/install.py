@@ -30,8 +30,15 @@ def after_migrate():
 	frappe.db.add_unique("Payee Tax Profile", ["party_type", "party"], constraint_name="unique_party")
 	setup_withholding()
 	make_positive_pay_presets()
+	make_nexus_rules()
 	make_us_sidebar()
 	sync_sidebar()
+
+
+def make_nexus_rules():
+	from usa_compliance.us_sales_tax.nexus import make_rules
+
+	make_rules()
 
 
 def make_positive_pay_presets():

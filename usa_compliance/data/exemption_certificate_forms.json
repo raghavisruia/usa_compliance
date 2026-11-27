@@ -1,0 +1,101 @@
+{
+ "$comment": "Built by scripts/extract/SRC-SST-03.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-SST-03.py",
+ "tables": {
+  "reasons": [
+   {
+    "letter": "A",
+    "reason": "Federal government",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: A Federal government (Department)"
+   },
+   {
+    "letter": "B",
+    "reason": "State or local government",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: B State or local government (Name)"
+   },
+   {
+    "letter": "C",
+    "reason": "Tribal government",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: C Tribal government (Name)"
+   },
+   {
+    "letter": "D",
+    "reason": "Foreign diplomat",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: D Foreign diplomat"
+   },
+   {
+    "letter": "E",
+    "reason": "Charitable organization",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: E Charitable organization"
+   },
+   {
+    "letter": "F",
+    "reason": "Religious organization",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: F Religious organization"
+   },
+   {
+    "letter": "G",
+    "reason": "Resale",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: G Resale"
+   },
+   {
+    "letter": "H",
+    "reason": "Agricultural production",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: H Agricultural Production"
+   },
+   {
+    "letter": "I",
+    "reason": "Industrial production or manufacturing",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: I Industrial production/manufacturing"
+   },
+   {
+    "letter": "J",
+    "reason": "Direct pay permit",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: J Direct pay permit"
+   },
+   {
+    "letter": "K",
+    "reason": "Direct mail",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: K Direct Mail"
+   },
+   {
+    "letter": "L",
+    "reason": "Other",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: L Other (Explain)"
+   },
+   {
+    "letter": "M",
+    "reason": "Educational organization",
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf section 4: M Educational Organization"
+   }
+  ],
+  "forms": [
+   {
+    "form": "SST F0003",
+    "reasons": [
+     "Federal government",
+     "State or local government",
+     "Tribal government",
+     "Foreign diplomat",
+     "Charitable organization",
+     "Religious organization",
+     "Resale",
+     "Agricultural production",
+     "Industrial production or manufacturing",
+     "Direct pay permit",
+     "Direct mail",
+     "Other",
+     "Educational organization"
+    ],
+    "source": "SRC-SST-03 sst-f0003-certificate-of-exemption.pdf: SSTGB Form F0003 Exemption Certificate (Revised 12/21/2021)"
+   },
+   {
+    "form": "MTC uniform",
+    "reasons": [
+     "Resale"
+    ],
+    "source": "SRC-SST-04 mtc-uniform-resale-certificate.pdf: this certificate is acceptable as a resale/exemption certificate for sales/use tax"
+   }
+  ]
+ }
+}
