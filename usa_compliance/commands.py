@@ -5,7 +5,11 @@ from frappe.commands import get_site, pass_context
 
 
 @click.command("usa-compliance-self-check")
-@click.option("--force", is_flag=True, help="Run the golden part on a site that does not allow tests.")
+@click.option(
+	"--force",
+	is_flag=True,
+	help="Run the golden part on a site that does not allow tests. Only the commits of frappe.db are held back: use it on a copy of the site, or with the scheduler paused.",
+)
 @pass_context
 def self_check(context, force=False):
 	"""MNT-13: build the sample outputs and compare them with the data and golden files."""

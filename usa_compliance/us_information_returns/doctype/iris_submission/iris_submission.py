@@ -213,6 +213,8 @@ class IRISSubmission(Document):
 	def record_irs_result(self, status: str, receipt_id: str):
 		"""INF-10 and INF-08: the result that IRIS shows for this upload (review P03-1 B3)."""
 		frappe.only_for(("Tax Manager", "System Manager"))
+		# The stored submission, not the copy that the client sent
+		self.reload()
 		if self.docstatus != 1:
 			frappe.throw(_("Submit the submission after the upload first."), title=_(TITLE))
 		if status not in ("Sent", "Accepted", "Partly accepted", "Rejected"):

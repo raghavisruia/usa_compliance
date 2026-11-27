@@ -244,3 +244,40 @@ def check_withholding_account(doc, method=None):
 			).format(plan[1], plan[0], doc.company),
 			title=_("US Withholding"),
 		)
+
+
+def paid_suppliers_without_withholding(doc) -> list[str]:
+	"""The suppliers that a paid Purchase Invoice or a Bank or Cash Journal Entry pays. These
+	documents cannot hold the withholding of the app (it is set on a Payment Entry)."""
+	if doc.doctype == "Purchase Invoice":
+		return [doc.supplier] if doc.get("is_paid") and not doc.get("is_return") else []
+	if doc.doctype != "Journal Entry":
+		return []
+	cash = {"Bank", "Cash"}
+	pays = doc.voucher_type in ("Bank Entry", "Cash Entry") or any(
+		frappe.get_cached_value("Account", row.account, "account_type") in cash for row in doc.accounts
+	)
+	if not pays:
+		return []
+	return sorted(
+		{
+			row.party
+			for row in doc.accounts
+			if row.party_type == "Supplier" and row.party and flt(row.debit_in_account_currency) > 0
+		}
+	)
+
+
+def refuse_payment_without_backup_withholding(doc, method=None):
+	"""PTP-04: each payment to a payee under backup withholding withholds. A paid Purchase Invoice
+	or a Bank or Cash Journal Entry cannot withhold, so it is refused for such a payee."""
+	if not applies(doc.company, "payee_tax"):
+		return
+	for supplier in paid_suppliers_without_withholding(doc):
+		if needs_backup_withholding(doc.company, "Supplier", supplier, doc.posting_date):
+			frappe.throw(
+				_(
+					"{0} is under backup withholding (no W-9 or a B-notice). Pay {0} by a Payment Entry, which withholds the tax."
+				).format(supplier),
+				title=_("US Withholding"),
+			)

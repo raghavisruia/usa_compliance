@@ -52,26 +52,15 @@ def lock_year(company: str, tax_year: int) -> dict:
 		)
 	year = filing_year(company, tax_year, create=True)
 	# A Filed year still takes a late original form (a payee missed before); the forms that are
-	# locked never change, so a lock only adds.
-	locked = {
-		(r.party, r.form): r
-		for r in frappe.get_all(
-			RECORD,
-			{"filing_year": year.name, "original": ("is", "not set")},
-			["name", "party", "form", "status", "submission", "furnished_on", "boxes", "federal_withheld"],
-		)
-	}
-	added, exceptions = 0, 0
-	for row in engine.results(company, tax_year):
-		if row["status"] == engine.STATUS_EXCEPTION:
-			exceptions += 1
-		if row["status"] != engine.STATUS_READY:
-			continue
-		record = locked.get((row["party"], row["form"]))
-		if record and not is_open_and_changed(record, row, tax_year):
-			continue
+	# used (in a submission or furnished) never change, so a lock only adds or refreshes unused forms.
+	refresh, remove, exceptions = changes(year)
+	for record in remove:
+		# Not used: the books no longer support the form (below the threshold, or no payment)
+		frappe.delete_doc(RECORD, record.name, ignore_permissions=True, force=True)
+	added = 0
+	for row, record in refresh:
 		if record:
-			# Not filed, not furnished and not in a submission: the form takes the new amounts.
+			# Not filed, not furnished and not in a submission: the form takes the new values.
 			frappe.delete_doc(RECORD, record.name, ignore_permissions=True, force=True)
 		make_record(year, row)
 		added += 1
@@ -84,7 +73,53 @@ def lock_year(company: str, tax_year: int) -> dict:
 				"payer_tin": company_ein(company),
 			}
 		)
-	return {"added": added, "exceptions": exceptions, "filing_year": year.name}
+	return {
+		"added": added,
+		"removed": len(remove),
+		"exceptions": exceptions,
+		"filing_year": year.name,
+	}
+
+
+def changes(year) -> tuple[list, list, int]:
+	"""What a lock of the year changes: the Ready engine rows with no form or with an unused form
+	that the books changed, the unused forms that no Ready row supports now, and the count of
+	exceptions."""
+	locked = {
+		(r.party, r.form): r
+		for r in frappe.get_all(
+			RECORD,
+			{"filing_year": year.name, "original": ("is", "not set")},
+			[
+				"name",
+				"party",
+				"form",
+				"status",
+				"submission",
+				"furnished_on",
+				"boxes",
+				"federal_withheld",
+				"legal_name",
+				"tin_masked",
+				"address",
+				"state_rows",
+			],
+		)
+	}
+	refresh, ready, exceptions = [], set(), 0
+	for row in engine.results(year.company, year.tax_year):
+		if row["status"] == engine.STATUS_EXCEPTION:
+			exceptions += 1
+		if row["status"] != engine.STATUS_READY:
+			continue
+		key = (row["party"], row["form"])
+		ready.add(key)
+		record = locked.get(key)
+		if record and not is_open_and_changed(record, row, year.tax_year, year):
+			continue
+		refresh.append((row, record))
+	remove = [r for key, r in locked.items() if key not in ready and is_unused(r)]
+	return refresh, remove, exceptions
 
 
 def make_record(
@@ -110,11 +145,7 @@ def make_record(
 			"tin_type": profile.tin_type,
 			"tin": get_decrypted_password("Payee Tax Profile", profile.name, "tin", raise_exception=False),
 			"tin_masked": profile.tin_masked,
-			"address": "\n".join(
-				line
-				for line in [profile.address_line1, f"{profile.city}, {profile.state} {profile.pincode}"]
-				if line
-			),
+			"address": payee_address(profile),
 			"boxes": json.dumps(amounts, sort_keys=True),
 			"federal_withheld": row["withheld"],
 			"state_rows": json.dumps(
@@ -134,14 +165,34 @@ def make_record(
 	return doc.name
 
 
-def is_open_and_changed(record, row, tax_year: int) -> bool:
-	"""A locked form that nothing has used yet (no submission, no Copy B), whose amounts the books
-	have changed since the lock (review P03-3)."""
-	if record.status != "Ready" or record.submission or record.furnished_on:
+def is_unused(record) -> bool:
+	"""A locked form that nothing has used yet: not in a submission, no Copy B furnished."""
+	return record.status == "Ready" and not record.submission and not record.furnished_on
+
+
+def payee_address(profile) -> str:
+	return "\n".join(
+		line for line in [profile.address_line1, f"{profile.city}, {profile.state} {profile.pincode}"] if line
+	)
+
+
+def is_open_and_changed(record, row, tax_year: int, year=None) -> bool:
+	"""A locked form that nothing has used yet, whose amounts (review P03-3) or payee (name, TIN,
+	address, state rows) changed since the lock."""
+	if not is_unused(record):
 		return False
 	amounts = {boxes.form_box_of_year(row["form"], b, tax_year): flt(a, 2) for b, a in row["amounts"].items()}
 	kept = {b: flt(a, 2) for b, a in json.loads(record.boxes or "{}").items()}
-	return amounts != kept or flt(row["withheld"], 2) != flt(record.federal_withheld, 2)
+	if amounts != kept or flt(row["withheld"], 2) != flt(record.federal_withheld, 2):
+		return True
+	profile = frappe.get_doc("Payee Tax Profile", row["profile"])
+	payee = (profile.legal_name, profile.tin_masked, payee_address(profile))
+	if payee != (record.legal_name, record.tin_masked, record.address):
+		return True
+	if year is None:
+		return False
+	rows = row["state_rows"] if "state_rows" in row else state_rows(year, row, profile)
+	return json.loads(json.dumps(rows)) != json.loads(record.state_rows or "[]")
 
 
 def record_id(doc) -> str:
@@ -376,6 +427,17 @@ def export_iris_csv(company: str, tax_year: int, form: str) -> list[str]:
 	year = filing_year(company, tax_year)
 	if not year or year.status == "Preparing":
 		frappe.throw(_("Lock the 1099 year {0} first.").format(tax_year), title=_(TITLE))
+	refresh, remove, _exceptions = changes(year)
+	stale = sorted({row["party"] for row, _record in refresh if row["form"] == form})
+	stale += sorted(r.party for r in remove if r.form == form)
+	if stale:
+		# The books changed after the lock: the file would hold forms they no longer support
+		frappe.throw(
+			_("The books changed after the lock for: {0}. Lock the year again, then export.").format(
+				", ".join(stale[:10]) + (" ..." if len(stale) > 10 else "")
+			),
+			title=_(TITLE),
+		)
 	# Corrections are made on the form in the IRIS Taxpayer Portal (no CSV column for them, DEC-045).
 	# Ready forms not in a submission yet, and forms the IRS rejected (filed again after the fix).
 	records = frappe.get_all(

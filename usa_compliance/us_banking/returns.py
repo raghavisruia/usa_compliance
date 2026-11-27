@@ -484,6 +484,9 @@ def act_on_change(doc, row, code):
 		reference=f"{doc.name} {row.trace_number}",
 	)
 	row.document_type, row.document = "Bank Detail Change", change.name
+	# The Bank Detail Change holds the corrected details: the return keeps the last 4 characters
+	data = (row.corrected_data or "").strip()
+	row.corrected_data = "*" * max(len(data) - 4, 0) + data[-4:]
 	row.status = "Done"
 	row.action = _("Change {0} ({1}): Bank Detail Change {2} waits for approval.").format(
 		row.code, code["name"], change.name
@@ -528,3 +531,24 @@ def read_file(file_url: str) -> str:
 	file.check_permission("read")
 	content = file.get_content()
 	return content.decode("ascii", errors="replace") if isinstance(content, bytes) else content
+
+
+def reversed_payment_entries(company: str) -> set[str]:
+	"""The Payment Entries of the company that an ACH return reversed with a submitted Bank Entry:
+	the payment did not reach the payee, so its withholding is not a tax withheld (the reversal
+	undoes its ledger rows too)."""
+	rows = frappe.get_all(
+		"ACH Return Entry",
+		filters={
+			"source_doctype": "Payment Entry",
+			"document_type": "Journal Entry",
+			"document": ("is", "set"),
+		},
+		fields=["source_name", "document"],
+	)
+	return {
+		r.source_name
+		for r in rows
+		if frappe.db.get_value("Journal Entry", r.document, ["docstatus", "company"], as_dict=True)
+		in ({"docstatus": 1, "company": company},)
+	}

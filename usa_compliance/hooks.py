@@ -359,7 +359,12 @@ doc_events = {
 	},
 	# OTH-03: no delete of a record before its retention period ends
 	"*": {"on_trash": "usa_compliance.retention.check_delete"},
-	"Journal Entry": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
+	"Journal Entry": {
+		"before_submit": [
+			f"{PAYEE}.sanctions.check_payment_hold",
+			f"{PAYEE}.withholding.refuse_payment_without_backup_withholding",
+		]
+	},
 	"Bank Account": {
 		"before_validate": "usa_compliance.us_banking.ach.before_validate_bank_account",
 		"validate": [
@@ -373,7 +378,10 @@ doc_events = {
 	},
 	"Account": {"validate": "usa_compliance.us_income_tax.tax_lines.validate_account"},
 	"Purchase Invoice": {
-		"before_submit": f"{PAYEE}.sanctions.check_payment_hold",
+		"before_submit": [
+			f"{PAYEE}.sanctions.check_payment_hold",
+			f"{PAYEE}.withholding.refuse_payment_without_backup_withholding",
+		],
 		"validate": "usa_compliance.us_sales_tax.use_tax.validate_purchase_invoice",
 		"before_cancel": "usa_compliance.us_sales_tax.use_tax.before_cancel_purchase_invoice",
 		"on_submit": "usa_compliance.us_sales_tax.use_tax.on_submit_purchase_invoice",
@@ -390,7 +398,11 @@ doc_events = {
 	},
 	"Supplier": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
 	# A check that a Positive Pay file reported can still be voided: it goes in the next file (PP-03)
-	"Cheque": {"before_cancel": "usa_compliance.us_banking.positive_pay.allow_void_of_reported_cheque"},
+	"Cheque": {
+		"before_cancel": "usa_compliance.us_banking.positive_pay.allow_void_of_reported_cheque",
+		"validate": f"{PAYEE}.sanctions.check_cheque_hold",
+		"before_update_after_submit": f"{PAYEE}.sanctions.check_cheque_hold",
+	},
 	"Bank File": {"after_insert": "usa_compliance.us_banking.ach.keep_marks_of_nacha_file"},
 	"Customer": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
 }

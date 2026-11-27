@@ -89,8 +89,10 @@ def gross_receipts_test(company: str, tax_year: int) -> dict:
 	existed = [year for year in years if start and year >= start]
 	receipts = {year: gross_receipts(company, year) for year in existed}
 	average = flt(sum(receipts.values()) / len(existed), 2) if existed else 0.0
+	warnings = []
 	try:
-		threshold = flt(get_value(GROSS_RECEIPTS_KEY, f"{int(tax_year)}-12-31").value)
+		found = get_value(GROSS_RECEIPTS_KEY, f"{int(tax_year)}-12-31")
+		threshold, warnings = flt(found.value), found.warnings
 	except TaxYearValueMissing:
 		frappe.clear_last_message()
 		threshold = None
@@ -101,7 +103,12 @@ def gross_receipts_test(company: str, tax_year: int) -> dict:
 		"average": average,
 		"threshold": threshold,
 		"meets": None if threshold is None else average <= threshold,
-		"note": _("A short tax year counts as it is; annualize it by hand.") if 0 < len(existed) < 3 else "",
+		"note": " ".join(
+			[
+				*warnings,
+				_("A short tax year counts as it is; annualize it by hand.") if 0 < len(existed) < 3 else "",
+			]
+		).strip(),
 	}
 
 

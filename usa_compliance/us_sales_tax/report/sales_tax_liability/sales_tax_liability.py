@@ -26,6 +26,12 @@ def execute(filters=None):
 			"fieldtype": "Currency",
 			"width": 140,
 		},
+		{
+			"fieldname": "non_taxable_sales",
+			"label": _("Non-taxable Sales"),
+			"fieldtype": "Currency",
+			"width": 140,
+		},
 		{"fieldname": "taxable_sales", "label": _("Taxable Sales"), "fieldtype": "Currency", "width": 130},
 		{"fieldname": "tax", "label": _("Tax"), "fieldtype": "Currency", "width": 120},
 		{

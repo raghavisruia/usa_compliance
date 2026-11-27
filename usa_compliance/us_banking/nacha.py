@@ -601,6 +601,16 @@ def check_party_bank(bank_account: str, party_type: str, party: str, debit: bool
 	from erpnext.accounts.doctype.bank_detail_change.bank_detail_change import validate_payment_not_on_hold
 
 	validate_party_bank_account(bank_account, party_type, party)
+	# PTP-07: a party put on hold after its payment was submitted gets no entry in the file
+	from usa_compliance.us_payee_tax.sanctions import SCREENED_PARTIES, is_on_hold
+
+	if party_type in SCREENED_PARTIES and is_on_hold(party_type, party):
+		frappe.throw(
+			_(
+				"Payments to {0} are on hold: the name is a possible match on the OFAC sanctions list. A Tax Manager must clear the Sanctions Screening of {0} before the file."
+			).format(party),
+			title=_(TITLE),
+		)
 	# The bank returned an entry to the account (BNK-04): no file pays it until its details change
 	state, code = frappe.db.get_value("Bank Account", bank_account, ["us_ach_state", "us_ach_return_code"])
 	if state == "Returned":

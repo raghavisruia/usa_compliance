@@ -212,7 +212,9 @@
   {
    "fieldname": "foreign_tin",
    "fieldtype": "Data",
-   "label": "Foreign TIN"
+   "label": "Foreign TIN",
+   "permlevel": 2,
+   "description": "Shown only to a Tax Manager"
   },
   {
    "description": "The end of the third calendar year after the signature (W-8 instructions)",
@@ -414,7 +416,7 @@
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-26 14:08:27.231100",
+ "modified": "2026-11-27 21:35:43.153955",
  "modified_by": "Administrator",
  "module": "US Payee Tax",
  "name": "Payee Tax Profile",
@@ -471,6 +473,18 @@
    "permlevel": 1,
    "read": 1,
    "role": "Accounts User"
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 2,
+   "read": 1,
+   "write": 1
+  },
+  {
+   "role": "Tax Manager",
+   "permlevel": 2,
+   "read": 1,
+   "write": 1
   }
  ],
  "row_format": "Dynamic",

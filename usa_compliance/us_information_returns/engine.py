@@ -93,6 +93,10 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 	def payee_of(party):
 		return payees.setdefault(party, Payee(party))
 
+	# ACH-03: a payment that the bank returned withholds nothing
+	from usa_compliance.us_banking.returns import reversed_payment_entries
+
+	returned = reversed_payment_entries(company)
 	# Payment Entries to a supplier.
 	for pe in frappe.get_all(
 		"Payment Entry",
@@ -103,7 +107,14 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 			"party_type": "Supplier",
 			"posting_date": ["between", year_range(tax_year)],
 		},
-		["name", "party", "base_paid_amount", "mode_of_payment", "target_exchange_rate"],
+		[
+			"name",
+			"party",
+			"base_paid_amount",
+			"mode_of_payment",
+			"target_exchange_rate",
+			"unallocated_amount",
+		],
 	):
 		payee = payee_of(pe.party)
 		if pe.mode_of_payment in cards:
@@ -117,12 +128,15 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 			{"parent": pe.name, "parenttype": "Payment Entry", "reference_doctype": "Purchase Invoice"},
 			["reference_name", "allocated_amount"],
 		)
-		allocated = 0.0
+		# The payee gets what the bills take plus the advance, and never more than the payment: a
+		# discount (a deduction row) pays less than the bills take, and a fee row is not the payee's
+		allocated = sum(flt(ref.allocated_amount) * rate for ref in refs)
+		advance = max(flt(pe.unallocated_amount) * rate, 0.0)
+		paid = min(flt(pe.base_paid_amount), allocated + advance)
+		scale = min(paid / allocated, 1.0) if allocated > 0.005 else 0.0
 		for ref in refs:
-			amount = flt(ref.allocated_amount) * rate
-			allocated += amount
-			add_amount(payee, amount, ref.reference_name, cache)
-		rest = flt(pe.base_paid_amount) - allocated
+			add_amount(payee, flt(ref.allocated_amount) * rate * scale, ref.reference_name, cache)
+		rest = paid - allocated * scale
 		if rest > 0.005:
 			add_amount(payee, rest, None, cache)
 		withheld = frappe.get_all(
@@ -135,7 +149,8 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 			},
 			[{"SUM": "withholding_amount", "as": "total"}],
 		)
-		payee.withheld += flt(withheld[0].total) if withheld else 0.0
+		if pe.name not in returned:
+			payee.withheld += flt(withheld[0].total) if withheld else 0.0
 
 	# Purchase Invoices paid on the spot.
 	for pi in frappe.get_all(

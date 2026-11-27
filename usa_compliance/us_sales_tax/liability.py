@@ -4,7 +4,7 @@ registration (ST-06), with marketplace sales apart (ST-07) and self-assessed use
 Accrual basis: the invoices of the period. Cash basis (a registration with basis Cash, in a state
 whose rule allows it, SRC-SST-06): the part of each invoice that was paid in the period, pro rata
 (tax on a part payment is the same part of the invoice tax). The payments are read from the
-Payment Ledger; P08 moves this to the core settlement events of the cash basis feature.
+Payment Ledger (DEC-200: the core cash basis stack gives no settlement events to an app).
 """
 
 import frappe
@@ -109,6 +109,7 @@ def add(rows: dict, key: tuple, **amounts):
 			"gross_sales": 0.0,
 			"exempt_sales": 0.0,
 			"marketplace_sales": 0.0,
+			"non_taxable_sales": 0.0,
 			"taxable_sales": 0.0,
 			"tax": 0.0,
 		},
@@ -156,7 +157,9 @@ def liability(company: str, from_date, to_date, state: str | None = None, regist
 			share = min(max(paid[inv.name] / due, 0.0), 1.0) if due else 0.0
 			chosen.append(("Cash", inv, share))
 	codes = ship_to_states([inv for _basis, inv, _share in chosen])
-	taxes_of = invoice_taxes(company, sorted({inv.name for _basis, inv, _share in chosen}))
+	names = sorted({inv.name for _basis, inv, _share in chosen})
+	taxes_of = invoice_taxes(company, names)
+	taxable_of = taxable_item_amounts(taxes_of)
 	for basis, inv, share in chosen:
 		code = codes.get(inv.name) or ""
 		if state and code != state:
@@ -172,7 +175,19 @@ def liability(company: str, from_date, to_date, state: str | None = None, regist
 			add(rows, (code, "", basis, ""), gross_sales=net, exempt_sales=net)
 			continue
 		taxed = taxes_of.get(inv.name, [])
-		add(rows, (code, "", basis, ""), gross_sales=net, taxable_sales=net if taxed else 0)
+		# The items that carry the sales tax are the taxable sales; an item with no sales tax (an
+		# item tax template of 0 percent) is a non-taxable sale
+		taxable = 0.0
+		if taxed:
+			item_amount = taxable_of.get(inv.name)
+			taxable = net if item_amount is None else min(flt(item_amount) * share, net)
+		add(
+			rows,
+			(code, "", basis, ""),
+			gross_sales=net,
+			taxable_sales=taxable,
+			non_taxable_sales=net - taxable,
+		)
 		for tax in taxed:
 			add(
 				rows,
@@ -200,11 +215,49 @@ def invoice_taxes(company: str, names: list[str]) -> dict:
 				"account_head": ["in", accounts],
 				"base_tax_amount_after_discount_amount": ["!=", 0],
 			},
-			fields=["parent", "description", "account_head", "base_tax_amount_after_discount_amount"],
+			fields=["name", "parent", "description", "account_head", "base_tax_amount_after_discount_amount"],
 			order_by="parent, idx",
 		):
 			found.setdefault(row.parent, []).append(row)
 	return found
+
+
+def taxable_item_amounts(taxes_of: dict) -> dict:
+	"""{invoice: the net amount of its items that carry sales tax}, from the item-wise tax detail
+	of the sales tax rows. An invoice with no item-wise detail (a tax of type Actual) is left out:
+	all its sales count as taxable."""
+	tax_rows = {row.name: row.parent for rows in taxes_of.values() for row in rows}
+	found = {}
+	names = sorted(tax_rows)
+	for start in range(0, len(names), 1000):
+		details = frappe.get_all(
+			"Item Wise Tax Detail",
+			filters={
+				"parenttype": "Sales Invoice",
+				"tax_row": ["in", names[start : start + 1000]],
+				"amount": ["!=", 0],
+			},
+			fields=["parent", "item_row"],
+		)
+		items = sorted({d.item_row for d in details})
+		amounts = {}
+		for item_start in range(0, len(items), 1000):
+			for item in frappe.get_all(
+				"Sales Invoice Item",
+				filters={"name": ["in", items[item_start : item_start + 1000]]},
+				fields=["name", "base_net_amount"],
+			):
+				amounts[item.name] = flt(item.base_net_amount)
+		for parent, rows in group(details).items():
+			found[parent] = sum(amounts.get(item, 0.0) for item in rows)
+	return found
+
+
+def group(details) -> dict:
+	out = {}
+	for d in details:
+		out.setdefault(d.parent, set()).add(d.item_row)
+	return out
 
 
 def add_use_tax(rows, company, from_date, to_date, state):

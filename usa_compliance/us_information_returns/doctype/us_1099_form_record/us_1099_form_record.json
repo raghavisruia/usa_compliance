@@ -265,13 +265,14 @@
    "fieldname": "payer_tin",
    "fieldtype": "Data",
    "label": "Payer EIN",
-   "read_only": 1
+   "read_only": 1,
+   "permlevel": 1
   }
  ],
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-26 12:22:50.503944",
+ "modified": "2026-11-27 21:35:43.153955",
  "modified_by": "Administrator",
  "module": "US Information Returns",
  "name": "US 1099 Form Record",
@@ -299,6 +300,16 @@
    "read": 1,
    "report": 1,
    "role": "Accounts Manager"
+  },
+  {
+   "role": "System Manager",
+   "permlevel": 1,
+   "read": 1
+  },
+  {
+   "role": "Tax Manager",
+   "permlevel": 1,
+   "read": 1
   }
  ],
  "row_format": "Dynamic",

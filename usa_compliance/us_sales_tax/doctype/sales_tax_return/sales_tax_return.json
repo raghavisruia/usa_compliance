@@ -17,6 +17,7 @@
   "gross_sales",
   "exempt_sales",
   "marketplace_sales",
+  "non_taxable_sales",
   "taxable_sales",
   "tax_collected",
   "column_break_amounts",
@@ -123,6 +124,12 @@
    "read_only": 1
   },
   {
+   "fieldname": "non_taxable_sales",
+   "fieldtype": "Currency",
+   "label": "Non-taxable Sales",
+   "read_only": 1
+  },
+  {
    "fieldname": "taxable_sales",
    "fieldtype": "Currency",
    "label": "Taxable Sales",
@@ -210,7 +217,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-28 08:00:00.000000",
+ "modified": "2026-11-27 21:34:02.819660",
  "modified_by": "Administrator",
  "module": "US Sales Tax",
  "name": "Sales Tax Return",

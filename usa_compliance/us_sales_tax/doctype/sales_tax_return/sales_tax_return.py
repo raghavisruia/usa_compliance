@@ -62,6 +62,7 @@ class SalesTaxReturn(Document):
 		self.gross_sales = sum(r["gross_sales"] for r in rows)
 		self.exempt_sales = sum(r["exempt_sales"] for r in rows)
 		self.marketplace_sales = sum(r["marketplace_sales"] for r in rows)
+		self.non_taxable_sales = sum(r["non_taxable_sales"] for r in rows)
 		self.taxable_sales = sum(r["taxable_sales"] for r in rows)
 		self.tax_collected = flt(sum(r["tax"] for r in rows), 2)
 		by_account = {}

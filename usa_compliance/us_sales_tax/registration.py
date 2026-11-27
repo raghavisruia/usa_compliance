@@ -24,7 +24,14 @@ def due_date(registration, period_end):
 	last day of that month."""
 	month_after = add_months(getdate(period_end), 1)
 	last = get_last_day(month_after)
-	day = min(int(registration.due_day or 20), last.day)
+	if not registration.due_day:
+		frappe.throw(
+			_("Set the Due Day of Tax Registration {0}: the day of the month on the state's notice.").format(
+				registration.name
+			),
+			title=_("Tax Registration"),
+		)
+	day = min(int(registration.due_day), last.day)
 	return getdate(f"{month_after.year}-{month_after.month:02d}-{day:02d}")
 
 
@@ -36,6 +43,9 @@ def filing_calendar(company: str, on_date, count: int = 3) -> list[dict]:
 		filters={"company": company},
 		fields=["name", "state", "tax_type", "frequency", "due_day", "start_date", "end_date"],
 	):
+		if not reg.due_day:
+			# A registration with no due day (saved before the field was required) shows no date
+			continue
 		start, end = period_of(reg.frequency, add_months(on_date, -MONTHS[reg.frequency]))
 		for _n in range(count):
 			if reg.end_date and getdate(start) > getdate(reg.end_date):

@@ -100,6 +100,31 @@ class TestEngine(IntegrationTestCase):
 		row = result(self.company, 2026, supplier)
 		self.assertEqual((row["amounts"]["1a"], row["card_amount"]), (2500, 3000))
 
+	def test_a_discount_is_not_paid_to_the_payee(self):
+		"""Final review A2: a bill of 3,000 paid with 2,940 and a discount of 60 reports 2,940."""
+		from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
+
+		supplier = make_supplier("_Test 1099 Discount")
+		make_profile(supplier, address_line1="1 Test Way", city="Denver", state="CO", pincode="80202")
+		bill = bill_with_box(self.company, supplier, 3000, "2026-05-01", box=NEC)
+		payment = get_payment_entry("Purchase Invoice", bill)
+		payment.posting_date = payment.reference_date = "2026-05-05"
+		payment.reference_no = "TEST-DISCOUNT"
+		payment.paid_amount = payment.received_amount = 2940
+		payment.append(
+			"deductions",
+			{
+				"account": frappe.get_cached_value("Company", self.company, "write_off_account")
+				or frappe.get_cached_value("Company", self.company, "round_off_account"),
+				"cost_center": frappe.get_cached_value("Company", self.company, "cost_center"),
+				# A discount on a payment to a supplier is a negative deduction in ERPNext
+				"amount": -60,
+			},
+		)
+		payment.insert()
+		payment.submit()
+		self.assertEqual(result(self.company, 2026, supplier)["amounts"]["1a"], 2940)
+
 	def test_payment_date_decides_the_year(self):
 		"""US-INF-03: bill dated 12/28/2025, paid 01/03/2026: the amount is in 2026."""
 		supplier = make_supplier("_Test 1099 Cash Basis")
@@ -167,6 +192,31 @@ class TestFiling(IntegrationTestCase):
 		self.assertEqual((record.form, json.loads(record.boxes)), ("1099-NEC", {"1a": 2500.0}))
 		self.assertEqual(frappe.db.get_value(filing.YEAR, result["filing_year"], "status"), "Locked")
 		self.assertFalse(frappe.db.exists(filing.RECORD, {"party": no_w9, "tax_year": 2026}))
+
+	def test_an_unused_form_follows_the_books_after_the_lock(self):
+		"""Final review A1, A6: a locked form that is not used yet is removed when its payment is
+		cancelled and takes a new payee name; the export refuses a file that the books no longer
+		support until the year is locked again."""
+		from usa_compliance.us_information_returns import filing
+
+		renamed = ready_payee(self.company, "_Test Lock Renamed")
+		dropped = ready_payee(self.company, "_Test Lock Dropped")
+		give_company_ein_and_address(self.company)
+		filing.lock_year(self.company, 2026)
+		self.assertTrue(frappe.db.exists(filing.RECORD, {"party": dropped, "tax_year": 2026}))
+		for name in frappe.get_all("Payment Entry", {"party": dropped, "docstatus": 1}, pluck="name"):
+			frappe.get_doc("Payment Entry", name).cancel()
+		profile = frappe.get_doc("Payee Tax Profile", {"party": renamed})
+		profile.db_set("legal_name", "Lock Renamed New LLC")
+		with self.assertRaisesRegex(frappe.ValidationError, "Lock the year again"):
+			filing.export_iris_csv(self.company, 2026, "1099-NEC")
+		result = filing.lock_year(self.company, 2026)
+		self.assertGreaterEqual(result["removed"], 1)
+		self.assertFalse(frappe.db.exists(filing.RECORD, {"party": dropped, "tax_year": 2026}))
+		self.assertEqual(
+			frappe.db.get_value(filing.RECORD, {"party": renamed, "tax_year": 2026}, "legal_name"),
+			"Lock Renamed New LLC",
+		)
 
 	@source("SRC-IRS-90", "SRC-IRS-15")
 	def test_iris_csv_follows_the_template_and_the_limits(self):

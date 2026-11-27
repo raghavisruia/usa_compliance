@@ -72,7 +72,8 @@
    "fieldtype": "Int",
    "label": "Due Day",
    "default": "20",
-   "description": "The day of the month after the period on which the return is due, as the state's notice of registration says."
+   "description": "The day of the month after the period on which the return is due, as the state's notice of registration says.",
+   "reqd": 1
   },
   {
    "fieldname": "reporting_basis",
@@ -135,7 +136,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-28 08:00:00.000000",
+ "modified": "2026-11-27 21:36:19.951602",
  "modified_by": "Administrator",
  "module": "US Sales Tax",
  "name": "Tax Registration",

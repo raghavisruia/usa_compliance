@@ -294,6 +294,47 @@ class TestExemption(SalesTaxCase):
 		inv.save(ignore_permissions=True)
 		self.assertEqual((flt(inv.total_taxes_and_charges), len(inv.taxes)), (0, 0))
 
+	def test_an_untaxed_item_is_a_non_taxable_sale(self):
+		"""Final review B-M1: an invoice of a taxed item of 100 and an item of 50 with no sales tax
+		(item tax template of 0 percent) gives taxable sales of 100, not 150."""
+		buyer = customer(f"_Test ST Mixed {self.suffix}")
+		inv = self.invoice(buyer, "NM", amount=100, posting_date="2026-06-17", submit=False)
+		template = f"_Test ST Zero {self.suffix}"
+		if not frappe.db.exists("Item Tax Template", {"title": template}):
+			frappe.get_doc(
+				{
+					"doctype": "Item Tax Template",
+					"title": template,
+					"company": self.company,
+					"taxes": [{"tax_type": self.tax_account, "tax_rate": 0}],
+				}
+			).insert(ignore_permissions=True)
+		zero = frappe.db.get_value("Item Tax Template", {"title": template})
+		inv.append(
+			"items",
+			{
+				"item_name": "Service",
+				"description": "Service",
+				"qty": 1,
+				"rate": 50,
+				"uom": "Nos",
+				"income_account": inv.items[0].income_account,
+				"item_tax_template": zero,
+				"item_tax_rate": frappe.as_json({self.tax_account: 0}),
+			},
+		)
+		inv.save(ignore_permissions=True)
+		inv.submit()
+		rows = [
+			r
+			for r in liability.liability(self.company, "2026-06-17", "2026-06-17", "NM")
+			if not r["jurisdiction"]
+		]
+		self.assertEqual(
+			(sum(r["gross_sales"] for r in rows), sum(r["taxable_sales"] for r in rows)), (150, 100)
+		)
+		self.assertEqual(sum(r["non_taxable_sales"] for r in rows), 50)
+
 	def test_tax_added_after_the_exemption_is_removed_again(self):
 		"""Review 5 B2: a path that adds taxes after `before_validate` (the POS Profile of a POS
 		invoice) does not tax an exempt sale."""
