@@ -1,0 +1,14 @@
+{
+ "$comment": "Built by scripts/extract/SRC-DEP-06.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-DEP-06.py",
+ "tables": {
+  "limits": [
+   {
+    "filer": "Without an applicable financial statement",
+    "limit": 2500,
+    "effective_from": "2016-01-01",
+    "source": "SRC-DEP-06 n-15-82.pdf: limitation for a taxpayer without an AFS is increased from $500 to $2,500. This Notice is effective for costs incurred during taxable years beginning on or after January 1, 2016."
+   }
+  ]
+ }
+}

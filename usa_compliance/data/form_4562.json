@@ -1,0 +1,224 @@
+{
+ "$comment": "Built by scripts/extract/SRC-DEP-02.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-DEP-02.py",
+ "tables": {
+  "lines": [
+   {
+    "line": "1",
+    "part": "Part I",
+    "caption": "Maximum amount",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 1: Maximum amount"
+   },
+   {
+    "line": "2",
+    "part": "Part I",
+    "caption": "Total cost of section 179 property placed in service",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 2: Total cost of section 179 property placed in service"
+   },
+   {
+    "line": "3",
+    "part": "Part I",
+    "caption": "Threshold cost of section 179 property before reduction in limitation",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 3: Threshold cost of section 179 property before reduction in limitation"
+   },
+   {
+    "line": "4",
+    "part": "Part I",
+    "caption": "Reduction in limitation",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 4: Reduction in limitation"
+   },
+   {
+    "line": "5",
+    "part": "Part I",
+    "caption": "Dollar limitation for tax year",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 5: Dollar limitation for tax year"
+   },
+   {
+    "line": "7",
+    "part": "Part I",
+    "caption": "Listed property. Enter the amount from line 29",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 7: Listed property. Enter the amount from line 29"
+   },
+   {
+    "line": "8",
+    "part": "Part I",
+    "caption": "Total elected cost of section 179 property",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 8: Total elected cost of section 179 property"
+   },
+   {
+    "line": "9",
+    "part": "Part I",
+    "caption": "Tentative deduction",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 9: Tentative deduction"
+   },
+   {
+    "line": "12",
+    "part": "Part I",
+    "caption": "Section 179 expense deduction",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 12: Section 179 expense deduction"
+   },
+   {
+    "line": "14",
+    "part": "Part II",
+    "caption": "Special depreciation allowance for qualified property (other than listed property) placed in service during the tax year",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 14: Special depreciation allowance for qualified property (other than listed property) placed in service during the tax year"
+   },
+   {
+    "line": "17",
+    "part": "Part III",
+    "caption": "MACRS deductions for assets placed in service in tax years beginning before 2025",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 17: MACRS deductions for assets placed in service in tax years beginning before 2025"
+   },
+   {
+    "line": "19a",
+    "part": "Part III",
+    "caption": "3-year property",
+    "macrs_class": "3-year",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 19a: 3-year property"
+   },
+   {
+    "line": "19b",
+    "part": "Part III",
+    "caption": "5-year property",
+    "macrs_class": "5-year",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 19b: 5-year property"
+   },
+   {
+    "line": "19c",
+    "part": "Part III",
+    "caption": "7-year property",
+    "macrs_class": "7-year",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 19c: 7-year property"
+   },
+   {
+    "line": "19d",
+    "part": "Part III",
+    "caption": "10-year property",
+    "macrs_class": "10-year",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 19d: 10-year property"
+   },
+   {
+    "line": "19e",
+    "part": "Part III",
+    "caption": "15-year property",
+    "macrs_class": "15-year",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 19e: 15-year property"
+   },
+   {
+    "line": "19f",
+    "part": "Part III",
+    "caption": "20-year property",
+    "macrs_class": "20-year",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 19f: 20-year property"
+   },
+   {
+    "line": "19i",
+    "part": "Part III",
+    "caption": "Residential rental",
+    "macrs_class": "27.5-year residential rental",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 19i: Residential rental"
+   },
+   {
+    "line": "19j",
+    "part": "Part III",
+    "caption": "Nonresidential real",
+    "macrs_class": "39-year nonresidential real",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 19j: Nonresidential real"
+   },
+   {
+    "line": "20a",
+    "part": "Part III",
+    "caption": "20a Class life",
+    "macrs_class": "ads:other",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 20a: 20a Class life"
+   },
+   {
+    "line": "20b",
+    "part": "Part III",
+    "caption": "b 12-year",
+    "macrs_class": "ads:12",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 20b: b 12-year"
+   },
+   {
+    "line": "20c",
+    "part": "Part III",
+    "caption": "c 30-year",
+    "macrs_class": "ads:30",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 20c: c 30-year"
+   },
+   {
+    "line": "20d",
+    "part": "Part III",
+    "caption": "d 40-year",
+    "macrs_class": "ads:40",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 20d: d 40-year"
+   },
+   {
+    "line": "20e",
+    "part": "Part III",
+    "caption": "e 50-year",
+    "macrs_class": "ads:50",
+    "source": "SRC-DEP-02 f4562.pdf page 1 line 20e: e 50-year"
+   },
+   {
+    "line": "21",
+    "part": "Part IV",
+    "caption": "Listed property. Enter amount from line 28",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 2 line 21: Listed property. Enter amount from line 28"
+   },
+   {
+    "line": "22",
+    "part": "Part IV",
+    "caption": "Total. Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 2 line 22: Total. Add amounts from line 12, lines 14 through 17, lines 19 and 20 in column (g), and line 21"
+   },
+   {
+    "line": "25",
+    "part": "Part V",
+    "caption": "Special depreciation allowance for qualified listed property placed in service during the tax year and used more than 50% in a qualified business use",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 2 line 25: Special depreciation allowance for qualified listed property placed in service during the tax year and used more than 50% in a qualified business use"
+   },
+   {
+    "line": "26",
+    "part": "Part V",
+    "caption": "Property used more than 50% in a qualified business use",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 2 line 26: Property used more than 50% in a qualified business use"
+   },
+   {
+    "line": "28",
+    "part": "Part V",
+    "caption": "Add amounts in column (h), lines 25 through 27. Enter here and on line 21",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 2 line 28: Add amounts in column (h), lines 25 through 27. Enter here and on line 21"
+   },
+   {
+    "line": "29",
+    "part": "Part V",
+    "caption": "Add amounts in column (i), line 26. Enter here and on line 7",
+    "macrs_class": null,
+    "source": "SRC-DEP-02 f4562.pdf page 2 line 29: Add amounts in column (i), line 26. Enter here and on line 7"
+   }
+  ],
+  "form": [
+   {
+    "revision": 2025,
+    "source": "SRC-DEP-02 f4562.pdf page 2: Form 4562 (2025)"
+   }
+  ]
+ }
+}

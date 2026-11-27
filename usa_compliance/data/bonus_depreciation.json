@@ -1,0 +1,41 @@
+{
+ "$comment": "Built by scripts/extract/SRC-DEP-05.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-DEP-05.py",
+ "tables": {
+  "rules": [
+   {
+    "acquired_after": "2025-01-19",
+    "phase_down_acquired_from": "2017-09-28",
+    "percent_after": 100,
+    "election_percent": 40,
+    "phase_down": [
+     {
+      "placed_in_service_year": 2022,
+      "percent": 100
+     },
+     {
+      "placed_in_service_year": 2023,
+      "percent": 80
+     },
+     {
+      "placed_in_service_year": 2024,
+      "percent": 60
+     },
+     {
+      "placed_in_service_year": 2025,
+      "percent": 40
+     },
+     {
+      "placed_in_service_year": 2026,
+      "percent": 20
+     },
+     {
+      "placed_in_service_year": 2027,
+      "percent": 0
+     }
+    ],
+    "source": "SRC-DEP-05 n-26-11.pdf: a permanent 100 percent additional first year depreciation deduction for qualified property acquired and placed in service, and specified plants planted or grafted, after January 19, 2025; has phased down by 20 percentage points annually beginning with qualified property acquired after September 27, 2017, and placed in service after December 31, 2022; 40 percent for qualified property placed in service during 2025; property is not treated as acquired after the date a written binding contract is entered into"
+   }
+  ]
+ }
+}

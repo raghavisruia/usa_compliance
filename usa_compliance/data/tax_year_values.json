@@ -304,6 +304,126 @@
    "source_file": "sources/SRC-IRS-25/rp-25-32.pdf",
    "confirmed": 1,
    "notes": "For taxable years beginning in 2026, a corporation or partnership meets the gross receipts test of section 448(c) if its average annual gross receipts for the 3 prior taxable years do not exceed $32,000,000."
+  },
+  {
+   "key": "section_179_limit",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 2560000,
+   "unit": "USD",
+   "source": "SRC-IRS-25 rp-25-32.pdf section 3.24, Election to Expense Certain Depreciable Assets",
+   "source_file": "sources/SRC-IRS-25/rp-25-32.pdf",
+   "confirmed": 1,
+   "notes": "For taxable years beginning in 2026, the aggregate cost of section 179 property that a taxpayer elects to expense cannot exceed $2,560,000 (section 179(b)(1))."
+  },
+  {
+   "key": "section_179_phase_out",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 4090000,
+   "unit": "USD",
+   "source": "SRC-IRS-25 rp-25-32.pdf section 3.24, Election to Expense Certain Depreciable Assets",
+   "source_file": "sources/SRC-IRS-25/rp-25-32.pdf",
+   "confirmed": 1,
+   "notes": "The section 179 limit is reduced (not below zero) by the amount by which the cost of section 179 property placed in service in the 2026 taxable year exceeds $4,090,000 (section 179(b)(2))."
+  },
+  {
+   "key": "280f_limit:bonus:1",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 20300,
+   "unit": "USD",
+   "source": "SRC-DEP-04 rp-26-15.pdf section 4.01, TABLE 1",
+   "source_file": "sources/SRC-DEP-04/rp-26-15.pdf",
+   "confirmed": 1,
+   "notes": "Depreciation limitation for a passenger automobile placed in service during calendar year 2026 (the section 168(k) additional first year depreciation applies): tax year 1."
+  },
+  {
+   "key": "280f_limit:bonus:2",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 19800,
+   "unit": "USD",
+   "source": "SRC-DEP-04 rp-26-15.pdf section 4.01, TABLE 1",
+   "source_file": "sources/SRC-DEP-04/rp-26-15.pdf",
+   "confirmed": 1,
+   "notes": "Depreciation limitation for a passenger automobile placed in service during calendar year 2026 (the section 168(k) additional first year depreciation applies): tax year 2."
+  },
+  {
+   "key": "280f_limit:bonus:3",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 11900,
+   "unit": "USD",
+   "source": "SRC-DEP-04 rp-26-15.pdf section 4.01, TABLE 1",
+   "source_file": "sources/SRC-DEP-04/rp-26-15.pdf",
+   "confirmed": 1,
+   "notes": "Depreciation limitation for a passenger automobile placed in service during calendar year 2026 (the section 168(k) additional first year depreciation applies): tax year 3."
+  },
+  {
+   "key": "280f_limit:bonus:later",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 7160,
+   "unit": "USD",
+   "source": "SRC-DEP-04 rp-26-15.pdf section 4.01, TABLE 1",
+   "source_file": "sources/SRC-DEP-04/rp-26-15.pdf",
+   "confirmed": 1,
+   "notes": "Depreciation limitation for a passenger automobile placed in service during calendar year 2026 (the section 168(k) additional first year depreciation applies): each succeeding year."
+  },
+  {
+   "key": "280f_limit:no_bonus:1",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 12300,
+   "unit": "USD",
+   "source": "SRC-DEP-04 rp-26-15.pdf section 4.01, TABLE 2",
+   "source_file": "sources/SRC-DEP-04/rp-26-15.pdf",
+   "confirmed": 1,
+   "notes": "Depreciation limitation for a passenger automobile placed in service during calendar year 2026 (no section 168(k) additional first year depreciation): tax year 1."
+  },
+  {
+   "key": "280f_limit:no_bonus:2",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 19800,
+   "unit": "USD",
+   "source": "SRC-DEP-04 rp-26-15.pdf section 4.01, TABLE 2",
+   "source_file": "sources/SRC-DEP-04/rp-26-15.pdf",
+   "confirmed": 1,
+   "notes": "Depreciation limitation for a passenger automobile placed in service during calendar year 2026 (no section 168(k) additional first year depreciation): tax year 2."
+  },
+  {
+   "key": "280f_limit:no_bonus:3",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 11900,
+   "unit": "USD",
+   "source": "SRC-DEP-04 rp-26-15.pdf section 4.01, TABLE 2",
+   "source_file": "sources/SRC-DEP-04/rp-26-15.pdf",
+   "confirmed": 1,
+   "notes": "Depreciation limitation for a passenger automobile placed in service during calendar year 2026 (no section 168(k) additional first year depreciation): tax year 3."
+  },
+  {
+   "key": "280f_limit:no_bonus:later",
+   "jurisdiction": "",
+   "tax_year": 2026,
+   "value_type": "Currency",
+   "value": 7160,
+   "unit": "USD",
+   "source": "SRC-DEP-04 rp-26-15.pdf section 4.01, TABLE 2",
+   "source_file": "sources/SRC-DEP-04/rp-26-15.pdf",
+   "confirmed": 1,
+   "notes": "Depreciation limitation for a passenger automobile placed in service during calendar year 2026 (no section 168(k) additional first year depreciation): each succeeding year."
   }
  ]
 }

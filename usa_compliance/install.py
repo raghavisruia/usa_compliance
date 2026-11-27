@@ -32,8 +32,18 @@ def after_migrate():
 	make_positive_pay_presets()
 	make_nexus_rules()
 	make_tax_lines()
+	make_tax_book()
 	make_us_sidebar()
 	sync_sidebar()
+
+
+def make_tax_book():
+	"""FA-01: the federal tax book, only on a site with a US company and the area turned on (the
+	settings make it when the area is turned on later)."""
+	from usa_compliance.scope import area_enabled
+	from usa_compliance.us_tax_depreciation.assets import make_tax_book_for_site
+
+	make_tax_book_for_site(area_enabled("tax_depreciation"))
 
 
 def make_tax_lines():

@@ -1,0 +1,48 @@
+{
+ "$comment": "Built by scripts/extract/SRC-DEP-03.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-DEP-03.py",
+ "tables": {
+  "lines": [
+   {
+    "line": "20",
+    "caption": "Gross sales price",
+    "source": "SRC-DEP-03 f4797.pdf page 2 line 20: Gross sales price"
+   },
+   {
+    "line": "21",
+    "caption": "Cost or other basis plus expense of sale",
+    "source": "SRC-DEP-03 f4797.pdf page 2 line 21: Cost or other basis plus expense of sale"
+   },
+   {
+    "line": "22",
+    "caption": "Depreciation (or depletion) allowed or allowable",
+    "source": "SRC-DEP-03 f4797.pdf page 2 line 22: Depreciation (or depletion) allowed or allowable"
+   },
+   {
+    "line": "23",
+    "caption": "Adjusted basis. Subtract line 22 from line 21.",
+    "source": "SRC-DEP-03 f4797.pdf page 2 line 23: Adjusted basis. Subtract line 22 from line 21."
+   },
+   {
+    "line": "24",
+    "caption": "Total gain. Subtract line 23 from line 20",
+    "source": "SRC-DEP-03 f4797.pdf page 2 line 24: Total gain. Subtract line 23 from line 20"
+   },
+   {
+    "line": "25a",
+    "caption": "Depreciation allowed or allowable from line 22",
+    "source": "SRC-DEP-03 f4797.pdf page 2 line 25a: Depreciation allowed or allowable from line 22"
+   },
+   {
+    "line": "25b",
+    "caption": "Enter the smaller of line 24 or 25a",
+    "source": "SRC-DEP-03 f4797.pdf page 2 line 25b: Enter the smaller of line 24 or 25a"
+   },
+   {
+    "line": "26g",
+    "caption": "If straight line depreciation was used, enter -0- on line 26g",
+    "source": "SRC-DEP-03 f4797.pdf page 2 line 26: If straight line depreciation was used, enter -0- on line 26g"
+   }
+  ]
+ }
+}

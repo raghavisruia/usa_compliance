@@ -63,6 +63,49 @@ def tagged_amounts(company: str, balances: dict) -> dict:
 	return found
 
 
+def add_depreciation_difference(
+	company: str, tax_year: int, from_date, to_date, manual: dict, notes: list | None = None
+):
+	"""FA-10: with the tax depreciation area on, book depreciation above tax depreciation is line 5a
+	(an expense the return does not deduct); tax depreciation above book is line 8a."""
+	from usa_compliance.scope import applies
+
+	if not applies(company, "tax_depreciation"):
+		return
+	# A depreciation difference that the user gives already (a tagged account or an adjustment of
+	# line 5a or 8a) is not counted again
+	tagged = frappe.db.exists(
+		"Account", {"company": company, "us_book_tax_tag": ["like", "M-1 5a %"]}
+	) or frappe.db.exists("Account", {"company": company, "us_book_tax_tag": ["like", "M-1 8a %"]})
+	entered = frappe.db.exists(
+		"US Book Tax Adjustment",
+		{
+			"company": company,
+			"tax_year": int(tax_year),
+			"m1_line": ["in", ["5a Depreciation", "8a Depreciation"]],
+		},
+	)
+	if tagged or entered:
+		if notes is not None:
+			notes.append(
+				_(
+					"A tagged account or an adjustment of line 5a or 8a is the depreciation difference: the difference of the tax depreciation is not added for any asset."
+				)
+			)
+		return
+	from usa_compliance.us_tax_depreciation import macrs
+
+	difference, skipped = macrs.depreciation_difference_and_notes(company, int(tax_year), from_date, to_date)
+	if notes is not None:
+		notes += [
+			note + " " + _("Its book and tax depreciation are not in lines 5a and 8a.") for note in skipped
+		]
+	if difference > 0:
+		manual["5a"] = flt(manual.get("5a", 0) + difference, 2)
+	elif difference < 0:
+		manual["8a"] = flt(manual.get("8a", 0) - difference, 2)
+
+
 def add_method_difference(company: str, from_date, to_date, manual: dict):
 	"""A company on the core Cash method: the return is on the cash basis and the books on accrual.
 	The difference of the year (the core cash adjustments of the income and expense accounts) is an
@@ -115,6 +158,8 @@ def schedule_m1(company: str, tax_year: int) -> dict:
 		line = row.m1_line.split(" ")[0]
 		manual[line] = flt(manual.get(line, 0) + flt(row.amount), 2)
 	add_method_difference(company, from_date, to_date, manual)
+	notes = []
+	add_depreciation_difference(company, tax_year, from_date, to_date, manual, notes)
 	lines = {"1": net_income(balances, company)}
 	for row in m1_lines():
 		lines[row["line"]] = flt(tagged.get(f"M-1 {row['line']}", 0) + manual.get(row["line"], 0), 2)
@@ -134,6 +179,7 @@ def schedule_m1(company: str, tax_year: int) -> dict:
 		"to_date": to_date,
 		"rows": rows,
 		"taxable_income": flt(add - subtract, 2),
+		"notes": notes,
 	}
 
 

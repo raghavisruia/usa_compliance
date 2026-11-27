@@ -39,4 +39,6 @@ def execute(filters=None):
 		message += " " + _(
 			"No account is on Schedule L line 25 (retained earnings), so Schedule M-2 line 1 is 0. Map the retained earnings accounts on the Tax lines page."
 		)
+	for note in data["m1"].get("notes", []):
+		message += " " + note
 	return columns, rows, message

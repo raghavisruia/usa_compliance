@@ -30,3 +30,8 @@ class USAComplianceSettings(Document):
 		from usa_compliance.workspace import sync_sidebar
 
 		sync_sidebar(self)
+		if self.enable_tax_depreciation and self.has_value_changed("enable_tax_depreciation"):
+			from usa_compliance.us_tax_depreciation.assets import make_tax_book_for_site
+
+			# The value of this save, not the cached settings
+			make_tax_book_for_site(True)

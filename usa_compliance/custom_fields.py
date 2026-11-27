@@ -19,6 +19,12 @@ US_INCOME_TAX_ACCOUNT = (
 	"((frappe.boot.usa_compliance || {}).us_companies || []).includes(doc.company)"
 )
 US_INCOME_TAX_COMPANY = "eval:doc.country=='United States' && (frappe.boot.usa_compliance || {}).income_tax"
+# An asset of a US company, with the tax depreciation area on
+US_DEPRECIATION_ASSET = (
+	"eval:(frappe.boot.usa_compliance || {}).tax_depreciation && "
+	"((frappe.boot.usa_compliance || {}).us_companies || []).includes(doc.company)"
+)
+US_DEPRECIATION_AREA = "eval:(frappe.boot.usa_compliance || {}).tax_depreciation"
 US_ACH_COMPANY = "eval:(frappe.boot.usa_compliance || {}).ach && doc.is_company_account"
 US_ACH_PARTY = "eval:(frappe.boot.usa_compliance || {}).ach && !doc.is_company_account"
 # The routing number: of a company account for checks or ACH, of a party account for ACH
@@ -39,6 +45,9 @@ def get_custom_fields() -> dict:
 	from usa_compliance.us_income_tax.book_tax import tag_options
 
 	book_tax_tags = tag_options()
+	from usa_compliance.us_tax_depreciation.macrs import class_options
+
+	macrs_classes = class_options()
 	fields = {
 		"Address": [
 			{
@@ -248,10 +257,19 @@ def get_custom_fields() -> dict:
 				"depends_on": US_INCOME_TAX_COMPANY,
 			},
 			{
+				"fieldname": "us_de_minimis_limit",
+				"fieldtype": "Currency",
+				"label": "De Minimis Capitalization Limit",
+				"insert_after": "us_form_3115_state",
+				"depends_on": "eval:doc.country=='United States' && (frappe.boot.usa_compliance || {}).tax_depreciation",
+				"options": "default_currency",
+				"description": "A purchase at or below this amount for each item is an expense, not an asset (de minimis safe harbor). Empty: no limit.",
+			},
+			{
 				"fieldname": "us_inventory_cash_method",
 				"fieldtype": "Check",
 				"label": "Inventory as Materials and Supplies (Section 471(c))",
-				"insert_after": "us_form_3115_state",
+				"insert_after": "us_de_minimis_limit",
 				"depends_on": "eval:doc.country=='United States' && (frappe.boot.usa_compliance || {}).inventory_cash_method",
 				"description": "Shown when the core has the cash basis inventory (C13).",
 			},
@@ -428,7 +446,135 @@ def get_custom_fields() -> dict:
 			},
 		],
 	}
+	fields.update(tax_depreciation_fields(macrs_classes))
 	return fields
+
+
+def tax_depreciation_fields(macrs_classes: str) -> dict:
+	"""FA-01, FA-04, FA-09, FA-11, FA-12."""
+	asset = [
+		{
+			"fieldname": "us_tax_section",
+			"fieldtype": "Section Break",
+			"label": "US Tax Depreciation",
+			"insert_after": "total_asset_cost",
+			"depends_on": US_DEPRECIATION_ASSET,
+			"collapsible": 1,
+		},
+		{
+			"fieldname": "us_macrs_class",
+			"fieldtype": "Select",
+			"label": "MACRS Class",
+			"options": macrs_classes,
+			"insert_after": "us_tax_section",
+			"depends_on": US_DEPRECIATION_ASSET,
+			"fetch_from": "asset_category.us_macrs_class",
+			"fetch_if_empty": 1,
+			"description": "The GDS property class of Publication 946. Empty: no tax depreciation.",
+		},
+		{
+			"fieldname": "us_depreciation_system",
+			"fieldtype": "Select",
+			"label": "Depreciation System",
+			"options": "GDS\nADS",
+			"default": "GDS",
+			"insert_after": "us_macrs_class",
+			"depends_on": US_DEPRECIATION_ASSET,
+			"description": "ADS: straight line over the ADS recovery period (required for some property, or elected).",
+		},
+		{
+			"fieldname": "us_ads_recovery_period",
+			"fieldtype": "Float",
+			"label": "ADS Recovery Period (Years)",
+			"insert_after": "us_depreciation_system",
+			"depends_on": "eval:doc.us_depreciation_system=='ADS'",
+			# Real property on ADS takes its ADS period by default (30 or 40 years)
+			"mandatory_depends_on": "eval:doc.us_depreciation_system=='ADS' && !['27.5-year residential rental', '39-year nonresidential real'].includes(doc.us_macrs_class)",
+			"description": "Required for personal property on ADS. Empty for real property: 30 years (residential rental placed in service after 2017, else 40) or 40 years (nonresidential real).",
+		},
+		{
+			"fieldname": "us_acquisition_date",
+			"fieldtype": "Date",
+			"label": "Acquisition (Contract) Date",
+			"insert_after": "us_ads_recovery_period",
+			"depends_on": US_DEPRECIATION_ASSET,
+			"description": "The date of the written binding contract. It sets the bonus percentage. Empty: the purchase date.",
+		},
+		{"fieldname": "us_tax_column", "fieldtype": "Column Break", "insert_after": "us_acquisition_date"},
+		{
+			"fieldname": "us_section_179",
+			"fieldtype": "Currency",
+			"label": "Section 179 Amount",
+			"insert_after": "us_tax_column",
+			"depends_on": US_DEPRECIATION_ASSET,
+			"options": "Company:company:default_currency",
+		},
+		{
+			"fieldname": "us_bonus_option",
+			"fieldtype": "Select",
+			"label": "Bonus Depreciation",
+			"options": "Default\nElect out\nElect 40%",
+			"description": "Elect 40%: 40 percent in place of 100 percent, for property acquired after January 19, 2025 and placed in service in the first tax year that ends after that date.",
+			"default": "Default",
+			"insert_after": "us_section_179",
+			"depends_on": US_DEPRECIATION_ASSET,
+		},
+		{
+			"fieldname": "us_business_use",
+			"fieldtype": "Percent",
+			"label": "Business Use",
+			"default": "100",
+			"insert_after": "us_bonus_option",
+			"depends_on": US_DEPRECIATION_ASSET,
+		},
+		{
+			"fieldname": "us_passenger_vehicle",
+			"fieldtype": "Check",
+			"label": "Passenger Vehicle (Section 280F)",
+			"insert_after": "us_business_use",
+			"depends_on": US_DEPRECIATION_ASSET,
+		},
+		{
+			"fieldname": "us_capitalize_below_de_minimis",
+			"fieldtype": "Check",
+			"label": "Capitalize Below the De Minimis Limit",
+			"insert_after": "us_passenger_vehicle",
+			"depends_on": US_DEPRECIATION_ASSET,
+			"description": "The company's de minimis limit expenses a purchase at or below it; check this to keep the asset.",
+		},
+	]
+	return {
+		"Asset": asset,
+		"Asset Category": [
+			{
+				"fieldname": "us_macrs_class",
+				"fieldtype": "Select",
+				"label": "MACRS Class",
+				"options": macrs_classes,
+				"insert_after": "asset_category_name",
+				"depends_on": US_DEPRECIATION_AREA,
+				"description": "The GDS property class that new assets of the category take.",
+			}
+		],
+		"Finance Book": [
+			{
+				"fieldname": "us_state",
+				"fieldtype": "Data",
+				"label": "US State",
+				"insert_after": "is_tax_book",
+				"depends_on": "eval:doc.is_tax_book && (frappe.boot.usa_compliance || {}).tax_depreciation",
+				"description": "For a state tax book: the 2-letter code of the state.",
+			},
+			{
+				"fieldname": "us_no_bonus",
+				"fieldtype": "Check",
+				"label": "No Bonus Depreciation",
+				"insert_after": "us_state",
+				"depends_on": "eval:doc.is_tax_book && (frappe.boot.usa_compliance || {}).tax_depreciation",
+				"description": "A state that does not follow federal bonus depreciation.",
+			},
+		],
+	}
 
 
 def ach_bank_fields() -> list[dict]:

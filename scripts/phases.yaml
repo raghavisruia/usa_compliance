@@ -738,3 +738,54 @@ phases:
         evaluate: "frappe.query_report && frappe.query_report.get_filter('compare_to') !== undefined"
     golden: []
     blocked: []
+  P09:
+    title: Tax depreciation
+    base: gate/P09-base
+    depends_on: [P00]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_tax_depreciation
+      - usa_compliance.usa_compliance.tests.test_income_tax
+      - usa_compliance.usa_compliance.tests.test_locale
+      - usa_compliance.usa_compliance.tests.test_extractors
+      - usa_compliance.usa_compliance.tests.test_sources
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_install
+    core:
+      - app: erpnext
+        base: gate/core-base-erpnext
+        test_modules:
+          - erpnext.assets.doctype.asset_depreciation_schedule.test_tax_book
+          - erpnext.assets.doctype.asset_depreciation_schedule.test_asset_depreciation_schedule
+          - erpnext.assets.doctype.asset.test_asset
+        covers:
+          erpnext/accounts/doctype/finance_book/finance_book.json: [erpnext.assets.doctype.asset_depreciation_schedule.test_tax_book]
+          erpnext/accounts/doctype/finance_book/finance_book.py: [erpnext.assets.doctype.asset_depreciation_schedule.test_tax_book]
+          erpnext/accounts/doctype/gl_entry/gl_entry.py: [erpnext.assets.doctype.asset_depreciation_schedule.test_tax_book]
+          erpnext/setup/doctype/company/company.py: [erpnext.assets.doctype.asset_depreciation_schedule.test_tax_book]
+          erpnext/assets/doctype/asset/asset.py: [erpnext.assets.doctype.asset_depreciation_schedule.test_tax_book, erpnext.assets.doctype.asset.test_asset]
+          erpnext/assets/doctype/asset/depreciation.py: [erpnext.assets.doctype.asset_depreciation_schedule.test_tax_book, erpnext.assets.doctype.asset.test_asset]
+          erpnext/assets/doctype/asset_depreciation_schedule/deppreciation_schedule_controller.py: [erpnext.assets.doctype.asset_depreciation_schedule.test_tax_book, erpnext.assets.doctype.asset_depreciation_schedule.test_asset_depreciation_schedule]
+    sources: [SRC-DEP-01, SRC-DEP-02, SRC-DEP-03, SRC-DEP-04, SRC-DEP-05, SRC-DEP-06, SRC-IRS-25]
+    ui:
+      - name: tax-depreciation-schedule
+        route: /app/query-report/Tax%20Depreciation%20Schedule
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Tax Depreciation Schedule'] !== undefined"
+      - name: form-4562
+        route: /app/query-report/Form%204562
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Form 4562'] !== undefined"
+      - name: form-4797
+        route: /app/query-report/Form%204797
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Form 4797'] !== undefined"
+      - name: asset-new
+        route: /app/asset/new?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        expect: [".form-layout"]
+      - name: finance-book-new
+        route: /app/finance-book/new
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-fieldname='is_tax_book']"]
+    golden: []
+    blocked: []
