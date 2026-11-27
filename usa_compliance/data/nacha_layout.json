@@ -1,0 +1,933 @@
+{
+ "$comment": "Built by scripts/extract/SRC-BNK-01.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-BNK-01.py",
+ "tables": {
+  "rules": [
+   {
+    "key": "record_length",
+    "value": 94,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: file rules record_length"
+   },
+   {
+    "key": "blocking_factor",
+    "value": 10,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: file rules blocking_factor"
+   },
+   {
+    "key": "padding_character",
+    "value": "9",
+    "text": "lines of 9s until the line count is a multiple of 10; no padding when it already is",
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: file rules padding"
+   },
+   {
+    "key": "prenote_lead_business_days",
+    "value": 3,
+    "text": "recommended at least three business days before the first live entry",
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: file rules prenote_lead"
+   }
+  ],
+  "transaction_codes": [
+   {
+    "code": "22",
+    "account_type": "Checking",
+    "direction": "credit",
+    "prenote": false,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: transaction codes 22"
+   },
+   {
+    "code": "23",
+    "account_type": "Checking",
+    "direction": "credit",
+    "prenote": true,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: transaction codes 23"
+   },
+   {
+    "code": "27",
+    "account_type": "Checking",
+    "direction": "debit",
+    "prenote": false,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: transaction codes 27"
+   },
+   {
+    "code": "28",
+    "account_type": "Checking",
+    "direction": "debit",
+    "prenote": true,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: transaction codes 28"
+   },
+   {
+    "code": "32",
+    "account_type": "Savings",
+    "direction": "credit",
+    "prenote": false,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: transaction codes 32"
+   },
+   {
+    "code": "33",
+    "account_type": "Savings",
+    "direction": "credit",
+    "prenote": true,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: transaction codes 33"
+   },
+   {
+    "code": "37",
+    "account_type": "Savings",
+    "direction": "debit",
+    "prenote": false,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: transaction codes 37"
+   },
+   {
+    "code": "38",
+    "account_type": "Savings",
+    "direction": "debit",
+    "prenote": true,
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: transaction codes 38"
+   }
+  ],
+  "service_class_codes": [
+   {
+    "code": "200",
+    "kind": "mixed debits and credits",
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: service class codes 200"
+   },
+   {
+    "code": "220",
+    "kind": "credits only",
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: service class codes 220"
+   },
+   {
+    "code": "225",
+    "kind": "debits only",
+    "source": "SRC-BNK-01 ach-file-layout.txt overview: service class codes 225"
+   }
+  ],
+  "sec_codes": [
+   {
+    "code": "CCD",
+    "text": "corporate credit or debit; one addenda record allowed",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: SEC codes CCD"
+   },
+   {
+    "code": "CTX",
+    "text": "corporate trade exchange; up to 9,999 addenda records with an ANSI ASC X12 message (layout in SRC-BNK-02)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: SEC codes CTX"
+   },
+   {
+    "code": "PPD",
+    "text": "prearranged payment or deposit to a consumer account; one addenda record allowed",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: SEC codes PPD"
+   },
+   {
+    "code": "WEB",
+    "text": "internet-initiated or mobile entry; one optional addenda record",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: SEC codes WEB"
+   }
+  ],
+  "fields": [
+   {
+    "record": "file_header",
+    "field": "record_type_code",
+    "name": "Record Type Code",
+    "start": 1,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "1",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 1",
+    "constant": "1"
+   },
+   {
+    "record": "file_header",
+    "field": "priority_code",
+    "name": "Priority Code",
+    "start": 2,
+    "length": 2,
+    "kind": "N",
+    "required": "Y",
+    "content": "01",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 2",
+    "constant": "01"
+   },
+   {
+    "record": "file_header",
+    "field": "immediate_destination",
+    "name": "Immediate Destination",
+    "start": 4,
+    "length": 10,
+    "kind": "RB",
+    "required": "Y",
+    "content": "bnnnnnnnnn (blank and 9-digit routing number)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 3"
+   },
+   {
+    "record": "file_header",
+    "field": "immediate_origin",
+    "name": "Immediate Origin",
+    "start": 14,
+    "length": 10,
+    "kind": "RB",
+    "required": "Y",
+    "content": "bnnnnnnnnn (or the company ID, as the ODFI tells)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 4"
+   },
+   {
+    "record": "file_header",
+    "field": "file_creation_date",
+    "name": "File Creation Date",
+    "start": 24,
+    "length": 6,
+    "kind": "N",
+    "required": "Y",
+    "content": "YYMMDD",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 5"
+   },
+   {
+    "record": "file_header",
+    "field": "file_creation_time",
+    "name": "File Creation Time",
+    "start": 30,
+    "length": 4,
+    "kind": "N",
+    "required": "N",
+    "content": "HHMM",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 6"
+   },
+   {
+    "record": "file_header",
+    "field": "file_id_modifier",
+    "name": "File ID Modifier",
+    "start": 34,
+    "length": 1,
+    "kind": "AN",
+    "required": "Y",
+    "content": "A-Z, 0-9",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 7"
+   },
+   {
+    "record": "file_header",
+    "field": "record_size",
+    "name": "Record Size",
+    "start": 35,
+    "length": 3,
+    "kind": "N",
+    "required": "Y",
+    "content": "094",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 8",
+    "constant": "094"
+   },
+   {
+    "record": "file_header",
+    "field": "blocking_factor",
+    "name": "Blocking Factor",
+    "start": 38,
+    "length": 2,
+    "kind": "N",
+    "required": "Y",
+    "content": "10",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 9",
+    "constant": "10"
+   },
+   {
+    "record": "file_header",
+    "field": "format_code",
+    "name": "Format Code",
+    "start": 40,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "1",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 10",
+    "constant": "1"
+   },
+   {
+    "record": "file_header",
+    "field": "immediate_destination_name",
+    "name": "Immediate Destination Name",
+    "start": 41,
+    "length": 23,
+    "kind": "AN",
+    "required": "N",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 11"
+   },
+   {
+    "record": "file_header",
+    "field": "immediate_origin_name",
+    "name": "Immediate Origin Name",
+    "start": 64,
+    "length": 23,
+    "kind": "AN",
+    "required": "N",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 12"
+   },
+   {
+    "record": "file_header",
+    "field": "reference_code",
+    "name": "Reference Code",
+    "start": 87,
+    "length": 8,
+    "kind": "AN",
+    "required": "N",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file header record (type 1) field 13"
+   },
+   {
+    "record": "file_control",
+    "field": "record_type_code",
+    "name": "Record Type Code",
+    "start": 1,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "9",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file control record (type 9) field 1",
+    "constant": "9"
+   },
+   {
+    "record": "file_control",
+    "field": "batch_count",
+    "name": "Batch Count",
+    "start": 2,
+    "length": 6,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file control record (type 9) field 2"
+   },
+   {
+    "record": "file_control",
+    "field": "block_count",
+    "name": "Block Count",
+    "start": 8,
+    "length": 6,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric (blocks of 10 lines)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file control record (type 9) field 3"
+   },
+   {
+    "record": "file_control",
+    "field": "entry_addenda_count",
+    "name": "Entry/Addenda Count",
+    "start": 14,
+    "length": 8,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file control record (type 9) field 4"
+   },
+   {
+    "record": "file_control",
+    "field": "entry_hash",
+    "name": "Entry Hash",
+    "start": 22,
+    "length": 10,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric (sum of the batch entry hashes)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file control record (type 9) field 5"
+   },
+   {
+    "record": "file_control",
+    "field": "total_debit_entry_dollar_amount_in_file",
+    "name": "Total Debit Entry Dollar Amount in File",
+    "start": 32,
+    "length": 12,
+    "kind": "N",
+    "required": "Y",
+    "content": "$$$$$$$$$$cc",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file control record (type 9) field 6"
+   },
+   {
+    "record": "file_control",
+    "field": "total_credit_entry_dollar_amount_in_file",
+    "name": "Total Credit Entry Dollar Amount in File",
+    "start": 44,
+    "length": 12,
+    "kind": "N",
+    "required": "Y",
+    "content": "$$$$$$$$$$cc",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file control record (type 9) field 7"
+   },
+   {
+    "record": "file_control",
+    "field": "reserved",
+    "name": "Reserved",
+    "start": 56,
+    "length": 39,
+    "kind": "AN",
+    "required": "N/A",
+    "content": "blank",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: file control record (type 9) field 8"
+   },
+   {
+    "record": "batch_header",
+    "field": "record_type_code",
+    "name": "Record Type Code",
+    "start": 1,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "5",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 1",
+    "constant": "5"
+   },
+   {
+    "record": "batch_header",
+    "field": "service_class_code",
+    "name": "Service Class Code",
+    "start": 2,
+    "length": 3,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 2"
+   },
+   {
+    "record": "batch_header",
+    "field": "company_name",
+    "name": "Company Name",
+    "start": 5,
+    "length": 16,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 3"
+   },
+   {
+    "record": "batch_header",
+    "field": "company_discretionary_data",
+    "name": "Company Discretionary Data",
+    "start": 21,
+    "length": 20,
+    "kind": "AN",
+    "required": "N",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 4"
+   },
+   {
+    "record": "batch_header",
+    "field": "company_identification",
+    "name": "Company Identification",
+    "start": 41,
+    "length": 10,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 5"
+   },
+   {
+    "record": "batch_header",
+    "field": "standard_entry_class_code",
+    "name": "Standard Entry Class Code",
+    "start": 51,
+    "length": 3,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 6"
+   },
+   {
+    "record": "batch_header",
+    "field": "company_entry_description",
+    "name": "Company Entry Description",
+    "start": 54,
+    "length": 10,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 7"
+   },
+   {
+    "record": "batch_header",
+    "field": "company_descriptive_date",
+    "name": "Company Descriptive Date",
+    "start": 64,
+    "length": 6,
+    "kind": "AN",
+    "required": "",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 8"
+   },
+   {
+    "record": "batch_header",
+    "field": "effective_entry_date",
+    "name": "Effective Entry Date",
+    "start": 70,
+    "length": 6,
+    "kind": "N",
+    "required": "",
+    "content": "YYMMDD",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 9"
+   },
+   {
+    "record": "batch_header",
+    "field": "settlement_date_julian",
+    "name": "Settlement Date (Julian)",
+    "start": 76,
+    "length": 3,
+    "kind": "N",
+    "required": "",
+    "content": "numeric (ACH Operator inserts it)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 10"
+   },
+   {
+    "record": "batch_header",
+    "field": "originator_status_code",
+    "name": "Originator Status Code",
+    "start": 79,
+    "length": 1,
+    "kind": "AN",
+    "required": "",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 11"
+   },
+   {
+    "record": "batch_header",
+    "field": "originating_dfi_identification",
+    "name": "Originating DFI Identification",
+    "start": 80,
+    "length": 8,
+    "kind": "N",
+    "required": "",
+    "content": "TTTTAAAA",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 12"
+   },
+   {
+    "record": "batch_header",
+    "field": "batch_number",
+    "name": "Batch Number",
+    "start": 88,
+    "length": 7,
+    "kind": "N",
+    "required": "",
+    "content": "numeric (same in header and control)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch header record (type 5, except IAT) field 13"
+   },
+   {
+    "record": "batch_control",
+    "field": "record_type_code",
+    "name": "Record Type Code",
+    "start": 1,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "8",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 1",
+    "constant": "8"
+   },
+   {
+    "record": "batch_control",
+    "field": "service_class_code",
+    "name": "Service Class Code",
+    "start": 2,
+    "length": 3,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 2"
+   },
+   {
+    "record": "batch_control",
+    "field": "entry_addenda_count",
+    "name": "Entry/Addenda Count",
+    "start": 5,
+    "length": 6,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 3"
+   },
+   {
+    "record": "batch_control",
+    "field": "entry_hash",
+    "name": "Entry Hash",
+    "start": 11,
+    "length": 10,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric (sum of the Receiving DFI Identification fields)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 4"
+   },
+   {
+    "record": "batch_control",
+    "field": "total_debit_entry_dollar_amount",
+    "name": "Total Debit Entry Dollar Amount",
+    "start": 21,
+    "length": 12,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 5"
+   },
+   {
+    "record": "batch_control",
+    "field": "total_credit_entry_dollar_amount",
+    "name": "Total Credit Entry Dollar Amount",
+    "start": 33,
+    "length": 12,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 6"
+   },
+   {
+    "record": "batch_control",
+    "field": "company_identification",
+    "name": "Company Identification",
+    "start": 45,
+    "length": 10,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric (field 5 of the batch header)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 7"
+   },
+   {
+    "record": "batch_control",
+    "field": "message_authentication_code",
+    "name": "Message Authentication Code",
+    "start": 55,
+    "length": 19,
+    "kind": "N",
+    "required": "N",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 8"
+   },
+   {
+    "record": "batch_control",
+    "field": "reserved",
+    "name": "Reserved",
+    "start": 74,
+    "length": 6,
+    "kind": "AN",
+    "required": "N/A",
+    "content": "blanks",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 9"
+   },
+   {
+    "record": "batch_control",
+    "field": "originating_dfi_identification",
+    "name": "Originating DFI Identification",
+    "start": 80,
+    "length": 8,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric (field 12 of the batch header)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 10"
+   },
+   {
+    "record": "batch_control",
+    "field": "batch_number",
+    "name": "Batch Number",
+    "start": 88,
+    "length": 7,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric (field 13 of the batch header)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: batch control record (type 8, except IAT) field 11"
+   },
+   {
+    "record": "entry",
+    "field": "record_type_code",
+    "name": "Record Type Code",
+    "start": 1,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "6",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 1",
+    "constant": "6"
+   },
+   {
+    "record": "entry",
+    "field": "transaction_code",
+    "name": "Transaction Code",
+    "start": 2,
+    "length": 2,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 2"
+   },
+   {
+    "record": "entry",
+    "field": "receiving_dfi_identification",
+    "name": "Receiving DFI Identification",
+    "start": 4,
+    "length": 8,
+    "kind": "N",
+    "required": "Y",
+    "content": "TTTTAAAA",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 3"
+   },
+   {
+    "record": "entry",
+    "field": "check_digit",
+    "name": "Check Digit",
+    "start": 12,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 4"
+   },
+   {
+    "record": "entry",
+    "field": "dfi_account_number",
+    "name": "DFI Account Number",
+    "start": 13,
+    "length": 17,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 5"
+   },
+   {
+    "record": "entry",
+    "field": "amount",
+    "name": "Amount",
+    "start": 30,
+    "length": 10,
+    "kind": "N",
+    "required": "Y",
+    "content": "$$$$$$$$cc",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 6"
+   },
+   {
+    "record": "entry",
+    "field": "identification_number",
+    "name": "Identification Number",
+    "start": 40,
+    "length": 15,
+    "kind": "AN",
+    "required": "N",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 7"
+   },
+   {
+    "record": "entry",
+    "field": "receiving_individual_company_name",
+    "name": "Receiving Individual/Company Name",
+    "start": 55,
+    "length": 22,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 8"
+   },
+   {
+    "record": "entry",
+    "field": "discretionary_data",
+    "name": "Discretionary Data",
+    "start": 77,
+    "length": 2,
+    "kind": "AN",
+    "required": "N",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 9"
+   },
+   {
+    "record": "entry",
+    "field": "addenda_record_indicator",
+    "name": "Addenda Record Indicator",
+    "start": 79,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 10"
+   },
+   {
+    "record": "entry",
+    "field": "trace_number",
+    "name": "Trace Number",
+    "start": 80,
+    "length": 15,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD and CCD entry detail record (type 6) field 11"
+   },
+   {
+    "record": "entry_web",
+    "field": "record_type_code",
+    "name": "Record Type Code",
+    "start": 1,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "6",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 1",
+    "constant": "6"
+   },
+   {
+    "record": "entry_web",
+    "field": "transaction_code",
+    "name": "Transaction Code",
+    "start": 2,
+    "length": 2,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 2"
+   },
+   {
+    "record": "entry_web",
+    "field": "receiving_dfi_identification",
+    "name": "Receiving DFI Identification",
+    "start": 4,
+    "length": 8,
+    "kind": "N",
+    "required": "Y",
+    "content": "TTTTAAAA",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 3"
+   },
+   {
+    "record": "entry_web",
+    "field": "check_digit",
+    "name": "Check Digit",
+    "start": 12,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 4"
+   },
+   {
+    "record": "entry_web",
+    "field": "dfi_account_number",
+    "name": "DFI Account Number",
+    "start": 13,
+    "length": 17,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 5"
+   },
+   {
+    "record": "entry_web",
+    "field": "amount",
+    "name": "Amount",
+    "start": 30,
+    "length": 10,
+    "kind": "N",
+    "required": "Y",
+    "content": "$$$$$$$$cc",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 6"
+   },
+   {
+    "record": "entry_web",
+    "field": "individual_identification_number",
+    "name": "Individual Identification Number",
+    "start": 40,
+    "length": 15,
+    "kind": "AN",
+    "required": "N",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 7"
+   },
+   {
+    "record": "entry_web",
+    "field": "individual_name",
+    "name": "Individual Name",
+    "start": 55,
+    "length": 22,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 8"
+   },
+   {
+    "record": "entry_web",
+    "field": "payment_type_code",
+    "name": "Payment Type Code",
+    "start": 77,
+    "length": 2,
+    "kind": "AN",
+    "required": "Y",
+    "content": "alphanumeric (WEB single: S; recurring: R)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 9"
+   },
+   {
+    "record": "entry_web",
+    "field": "addenda_record_indicator",
+    "name": "Addenda Record Indicator",
+    "start": 79,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 10"
+   },
+   {
+    "record": "entry_web",
+    "field": "trace_number",
+    "name": "Trace Number",
+    "start": 80,
+    "length": 15,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: WEB and TEL entry detail record (type 6) field 11"
+   },
+   {
+    "record": "addenda",
+    "field": "record_type_code",
+    "name": "Record Type Code",
+    "start": 1,
+    "length": 1,
+    "kind": "N",
+    "required": "Y",
+    "content": "7",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD, CCD and WEB addenda record (type 7) field 1",
+    "constant": "7"
+   },
+   {
+    "record": "addenda",
+    "field": "addenda_type_code",
+    "name": "Addenda Type Code",
+    "start": 2,
+    "length": 2,
+    "kind": "N",
+    "required": "Y",
+    "content": "05",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD, CCD and WEB addenda record (type 7) field 2",
+    "constant": "05"
+   },
+   {
+    "record": "addenda",
+    "field": "payment_related_information",
+    "name": "Payment Related Information",
+    "start": 4,
+    "length": 80,
+    "kind": "AN",
+    "required": "N",
+    "content": "alphanumeric",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD, CCD and WEB addenda record (type 7) field 3"
+   },
+   {
+    "record": "addenda",
+    "field": "addenda_sequence_number",
+    "name": "Addenda Sequence Number",
+    "start": 84,
+    "length": 4,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric (always 1 for PPD, CCD and WEB)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD, CCD and WEB addenda record (type 7) field 4"
+   },
+   {
+    "record": "addenda",
+    "field": "entry_detail_sequence_number",
+    "name": "Entry Detail Sequence Number",
+    "start": 88,
+    "length": 7,
+    "kind": "N",
+    "required": "Y",
+    "content": "numeric (last 7 digits of the entry trace number)",
+    "source": "SRC-BNK-01 ach-file-layout.txt details: PPD, CCD and WEB addenda record (type 7) field 5"
+   }
+  ]
+ }
+}

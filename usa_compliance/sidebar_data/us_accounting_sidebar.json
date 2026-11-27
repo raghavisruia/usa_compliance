@@ -293,6 +293,22 @@
    "show_arrow": 0
   },
   {
+   "type": "Link",
+   "label": "Bank detail changes",
+   "link_type": "DocType",
+   "link_to": "Bank Detail Change",
+   "icon": "file-pen",
+   "child": 1,
+   "indent": 0,
+   "collapsible": 1,
+   "keep_closed": 0,
+   "hidden": 0,
+   "added": 0,
+   "is_default_module": 0,
+   "open_in_new_tab": 0,
+   "show_arrow": 0
+  },
+  {
    "type": "Section Break",
    "label": "Accounting",
    "icon": "book-open",

@@ -6,8 +6,6 @@ reissue, void with a reversal date, the layouts and the signature. This module a
 through the core hook `cheque_print_context` and its own reports and jobs.
 """
 
-import re
-
 import frappe
 from frappe import _
 from frappe.utils import add_days, add_months, getdate, nowdate
@@ -65,8 +63,10 @@ def micr_line(cheque_no: str | None, routing: str | None, on_us: str | None) -> 
 def validate_bank_account(doc, method=None):
 	if not doc.is_company_account or not applies(doc.company, "checks"):
 		return
-	if doc.us_routing_number and not re.fullmatch(r"\d{9}", doc.us_routing_number.strip()):
-		frappe.throw(_("The ABA routing number has 9 digits."), title=_(TITLE))
+	if doc.us_routing_number:
+		from usa_compliance.us_banking.ach import validate_routing_number
+
+		validate_routing_number(doc.us_routing_number.strip(), _("ABA Routing Number"))
 	if doc.us_check_stock == "Blank" and not (doc.us_routing_number and doc.us_micr_on_us):
 		frappe.throw(
 			_(

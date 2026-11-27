@@ -13,6 +13,7 @@ class USAComplianceSettings(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+		bank_change_flag_days: DF.Int
 		enable_ach: DF.Check
 		enable_checks: DF.Check
 		enable_income_tax: DF.Check
@@ -21,6 +22,7 @@ class USAComplianceSettings(Document):
 		enable_sales_tax: DF.Check
 		enable_state_local: DF.Check
 		enable_tax_depreciation: DF.Check
+		first_payment_flag_amount: DF.Currency
 	# end: auto-generated types
 
 	def on_update(self):

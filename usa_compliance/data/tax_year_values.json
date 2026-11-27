@@ -280,6 +280,18 @@
    "source_file": "sources/SRC-IRS-04/i1099int.pdf",
    "confirmed": 1,
    "notes": "The instructions (Rev. January 2024) give $10, or $600 for interest paid in the course of a trade or business; the app's payers pay in the course of their business. Check at the next revision"
+  },
+  {
+   "key": "same_day_ach_limit",
+   "jurisdiction": "",
+   "effective_from": "2026-01-01",
+   "value_type": "Currency",
+   "value": 1000000,
+   "unit": "USD",
+   "source": "SRC-BNK-01 ach-file-layout.txt overview: file rules same_day_limit",
+   "source_file": "sources/SRC-BNK-01/ach-file-layout.txt",
+   "confirmed": 1,
+   "notes": "Each Same Day ACH entry is less than or equal to this amount (not for IAT). The excerpt read on 2026-11-27 states the limit but not the date it took effect, so the row starts on 2026-01-01 (DEC-075)."
   }
  ]
 }

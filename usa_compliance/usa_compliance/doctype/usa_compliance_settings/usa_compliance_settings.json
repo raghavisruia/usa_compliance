@@ -16,7 +16,12 @@
   "enable_income_tax",
   "enable_tax_depreciation",
   "enable_state_local",
-  "enable_payroll_import"
+  "enable_payroll_import",
+  "payment_controls_section",
+  "first_payment_flag_amount",
+  "column_break_controls",
+  "bank_change_flag_days",
+  "payment_controls_saved"
  ],
  "fields": [
   {
@@ -76,13 +81,48 @@
    "fieldname": "enable_payroll_import",
    "fieldtype": "Check",
    "label": "Payroll Journal Import"
+  },
+  {
+   "fieldname": "payment_controls_section",
+   "fieldtype": "Section Break",
+   "label": "Payment Controls",
+   "description": "Red flags of a payment run (SEC-03). A flag does not block a payment; a pending bank detail change does."
+  },
+  {
+   "default": "0",
+   "fieldname": "first_payment_flag_amount",
+   "fieldtype": "Currency",
+   "label": "Flag a First Payment Above",
+   "non_negative": 1,
+   "description": "The first payment to a party above this amount gets a red flag. 0 flags every first payment."
+  },
+  {
+   "fieldname": "column_break_controls",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "30",
+   "fieldname": "bank_change_flag_days",
+   "fieldtype": "Int",
+   "label": "Flag a Bank Change Within Days",
+   "non_negative": 1,
+   "description": "A payment to a party whose bank details changed this many days before gets a red flag."
+  },
+  {
+   "fieldname": "payment_controls_saved",
+   "fieldtype": "Check",
+   "label": "Payment Controls Step Saved",
+   "read_only": 1,
+   "hidden": 1,
+   "default": "0",
+   "description": "The guided setup step Payment controls was saved, with the control on or off."
   }
  ],
  "grid_page_length": 50,
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-26 06:36:05.359468",
+ "modified": "2026-11-27 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "USA Compliance",
  "name": "USA Compliance Settings",

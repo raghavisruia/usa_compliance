@@ -30,6 +30,7 @@ def make_ui_fixtures():
 		make_user(email, roles, company, language)
 	make_payee_fixtures()
 	make_check_fixtures()
+	make_payment_fixtures()
 	# The gate runs this once, outside a request, before a browser reads the users.
 	frappe.db.commit()  # nosemgrep
 
@@ -209,3 +210,24 @@ def make_check_fixtures():
 	)
 	payment.insert(ignore_permissions=True, set_name=UI_CHECK_PAYMENT)
 	payment.submit()
+
+
+UI_CHECK_BANK_ACCOUNT = "UI Check Account - UI Check Bank"
+
+
+def make_payment_fixtures():
+	"""P05: the Positive Pay presets, and the UI check bank account set up for ACH and Positive Pay
+	(fictitious numbers), so the pages of payment runs and Positive Pay show their cards."""
+	from usa_compliance.us_banking.doctype.positive_pay_template.positive_pay_template import make_presets
+
+	make_presets()
+	doc = frappe.get_doc("Bank Account", UI_CHECK_BANK_ACCOUNT)
+	doc.update(
+		{
+			"bank_account_no": doc.bank_account_no or "000123456789",
+			"us_account_type": doc.us_account_type or "Checking",
+			"us_ach_company_id": doc.us_ach_company_id or "1234567890",
+			"us_positive_pay_template": doc.us_positive_pay_template or "First Horizon, fixed width",
+		}
+	)
+	doc.save(ignore_permissions=True)

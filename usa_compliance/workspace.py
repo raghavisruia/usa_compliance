@@ -90,7 +90,7 @@ APP_GROUPS = [
 				"payee_tax",
 				when="foreign_owned",
 			),
-			link("Payment controls review", "Report", "Payment Controls Review", "shield-check", "payee_tax"),
+			link("Payment controls review", "Report", "Payment Controls Review", "shield-check", "ach"),
 		],
 	),
 	(
@@ -103,6 +103,7 @@ APP_GROUPS = [
 # Links that go into a core group, after the named core link (or at the end of the group).
 CORE_GROUP_LINKS = {
 	"Purchases and payables": [
+		("Pay bills", link("Payment runs", "Page", "payment-runs", "send", "ach")),
 		("Write a check", link("Print checks", "Page", "print-checks", "printer", "checks")),
 	],
 	"Banking": [

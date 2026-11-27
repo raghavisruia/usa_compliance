@@ -363,3 +363,134 @@ phases:
     blocked:
       - {requirement: "CHK-10 (MICR line positions and E-13B font)", step: X3, what: "the MICR line, its symbols and field order are built and tested; its positions on the check and the E-13B font follow ANSI X9.100-160-1, which the owner buys; the golden line US-CHK-05 is PROVISIONAL"}
       - {requirement: "CHK-01 (positions from measured voucher stock and #10 envelope)", step: X4, what: "the layouts, stubs, remittance page and printer offsets are built and tested; the US voucher template has PROVISIONAL positions until the owner measures Intuit-compatible stock and prints on 2 printers"}
+  P05:
+    title: Payments out and controls
+    base: gate/P05-base
+    depends_on: [P04]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_ach
+      - usa_compliance.usa_compliance.tests.test_positive_pay
+      - usa_compliance.usa_compliance.tests.test_extractors
+      - usa_compliance.usa_compliance.tests.test_checks
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_setup_page
+      - usa_compliance.usa_compliance.tests.test_install
+    core:
+      - app: erpnext
+        base: gate/core-base-erpnext
+        test_modules:
+          - erpnext.accounts.doctype.bank_file.test_bank_file
+          - erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change
+          - erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule
+          - erpnext.accounts.doctype.payment_order.test_payment_order
+          - erpnext.accounts.doctype.payment_entry.test_payment_entry
+          - erpnext.accounts.doctype.bank_account.test_bank_account
+          - erpnext.accounts.doctype.journal_entry.test_journal_entry
+          - erpnext.accounts.doctype.cheque.test_cheque
+          - erpnext.accounts.doctype.unreconcile_payment.test_unreconcile_payment
+          - erpnext.accounts.doctype.payment_reconciliation.test_payment_reconciliation
+        covers:
+          erpnext/hooks.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/cheque/cheque_payment.py: [erpnext.accounts.doctype.cheque.test_cheque]
+          erpnext/accounts/doctype/accounts_settings/accounts_settings.json: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/accounts_settings/accounts_settings.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/bank_account/bank_account.js: ["ui:bank-account-new"]
+          erpnext/accounts/doctype/bank_account/bank_account.json: [erpnext.accounts.doctype.bank_file.test_bank_file, erpnext.accounts.doctype.bank_account.test_bank_account]
+          erpnext/accounts/doctype/bank_account/bank_account.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.bank_file.test_bank_file, erpnext.accounts.doctype.bank_account.test_bank_account]
+          erpnext/accounts/doctype/bank_detail_change/bank_detail_change.js: ["ui:bank-detail-change-new"]
+          erpnext/accounts/doctype/bank_detail_change/bank_detail_change.json: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/bank_detail_change/bank_detail_change.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/bank_detail_change/bank_detail_change_list.js: ["ui:bank-detail-changes"]
+          erpnext/accounts/doctype/bank_detail_change_field/bank_detail_change_field.json: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/bank_detail_change_field/bank_detail_change_field.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/bank_file/bank_file.js: ["ui:bank-file-new"]
+          erpnext/accounts/doctype/bank_file/bank_file.json: [erpnext.accounts.doctype.bank_file.test_bank_file]
+          erpnext/accounts/doctype/bank_file/bank_file.py: [erpnext.accounts.doctype.bank_file.test_bank_file]
+          erpnext/accounts/doctype/payment_approval_rule/payment_approval_rule.js: ["ui:payment-approval-rule-new"]
+          erpnext/accounts/doctype/payment_approval_rule/payment_approval_rule.json: [erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
+          erpnext/accounts/doctype/payment_approval_rule/payment_approval_rule.py: [erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
+          erpnext/accounts/doctype/journal_entry/journal_entry.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.journal_entry.test_journal_entry]
+          erpnext/accounts/utils.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.payment_reconciliation.test_payment_reconciliation]
+          erpnext/accounts/services/advances.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/unreconcile_payment/unreconcile_payment.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.unreconcile_payment.test_unreconcile_payment]
+          erpnext/accounts/doctype/payment_entry/payment_entry.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.payment_entry.test_payment_entry]
+          erpnext/accounts/doctype/payment_order/payment_order.js: ["ui:payment-order-new"]
+          erpnext/accounts/doctype/payment_order/payment_order.json: [erpnext.accounts.doctype.payment_order.test_payment_order, erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
+          erpnext/accounts/doctype/payment_order/payment_order.py: [erpnext.accounts.doctype.payment_order.test_payment_order, erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule, erpnext.accounts.doctype.bank_file.test_bank_file, erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/payment_order/payment_order_dashboard.py: [erpnext.accounts.doctype.payment_order.test_payment_order]
+          erpnext/patches.txt: [erpnext.accounts.doctype.bank_file.test_bank_file]
+          erpnext/patches/v17_0/add_payment_control_roles.py: [erpnext.accounts.doctype.bank_file.test_bank_file]
+          erpnext/patches/v17_0/set_payment_order_total_amount.py: [erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
+          erpnext/accounts/doctype/payment_request/payment_request.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/payment_request/payment_request.json: [erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
+          erpnext/accounts/doctype/purchase_invoice/purchase_invoice.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/sales_invoice/sales_invoice.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/setup/install.py: [erpnext.accounts.doctype.bank_file.test_bank_file]
+    sources: [SRC-BNK-01, SRC-BNK-02, SRC-BNK-05, SRC-BNK-09, SRC-BNK-11]
+    ui:
+      - name: payment-runs
+        route: /app/payment-runs?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager, accounts_user]
+        title: Payment runs
+        expect: [".us-payment-runs-cards", "[data-card='Needs approval']"]
+        loading: {api: get_payment_runs, selector: "[data-state='loading']"}
+      - name: positive-pay
+        route: /app/positive-pay?company=Ridgeline%20Outfitters%20Inc&bank_account=UI%20Check%20Account%20-%20UI%20Check%20Bank
+        users: [accounts_manager, accounts_user]
+        title: Positive Pay
+        expect: [".us-positive-pay-cards", "[data-card='voids']"]
+        loading: {api: get_positive_pay, selector: "[data-state='loading']"}
+      - name: bank-detail-changes
+        route: /app/bank-detail-change
+        users: [accounts_manager, accounts_user]
+        expect: [".frappe-list"]
+      - name: bank-detail-change-new
+        route: /app/bank-detail-change/new
+        users: [accounts_manager]
+        expect: [".form-layout"]
+      - name: bank-account-new
+        route: /app/bank-account/new?is_company_account=1&company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-fieldname='us_routing_number']"]
+      - name: bank-file-new
+        route: /app/bank-file/new
+        users: [administrator]
+        expect: [".form-layout"]
+      - name: payment-approval-rule-new
+        route: /app/payment-approval-rule/new
+        users: [accounts_manager]
+        expect: [".form-layout"]
+      - name: payment-order-new
+        route: /app/payment-order/new
+        users: [accounts_manager]
+        expect: [".form-layout"]
+      - name: payment-controls-review
+        route: /app/query-report/Payment%20Controls%20Review?company=Ridgeline%20Outfitters%20Inc&from_date=2026-01-01&to_date=2026-12-31
+        users: [accounts_manager]
+        expect: [".report-wrapper"]
+      - name: ach-authorizations
+        route: /app/ach-authorization
+        users: [accounts_manager]
+        title: ACH Authorization
+        expect: [".frappe-list"]
+      - name: positive-pay-templates
+        route: /app/positive-pay-template
+        users: [accounts_manager]
+        title: Positive Pay Template
+        expect: [".frappe-list"]
+    golden:
+      - file: 2026/nacha_3_payments.txt
+        test_module: usa_compliance.usa_compliance.tests.test_ach
+      - file: 2026/nacha_prenote.txt
+        test_module: usa_compliance.usa_compliance.tests.test_ach
+      - file: 2026/positive_pay_first_horizon.txt
+        test_module: usa_compliance.usa_compliance.tests.test_positive_pay
+      - file: 2026/positive_pay_huntington.csv
+        test_module: usa_compliance.usa_compliance.tests.test_positive_pay
+      - file: 2026/positive_pay_synovus.csv
+        test_module: usa_compliance.usa_compliance.tests.test_positive_pay
+      - file: 2026/positive_pay_first_horizon_void.txt
+        test_module: usa_compliance.usa_compliance.tests.test_positive_pay
+    blocked:
+      - {requirement: "PP-02 (Positive Pay presets of Chase, Bank of America, Wells Fargo, US Bank and PNC)", step: X1, what: "the Positive Pay Template, its fixed-width and delimited layouts and the three presets of the public specifications (Huntington, Synovus, First Horizon) are built and tested; the presets of the five main banks are not shipped until the owner obtains their specifications, which then become extractor data"}
+      - {requirement: "ACH-06 (CTX entry layout and X12 820 addenda)", step: X1, what: "CTX entries with an X12 820 message in 80-character 05 addenda are built and tested; the CTX entry fields 55-78 come from the paid Nacha rules and the 820 segments from no stored source, so both are PROVISIONAL until a bank's ACH specification confirms them"}

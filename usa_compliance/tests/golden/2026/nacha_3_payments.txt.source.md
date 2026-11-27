@@ -1,0 +1,7 @@
+# Golden file: NACHA file of 3 payments (US-ACH-01)
+
+Source: SRC-BNK-01, Nacha ACH Guide for Developers, factual excerpt `ach-file-layout.txt` (read 2026-11-27): file rules (94 characters, blocking factor 10, justification), transaction codes 22 and 32, service class code 220, the file header (type 1), batch header (type 5), CCD entry detail (type 6), addenda (type 7, type code 05), batch control (type 8) and file control (type 9) records.
+
+Method: written by hand, field by field in the positions of the excerpt, with a scratch script that only pads each field (alphanumeric left-justified with spaces, numeric right-justified with zeros); the app code is not used. Test data: company bank account routing 123456780 (fictitious, valid check digit), company ID 1234567890, names TEST BANK and TEST PAYER CO, file made 2026-03-02 10:00 (File ID Modifier A); three supplier payments posted 2026-03-03 (one batch CCD, description PAYMENT, effective 260303): $1,250.50 to checking 111111118/1111222233, $300.00 to savings 222222226/2222333344, $75.25 to checking 333333334/3333444455, each with one 05 addenda that lists its bill (CCD+). Trace numbers 12345678 + 0000001 to 0000003. Entry hash 11111111 + 22222222 + 33333333 = 0066666666; total credit 000000162575; 10 lines, so no padding.
+
+The company entry description PAYMENT, the originator status code 1 and the addenda text "INV <bill no>" are app choices (DEC-070, DEC-071).
