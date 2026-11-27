@@ -1,0 +1,75 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "provider_category",
+  "department",
+  "account",
+  "cost_center",
+  "project",
+  "ignore"
+ ],
+ "fields": [
+  {
+   "fieldname": "provider_category",
+   "fieldtype": "Data",
+   "label": "Provider Category",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "The text of the category column of the file (for example Gross wages or Federal income tax)."
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department",
+   "in_list_view": 1,
+   "description": "Empty: any department."
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "label": "Account",
+   "options": "Account",
+   "in_list_view": 1,
+   "mandatory_depends_on": "eval:!doc.ignore"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "ignore",
+   "fieldtype": "Check",
+   "label": "Ignore",
+   "in_list_view": 1,
+   "description": "Leave out the lines of the category (for example a total line of the export)."
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Payroll Import",
+ "name": "Payroll Provider Map Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

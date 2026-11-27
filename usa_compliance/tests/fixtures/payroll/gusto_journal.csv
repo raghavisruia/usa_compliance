@@ -1,0 +1,7 @@
+Check Date,Payroll ID,Account,Department,Debit,Credit
+2026-03-13,GUSTO-RUN-0313,Gross wages,Shop,5000.00,
+2026-03-13,GUSTO-RUN-0313,Employer taxes,Shop,382.50,
+2026-03-13,GUSTO-RUN-0313,Federal income tax withheld,,,600.00
+2026-03-13,GUSTO-RUN-0313,FICA withheld,,,382.50
+2026-03-13,GUSTO-RUN-0313,Employer FICA payable,,,382.50
+2026-03-13,GUSTO-RUN-0313,Net pay,,,4017.50

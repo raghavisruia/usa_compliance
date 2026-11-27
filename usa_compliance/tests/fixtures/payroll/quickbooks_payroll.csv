@@ -1,0 +1,4 @@
+Date,Transaction Type,Account,Name,Debit,Credit
+04/03/2026,Payroll Check,Payroll Expenses:Wages,Casey Lee,1800.00,
+04/03/2026,Payroll Check,Payroll Liabilities:Federal Taxes (941/944),Casey Lee,,250.00
+04/03/2026,Payroll Check,Checking,Casey Lee,,1550.00

@@ -1,0 +1,166 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "description": "How the journal export of one payroll provider maps to the accounts, cost centers and projects of a company (PAY-01).",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "provider",
+  "company",
+  "column_section",
+  "header_row",
+  "date_column",
+  "run_column",
+  "category_column",
+  "column_break_1",
+  "department_column",
+  "employee_column",
+  "project_column",
+  "debit_column",
+  "credit_column",
+  "amount_column",
+  "rows_section",
+  "rows"
+ ],
+ "fields": [
+  {
+   "fieldname": "provider",
+   "fieldtype": "Select",
+   "label": "Provider",
+   "options": "Gusto\nADP RUN\nPaychex Flex\nQuickBooks Payroll\nOther",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "column_section",
+   "fieldtype": "Section Break",
+   "label": "Columns of the export file",
+   "description": "Enter the names of the columns as they are in the header row of your journal export."
+  },
+  {
+   "fieldname": "header_row",
+   "fieldtype": "Int",
+   "label": "Header Row",
+   "default": "1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "date_column",
+   "fieldtype": "Data",
+   "label": "Pay Date Column",
+   "reqd": 1
+  },
+  {
+   "fieldname": "run_column",
+   "fieldtype": "Data",
+   "label": "Payroll Run Column",
+   "description": "The column with the run ID or check date of the provider. Empty: the pay date and the content of the file make the run key."
+  },
+  {
+   "fieldname": "category_column",
+   "fieldtype": "Data",
+   "label": "Category Column",
+   "reqd": 1,
+   "description": "The column with the payroll item or the provider's GL account."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "department_column",
+   "fieldtype": "Data",
+   "label": "Department Column"
+  },
+  {
+   "fieldname": "employee_column",
+   "fieldtype": "Data",
+   "label": "Employee Column"
+  },
+  {
+   "fieldname": "project_column",
+   "fieldtype": "Data",
+   "label": "Project Column",
+   "description": "PAY-03: the column with the project of each employee line."
+  },
+  {
+   "fieldname": "debit_column",
+   "fieldtype": "Data",
+   "label": "Debit Column",
+   "description": "Use a debit and a credit column, or one signed amount column."
+  },
+  {
+   "fieldname": "credit_column",
+   "fieldtype": "Data",
+   "label": "Credit Column"
+  },
+  {
+   "fieldname": "amount_column",
+   "fieldtype": "Data",
+   "label": "Signed Amount Column",
+   "description": "A positive amount is a debit, a negative amount a credit."
+  },
+  {
+   "fieldname": "rows_section",
+   "fieldtype": "Section Break",
+   "label": "Categories"
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "Rows",
+   "options": "Payroll Provider Map Row",
+   "reqd": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Payroll Import",
+ "name": "Payroll Provider Map",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "write": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:PPM-{provider}-{company}",
+ "naming_rule": "Expression (old style)",
+ "title_field": "provider"
+}

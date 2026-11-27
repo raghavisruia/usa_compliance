@@ -1,0 +1,195 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "description": "One payroll run of a provider imported as one Journal Entry (PAY-01, PAY-02).",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "provider_map",
+  "provider",
+  "file",
+  "off_cycle",
+  "column_break_1",
+  "pay_date",
+  "run_label",
+  "run_key",
+  "status",
+  "journal_entry",
+  "problems",
+  "lines_section",
+  "lines",
+  "total_debit",
+  "total_credit",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "provider_map",
+   "fieldtype": "Link",
+   "label": "Provider Map",
+   "options": "Payroll Provider Map",
+   "reqd": 1
+  },
+  {
+   "fieldname": "provider",
+   "fieldtype": "Data",
+   "label": "Provider",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "provider_map.provider"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "Journal File",
+   "reqd": 1,
+   "description": "The journal or general ledger export of the payroll run (CSV or XLSX)."
+  },
+  {
+   "fieldname": "off_cycle",
+   "fieldtype": "Check",
+   "label": "Off-Cycle Run",
+   "description": "A second run of the provider on the same pay date (a bonus or a correction run)."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pay_date",
+   "fieldtype": "Date",
+   "label": "Pay Date",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "run_label",
+   "fieldtype": "Data",
+   "label": "Payroll Run",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "run_key",
+   "fieldtype": "Data",
+   "label": "Run Key",
+   "read_only": 1,
+   "unique": 1,
+   "no_copy": 1,
+   "description": "One import for each payroll run (PAY-02): the SHA-256 of the provider, the company and the run.",
+   "hidden": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nImported\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Small Text",
+   "label": "Problems",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "eval:doc.problems",
+   "description": "Correct the file or the provider map, then save again. The import cannot be submitted while it has a problem."
+  },
+  {
+   "fieldname": "lines_section",
+   "fieldtype": "Section Break",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "Payroll Journal Line",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_debit",
+   "fieldtype": "Currency",
+   "label": "Total Debit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_credit",
+   "fieldtype": "Currency",
+   "label": "Total Credit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Payroll Journal Import",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Payroll Import",
+ "name": "Payroll Journal Import",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "write": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "is_submittable": 1,
+ "autoname": "format:PJI-{YYYY}-{#####}",
+ "naming_rule": "Expression (old style)"
+}

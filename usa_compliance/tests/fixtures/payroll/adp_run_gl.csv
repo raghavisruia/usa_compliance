@@ -1,0 +1,6 @@
+Report: General Ledger
+Pay Date,Payroll Item,Employee Name,Job,Amount
+03/20/2026,Salary,Avery Jones,_Test PAY Project,"$3,000.00"
+03/20/2026,Salary,Blake Smith,,"$2,000.00"
+03/20/2026,Federal Withholding,,,"(450.00)"
+03/20/2026,Net Pay Clearing,,,"(4,550.00)"

@@ -1,0 +1,44 @@
+- id: SRC-PAY-01
+  revision_seen: "The help pages refuse an automated fetch (HTTP 403, 27 Nov 2026): not stored. They give no column layout of the export (DEC-187)."
+  revision_rule: "Not stored"
+  effective_rule: "Not used: the company names the columns of its own export"
+  used_by:
+    area: [payroll_import]
+    data_files: []
+    code: [us_payroll_import/journal_import.py]
+    print_formats: []
+    tests: [US-PAY-01]
+    docs: [docs/embedded-payroll.md]
+- id: SRC-PAY-02
+  revision_seen: "RUN General Ledger guide and GL download instructions (2019 PDFs), stored. They give no column layout of the GL file (DEC-187)."
+  revision_rule: "The copyright year in the footer"
+  effective_rule: "Not used for a layout: the company names the columns of its own export"
+  used_by:
+    area: [payroll_import]
+    data_files: []
+    code: [us_payroll_import/journal_import.py]
+    print_formats: []
+    tests: [US-PAY-02]
+    docs: []
+- id: SRC-PAY-03
+  revision_seen: "Paychex General Ledger page (Rev 9/2024), stored. It gives no file layout (DEC-187)."
+  revision_rule: "\"Rev M/YYYY\" in the footer"
+  effective_rule: "Not used for a layout: the company names the columns of its own export"
+  used_by:
+    area: [payroll_import]
+    data_files: []
+    code: [us_payroll_import/journal_import.py]
+    print_formats: []
+    tests: [US-PAY-02]
+    docs: []
+- id: SRC-PAY-04
+  revision_seen: "The help page times out from the build machine (27 Nov 2026): not stored. Read through a web reader: it states an IIF file for QuickBooks Desktop and gives no column layout (DEC-187)."
+  revision_rule: "Not stored"
+  effective_rule: "Not used: the company names the columns of its own export"
+  used_by:
+    area: [payroll_import]
+    data_files: []
+    code: [us_payroll_import/journal_import.py]
+    print_formats: []
+    tests: [US-PAY-02]
+    docs: []

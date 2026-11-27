@@ -836,3 +836,25 @@ phases:
       - file: 2026/naupa_ii_colorado.txt
         test_module: usa_compliance.usa_compliance.tests.test_state_local
     blocked: []
+  P11:
+    title: Payroll import
+    base: gate/P11-base
+    depends_on: [P00]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_payroll_import
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_install
+      - usa_compliance.usa_compliance.tests.test_sources
+    core: []
+    sources: [SRC-PAY-02, SRC-PAY-03]
+    ui:
+      - name: payroll-journal-import-new
+        route: /app/payroll-journal-import/new
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-fieldname='provider_map']"]
+      - name: payroll-provider-map-new
+        route: /app/payroll-provider-map/new
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-fieldname='category_column']"]
+    golden: []
+    blocked: []

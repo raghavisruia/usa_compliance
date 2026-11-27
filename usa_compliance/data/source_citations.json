@@ -990,6 +990,54 @@
    ]
   },
   {
+   "source_id": "SRC-PAY-02",
+   "title": "ADP GL download instructions",
+   "issuer": "ADP",
+   "revision": "ADP GL download instructions",
+   "url": "https://support.adp.com/adp_payroll/content/hybrid/GL/GL_Download_Instructions.pdf",
+   "sha256": "d7cc4ef0169c0e494467142662bdd3b3dea215719e7663dc88b8972712704143",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-PAY-02/adp_gl_download.pdf",
+     "title": "ADP GL download instructions",
+     "revision": "ADP GL download instructions",
+     "url": "https://support.adp.com/adp_payroll/content/hybrid/GL/GL_Download_Instructions.pdf",
+     "sha256": "d7cc4ef0169c0e494467142662bdd3b3dea215719e7663dc88b8972712704143",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-PAY-02/adp_run_gl_guide.pdf",
+     "title": "ADP RUN General Ledger guide",
+     "revision": "ADP RUN GL guide",
+     "url": "https://support.adp.com/adp_payroll/content/hybrid/GL/RUN_GL_Guide_QBO.pdf",
+     "sha256": "b615f851bbc060d3d2e8d4ac68b4d00f87107fb6b042a7990bd7016db4ce799b",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-PAY-03",
+   "title": "Paychex and Intuit",
+   "issuer": "Paychex",
+   "revision": "Paychex page, viewed 27 Nov 2026",
+   "url": "https://pages.paychex.com/intuit.html",
+   "sha256": "6a2b858c2fab2e947c8d81b9728b6a1056898f4e0f7fe9ae6786fd9ad7081217",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-PAY-03/paychex_intuit.html",
+     "title": "Paychex and Intuit",
+     "revision": "Paychex page, viewed 27 Nov 2026",
+     "url": "https://pages.paychex.com/intuit.html",
+     "sha256": "6a2b858c2fab2e947c8d81b9728b6a1056898f4e0f7fe9ae6786fd9ad7081217",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
    "source_id": "SRC-SST-03",
    "title": "SST Certificate of Exemption (F0003)",
    "issuer": "SSTGB",
