@@ -394,6 +394,7 @@ scheduler_events = {
 		f"{PAYEE}.doctype.w_9_request.w_9_request.expire_requests",
 		f"{PAYEE}.payee_tax.alert_w8_expiry",
 		"usa_compliance.us_banking.checks.remind_stop_payments",
+		"usa_compliance.us_banking.positive_pay.make_scheduled_files",
 	],
 	"weekly_long": [f"{PAYEE}.sanctions.screen_all"],
 }

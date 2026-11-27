@@ -144,6 +144,8 @@ class PositivePayFile(Document):
 			content=content,
 			reference_doctype=self.doctype,
 			reference_name=self.name,
+			# The bank fields that the file reads (positive_pay.record_values)
+			company_bank_fields=list(positive_pay.BANK_FIELDS),
 		)
 		self.db_set("bank_file", bank_file.name)
 		self.db_set("sha256", bank_file.sha256)

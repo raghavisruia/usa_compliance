@@ -157,6 +157,16 @@ def get_custom_fields() -> dict:
 				"depends_on": US_CHECKS_AREA,
 				"description": "The layout of the check issue file that the bank reads (Positive Pay).",
 			},
+			{
+				"fieldname": "us_positive_pay_send_rule",
+				"fieldtype": "Select",
+				"label": "Positive Pay Send Rule",
+				"options": "Manual\nEach business day",
+				"default": "Manual",
+				"insert_after": "us_positive_pay_template",
+				"depends_on": "eval:doc.us_positive_pay_template",
+				"description": "Manual: make each file on the Positive Pay page. Each business day: the file of the checks issued or voided since the last file is made each morning, Monday to Friday; a Bank File Manager downloads it and sends it to the bank.",
+			},
 			*ach_bank_fields(),
 		],
 		# What a NACHA file does to the ACH state of party accounts, applied when it is downloaded
@@ -272,7 +282,7 @@ def ach_bank_fields() -> list[dict]:
 			{"read_only": 1, "no_copy": 1, "hidden": 1},
 		),
 	]
-	fields, after = [], "us_positive_pay_template"
+	fields, after = [], "us_positive_pay_send_rule"
 	for fieldname, fieldtype, label, extra in company:
 		field = {"fieldname": fieldname, "fieldtype": fieldtype, "insert_after": after, **extra}
 		if label:

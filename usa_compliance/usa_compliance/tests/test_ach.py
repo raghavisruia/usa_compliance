@@ -12,7 +12,13 @@ from frappe.tests.classes.context_managers import freeze_time
 
 from usa_compliance.tests import ach_fixtures as fx
 from usa_compliance.tests.payee_fixtures import payee_company
-from usa_compliance.tests.utils import clear_tax_year_values, set_area, set_tax_year_value, source
+from usa_compliance.tests.utils import (
+	clear_tax_year_values,
+	make_company,
+	set_area,
+	set_tax_year_value,
+	source,
+)
 from usa_compliance.us_banking import ach, controls, nacha
 
 APPROVER = "ach.approver@example.com"
@@ -360,6 +366,34 @@ class TestNachaFile(IntegrationTestCase):
 		download_bank_file(bank_file)
 		self.assertEqual(frappe.db.get_value("Bank Account", name, "us_ach_state"), "Prenote sent")
 
+	def test_a_prenote_file_never_marks_an_account_changed_after_the_file(self):
+		"""Round 7 minor 1: core refuses the download when a prenote account changed after the file
+		was made (the Bank File holds a hash of its bank details), so no mark reaches that account."""
+		from erpnext.accounts.doctype.bank_file.bank_file import BankDetailsChangedError, download_bank_file
+
+		name = fx.party_bank_account(
+			"Supplier", fx.supplier("_Test ACH Prenote Changed"), "ACH-PC", "111111118", "85"
+		)
+		bank_file = ach.make_prenote_file(self.company_bank, [name])
+		doc = frappe.get_doc("Bank Account", name)
+		doc.bank_account_no = "86"
+		doc.save()
+		self.assertRaises(BankDetailsChangedError, download_bank_file, bank_file)
+		self.assertEqual(frappe.db.get_value("Bank Account", name, "us_ach_state"), "None")
+		self.assertEqual(frappe.db.get_value("Bank File", bank_file, "status"), "Created")
+
+	def test_an_employee_is_paid_only_to_a_controlled_bank_account(self):
+		"""Round 7 minor 2 (DEC-136): the Bank Account record, which core C6 controls, is the only
+		source of the account number in a file; the free fields Bank A/C No. and IBAN of the
+		Employee are never read."""
+		emp = fx.employee("_T-ACH-EMP-2", "_Test ACH Second Employee")
+		frappe.db.set_value("Employee", emp, {"bank_ac_no": "99990000", "iban": "GB00TEST"})
+		account = fx.party_bank_account("Employee", emp, "ACH-EMP2", "444444442", "7777888899")
+		name = ach.make_prenote_file(self.company_bank, [account])
+		text = bank_file_text(name)
+		self.assertIn("7777888899", text)
+		self.assertNotIn("99990000", text)
+
 	def test_the_party_routing_number_is_only_the_branch_code(self):
 		"""DEC-069: core C6 controls Branch Code, not the US field of a party account."""
 		account = frappe.get_doc("Bank Account", self.accounts["A"])
@@ -474,6 +508,54 @@ class TestNachaFile(IntegrationTestCase):
 		self.assertEqual({r["state"] for r in data["rows"]}, {"Draft"})
 		self.assertEqual(data["matching"], data["counts"]["Draft"])
 
+	def test_the_payment_runs_page_reaches_each_page_of_a_tab(self):
+		"""Round 7 minor 5: the page sends the first row it wants (`start`), and the server sends the
+		next page of the tab from it."""
+		import os
+
+		fx.payment_order(self.company_bank, [self.payments[0]], submit=False)
+		fx.payment_order(self.company_bank, [self.payments[2]], submit=False)
+		with patch.object(controls, "PAGE_LENGTH", 1):
+			first = controls.get_payment_runs(payee_company(), state="Draft", start=0)
+			second = controls.get_payment_runs(payee_company(), state="Draft", start=1)
+		self.assertGreaterEqual(first["matching"], 2)
+		self.assertEqual((len(first["rows"]), len(second["rows"]), first["page_length"]), (1, 1, 1))
+		self.assertNotEqual(first["rows"][0]["name"], second["rows"][0]["name"])
+
+		page = os.path.join(os.path.dirname(controls.__file__), "page", "payment_runs", "payment_runs.vue")
+		with open(page) as f:
+			source = f.read()
+		self.assertIn("start: start.value", source)
+		self.assertIn("data-pages", source)
+
+	def test_the_payment_runs_page_offers_a_new_file_after_a_bank_change(self):
+		"""Round 8 minor 1: a run whose file never left and holds old bank details can get a new file."""
+		from erpnext.accounts.doctype.payment_order.payment_order import make_bank_file
+
+		party = fx.supplier("_Test ACH Stale File")
+		account = fx.party_bank_account("Supplier", party, "ACH-SF", "111111118", "95")
+		invoice = fx.bill(party, 40, "B-1901")
+		payment = fx.ach_payment("_T-ACH-PE-19", invoice, self.company_bank, self.ledger, account)
+		order = fx.payment_order(self.company_bank, [payment])
+		with freeze_time("2026-03-16 10:00:00"):
+			make_bank_file(order.name)
+
+		def row():
+			data = controls.get_payment_runs(payee_company(), state="File made")
+			return next(r for r in data["rows"] if r["name"] == order.name)
+
+		self.assertFalse(row()["file_stale"])
+		frappe.db.set_value("Bank Account", account, "bank_account_no", "96")
+		self.assertTrue(row()["file_stale"])
+		# Round 9 minor 1: a run that gets its file again shows its red flags and its approval
+		with patch.object(controls, "red_flags", return_value=[{"kind": "test", "blocks": True}]):
+			stale = row()
+		self.assertEqual(stale["flags"], [{"kind": "test", "blocks": True}])
+		self.assertIn("needs_approval", stale)
+		with freeze_time("2026-03-16 10:00:00"):
+			make_bank_file(order.name)
+		self.assertFalse(row()["file_stale"])
+
 	@source("SRC-BNK-05")
 	def test_a_change_notice_becomes_a_pending_change(self):
 		"""SEC-01: a notice C01 from the bank is a pending Bank Detail Change; payments wait."""
@@ -585,14 +667,15 @@ class TestNachaFile(IntegrationTestCase):
 		theirs_party = fx.supplier("_Test ACH Review Theirs")
 		theirs = fx.party_bank_account("Supplier", theirs_party, "ACH-RT", "111111118", "92")
 		# The other party has ledger entries in another company only
+		other_company = make_company("_Test ACH Other Co", abbr="_TAOC")
 		frappe.get_doc(
 			{
 				"doctype": "GL Entry",
-				"company": "_Test Company",
+				"company": other_company,
 				"party_type": "Supplier",
 				"party": theirs_party,
 				"posting_date": "2026-05-04",
-				"account": "_Test Payable - _TC",
+				"account": frappe.get_cached_value("Company", other_company, "default_payable_account"),
 			}
 		).db_insert()
 		with freeze_time("2026-05-04 10:00:00"):

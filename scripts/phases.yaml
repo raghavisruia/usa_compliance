@@ -387,6 +387,8 @@ phases:
           - erpnext.accounts.doctype.bank_account.test_bank_account
           - erpnext.accounts.doctype.journal_entry.test_journal_entry
           - erpnext.accounts.doctype.cheque.test_cheque
+          - erpnext.accounts.doctype.unreconcile_payment.test_unreconcile_payment
+          - erpnext.accounts.doctype.payment_reconciliation.test_payment_reconciliation
         covers:
           erpnext/hooks.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
           erpnext/accounts/doctype/cheque/cheque_payment.py: [erpnext.accounts.doctype.cheque.test_cheque]
@@ -408,6 +410,9 @@ phases:
           erpnext/accounts/doctype/payment_approval_rule/payment_approval_rule.json: [erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
           erpnext/accounts/doctype/payment_approval_rule/payment_approval_rule.py: [erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
           erpnext/accounts/doctype/journal_entry/journal_entry.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.journal_entry.test_journal_entry]
+          erpnext/accounts/utils.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.payment_reconciliation.test_payment_reconciliation]
+          erpnext/accounts/services/advances.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
+          erpnext/accounts/doctype/unreconcile_payment/unreconcile_payment.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.unreconcile_payment.test_unreconcile_payment]
           erpnext/accounts/doctype/payment_entry/payment_entry.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change, erpnext.accounts.doctype.payment_entry.test_payment_entry]
           erpnext/accounts/doctype/payment_order/payment_order.js: ["ui:payment-order-new"]
           erpnext/accounts/doctype/payment_order/payment_order.json: [erpnext.accounts.doctype.payment_order.test_payment_order, erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]

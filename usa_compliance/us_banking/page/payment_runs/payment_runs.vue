@@ -31,6 +31,8 @@ emit("actions", []);
 const company = ref(props.query.company || frappe.defaults.get_user_default("Company") || null);
 const bank_account = ref(props.query.bank_account || null);
 const tab = ref("All");
+// The first row of the page that the server sends (it sends page_length rows at a time)
+const start = ref(0);
 const selection = ref([]);
 const busy = ref(false);
 
@@ -50,15 +52,21 @@ const runs = useCall({
 		company: company.value,
 		bank_account: bank_account.value || "",
 		state: tab.value,
+		start: start.value,
 	}),
 });
 watch(
 	[company, bank_account, tab],
 	() => {
-		if (company.value) runs.reload();
+		// A new filter or tab starts at its first page
+		if (start.value) start.value = 0;
+		else if (company.value) runs.reload();
 	},
 	{ immediate: true }
 );
+watch(start, () => {
+	if (company.value) runs.reload();
+});
 
 const data = computed(() => runs.data);
 // The server sends one page of the runs of the tab, with the count of each state
@@ -68,7 +76,18 @@ const total = computed(() => data.value?.total || 0);
 const rows = computed(() =>
 	all_rows.value.filter((r) => tab.value === "All" || r.state === tab.value)
 );
-const more = computed(() => (data.value?.matching || 0) > all_rows.value.length);
+const matching = computed(() => data.value?.matching || 0);
+const page_length = computed(() => data.value?.page_length || all_rows.value.length);
+const has_pages = computed(() => matching.value > page_length.value);
+const page_end = computed(() => start.value + all_rows.value.length);
+
+function previous_page() {
+	start.value = Math.max(start.value - page_length.value, 0);
+}
+
+function next_page() {
+	start.value += page_length.value;
+}
 const tab_options = computed(() =>
 	TABS.map((t) => ({
 		value: t.value,
@@ -83,7 +102,11 @@ const can_make = computed(
 	() =>
 		data.value?.can_make_file &&
 		selected.value.length > 0 &&
-		selected.value.every((r) => r.state === "Ready" && !r.flags.some((f) => f.blocks))
+		selected.value.every(
+			(r) =>
+				(r.state === "Ready" || (r.file_stale && !r.needs_approval)) &&
+				!r.flags.some((f) => f.blocks)
+		)
 );
 const can_download = computed(
 	() => data.value?.can_download && selected.value.length === 1 && selected.value[0].bank_file
@@ -91,7 +114,11 @@ const can_download = computed(
 const make_reason = computed(() => {
 	if (!data.value?.can_make_file) return __("A Bank File Manager makes the bank file.");
 	if (!selected.value.length) return __("Select the runs that are ready.");
-	return can_make.value ? "" : __("Only a submitted, approved run with no hold gets a file.");
+	return can_make.value
+		? ""
+		: __(
+				"Only a submitted, approved run with no hold gets a file, or a run whose file holds old bank details."
+		  );
 });
 
 watch(rows, () => {
@@ -361,6 +388,17 @@ function new_run() {
 									{{ item.approval.reason || item.approval.text }}
 								</span>
 								<span
+									v-if="item.file_stale"
+									class="truncate text-ink-red-6"
+									data-flag="file_stale"
+								>
+									{{
+										__(
+											"The bank details changed after the file was made. Make the bank file again."
+										)
+									}}
+								</span>
+								<span
 									v-for="(f, i) in item.flags"
 									:key="i"
 									class="truncate"
@@ -374,13 +412,20 @@ function new_run() {
 					</template>
 				</ListRows>
 			</List>
-			<div v-if="more" data-more class="text-p-sm text-ink-gray-5">
-				{{
-					__(
-						"Showing the latest {0} runs of this tab. Filter by bank account to see others.",
-						[all_rows.length]
-					)
-				}}
+			<div v-if="has_pages" data-pages class="flex items-center gap-2">
+				<span class="text-p-sm text-ink-gray-5">
+					{{ __("Runs {0} to {1} of {2}", [start + 1, page_end, matching]) }}
+				</span>
+				<Button
+					:label="__('Previous')"
+					:disabled="start === 0 || runs.loading"
+					@click="previous_page"
+				/>
+				<Button
+					:label="__('Next')"
+					:disabled="page_end >= matching || runs.loading"
+					@click="next_page"
+				/>
 			</div>
 		</template>
 	</div>

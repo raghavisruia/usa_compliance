@@ -263,6 +263,7 @@ def get_payment_runs(
 	"""The Payment Orders of a US company: the count in each state, and one page of the runs of a
 	state (all states when none is given) with their approval and red flags."""
 	from erpnext.accounts.doctype.payment_approval_rule.payment_approval_rule import approval_state
+	from erpnext.accounts.doctype.payment_order.payment_order import is_stale_created_file
 
 	frappe.has_permission("Company", "read", company, throw=True)
 	frappe.has_permission("Payment Order", "read", throw=True)
@@ -335,6 +336,7 @@ def get_payment_runs(
 		order = frappe.get_doc("Payment Order", name)
 		bank_file = files.get(name)
 		approval = approval_state(order)
+		file_stale = bool(bank_file and can_read_files and is_stale_created_file(bank_file.name))
 		rows.append(
 			{
 				"name": name,
@@ -349,7 +351,10 @@ def get_payment_runs(
 				"approval": approval_hint(order),
 				"bank_file": bank_file.name if bank_file and can_read_files else None,
 				"bank_file_status": bank_file.status if bank_file and can_read_files else None,
-				"flags": red_flags(order) if not bank_file else [],
+				# A run whose file will be made again shows its flags as a run without a file does
+				"flags": red_flags(order) if not bank_file or file_stale else [],
+				# The bank details changed after the file was made: Make bank file replaces it
+				"file_stale": file_stale,
 			}
 		)
 	total = sum(counts.values()) + not_sorted

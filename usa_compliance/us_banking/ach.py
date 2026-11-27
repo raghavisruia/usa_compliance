@@ -226,6 +226,9 @@ def make_prenote_file(company_bank_account: str, party_bank_accounts: list[str] 
 		content=content,
 		reference_doctype="Bank Account",
 		reference_name=company_bank.name,
+		# Core refuses the download when one of these accounts changes after the file is made, so
+		# the marks never reach an account that the prenote did not test
+		party_bank_accounts=list(accounts),
 	)
 	# The accounts become Prenote sent when the file is downloaded (apply_marks_of_nacha_file)
 	bank_file.db_set(

@@ -14,7 +14,7 @@ import io
 
 import frappe
 from frappe import _
-from frappe.utils import cstr, flt, getdate
+from frappe.utils import cstr, flt, getdate, nowdate
 
 from usa_compliance.scope import applies
 
@@ -132,6 +132,10 @@ def record_date(template, record):
 	return record.cheque_date
 
 
+# The fields of the company bank account that a Positive Pay file reads
+BANK_FIELDS = ("bank_account_no", "us_routing_number")
+
+
 def record_values(template, bank, record) -> dict:
 	return {
 		"account_number": bank.bank_account_no or "",
@@ -240,6 +244,7 @@ def validate_earlier_files_downloaded(bank_account: str):
 @frappe.whitelist(methods=["POST"])
 def make_positive_pay_file(bank_account: str) -> str:
 	"""Make and submit the next Positive Pay File of the bank account; return its name."""
+	frappe.has_permission("Bank Account", "read", doc=bank_account, throw=True)
 	check_bank_account(bank_account)
 	frappe.has_permission("Positive Pay File", "submit", throw=True)
 	lock_bank_account(bank_account)
@@ -259,6 +264,53 @@ def make_positive_pay_file(bank_account: str) -> str:
 	doc.insert()
 	doc.submit()
 	return doc.name
+
+
+SEND_EACH_BUSINESS_DAY = "Each business day"
+
+
+def make_scheduled_files():
+	"""Daily job, Monday to Friday: the next Positive Pay File of each company bank account whose
+	send rule is "Each business day", when checks were issued or voided since its last file. An
+	account whose earlier file waits for its download gets no new file (the page says so). A disabled
+	account gets its file while a void of its checks is due, so the void reaches the bank (DEC-133)."""
+	if getdate(nowdate()).weekday() >= 5:
+		return
+	for name in frappe.get_all(
+		"Bank Account",
+		filters={
+			"is_company_account": 1,
+			"us_positive_pay_send_rule": SEND_EACH_BUSINESS_DAY,
+			"us_positive_pay_template": ("is", "set"),
+		},
+		pluck="name",
+		order_by="name",
+	):
+		if not applies(frappe.db.get_value("Bank Account", name, "company"), "checks"):
+			continue
+		records = next_records(name)
+		if not records or has_file_waiting(name):
+			continue
+		if frappe.db.get_value("Bank Account", name, "disabled") and not any(
+			record.get("kind") == "Void" for record in records
+		):
+			continue
+		# A file that fails leaves no trace, and the next account still gets its file
+		frappe.db.savepoint("positive_pay_file")
+		try:
+			make_positive_pay_file(name)
+		except Exception:
+			frappe.db.rollback(save_point="positive_pay_file")
+			frappe.log_error(title=_("Positive Pay file of {0} not made").format(name))
+
+
+def has_file_waiting(bank_account: str) -> bool:
+	try:
+		validate_earlier_files_downloaded(bank_account)
+	except frappe.ValidationError:
+		frappe.clear_last_message()
+		return True
+	return False
 
 
 @frappe.whitelist(methods=["GET"])

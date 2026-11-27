@@ -137,6 +137,98 @@ class TestPositivePay(IntegrationTestCase):
 		doc.template_name = "_Test PP No Amount"
 		doc.fields = [r for r in doc.fields if r.field != "amount"]
 		self.assertRaisesRegex(frappe.ValidationError, "amount", doc.insert)
+		# Round 7 minor 4: the bank matches a check by its account number too (PP-01)
+		doc = frappe.copy_doc(frappe.get_doc("Positive Pay Template", HUNTINGTON))
+		doc.template_name = "_Test PP No Account"
+		doc.fields = [r for r in doc.fields if r.field != "account_number"]
+		self.assertRaisesRegex(frappe.ValidationError, "account_number", doc.insert)
+
+	def test_the_send_rule_makes_the_file_each_business_day(self):
+		"""Round 7 minor 3 (spec 6.2): the send rule of the bank account. Each business day makes
+		the next file of the waiting checks; a weekend, or a file not yet downloaded, makes none."""
+		from erpnext.accounts.doctype.cheque_book.test_cheque_book import make_cheque_book
+
+		# An account of its own, so the files of the other tests are not in its way
+		bank_account, ledger = fx.company_bank_account(
+			"_T PP Send Rule", us_check_stock="Pre-printed", us_positive_pay_template=FIRST_HORIZON
+		)
+		book = make_cheque_book(bank_account, "007001", "007010").name
+
+		def pay(amount, cheque_no):
+			return check_payment(
+				bank_account,
+				ledger,
+				book,
+				self.payees[1],
+				amount=amount,
+				print_later=False,
+				cheque_no=cheque_no,
+				posting_date="2026-03-02",
+			)
+
+		def files():
+			return frappe.db.count("Positive Pay File", {"bank_account": bank_account, "docstatus": 1})
+
+		first = pay(70, "007001")
+		with freeze_time("2026-03-09 06:00:00"):  # a Monday
+			positive_pay.make_scheduled_files()
+		self.assertEqual(files(), 0)  # Manual: the page makes the file
+
+		frappe.db.set_value("Bank Account", bank_account, "us_positive_pay_send_rule", "Each business day")
+		with freeze_time("2026-03-07 06:00:00"):  # a Saturday
+			positive_pay.make_scheduled_files()
+		self.assertEqual(files(), 0)
+		with freeze_time("2026-03-09 06:00:00"):
+			positive_pay.make_scheduled_files()
+		self.assertEqual(files(), 1)
+		self.assertEqual(positive_pay.next_records(bank_account), [])
+
+		# The next check waits: no second file while the first is not downloaded
+		pay(80, "007002")
+		with freeze_time("2026-03-10 06:00:00"):
+			positive_pay.make_scheduled_files()
+		self.assertEqual(files(), 1)
+
+		# Round 8 minor 2: a change of a bank field that the file does not read does not stop it
+		frappe.db.set_value("Bank Account", bank_account, "us_ach_company_id", "9876543210")
+		made = frappe.get_last_doc("Positive Pay File", {"bank_account": bank_account, "docstatus": 1})
+		download(made.bank_file)
+
+		# Round 8 minor 3: a disabled account gets no file for an issue, but one for a due void
+		from erpnext.accounts.doctype.cheque.cheque_payment import cancel_cheque_payment
+
+		frappe.db.set_value("Bank Account", bank_account, "disabled", 1)
+		with freeze_time("2026-03-11 06:00:00"):
+			positive_pay.make_scheduled_files()
+		self.assertEqual(files(), 1)
+		cancel_cheque_payment(first.name, "Void")
+		with freeze_time("2026-03-12 06:00:00"):
+			positive_pay.make_scheduled_files()
+		self.assertEqual(files(), 2)
+
+		# Round 8 minor 2: the account number that the file holds changed: cancel and make again
+		latest = frappe.get_last_doc("Positive Pay File", {"bank_account": bank_account, "docstatus": 1})
+		frappe.db.set_value("Bank Account", bank_account, "bank_account_no", "4440001111")
+		self.assertRaisesRegex(frappe.ValidationError, "Cancel Positive Pay File", download, latest.bank_file)
+
+	def test_only_a_reader_of_the_bank_account_makes_its_file(self):
+		"""Round 7 minor 7: make_positive_pay_file checks read permission on the Bank Account."""
+		user = fx.make_user("pp.no.bank.read@example.com", ["Accounts Manager"])
+		other_bank, _ledger = fx.company_bank_account("_T PP Other Account")
+		# A user permission on another bank account: this one is not readable for the user
+		frappe.get_doc(
+			{"doctype": "User Permission", "user": user, "allow": "Bank Account", "for_value": other_bank}
+		).insert(ignore_permissions=True)
+		frappe.set_user(user)
+		try:
+			# Refused before the bank account and its checks are read
+			with patch.object(positive_pay, "check_bank_account") as check:
+				self.assertRaises(
+					frappe.PermissionError, positive_pay.make_positive_pay_file, self.bank_account
+				)
+			check.assert_not_called()
+		finally:
+			frappe.set_user("Administrator")
 
 	def test_positive_pay_is_for_a_us_company_with_checks_on(self):
 		set_area("enable_checks", False)

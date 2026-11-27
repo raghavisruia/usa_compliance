@@ -20,8 +20,9 @@ class PositivePayTemplate(Document):
 					_("Row #{0}: {1} is in the fields twice.").format(row.idx, row.field), title=_(TITLE)
 				)
 			seen.add(row.field)
-		# The record type tells the bank an issue from a void; without it a void reads as an issue
-		for needed in ("check_number", "amount", "issue_date", "record_type"):
+		# The bank matches a presented check by its account, number and amount (PP-01); the record
+		# type tells the bank an issue from a void, without it a void reads as an issue
+		for needed in ("account_number", "check_number", "amount", "issue_date", "record_type"):
 			if needed not in seen:
 				frappe.throw(_("A Positive Pay file needs the field {0}.").format(needed), title=_(TITLE))
 		if not self.issue_code or not self.void_code or self.issue_code == self.void_code:
