@@ -22,6 +22,102 @@
    ]
   },
   {
+   "source_id": "SRC-BNK-05",
+   "title": "Nacha ISO 20022 mapping guide: camt.053 for ACH returns (free)",
+   "issuer": "Nacha",
+   "revision": "Guide of 2023-08-09",
+   "url": "https://www.nacha.org/system/files/2023-08/NACHA_ISO20022_Guide_camt.053_returns%2008-09-23.pdf",
+   "sha256": "48954a9515ce619a17058761052df81a367cc2322c97f8f2879b85d1245d95d8",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-05/nacha-iso20022-camt053-returns-guide.pdf",
+     "title": "Nacha ISO 20022 mapping guide: camt.053 for ACH returns (free)",
+     "revision": "Guide of 2023-08-09",
+     "url": "https://www.nacha.org/system/files/2023-08/NACHA_ISO20022_Guide_camt.053_returns%2008-09-23.pdf",
+     "sha256": "48954a9515ce619a17058761052df81a367cc2322c97f8f2879b85d1245d95d8",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-BNK-06",
+   "title": "BAI Cash Management Balance Reporting Specifications Version 2 (text of the record format and type code pages)",
+   "issuer": "BAI",
+   "revision": "Version 2 Technical Reference Manual, 10/2005",
+   "url": "https://www.bai.org/docs/default-source/libraries/site-general-downloads/cash_management_2005.pdf",
+   "sha256": "ca5312787d606a80bc64eab14657a25571741a73f87910de7ec000a55025f7cb",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-06/cash_management_2005.pdf",
+     "title": "BAI Cash Management Balance Reporting Specifications Version 2 (text of the record format and type code pages)",
+     "revision": "Version 2 Technical Reference Manual, 10/2005",
+     "url": "https://www.bai.org/docs/default-source/libraries/site-general-downloads/cash_management_2005.pdf",
+     "sha256": "320bb72946b1a088a10376896095a3ac4c8af239ae102a68ddbea2b49a94d63c",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-BNK-06/cash_management_2005.pdf.pages.txt",
+     "title": "BAI Cash Management Balance Reporting Specifications Version 2 (text of the record format and type code pages)",
+     "revision": "Version 2 Technical Reference Manual, 10/2005",
+     "url": "https://www.bai.org/docs/default-source/libraries/site-general-downloads/cash_management_2005.pdf",
+     "sha256": "ca5312787d606a80bc64eab14657a25571741a73f87910de7ec000a55025f7cb",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-BNK-07",
+   "title": "OFX Banking Specification v2.3 (text of the header and bank statement pages)",
+   "issuer": "Financial Data Exchange (FDX), OFX Work Group",
+   "revision": "OFX Banking Specification 2.3",
+   "url": "https://financialdataexchange.org/wp-content/uploads/2025/12/OFX-Banking-Specification-v2.3.pdf",
+   "sha256": "d9741a24c4f917e91caabdd1cf3e63a97dc535a3c51be3df83b15d7f1658dfea",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-07/OFX-Banking-Specification-v2.3.pdf",
+     "title": "OFX Banking Specification v2.3 (text of the header and bank statement pages)",
+     "revision": "OFX Banking Specification 2.3",
+     "url": "https://financialdataexchange.org/wp-content/uploads/2025/12/OFX-Banking-Specification-v2.3.pdf",
+     "sha256": "f2df0f639ece573c28420cd6015086bebbcd33c6ac42d92e4406a130de0bc198",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-BNK-07/OFX-Banking-Specification-v2.3.pdf.pages.txt",
+     "title": "OFX Banking Specification v2.3 (text of the header and bank statement pages)",
+     "revision": "OFX Banking Specification 2.3",
+     "url": "https://financialdataexchange.org/wp-content/uploads/2025/12/OFX-Banking-Specification-v2.3.pdf",
+     "sha256": "d9741a24c4f917e91caabdd1cf3e63a97dc535a3c51be3df83b15d7f1658dfea",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-BNK-08",
+   "title": "ISO 20022 BankToCustomerStatement camt.053.001.08 XML schema",
+   "issuer": "ISO 20022 Registration Authority (SWIFT)",
+   "revision": "camt.053.001.08 (schema of 2019-02-14)",
+   "url": "https://www.iso20022.org/sites/default/files/documents/messages/camt/schemas/camt.053.001.08.xsd",
+   "sha256": "338e9cb0c9989b5181802a7b773eece070d6815fc9d6483ac0579117bc24ccba",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-08/camt.053.001.08.xsd",
+     "title": "ISO 20022 BankToCustomerStatement camt.053.001.08 XML schema",
+     "revision": "camt.053.001.08 (schema of 2019-02-14)",
+     "url": "https://www.iso20022.org/sites/default/files/documents/messages/camt/schemas/camt.053.001.08.xsd",
+     "sha256": "338e9cb0c9989b5181802a7b773eece070d6815fc9d6483ac0579117bc24ccba",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
    "source_id": "SRC-BNK-11",
    "title": "First Horizon: TreasuryConnect Check Positive Pay",
    "issuer": "Each bank",

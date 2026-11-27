@@ -10,7 +10,7 @@ from frappe import _
 from usa_compliance import tin
 from usa_compliance.scope import US_COUNTRY, area_enabled, is_us_company
 from usa_compliance.sources import load_data
-from usa_compliance.us_banking import ach, checks
+from usa_compliance.us_banking import ach, checks, deposits
 from usa_compliance.us_locale import state_codes, tax_return_of
 
 STEPS = [
@@ -18,6 +18,7 @@ STEPS = [
 	{"key": "tax_ids", "label": "Tax IDs and address"},
 	{"key": "checks", "label": "Checks", "area": "checks"},
 	{"key": "payment_controls", "label": "Payment controls", "area": "ach"},
+	{"key": "deposits", "label": "Bank deposits"},
 ]
 US_TERMS_LANGUAGE = "en-US"
 
@@ -54,7 +55,9 @@ def get_state() -> dict:
 					"tax_ids": bool(doc.get("us_ein_masked") and address),
 					"checks": checks.checks_state(name)["done"],
 					"payment_controls": controls["done"],
+					"deposits": deposits.deposits_state(name)["done"],
 				},
+				"deposits": deposits.deposits_state(name),
 				"checks": checks.checks_state(name),
 				"payment_controls": controls,
 			}

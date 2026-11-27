@@ -964,7 +964,7 @@ class TestCustomerDebits(IntegrationTestCase):
 			}
 		).insert(ignore_permissions=True)
 		company_bank, _ledger = fx.company_bank_account("_T ACH Debit Prenote Co")
-		_filename, content, _created = nacha.build_prenote_file(
+		_filename, content, _created, _traces = nacha.build_prenote_file(
 			frappe.get_doc("Bank Account", company_bank), [debit_account], "2026-03-04 10:00:00"
 		)
 		lines = content.decode().splitlines()

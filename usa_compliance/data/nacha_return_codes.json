@@ -1,0 +1,642 @@
+{
+ "$comment": "Built by scripts/extract/SRC-BNK-05.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-BNK-05.py",
+ "tables": {
+  "codes": [
+   {
+    "code": "R01",
+    "kind": "Return",
+    "name": "Insufficient funds",
+    "source": "SRC-BNK-05 section 4 Table 1 R01"
+   },
+   {
+    "code": "R02",
+    "kind": "Return",
+    "name": "Account Closed",
+    "source": "SRC-BNK-05 section 4 Table 1 R02"
+   },
+   {
+    "code": "R03",
+    "kind": "Return",
+    "name": "No Account / Unable to Locate Account",
+    "source": "SRC-BNK-05 section 4 Table 1 R03"
+   },
+   {
+    "code": "R04",
+    "kind": "Return",
+    "name": "Invalid Account Number Structure Account",
+    "source": "SRC-BNK-05 section 4 Table 1 R04"
+   },
+   {
+    "code": "R05",
+    "kind": "Return",
+    "name": "Unauthorized Debit to Consumer Account Using Corporate SEC Code",
+    "source": "SRC-BNK-05 section 4 Table 1 R05"
+   },
+   {
+    "code": "R06",
+    "kind": "Return",
+    "name": "Returned per ODFI's Request",
+    "source": "SRC-BNK-05 section 4 Table 1 R06"
+   },
+   {
+    "code": "R07",
+    "kind": "Return",
+    "name": "Authorization Revoked by Customer",
+    "source": "SRC-BNK-05 section 4 Table 1 R07"
+   },
+   {
+    "code": "R08",
+    "kind": "Return",
+    "name": "Payment Stopped",
+    "source": "SRC-BNK-05 section 4 Table 1 R08"
+   },
+   {
+    "code": "R09",
+    "kind": "Return",
+    "name": "Uncollected Funds",
+    "source": "SRC-BNK-05 section 4 Table 1 R09"
+   },
+   {
+    "code": "R10",
+    "kind": "Return",
+    "name": "Customer Advises Originator is Not Known to Receiver and/or Originator is Not Authorized by Receiver to Debit",
+    "source": "SRC-BNK-05 section 4 Table 1 R10"
+   },
+   {
+    "code": "R11",
+    "kind": "Return",
+    "name": "Customer Advises Entry Not in Accordance with the Terms of the Authorization",
+    "source": "SRC-BNK-05 section 4 Table 1 R11"
+   },
+   {
+    "code": "R12",
+    "kind": "Return",
+    "name": "Account Sold to Another DFI",
+    "source": "SRC-BNK-05 section 4 Table 1 R12"
+   },
+   {
+    "code": "R13",
+    "kind": "Return",
+    "name": "Invalid ACH Routing Number",
+    "source": "SRC-BNK-05 section 4 Table 1 R13"
+   },
+   {
+    "code": "R14",
+    "kind": "Return",
+    "name": "Representative Payee Deceased or Unable to Continue in That Capacity Representative",
+    "source": "SRC-BNK-05 section 4 Table 1 R14"
+   },
+   {
+    "code": "R15",
+    "kind": "Return",
+    "name": "Beneficiary or Account Holder (Other Than a Representative Payee) Deceased",
+    "source": "SRC-BNK-05 section 4 Table 1 R15"
+   },
+   {
+    "code": "R16",
+    "kind": "Return",
+    "name": "Account Frozen / Entry Returned Per OFAC Instruction",
+    "source": "SRC-BNK-05 section 4 Table 1 R16"
+   },
+   {
+    "code": "R17",
+    "kind": "Return",
+    "name": "File Record Edit Criteria / Entry with Invalid Account Number Initated Under Questionable Circumstances / Return of Improperly Initiated Reversal",
+    "source": "SRC-BNK-05 section 4 Table 1 R17"
+   },
+   {
+    "code": "R18",
+    "kind": "Return",
+    "name": "Improper Effective Entry Date",
+    "source": "SRC-BNK-05 section 4 Table 1 R18"
+   },
+   {
+    "code": "R19",
+    "kind": "Return",
+    "name": "Amount Field Error",
+    "source": "SRC-BNK-05 section 4 Table 1 R19"
+   },
+   {
+    "code": "R20",
+    "kind": "Return",
+    "name": "Non-Transaction Account",
+    "source": "SRC-BNK-05 section 4 Table 1 R20"
+   },
+   {
+    "code": "R21",
+    "kind": "Return",
+    "name": "Invalid Company Identification",
+    "source": "SRC-BNK-05 section 4 Table 1 R21"
+   },
+   {
+    "code": "R22",
+    "kind": "Return",
+    "name": "Invalid Individual ID Number",
+    "source": "SRC-BNK-05 section 4 Table 1 R22"
+   },
+   {
+    "code": "R23",
+    "kind": "Return",
+    "name": "Credit Entry Refused by Receiver",
+    "source": "SRC-BNK-05 section 4 Table 1 R23"
+   },
+   {
+    "code": "R24",
+    "kind": "Return",
+    "name": "Duplicate Entry",
+    "source": "SRC-BNK-05 section 4 Table 1 R24"
+   },
+   {
+    "code": "R25",
+    "kind": "Return",
+    "name": "Addenda Error Addenda",
+    "source": "SRC-BNK-05 section 4 Table 1 R25"
+   },
+   {
+    "code": "R26",
+    "kind": "Return",
+    "name": "Mandatory Field Error",
+    "source": "SRC-BNK-05 section 4 Table 1 R26"
+   },
+   {
+    "code": "R27",
+    "kind": "Return",
+    "name": "Trace Number Error",
+    "source": "SRC-BNK-05 section 4 Table 1 R27"
+   },
+   {
+    "code": "R28",
+    "kind": "Return",
+    "name": "Routing Number Check Digit Error",
+    "source": "SRC-BNK-05 section 4 Table 1 R28"
+   },
+   {
+    "code": "R29",
+    "kind": "Return",
+    "name": "Corporate Customer Advises Not Authorized",
+    "source": "SRC-BNK-05 section 4 Table 1 R29"
+   },
+   {
+    "code": "R30",
+    "kind": "Return",
+    "name": "RDFI Not Participant in Check Truncation Program RDFI",
+    "source": "SRC-BNK-05 section 4 Table 1 R30"
+   },
+   {
+    "code": "R31",
+    "kind": "Return",
+    "name": "Permissible Return Entry (CCD and CTX) only RDFI",
+    "source": "SRC-BNK-05 section 4 Table 1 R31"
+   },
+   {
+    "code": "R32",
+    "kind": "Return",
+    "name": "RDFI Non-Settlement RDFI",
+    "source": "SRC-BNK-05 section 4 Table 1 R32"
+   },
+   {
+    "code": "R33",
+    "kind": "Return",
+    "name": "Return of XCK Entry",
+    "source": "SRC-BNK-05 section 4 Table 1 R33"
+   },
+   {
+    "code": "R34",
+    "kind": "Return",
+    "name": "Limited Participation DFI",
+    "source": "SRC-BNK-05 section 4 Table 1 R34"
+   },
+   {
+    "code": "R35",
+    "kind": "Return",
+    "name": "Return of Improper Debit Entry Debit",
+    "source": "SRC-BNK-05 section 4 Table 1 R35"
+   },
+   {
+    "code": "R36",
+    "kind": "Return",
+    "name": "Return of Improper Credit Entry",
+    "source": "SRC-BNK-05 section 4 Table 1 R36"
+   },
+   {
+    "code": "R37",
+    "kind": "Return",
+    "name": "Source Document Presented for Payment",
+    "source": "SRC-BNK-05 section 4 Table 1 R37"
+   },
+   {
+    "code": "R38",
+    "kind": "Return",
+    "name": "Stop Payment on Source Document",
+    "source": "SRC-BNK-05 section 4 Table 1 R38"
+   },
+   {
+    "code": "R39",
+    "kind": "Return",
+    "name": "Improper Source Document / Source Document Presented for Payment",
+    "source": "SRC-BNK-05 section 4 Table 1 R39"
+   },
+   {
+    "code": "R40",
+    "kind": "Return",
+    "name": "Return ENR Entry by Federal Government Agency",
+    "source": "SRC-BNK-05 section 4 Table 1 R40"
+   },
+   {
+    "code": "R41",
+    "kind": "Return",
+    "name": "Invalid Transaction Code",
+    "source": "SRC-BNK-05 section 4 Table 1 R41"
+   },
+   {
+    "code": "R42",
+    "kind": "Return",
+    "name": "Routing Number / Check Digit Error",
+    "source": "SRC-BNK-05 section 4 Table 1 R42"
+   },
+   {
+    "code": "R43",
+    "kind": "Return",
+    "name": "Invalid DFI Account Number",
+    "source": "SRC-BNK-05 section 4 Table 1 R43"
+   },
+   {
+    "code": "R44",
+    "kind": "Return",
+    "name": "Invalid Individual ID Number / Identification Number",
+    "source": "SRC-BNK-05 section 4 Table 1 R44"
+   },
+   {
+    "code": "R45",
+    "kind": "Return",
+    "name": "Invalid Individual Name / Company Name",
+    "source": "SRC-BNK-05 section 4 Table 1 R45"
+   },
+   {
+    "code": "R46",
+    "kind": "Return",
+    "name": "Invalid Representative Payee Indicator",
+    "source": "SRC-BNK-05 section 4 Table 1 R46"
+   },
+   {
+    "code": "R47",
+    "kind": "Return",
+    "name": "Duplicate Enrollment",
+    "source": "SRC-BNK-05 section 4 Table 1 R47"
+   },
+   {
+    "code": "R50",
+    "kind": "Return",
+    "name": "State Law Affecting RCK Acceptance",
+    "source": "SRC-BNK-05 section 4 Table 1 R50"
+   },
+   {
+    "code": "R51",
+    "kind": "Return",
+    "name": "Item related to RCK Entry is Ineligible for RCK Entry is Improper",
+    "source": "SRC-BNK-05 section 4 Table 1 R51"
+   },
+   {
+    "code": "R52",
+    "kind": "Return",
+    "name": "Stop Payment on Item Related to RCK Entry",
+    "source": "SRC-BNK-05 section 4 Table 1 R52"
+   },
+   {
+    "code": "R53",
+    "kind": "Return",
+    "name": "Item and RCK Entry Presented for Payment",
+    "source": "SRC-BNK-05 section 4 Table 1 R53"
+   },
+   {
+    "code": "R61",
+    "kind": "Return",
+    "name": "Misrouted Return",
+    "answer": "Dishonored",
+    "source": "SRC-BNK-05 section 4 Table 1 R61"
+   },
+   {
+    "code": "R62",
+    "kind": "Return",
+    "name": "Return of Erroneous or Reversing Debit",
+    "answer": "Dishonored",
+    "source": "SRC-BNK-05 section 4 Table 1 R62"
+   },
+   {
+    "code": "R67",
+    "kind": "Return",
+    "name": "Duplicate Return",
+    "answer": "Dishonored",
+    "source": "SRC-BNK-05 section 4 Table 1 R67"
+   },
+   {
+    "code": "R68",
+    "kind": "Return",
+    "name": "Untimely Return",
+    "answer": "Dishonored",
+    "source": "SRC-BNK-05 section 4 Table 1 R68"
+   },
+   {
+    "code": "R69",
+    "kind": "Return",
+    "name": "Field Error(s)",
+    "answer": "Dishonored",
+    "source": "SRC-BNK-05 section 4 Table 1 R69"
+   },
+   {
+    "code": "R70",
+    "kind": "Return",
+    "name": "Permissible Return Entry Not Accepted / Return Not Requested by ODFI",
+    "answer": "Dishonored",
+    "source": "SRC-BNK-05 section 4 Table 1 R70"
+   },
+   {
+    "code": "R71",
+    "kind": "Return",
+    "name": "Misrouted Dishonored Return",
+    "answer": "Contested",
+    "source": "SRC-BNK-05 section 4 Table 1 R71"
+   },
+   {
+    "code": "R72",
+    "kind": "Return",
+    "name": "Untimely Dishonored Return",
+    "answer": "Contested",
+    "source": "SRC-BNK-05 section 4 Table 1 R72"
+   },
+   {
+    "code": "R73",
+    "kind": "Return",
+    "name": "Timely Original Return",
+    "answer": "Contested",
+    "source": "SRC-BNK-05 section 4 Table 1 R73"
+   },
+   {
+    "code": "R74",
+    "kind": "Return",
+    "name": "Corrected Return",
+    "answer": "Contested",
+    "source": "SRC-BNK-05 section 4 Table 1 R74"
+   },
+   {
+    "code": "R75",
+    "kind": "Return",
+    "name": "Return Not a Duplicate",
+    "answer": "Contested",
+    "source": "SRC-BNK-05 section 4 Table 1 R75"
+   },
+   {
+    "code": "R76",
+    "kind": "Return",
+    "name": "No Errors Found",
+    "answer": "Contested",
+    "source": "SRC-BNK-05 section 4 Table 1 R76"
+   },
+   {
+    "code": "R77",
+    "kind": "Return",
+    "name": "Non-Acceptance of R62 Dishonored Return",
+    "answer": "Contested",
+    "source": "SRC-BNK-05 section 4 Table 1 R77"
+   },
+   {
+    "code": "R80",
+    "kind": "Return",
+    "name": "IAT Entry Coding Error",
+    "source": "SRC-BNK-05 section 4 Table 1 R80"
+   },
+   {
+    "code": "R81",
+    "kind": "Return",
+    "name": "Non-Participant in IAT Program",
+    "source": "SRC-BNK-05 section 4 Table 1 R81"
+   },
+   {
+    "code": "R82",
+    "kind": "Return",
+    "name": "Invalid Foreign Receiving DFI Identification",
+    "source": "SRC-BNK-05 section 4 Table 1 R82"
+   },
+   {
+    "code": "R83",
+    "kind": "Return",
+    "name": "Foreign Receiving DFI Unable to Settle",
+    "source": "SRC-BNK-05 section 4 Table 1 R83"
+   },
+   {
+    "code": "R84",
+    "kind": "Return",
+    "name": "Entry Not Processed by Gateway",
+    "source": "SRC-BNK-05 section 4 Table 1 R84"
+   },
+   {
+    "code": "R85",
+    "kind": "Return",
+    "name": "Incorrectly Coded Outbound International Payment",
+    "source": "SRC-BNK-05 section 4 Table 1 R85"
+   },
+   {
+    "code": "C01",
+    "kind": "Change",
+    "name": "Incorrect DFI Account Number",
+    "source": "SRC-BNK-05 section 5 Table 1 C01",
+    "corrected": {
+     "bank_account_no": [
+      1,
+      17
+     ]
+    }
+   },
+   {
+    "code": "C02",
+    "kind": "Change",
+    "name": "Incorrect Routing Number",
+    "source": "SRC-BNK-05 section 5 Table 1 C02",
+    "corrected": {
+     "branch_code": [
+      1,
+      9
+     ]
+    }
+   },
+   {
+    "code": "C03",
+    "kind": "Change",
+    "name": "Incorrect Routing Number and Incorrect DFI Account Number",
+    "source": "SRC-BNK-05 section 5 Table 1 C03",
+    "corrected": {
+     "branch_code": [
+      1,
+      9
+     ],
+     "bank_account_no": [
+      13,
+      29
+     ]
+    }
+   },
+   {
+    "code": "C05",
+    "kind": "Change",
+    "name": "Incorrect Transaction Code",
+    "source": "SRC-BNK-05 section 5 Table 1 C05"
+   },
+   {
+    "code": "C06",
+    "kind": "Change",
+    "name": "Incorrect DFI Account Number and Incorrect Transaction Code",
+    "source": "SRC-BNK-05 section 5 Table 1 C06"
+   },
+   {
+    "code": "C07",
+    "kind": "Change",
+    "name": "Incorrect Routing Number, Incorrect DFI Account Number, and Incorrect Transaction Code",
+    "source": "SRC-BNK-05 section 5 Table 1 C07"
+   },
+   {
+    "code": "C08",
+    "kind": "Change",
+    "name": "Incorrect Receiving DFI Identification (IAT only)",
+    "source": "SRC-BNK-05 section 5 Table 1 C08"
+   },
+   {
+    "code": "C09",
+    "kind": "Change",
+    "name": "Incorrect Individual Identification Number/Incorrect Receiver Identification Number",
+    "source": "SRC-BNK-05 section 5 Table 1 C09"
+   },
+   {
+    "code": "C13",
+    "kind": "Change",
+    "name": "Addenda Format Error",
+    "source": "SRC-BNK-05 section 5 Table 1 C13"
+   },
+   {
+    "code": "C14",
+    "kind": "Change",
+    "name": "Incorrect SEC Code for Outbound International Payment",
+    "source": "SRC-BNK-05 section 5 Table 1 C14"
+   }
+  ],
+  "addenda": [
+   {
+    "field": "addenda_type_code",
+    "title": "Addenda Type Code",
+    "length": 2,
+    "start": 2,
+    "end": 3,
+    "source": "SRC-BNK-05 Return Addenda Record Addenda Type Code",
+    "addenda": "99"
+   },
+   {
+    "field": "return_reason_code",
+    "title": "Return Reason Code",
+    "length": 3,
+    "start": 4,
+    "end": 6,
+    "source": "SRC-BNK-05 Return Addenda Record Return Reason Code",
+    "addenda": "99"
+   },
+   {
+    "field": "original_entry_trace_number",
+    "title": "Original Entry Trace Number",
+    "length": 15,
+    "start": 7,
+    "end": 21,
+    "source": "SRC-BNK-05 Return Addenda Record Original Entry Trace Number",
+    "addenda": "99"
+   },
+   {
+    "field": "date_of_death",
+    "title": "Date of Death",
+    "length": 6,
+    "start": 22,
+    "end": 27,
+    "source": "SRC-BNK-05 Return Addenda Record Date of Death",
+    "addenda": "99"
+   },
+   {
+    "field": "original_receiving_dfi",
+    "title": "Original Receiving DFI",
+    "length": 8,
+    "start": 28,
+    "end": 35,
+    "source": "SRC-BNK-05 Return Addenda Record Original Receiving DFI",
+    "addenda": "99"
+   },
+   {
+    "field": "addenda_information",
+    "title": "Addenda Information",
+    "length": 44,
+    "start": 36,
+    "end": 79,
+    "source": "SRC-BNK-05 Return Addenda Record Addenda Information",
+    "addenda": "99"
+   },
+   {
+    "field": "trace_number",
+    "title": "Trace Number",
+    "length": 15,
+    "start": 80,
+    "end": 94,
+    "source": "SRC-BNK-05 Return Addenda Record Trace Number",
+    "addenda": "99"
+   },
+   {
+    "field": "addenda_type_code",
+    "title": "Addenda Type Code",
+    "length": 2,
+    "start": 2,
+    "end": 3,
+    "source": "SRC-BNK-05 COR Addenda Record Addenda Type Code",
+    "addenda": "98"
+   },
+   {
+    "field": "change_code",
+    "title": "Change Code",
+    "length": 3,
+    "start": 4,
+    "end": 6,
+    "source": "SRC-BNK-05 COR Addenda Record Change Code",
+    "addenda": "98"
+   },
+   {
+    "field": "original_entry_trace_number",
+    "title": "Original Entry Trace Number",
+    "length": 15,
+    "start": 7,
+    "end": 21,
+    "source": "SRC-BNK-05 COR Addenda Record Original Entry Trace Number",
+    "addenda": "98"
+   },
+   {
+    "field": "original_receiving_dfi",
+    "title": "Original Receiving DFI",
+    "length": 8,
+    "start": 28,
+    "end": 35,
+    "source": "SRC-BNK-05 COR Addenda Record Original Receiving DFI",
+    "addenda": "98"
+   },
+   {
+    "field": "corrected_data",
+    "title": "Corrected Data",
+    "length": 29,
+    "start": 36,
+    "end": 64,
+    "source": "SRC-BNK-05 COR Addenda Record Corrected Data",
+    "addenda": "98"
+   },
+   {
+    "field": "trace_number",
+    "title": "Trace Number",
+    "length": 15,
+    "start": 80,
+    "end": 94,
+    "source": "SRC-BNK-05 COR Addenda Record Trace Number",
+    "addenda": "98"
+   }
+  ]
+ }
+}

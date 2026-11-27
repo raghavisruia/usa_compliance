@@ -341,6 +341,34 @@ class USASetup {
 		this.call("save_payment_controls_step", { company: this.company, ...values });
 	}
 
+	render_deposits() {
+		const $f = this.$body.find(".usa-setup-fields");
+		const state = this.current().deposits || {};
+		this.fields = {
+			use_undeposited_funds: this.make_control($f, {
+				fieldtype: "Check",
+				label: __("Keep checks and cash for a bank deposit"),
+				default: state.done ? (state.use_undeposited_funds ? 1 : 0) : 1,
+				description: __(
+					"Checks and cash that you receive go to the Undeposited Funds account. A bank deposit then takes them to the bank together, so one line of the bank statement matches it."
+				),
+			}),
+		};
+		if ((state.modes || []).length)
+			$f.append(
+				$(`<p class="text-sm text-ink-gray-5"></p>`).text(
+					__("Modes of payment: {0}", [state.modes.join(", ")])
+				)
+			);
+	}
+
+	save_deposits() {
+		this.call("save_deposits_step", {
+			company: this.company,
+			use_undeposited_funds: this.fields.use_undeposited_funds.get_value() ? 1 : 0,
+		});
+	}
+
 	missing() {
 		this.clear_errors();
 		const empty = Object.values(this.fields).filter((c) => c.df.reqd && !c.get_value());
@@ -357,6 +385,8 @@ class USASetup {
 						save_checks_step: "usa_compliance.us_banking.checks.save_checks_step",
 						save_payment_controls_step:
 							"usa_compliance.us_banking.ach.save_payment_controls_step",
+						save_deposits_step:
+							"usa_compliance.us_banking.deposits.save_deposits_step",
 					}[method] || METHOD + method,
 				args: args,
 				freeze: true,

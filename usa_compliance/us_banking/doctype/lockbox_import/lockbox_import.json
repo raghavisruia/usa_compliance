@@ -1,0 +1,150 @@
+{
+ "actions": [],
+ "autoname": "LBX-.YYYY.-.#####",
+ "creation": "2026-11-27 23:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "description": "A lockbox file of the bank (BNK-06): one line for each customer check that the bank received. Match finds the open invoices that each line pays; the lines that do not match wait for review. Post makes a Payment Entry for each matched line.",
+ "field_order": [
+  "bank_account",
+  "company",
+  "deposit_date",
+  "file",
+  "column_break_status",
+  "status",
+  "sha256",
+  "lines_matched",
+  "lines_to_review",
+  "lines_posted",
+  "lines_section",
+  "lines"
+ ],
+ "fields": [
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Bank Account",
+   "options": "Bank Account",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "bank_account.company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "deposit_date",
+   "fieldtype": "Date",
+   "label": "Deposit Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "Lockbox File",
+   "reqd": 1,
+   "description": "A CSV file with the columns Payer, Check Number, Amount and Remittance (the invoice numbers that the customer wrote)."
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nReview\nMatched\nPosted",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sha256",
+   "fieldtype": "Data",
+   "label": "SHA-256",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "lines_matched",
+   "fieldtype": "Int",
+   "label": "Lines Matched",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lines_to_review",
+   "fieldtype": "Int",
+   "label": "Lines to Review",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lines_posted",
+   "fieldtype": "Int",
+   "label": "Lines Posted",
+   "read_only": 1
+  },
+  {
+   "fieldname": "lines_section",
+   "fieldtype": "Section Break",
+   "label": "Lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Lines",
+   "options": "Lockbox Import Line"
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-27 23:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Banking",
+ "name": "Lockbox Import",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

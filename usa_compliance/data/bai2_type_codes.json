@@ -1,0 +1,3322 @@
+{
+ "$comment": "Built by scripts/extract/SRC-BNK-06.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-BNK-06.py",
+ "tables": {
+  "type_codes": [
+   {
+    "code": "010",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Opening Ledger",
+    "source": "SRC-BNK-06 Appendix A, type code 010",
+    "balance": "opening_ledger"
+   },
+   {
+    "code": "011",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Opening Ledger MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 011"
+   },
+   {
+    "code": "012",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Opening Ledger YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 012"
+   },
+   {
+    "code": "015",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Closing Ledger",
+    "source": "SRC-BNK-06 Appendix A, type code 015",
+    "balance": "closing_ledger"
+   },
+   {
+    "code": "020",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Closing Ledger MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 020"
+   },
+   {
+    "code": "021",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Closing Ledger – Previous Month",
+    "source": "SRC-BNK-06 Appendix A, type code 021"
+   },
+   {
+    "code": "022",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Aggregate Balance Adjustments",
+    "source": "SRC-BNK-06 Appendix A, type code 022"
+   },
+   {
+    "code": "024",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Closing Ledger YTD – Previous Month",
+    "source": "SRC-BNK-06 Appendix A, type code 024"
+   },
+   {
+    "code": "025",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Closing Ledger YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 025"
+   },
+   {
+    "code": "030",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Current Ledger",
+    "source": "SRC-BNK-06 Appendix A, type code 030"
+   },
+   {
+    "code": "037",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "ACH Net Position",
+    "source": "SRC-BNK-06 Appendix A, type code 037"
+   },
+   {
+    "code": "039",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Opening Available + Total Same-Day ACH DTC",
+    "source": "SRC-BNK-06 Appendix A, type code 039"
+   },
+   {
+    "code": "040",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Opening Available",
+    "source": "SRC-BNK-06 Appendix A, type code 040",
+    "balance": "opening_available"
+   },
+   {
+    "code": "041",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Opening Available MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 041"
+   },
+   {
+    "code": "042",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Opening Available YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 042"
+   },
+   {
+    "code": "043",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Available – Previous Month",
+    "source": "SRC-BNK-06 Appendix A, type code 043"
+   },
+   {
+    "code": "044",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Disbursing Opening Available Balance",
+    "source": "SRC-BNK-06 Appendix A, type code 044"
+   },
+   {
+    "code": "045",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Closing Available",
+    "source": "SRC-BNK-06 Appendix A, type code 045",
+    "balance": "closing_available"
+   },
+   {
+    "code": "050",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Closing Available MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 050"
+   },
+   {
+    "code": "051",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Closing Available – Last Month",
+    "source": "SRC-BNK-06 Appendix A, type code 051"
+   },
+   {
+    "code": "054",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Closing Available YTD – Last Month",
+    "source": "SRC-BNK-06 Appendix A, type code 054"
+   },
+   {
+    "code": "055",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Closing Available YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 055"
+   },
+   {
+    "code": "056",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Loan Balance",
+    "source": "SRC-BNK-06 Appendix A, type code 056"
+   },
+   {
+    "code": "057",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Total Investment Position",
+    "source": "SRC-BNK-06 Appendix A, type code 057"
+   },
+   {
+    "code": "059",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Current Available (CRS Supressed)",
+    "source": "SRC-BNK-06 Appendix A, type code 059"
+   },
+   {
+    "code": "060",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Current Available",
+    "source": "SRC-BNK-06 Appendix A, type code 060"
+   },
+   {
+    "code": "061",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Current Available MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 061"
+   },
+   {
+    "code": "062",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Current Available YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 062"
+   },
+   {
+    "code": "063",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Total Float",
+    "source": "SRC-BNK-06 Appendix A, type code 063"
+   },
+   {
+    "code": "065",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Target Balance",
+    "source": "SRC-BNK-06 Appendix A, type code 065"
+   },
+   {
+    "code": "066",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Adjusted Balance",
+    "source": "SRC-BNK-06 Appendix A, type code 066"
+   },
+   {
+    "code": "067",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Adjusted Balance MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 067"
+   },
+   {
+    "code": "068",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Adjusted Balance YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 068"
+   },
+   {
+    "code": "070",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "0-Day Float",
+    "source": "SRC-BNK-06 Appendix A, type code 070"
+   },
+   {
+    "code": "072",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "1-Day Float",
+    "source": "SRC-BNK-06 Appendix A, type code 072"
+   },
+   {
+    "code": "073",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Float Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 073"
+   },
+   {
+    "code": "074",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "2 or More Days Float",
+    "source": "SRC-BNK-06 Appendix A, type code 074"
+   },
+   {
+    "code": "075",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "3 or More Days Float",
+    "source": "SRC-BNK-06 Appendix A, type code 075"
+   },
+   {
+    "code": "076",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Adjustment to Balances",
+    "source": "SRC-BNK-06 Appendix A, type code 076"
+   },
+   {
+    "code": "077",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Adjustment to Balances MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 077"
+   },
+   {
+    "code": "078",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average Adjustment to Balances YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 078"
+   },
+   {
+    "code": "079",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "4-Day Float",
+    "source": "SRC-BNK-06 Appendix A, type code 079"
+   },
+   {
+    "code": "080",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "5-Day Float",
+    "source": "SRC-BNK-06 Appendix A, type code 080"
+   },
+   {
+    "code": "081",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "6-Day Float",
+    "source": "SRC-BNK-06 Appendix A, type code 081"
+   },
+   {
+    "code": "082",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average 1-Day Float MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 082"
+   },
+   {
+    "code": "083",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average 1-Day Float YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 083"
+   },
+   {
+    "code": "084",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average 2-Day Float MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 084"
+   },
+   {
+    "code": "085",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Average 2-Day Float YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 085"
+   },
+   {
+    "code": "086",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Transfer Calculation",
+    "source": "SRC-BNK-06 Appendix A, type code 086"
+   },
+   {
+    "code": "100",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 100"
+   },
+   {
+    "code": "101",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Credit Amount MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 101"
+   },
+   {
+    "code": "105",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Credits Not Detailed",
+    "source": "SRC-BNK-06 Appendix A, type code 105"
+   },
+   {
+    "code": "106",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Deposits Subject to Float",
+    "source": "SRC-BNK-06 Appendix A, type code 106"
+   },
+   {
+    "code": "107",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Adjustment Credits YTD",
+    "source": "SRC-BNK-06 Appendix A, type code 107"
+   },
+   {
+    "code": "108",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Credit (Any Type)",
+    "source": "SRC-BNK-06 Appendix A, type code 108"
+   },
+   {
+    "code": "109",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Current Day Total Lockbox Deposits",
+    "source": "SRC-BNK-06 Appendix A, type code 109"
+   },
+   {
+    "code": "110",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Lockbox Deposits",
+    "source": "SRC-BNK-06 Appendix A, type code 110"
+   },
+   {
+    "code": "115",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Lockbox Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 115"
+   },
+   {
+    "code": "116",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Item in Lockbox Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 116"
+   },
+   {
+    "code": "118",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Lockbox Adjustment Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 118"
+   },
+   {
+    "code": "120",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "EDI* Transaction Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 120"
+   },
+   {
+    "code": "121",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "EDI Transaction Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 121"
+   },
+   {
+    "code": "122",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "EDIBANX Credit Received",
+    "source": "SRC-BNK-06 Appendix A, type code 122"
+   },
+   {
+    "code": "123",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "EDIBANX Credit Return",
+    "source": "SRC-BNK-06 Appendix A, type code 123"
+   },
+   {
+    "code": "130",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Concentration Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 130"
+   },
+   {
+    "code": "131",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total DTC Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 131"
+   },
+   {
+    "code": "135",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "DTC Concentration Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 135"
+   },
+   {
+    "code": "136",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Item in DTC Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 136"
+   },
+   {
+    "code": "140",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total ACH Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 140"
+   },
+   {
+    "code": "142",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ACH Credit Received",
+    "source": "SRC-BNK-06 Appendix A, type code 142"
+   },
+   {
+    "code": "143",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Item in ACH Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 143"
+   },
+   {
+    "code": "145",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ACH Concentration Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 145"
+   },
+   {
+    "code": "146",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Bank Card Deposits",
+    "source": "SRC-BNK-06 Appendix A, type code 146"
+   },
+   {
+    "code": "147",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Bank Card Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 147"
+   },
+   {
+    "code": "150",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Preauthorized Payment Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 150"
+   },
+   {
+    "code": "155",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Preauthorized Draft Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 155"
+   },
+   {
+    "code": "156",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Item in PAC Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 156"
+   },
+   {
+    "code": "160",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total ACH Disbursing Funding Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 160"
+   },
+   {
+    "code": "162",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Corporate Trade Payment Settlement",
+    "source": "SRC-BNK-06 Appendix A, type code 162"
+   },
+   {
+    "code": "163",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Corporate Trade Payment Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 163"
+   },
+   {
+    "code": "164",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Corporate Trade Payment Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 164"
+   },
+   {
+    "code": "165",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Preauthorized ACH Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 165"
+   },
+   {
+    "code": "166",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ACH Settlement",
+    "source": "SRC-BNK-06 Appendix A, type code 166"
+   },
+   {
+    "code": "167",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "ACH Settlement Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 167"
+   },
+   {
+    "code": "168",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ACH Return Item or Adjustment Settlement",
+    "source": "SRC-BNK-06 Appendix A, type code 168"
+   },
+   {
+    "code": "169",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Miscellaneous ACH Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 169"
+   },
+   {
+    "code": "170",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Other Check Deposits",
+    "source": "SRC-BNK-06 Appendix A, type code 170"
+   },
+   {
+    "code": "171",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Loan Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 171"
+   },
+   {
+    "code": "172",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Deposit Correction",
+    "source": "SRC-BNK-06 Appendix A, type code 172"
+   },
+   {
+    "code": "173",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Bank-Prepared Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 173"
+   },
+   {
+    "code": "174",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Other Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 174"
+   },
+   {
+    "code": "175",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Check Deposit Package",
+    "source": "SRC-BNK-06 Appendix A, type code 175"
+   },
+   {
+    "code": "176",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Re-presented Check Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 176"
+   },
+   {
+    "code": "178",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "List Post Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 178"
+   },
+   {
+    "code": "180",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Loan Proceeds",
+    "source": "SRC-BNK-06 Appendix A, type code 180"
+   },
+   {
+    "code": "182",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Bank-Prepared Deposits",
+    "source": "SRC-BNK-06 Appendix A, type code 182"
+   },
+   {
+    "code": "184",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Draft Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 184"
+   },
+   {
+    "code": "185",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Miscellaneous Deposits",
+    "source": "SRC-BNK-06 Appendix A, type code 185"
+   },
+   {
+    "code": "186",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Cash Letter Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 186"
+   },
+   {
+    "code": "187",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Cash Letter Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 187"
+   },
+   {
+    "code": "188",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Cash Letter Adjustments",
+    "source": "SRC-BNK-06 Appendix A, type code 188"
+   },
+   {
+    "code": "189",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Cash Letter Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 189"
+   },
+   {
+    "code": "190",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Incoming Money Transfers",
+    "source": "SRC-BNK-06 Appendix A, type code 190"
+   },
+   {
+    "code": "191",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Incoming Internal Money Transfer",
+    "source": "SRC-BNK-06 Appendix A, type code 191"
+   },
+   {
+    "code": "195",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Incoming Money Transfer",
+    "source": "SRC-BNK-06 Appendix A, type code 195"
+   },
+   {
+    "code": "196",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Money Transfer Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 196"
+   },
+   {
+    "code": "198",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Compensation",
+    "source": "SRC-BNK-06 Appendix A, type code 198"
+   },
+   {
+    "code": "200",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Automatic Transfer Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 200"
+   },
+   {
+    "code": "201",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Automatic Transfer Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 201"
+   },
+   {
+    "code": "202",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Bond Operations Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 202"
+   },
+   {
+    "code": "205",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Book Transfer Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 205"
+   },
+   {
+    "code": "206",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Book Transfer Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 206"
+   },
+   {
+    "code": "207",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total International Money Transfer Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 207"
+   },
+   {
+    "code": "208",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual International Money Transfer Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 208"
+   },
+   {
+    "code": "210",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total International Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 210"
+   },
+   {
+    "code": "212",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Foreign Letter of Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 212"
+   },
+   {
+    "code": "213",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Letter of Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 213"
+   },
+   {
+    "code": "214",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Foreign Exchange of Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 214"
+   },
+   {
+    "code": "215",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Letters of Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 215"
+   },
+   {
+    "code": "216",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Foreign Remittance Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 216"
+   },
+   {
+    "code": "218",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Foreign Collection Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 218"
+   },
+   {
+    "code": "221",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Foreign Check Purchase",
+    "source": "SRC-BNK-06 Appendix A, type code 221"
+   },
+   {
+    "code": "222",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Foreign Checks Deposited",
+    "source": "SRC-BNK-06 Appendix A, type code 222"
+   },
+   {
+    "code": "224",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Commission",
+    "source": "SRC-BNK-06 Appendix A, type code 224"
+   },
+   {
+    "code": "226",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "International Money Market Trading",
+    "source": "SRC-BNK-06 Appendix A, type code 226"
+   },
+   {
+    "code": "227",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Standing Order",
+    "source": "SRC-BNK-06 Appendix A, type code 227"
+   },
+   {
+    "code": "229",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Miscellaneous International Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 229"
+   },
+   {
+    "code": "230",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Security Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 230"
+   },
+   {
+    "code": "231",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Collection Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 231"
+   },
+   {
+    "code": "232",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Sale of Debt Security",
+    "source": "SRC-BNK-06 Appendix A, type code 232"
+   },
+   {
+    "code": "233",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Securities Sold",
+    "source": "SRC-BNK-06 Appendix A, type code 233"
+   },
+   {
+    "code": "234",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Sale of Equity Security",
+    "source": "SRC-BNK-06 Appendix A, type code 234"
+   },
+   {
+    "code": "235",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Matured Reverse Repurchase Order",
+    "source": "SRC-BNK-06 Appendix A, type code 235"
+   },
+   {
+    "code": "236",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Maturity of Debt Security",
+    "source": "SRC-BNK-06 Appendix A, type code 236"
+   },
+   {
+    "code": "237",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Collection Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 237"
+   },
+   {
+    "code": "238",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Collection of Dividends",
+    "source": "SRC-BNK-06 Appendix A, type code 238"
+   },
+   {
+    "code": "239",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Bankers’ Acceptance Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 239"
+   },
+   {
+    "code": "240",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Coupon Collections – Banks",
+    "source": "SRC-BNK-06 Appendix A, type code 240"
+   },
+   {
+    "code": "241",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Bankers’ Acceptances",
+    "source": "SRC-BNK-06 Appendix A, type code 241"
+   },
+   {
+    "code": "242",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Collection of Interest Income",
+    "source": "SRC-BNK-06 Appendix A, type code 242"
+   },
+   {
+    "code": "243",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Matured Fed Funds Purchased",
+    "source": "SRC-BNK-06 Appendix A, type code 243"
+   },
+   {
+    "code": "244",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Interest/Matured Principal Payment",
+    "source": "SRC-BNK-06 Appendix A, type code 244"
+   },
+   {
+    "code": "245",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Monthly Dividends",
+    "source": "SRC-BNK-06 Appendix A, type code 245"
+   },
+   {
+    "code": "246",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Commercial Paper",
+    "source": "SRC-BNK-06 Appendix A, type code 246"
+   },
+   {
+    "code": "247",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Capital Change",
+    "source": "SRC-BNK-06 Appendix A, type code 247"
+   },
+   {
+    "code": "248",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Savings Bonds Sales Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 248"
+   },
+   {
+    "code": "249",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Miscellaneous Security Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 249"
+   },
+   {
+    "code": "250",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Checks Posted and Returned",
+    "source": "SRC-BNK-06 Appendix A, type code 250"
+   },
+   {
+    "code": "251",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Debit Reversals",
+    "source": "SRC-BNK-06 Appendix A, type code 251"
+   },
+   {
+    "code": "252",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Debit Reversal",
+    "source": "SRC-BNK-06 Appendix A, type code 252"
+   },
+   {
+    "code": "254",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Posting Error Correction Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 254"
+   },
+   {
+    "code": "255",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Check Posted and Returned",
+    "source": "SRC-BNK-06 Appendix A, type code 255"
+   },
+   {
+    "code": "256",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total ACH Return Items",
+    "source": "SRC-BNK-06 Appendix A, type code 256"
+   },
+   {
+    "code": "257",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual ACH Return Item",
+    "source": "SRC-BNK-06 Appendix A, type code 257"
+   },
+   {
+    "code": "258",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ACH Reversal Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 258"
+   },
+   {
+    "code": "260",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Rejected Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 260"
+   },
+   {
+    "code": "261",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Rejected Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 261"
+   },
+   {
+    "code": "263",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Overdraft",
+    "source": "SRC-BNK-06 Appendix A, type code 263"
+   },
+   {
+    "code": "266",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Return Item",
+    "source": "SRC-BNK-06 Appendix A, type code 266"
+   },
+   {
+    "code": "268",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Return Item Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 268"
+   },
+   {
+    "code": "270",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total ZBA Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 270"
+   },
+   {
+    "code": "271",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Net Zero-Balance Amount",
+    "source": "SRC-BNK-06 Appendix A, type code 271"
+   },
+   {
+    "code": "274",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Cumulative** ZBA or Disbursement Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 274"
+   },
+   {
+    "code": "275",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ZBA Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 275"
+   },
+   {
+    "code": "276",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ZBA Float Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 276"
+   },
+   {
+    "code": "277",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ZBA Credit Transfer",
+    "source": "SRC-BNK-06 Appendix A, type code 277"
+   },
+   {
+    "code": "278",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ZBA Credit Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 278"
+   },
+   {
+    "code": "280",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Controlled Disbursing Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 280"
+   },
+   {
+    "code": "281",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Controlled Disbursing Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 281"
+   },
+   {
+    "code": "285",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total DTC Disbursing Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 285"
+   },
+   {
+    "code": "286",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual DTC Disbursing Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 286"
+   },
+   {
+    "code": "294",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total ATM Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 294"
+   },
+   {
+    "code": "295",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "ATM Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 295"
+   },
+   {
+    "code": "301",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Commercial Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 301"
+   },
+   {
+    "code": "302",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Correspondent Bank Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 302"
+   },
+   {
+    "code": "303",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Wire Transfers In – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 303"
+   },
+   {
+    "code": "304",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Wire Transfers In – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 304"
+   },
+   {
+    "code": "305",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Fed Funds Sold",
+    "source": "SRC-BNK-06 Appendix A, type code 305"
+   },
+   {
+    "code": "306",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Fed Funds Sold",
+    "source": "SRC-BNK-06 Appendix A, type code 306"
+   },
+   {
+    "code": "307",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Trust Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 307"
+   },
+   {
+    "code": "308",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Trust Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 308"
+   },
+   {
+    "code": "309",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Value - Dated Funds",
+    "source": "SRC-BNK-06 Appendix A, type code 309"
+   },
+   {
+    "code": "310",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Commercial Deposits",
+    "source": "SRC-BNK-06 Appendix A, type code 310"
+   },
+   {
+    "code": "315",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total International Credits – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 315"
+   },
+   {
+    "code": "316",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total International Credits – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 316"
+   },
+   {
+    "code": "318",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Foreign Check Purchased",
+    "source": "SRC-BNK-06 Appendix A, type code 318"
+   },
+   {
+    "code": "319",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Late Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 319"
+   },
+   {
+    "code": "320",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Sold – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 320"
+   },
+   {
+    "code": "321",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Sold – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 321"
+   },
+   {
+    "code": "324",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Matured – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 324"
+   },
+   {
+    "code": "325",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Matured – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 325"
+   },
+   {
+    "code": "326",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Interest",
+    "source": "SRC-BNK-06 Appendix A, type code 326"
+   },
+   {
+    "code": "327",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Matured",
+    "source": "SRC-BNK-06 Appendix A, type code 327"
+   },
+   {
+    "code": "328",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Interest – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 328"
+   },
+   {
+    "code": "329",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Interest – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 329"
+   },
+   {
+    "code": "330",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Escrow Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 330"
+   },
+   {
+    "code": "331",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Escrow Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 331"
+   },
+   {
+    "code": "332",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Miscellaneous Securities Credits – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 332"
+   },
+   {
+    "code": "336",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Miscellaneous Securities Credits – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 336"
+   },
+   {
+    "code": "338",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Securities Sold",
+    "source": "SRC-BNK-06 Appendix A, type code 338"
+   },
+   {
+    "code": "340",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Broker Deposits",
+    "source": "SRC-BNK-06 Appendix A, type code 340"
+   },
+   {
+    "code": "341",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Broker Deposits – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 341"
+   },
+   {
+    "code": "342",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Broker Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 342"
+   },
+   {
+    "code": "343",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Broker Deposits – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 343"
+   },
+   {
+    "code": "344",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Back Value Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 344"
+   },
+   {
+    "code": "345",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Item in Brokers Deposit",
+    "source": "SRC-BNK-06 Appendix A, type code 345"
+   },
+   {
+    "code": "346",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Sweep Interest Income",
+    "source": "SRC-BNK-06 Appendix A, type code 346"
+   },
+   {
+    "code": "347",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Sweep Principal Sell",
+    "source": "SRC-BNK-06 Appendix A, type code 347"
+   },
+   {
+    "code": "348",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Futures Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 348"
+   },
+   {
+    "code": "349",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Principal Payments Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 349"
+   },
+   {
+    "code": "350",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Investment Sold",
+    "source": "SRC-BNK-06 Appendix A, type code 350"
+   },
+   {
+    "code": "351",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Individual Investment Sold",
+    "source": "SRC-BNK-06 Appendix A, type code 351"
+   },
+   {
+    "code": "352",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Cash Center Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 352"
+   },
+   {
+    "code": "353",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Cash Center Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 353"
+   },
+   {
+    "code": "354",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Interest Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 354"
+   },
+   {
+    "code": "355",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Investment Interest",
+    "source": "SRC-BNK-06 Appendix A, type code 355"
+   },
+   {
+    "code": "356",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Credit Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 356"
+   },
+   {
+    "code": "357",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Credit Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 357"
+   },
+   {
+    "code": "358",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "YTD Adjustment Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 358"
+   },
+   {
+    "code": "359",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Interest Adjustment Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 359"
+   },
+   {
+    "code": "360",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Credits Less Wire Transfer and Returned",
+    "source": "SRC-BNK-06 Appendix A, type code 360"
+   },
+   {
+    "code": "361",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Grand Total Credits Less Grand Total Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 361"
+   },
+   {
+    "code": "362",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Correspondent Collection",
+    "source": "SRC-BNK-06 Appendix A, type code 362"
+   },
+   {
+    "code": "363",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Correspondent Collection Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 363"
+   },
+   {
+    "code": "364",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Loan Participation",
+    "source": "SRC-BNK-06 Appendix A, type code 364"
+   },
+   {
+    "code": "366",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Currency and Coin Deposited",
+    "source": "SRC-BNK-06 Appendix A, type code 366"
+   },
+   {
+    "code": "367",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Food Stamp Letter",
+    "source": "SRC-BNK-06 Appendix A, type code 367"
+   },
+   {
+    "code": "368",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Food Stamp Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 368"
+   },
+   {
+    "code": "369",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Clearing Settlement Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 369"
+   },
+   {
+    "code": "370",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Back Value Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 370"
+   },
+   {
+    "code": "372",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Back Value Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 372"
+   },
+   {
+    "code": "373",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Customer Payroll",
+    "source": "SRC-BNK-06 Appendix A, type code 373"
+   },
+   {
+    "code": "374",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Statement Recap",
+    "source": "SRC-BNK-06 Appendix A, type code 374"
+   },
+   {
+    "code": "376",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Savings Bond Letter or Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 376"
+   },
+   {
+    "code": "377",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Treasury Tax and Loan Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 377"
+   },
+   {
+    "code": "378",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Transfer of Treasury Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 378"
+   },
+   {
+    "code": "379",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Government Checks Cash Letter Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 379"
+   },
+   {
+    "code": "381",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Government Check Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 381"
+   },
+   {
+    "code": "382",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Postal Money Order Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 382"
+   },
+   {
+    "code": "383",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Postal Money Order Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 383"
+   },
+   {
+    "code": "384",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Cash Letter Auto Charge Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 384"
+   },
+   {
+    "code": "385",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Universal Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 385"
+   },
+   {
+    "code": "386",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Cash Letter Auto Charge Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 386"
+   },
+   {
+    "code": "387",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Fine-Sort Cash Letter Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 387"
+   },
+   {
+    "code": "388",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "FRB Fine-Sort Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 388"
+   },
+   {
+    "code": "389",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Freight Payment Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 389"
+   },
+   {
+    "code": "390",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Miscellaneous Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 390"
+   },
+   {
+    "code": "391",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Universal Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 391"
+   },
+   {
+    "code": "392",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Freight Payment Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 392"
+   },
+   {
+    "code": "393",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Itemized Credit Over $10,000",
+    "source": "SRC-BNK-06 Appendix A, type code 393"
+   },
+   {
+    "code": "394",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Cumulative** Credits",
+    "source": "SRC-BNK-06 Appendix A, type code 394"
+   },
+   {
+    "code": "395",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Check Reversal",
+    "source": "SRC-BNK-06 Appendix A, type code 395"
+   },
+   {
+    "code": "397",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Float Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 397"
+   },
+   {
+    "code": "398",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Miscellaneous Fee Refund",
+    "source": "SRC-BNK-06 Appendix A, type code 398"
+   },
+   {
+    "code": "399",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Miscellaneous Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 399"
+   },
+   {
+    "code": "400",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 400"
+   },
+   {
+    "code": "401",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Debit Amount MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 401"
+   },
+   {
+    "code": "403",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Today’s Total Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 403"
+   },
+   {
+    "code": "405",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Debit Less Wire Transfers and Charge-",
+    "source": "SRC-BNK-06 Appendix A, type code 405"
+   },
+   {
+    "code": "406",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Debits not Detailed",
+    "source": "SRC-BNK-06 Appendix A, type code 406"
+   },
+   {
+    "code": "408",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Float Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 408"
+   },
+   {
+    "code": "409",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Debit (Any Type)",
+    "source": "SRC-BNK-06 Appendix A, type code 409"
+   },
+   {
+    "code": "410",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total YTD Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 410"
+   },
+   {
+    "code": "412",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Debits (Excluding Returned Items)",
+    "source": "SRC-BNK-06 Appendix A, type code 412"
+   },
+   {
+    "code": "415",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Lockbox Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 415"
+   },
+   {
+    "code": "416",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Lockbox Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 416"
+   },
+   {
+    "code": "420",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "EDI Transaction Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 420"
+   },
+   {
+    "code": "421",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "EDI Transaction Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 421"
+   },
+   {
+    "code": "422",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "EDIBANX Settlement Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 422"
+   },
+   {
+    "code": "423",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "EDIBANX Return Item Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 423"
+   },
+   {
+    "code": "430",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Payable–Through Drafts",
+    "source": "SRC-BNK-06 Appendix A, type code 430"
+   },
+   {
+    "code": "435",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Payable–Through Draft",
+    "source": "SRC-BNK-06 Appendix A, type code 435"
+   },
+   {
+    "code": "445",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ACH Concentration Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 445"
+   },
+   {
+    "code": "446",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total ACH Disbursement Funding Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 446"
+   },
+   {
+    "code": "447",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ACH Disbursement Funding Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 447"
+   },
+   {
+    "code": "450",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total ACH Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 450"
+   },
+   {
+    "code": "451",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ACH Debit Received",
+    "source": "SRC-BNK-06 Appendix A, type code 451"
+   },
+   {
+    "code": "452",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Item in ACH Disbursement or Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 452"
+   },
+   {
+    "code": "455",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Preauthorized ACH Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 455"
+   },
+   {
+    "code": "462",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Account Holder Initiated ACH Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 462"
+   },
+   {
+    "code": "463",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Corporate Trade Payment Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 463"
+   },
+   {
+    "code": "464",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Corporate Trade Payment Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 464"
+   },
+   {
+    "code": "465",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Corporate Trade Payment Settlement",
+    "source": "SRC-BNK-06 Appendix A, type code 465"
+   },
+   {
+    "code": "466",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ACH Settlement",
+    "source": "SRC-BNK-06 Appendix A, type code 466"
+   },
+   {
+    "code": "467",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "ACH Settlement Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 467"
+   },
+   {
+    "code": "468",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ACH Return Item or Adjustment Settlement",
+    "source": "SRC-BNK-06 Appendix A, type code 468"
+   },
+   {
+    "code": "469",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Miscellaneous ACH Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 469"
+   },
+   {
+    "code": "470",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Check Paid",
+    "source": "SRC-BNK-06 Appendix A, type code 470"
+   },
+   {
+    "code": "471",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Check Paid – Cumulative MTD",
+    "source": "SRC-BNK-06 Appendix A, type code 471"
+   },
+   {
+    "code": "472",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Cumulative** Checks Paid",
+    "source": "SRC-BNK-06 Appendix A, type code 472"
+   },
+   {
+    "code": "474",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Certified Check Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 474"
+   },
+   {
+    "code": "475",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Check Paid",
+    "source": "SRC-BNK-06 Appendix A, type code 475",
+    "cheque_paid": 1
+   },
+   {
+    "code": "476",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Federal Reserve Bank Letter Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 476"
+   },
+   {
+    "code": "477",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Bank Originated Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 477"
+   },
+   {
+    "code": "478",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "List Post Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 478"
+   },
+   {
+    "code": "479",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "List Post Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 479"
+   },
+   {
+    "code": "480",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Loan Payments",
+    "source": "SRC-BNK-06 Appendix A, type code 480"
+   },
+   {
+    "code": "481",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual Loan Payment",
+    "source": "SRC-BNK-06 Appendix A, type code 481"
+   },
+   {
+    "code": "482",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Bank-Originated Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 482"
+   },
+   {
+    "code": "484",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Draft",
+    "source": "SRC-BNK-06 Appendix A, type code 484"
+   },
+   {
+    "code": "485",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "DTC Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 485"
+   },
+   {
+    "code": "486",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Cash Letter Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 486"
+   },
+   {
+    "code": "487",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Cash Letter Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 487"
+   },
+   {
+    "code": "489",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Cash Letter Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 489"
+   },
+   {
+    "code": "490",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Outgoing Money Transfers",
+    "source": "SRC-BNK-06 Appendix A, type code 490"
+   },
+   {
+    "code": "491",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual Outgoing Internal Money Transfer",
+    "source": "SRC-BNK-06 Appendix A, type code 491"
+   },
+   {
+    "code": "493",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Customer Terminal Initiated Money Transfer",
+    "source": "SRC-BNK-06 Appendix A, type code 493"
+   },
+   {
+    "code": "495",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Outgoing Money Transfer",
+    "source": "SRC-BNK-06 Appendix A, type code 495"
+   },
+   {
+    "code": "496",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Money Transfer Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 496"
+   },
+   {
+    "code": "498",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Compensation",
+    "source": "SRC-BNK-06 Appendix A, type code 498"
+   },
+   {
+    "code": "500",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Automatic Transfer Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 500"
+   },
+   {
+    "code": "501",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual Automatic Transfer Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 501"
+   },
+   {
+    "code": "502",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Bond Operations Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 502"
+   },
+   {
+    "code": "505",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Book Transfer Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 505"
+   },
+   {
+    "code": "506",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Book Transfer Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 506"
+   },
+   {
+    "code": "507",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total International Money Transfer Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 507"
+   },
+   {
+    "code": "508",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual International Money Transfer Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 508"
+   },
+   {
+    "code": "510",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total International Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 510"
+   },
+   {
+    "code": "512",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Letter of Credit Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 512"
+   },
+   {
+    "code": "513",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Letter of Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 513"
+   },
+   {
+    "code": "514",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Foreign Exchange Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 514"
+   },
+   {
+    "code": "515",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Letters of Credit",
+    "source": "SRC-BNK-06 Appendix A, type code 515"
+   },
+   {
+    "code": "516",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Foreign Remittance Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 516"
+   },
+   {
+    "code": "518",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Foreign Collection Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 518"
+   },
+   {
+    "code": "522",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Foreign Checks Paid",
+    "source": "SRC-BNK-06 Appendix A, type code 522"
+   },
+   {
+    "code": "524",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Commission",
+    "source": "SRC-BNK-06 Appendix A, type code 524"
+   },
+   {
+    "code": "526",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "International Money Market Trading",
+    "source": "SRC-BNK-06 Appendix A, type code 526"
+   },
+   {
+    "code": "527",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Standing Order",
+    "source": "SRC-BNK-06 Appendix A, type code 527"
+   },
+   {
+    "code": "529",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Miscellaneous International Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 529"
+   },
+   {
+    "code": "530",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Security Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 530"
+   },
+   {
+    "code": "531",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Securities Purchased",
+    "source": "SRC-BNK-06 Appendix A, type code 531"
+   },
+   {
+    "code": "532",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Amount of Securities Purchased",
+    "source": "SRC-BNK-06 Appendix A, type code 532"
+   },
+   {
+    "code": "533",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Security Collection Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 533"
+   },
+   {
+    "code": "534",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Miscellaneous Securities DB – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 534"
+   },
+   {
+    "code": "535",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Purchase of Equity Securities",
+    "source": "SRC-BNK-06 Appendix A, type code 535"
+   },
+   {
+    "code": "536",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Miscellaneous Securities Debit – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 536"
+   },
+   {
+    "code": "537",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Collection Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 537"
+   },
+   {
+    "code": "538",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Matured Repurchase Order",
+    "source": "SRC-BNK-06 Appendix A, type code 538"
+   },
+   {
+    "code": "539",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Bankers’ Acceptances Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 539"
+   },
+   {
+    "code": "540",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Coupon Collection Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 540"
+   },
+   {
+    "code": "541",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Bankers’ Acceptances",
+    "source": "SRC-BNK-06 Appendix A, type code 541"
+   },
+   {
+    "code": "542",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Purchase of Debt Securities",
+    "source": "SRC-BNK-06 Appendix A, type code 542"
+   },
+   {
+    "code": "543",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Domestic Collection",
+    "source": "SRC-BNK-06 Appendix A, type code 543"
+   },
+   {
+    "code": "544",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Interest/Matured Principal Payment",
+    "source": "SRC-BNK-06 Appendix A, type code 544"
+   },
+   {
+    "code": "546",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Commercial paper",
+    "source": "SRC-BNK-06 Appendix A, type code 546"
+   },
+   {
+    "code": "547",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Capital Change",
+    "source": "SRC-BNK-06 Appendix A, type code 547"
+   },
+   {
+    "code": "548",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Savings Bonds Sales Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 548"
+   },
+   {
+    "code": "549",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Miscellaneous Security Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 549"
+   },
+   {
+    "code": "550",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Deposited Items Returned",
+    "source": "SRC-BNK-06 Appendix A, type code 550"
+   },
+   {
+    "code": "551",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Credit Reversals",
+    "source": "SRC-BNK-06 Appendix A, type code 551"
+   },
+   {
+    "code": "552",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Credit Reversal",
+    "source": "SRC-BNK-06 Appendix A, type code 552"
+   },
+   {
+    "code": "554",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Posting Error Correction Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 554"
+   },
+   {
+    "code": "555",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Deposited Item Returned",
+    "source": "SRC-BNK-06 Appendix A, type code 555"
+   },
+   {
+    "code": "556",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total ACH Return Items",
+    "source": "SRC-BNK-06 Appendix A, type code 556"
+   },
+   {
+    "code": "557",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual ACH Return Item",
+    "source": "SRC-BNK-06 Appendix A, type code 557"
+   },
+   {
+    "code": "558",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ACH Reversal Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 558"
+   },
+   {
+    "code": "560",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Rejected Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 560"
+   },
+   {
+    "code": "561",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual Rejected Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 561"
+   },
+   {
+    "code": "563",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Overdraft",
+    "source": "SRC-BNK-06 Appendix A, type code 563"
+   },
+   {
+    "code": "564",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Overdraft Fee",
+    "source": "SRC-BNK-06 Appendix A, type code 564"
+   },
+   {
+    "code": "566",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Return Item",
+    "source": "SRC-BNK-06 Appendix A, type code 566"
+   },
+   {
+    "code": "567",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Return Item Fee",
+    "source": "SRC-BNK-06 Appendix A, type code 567"
+   },
+   {
+    "code": "568",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Return Item Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 568"
+   },
+   {
+    "code": "570",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total ZBA Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 570"
+   },
+   {
+    "code": "574",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Cumulative ZBA Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 574"
+   },
+   {
+    "code": "575",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ZBA Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 575"
+   },
+   {
+    "code": "577",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ZBA Debit Transfer",
+    "source": "SRC-BNK-06 Appendix A, type code 577"
+   },
+   {
+    "code": "578",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ZBA Debit Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 578"
+   },
+   {
+    "code": "580",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Controlled Disbursing Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 580"
+   },
+   {
+    "code": "581",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual Controlled Disbursing Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 581"
+   },
+   {
+    "code": "583",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Disbursing Checks Paid – Early Amount",
+    "source": "SRC-BNK-06 Appendix A, type code 583"
+   },
+   {
+    "code": "584",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Disbursing Checks Paid – Later Amount",
+    "source": "SRC-BNK-06 Appendix A, type code 584"
+   },
+   {
+    "code": "585",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Disbursing Funding Requirement",
+    "source": "SRC-BNK-06 Appendix A, type code 585"
+   },
+   {
+    "code": "586",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "FRB Presentment Estimate (Fed Estimate)",
+    "source": "SRC-BNK-06 Appendix A, type code 586"
+   },
+   {
+    "code": "587",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Late Debits (After Notification)",
+    "source": "SRC-BNK-06 Appendix A, type code 587"
+   },
+   {
+    "code": "588",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Disbursing Checks Paid-Last Amount",
+    "source": "SRC-BNK-06 Appendix A, type code 588"
+   },
+   {
+    "code": "590",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total DTC Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 590"
+   },
+   {
+    "code": "594",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total ATM Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 594"
+   },
+   {
+    "code": "595",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ATM Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 595"
+   },
+   {
+    "code": "596",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total APR Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 596"
+   },
+   {
+    "code": "597",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "ARP Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 597"
+   },
+   {
+    "code": "601",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Estimated Total Disbursement",
+    "source": "SRC-BNK-06 Appendix A, type code 601"
+   },
+   {
+    "code": "602",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Adjusted Total Disbursement",
+    "source": "SRC-BNK-06 Appendix A, type code 602"
+   },
+   {
+    "code": "610",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Funds Required",
+    "source": "SRC-BNK-06 Appendix A, type code 610"
+   },
+   {
+    "code": "611",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Wire Transfers Out- CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 611"
+   },
+   {
+    "code": "612",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Wire Transfers Out – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 612"
+   },
+   {
+    "code": "613",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total International Debit – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 613"
+   },
+   {
+    "code": "614",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total International Debit – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 614"
+   },
+   {
+    "code": "615",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Federal Reserve Bank – Commercial",
+    "source": "SRC-BNK-06 Appendix A, type code 615"
+   },
+   {
+    "code": "616",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Federal Reserve Bank – Commercial Bank",
+    "source": "SRC-BNK-06 Appendix A, type code 616"
+   },
+   {
+    "code": "617",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Securities Purchased – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 617"
+   },
+   {
+    "code": "618",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Securities Purchased – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 618"
+   },
+   {
+    "code": "621",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Broker Debits – CHF",
+    "source": "SRC-BNK-06 Appendix A, type code 621"
+   },
+   {
+    "code": "622",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Broker Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 622"
+   },
+   {
+    "code": "623",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Broker Debits – FF",
+    "source": "SRC-BNK-06 Appendix A, type code 623"
+   },
+   {
+    "code": "625",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Broker Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 625"
+   },
+   {
+    "code": "626",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Fed Funds Purchased",
+    "source": "SRC-BNK-06 Appendix A, type code 626"
+   },
+   {
+    "code": "627",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Fed Funds Purchased",
+    "source": "SRC-BNK-06 Appendix A, type code 627"
+   },
+   {
+    "code": "628",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Cash Center Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 628"
+   },
+   {
+    "code": "629",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Cash Center Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 629"
+   },
+   {
+    "code": "630",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Debit Adjustments",
+    "source": "SRC-BNK-06 Appendix A, type code 630"
+   },
+   {
+    "code": "631",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Debit Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 631"
+   },
+   {
+    "code": "632",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Trust Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 632"
+   },
+   {
+    "code": "633",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Trust Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 633"
+   },
+   {
+    "code": "634",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "YTD Adjustment Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 634"
+   },
+   {
+    "code": "640",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Escrow Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 640"
+   },
+   {
+    "code": "641",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual Escrow Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 641"
+   },
+   {
+    "code": "644",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual Back Value Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 644"
+   },
+   {
+    "code": "646",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Transfer Calculation Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 646"
+   },
+   {
+    "code": "650",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Investments Purchased",
+    "source": "SRC-BNK-06 Appendix A, type code 650"
+   },
+   {
+    "code": "651",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Individual Investment purchased",
+    "source": "SRC-BNK-06 Appendix A, type code 651"
+   },
+   {
+    "code": "654",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Interest Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 654"
+   },
+   {
+    "code": "655",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Investment Interest Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 655"
+   },
+   {
+    "code": "656",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Sweep Principal Buy",
+    "source": "SRC-BNK-06 Appendix A, type code 656"
+   },
+   {
+    "code": "657",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Futures Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 657"
+   },
+   {
+    "code": "658",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Principal Payments Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 658"
+   },
+   {
+    "code": "659",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Interest Adjustment Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 659"
+   },
+   {
+    "code": "661",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Account Analysis Fee",
+    "source": "SRC-BNK-06 Appendix A, type code 661"
+   },
+   {
+    "code": "662",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Correspondent Collection Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 662"
+   },
+   {
+    "code": "663",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Correspondent Collection Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 663"
+   },
+   {
+    "code": "664",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Loan Participation",
+    "source": "SRC-BNK-06 Appendix A, type code 664"
+   },
+   {
+    "code": "665",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Intercept Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 665"
+   },
+   {
+    "code": "666",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Currency and Coin Shipped",
+    "source": "SRC-BNK-06 Appendix A, type code 666"
+   },
+   {
+    "code": "667",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Food Stamp Letter",
+    "source": "SRC-BNK-06 Appendix A, type code 667"
+   },
+   {
+    "code": "668",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Food Stamp Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 668"
+   },
+   {
+    "code": "669",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Clearing Settlement Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 669"
+   },
+   {
+    "code": "670",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Back Value Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 670"
+   },
+   {
+    "code": "672",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Back Value Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 672"
+   },
+   {
+    "code": "673",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Customer Payroll",
+    "source": "SRC-BNK-06 Appendix A, type code 673"
+   },
+   {
+    "code": "674",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Statement Recap",
+    "source": "SRC-BNK-06 Appendix A, type code 674"
+   },
+   {
+    "code": "676",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Savings Bond Letter or Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 676"
+   },
+   {
+    "code": "677",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Treasury Tax and Loan Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 677"
+   },
+   {
+    "code": "678",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Transfer of Treasury Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 678"
+   },
+   {
+    "code": "679",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Government Checks Cash Letter Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 679"
+   },
+   {
+    "code": "681",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Government Check Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 681"
+   },
+   {
+    "code": "682",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Postal Money Order Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 682"
+   },
+   {
+    "code": "683",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Postal Money Order Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 683"
+   },
+   {
+    "code": "684",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Cash Letter Auto Charge Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 684"
+   },
+   {
+    "code": "685",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Universal Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 685"
+   },
+   {
+    "code": "686",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Cash Letter Auto Charge Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 686"
+   },
+   {
+    "code": "687",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Fine-Sort Cash Letter Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 687"
+   },
+   {
+    "code": "688",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "FRB Fine-Sort Adjustment",
+    "source": "SRC-BNK-06 Appendix A, type code 688"
+   },
+   {
+    "code": "689",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "FRB Freight Payment Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 689"
+   },
+   {
+    "code": "690",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Total Miscellaneous Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 690"
+   },
+   {
+    "code": "691",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Universal Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 691"
+   },
+   {
+    "code": "692",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Freight Payment Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 692"
+   },
+   {
+    "code": "693",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Itemized Debit Over $10,000",
+    "source": "SRC-BNK-06 Appendix A, type code 693"
+   },
+   {
+    "code": "694",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Deposit Reversal",
+    "source": "SRC-BNK-06 Appendix A, type code 694"
+   },
+   {
+    "code": "695",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Deposit Correction Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 695"
+   },
+   {
+    "code": "696",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Regular Collection Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 696"
+   },
+   {
+    "code": "697",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Cumulative** Debits",
+    "source": "SRC-BNK-06 Appendix A, type code 697"
+   },
+   {
+    "code": "698",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Miscellaneous Fees",
+    "source": "SRC-BNK-06 Appendix A, type code 698"
+   },
+   {
+    "code": "699",
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Miscellaneous Debit",
+    "source": "SRC-BNK-06 Appendix A, type code 699"
+   },
+   {
+    "code": "701",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Principal Loan Balance",
+    "source": "SRC-BNK-06 Appendix A, type code 701"
+   },
+   {
+    "code": "703",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Available Commitment Amount",
+    "source": "SRC-BNK-06 Appendix A, type code 703"
+   },
+   {
+    "code": "705",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Payment Amount Due",
+    "source": "SRC-BNK-06 Appendix A, type code 705"
+   },
+   {
+    "code": "707",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Principal Amount Past Due",
+    "source": "SRC-BNK-06 Appendix A, type code 707"
+   },
+   {
+    "code": "709",
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Interest Amount Past Due",
+    "source": "SRC-BNK-06 Appendix A, type code 709"
+   },
+   {
+    "code": "720",
+    "transaction": "CR",
+    "level": "Summary",
+    "description": "Total Loan Payment",
+    "source": "SRC-BNK-06 Appendix A, type code 720"
+   },
+   {
+    "code": "721",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Amount Applied to Interest",
+    "source": "SRC-BNK-06 Appendix A, type code 721"
+   },
+   {
+    "code": "722",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Amount Applied to Principal",
+    "source": "SRC-BNK-06 Appendix A, type code 722"
+   },
+   {
+    "code": "723",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Amount Applied to Escrow",
+    "source": "SRC-BNK-06 Appendix A, type code 723"
+   },
+   {
+    "code": "724",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Amount Applied to Late Charges",
+    "source": "SRC-BNK-06 Appendix A, type code 724"
+   },
+   {
+    "code": "725",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Amount Applied to Buydown",
+    "source": "SRC-BNK-06 Appendix A, type code 725"
+   },
+   {
+    "code": "726",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Amount Applied to Misc. Fees",
+    "source": "SRC-BNK-06 Appendix A, type code 726"
+   },
+   {
+    "code": "727",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Amount Applied to Deferred Interest Detail",
+    "source": "SRC-BNK-06 Appendix A, type code 727"
+   },
+   {
+    "code": "728",
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Amount Applied to Service Charge",
+    "source": "SRC-BNK-06 Appendix A, type code 728"
+   },
+   {
+    "code": "760",
+    "transaction": "DB",
+    "level": "Summary",
+    "description": "Loan Disbursement",
+    "source": "SRC-BNK-06 Appendix A, type code 760"
+   },
+   {
+    "code": "890",
+    "transaction": "NA",
+    "level": "Detail",
+    "description": "Contains Non-monetary Information",
+    "source": "SRC-BNK-06 Appendix A, type code 890"
+   }
+  ],
+  "custom_ranges": [
+   {
+    "start": 900,
+    "end": 919,
+    "transaction": "NA",
+    "level": "Status",
+    "description": "Account Status Codes",
+    "source": "SRC-BNK-06 Appendix A, customized type codes 900-919"
+   },
+   {
+    "start": 920,
+    "end": 959,
+    "transaction": "CR",
+    "level": "Detail",
+    "description": "Credit Summary and Detail",
+    "source": "SRC-BNK-06 Appendix A, customized type codes 920-959"
+   },
+   {
+    "start": 960,
+    "end": 999,
+    "transaction": "DB",
+    "level": "Detail",
+    "description": "Debit Summary and Detail",
+    "source": "SRC-BNK-06 Appendix A, customized type codes 960-999"
+   }
+  ]
+ }
+}

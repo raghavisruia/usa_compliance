@@ -172,6 +172,9 @@ class Entry:
 	addenda: list[str] = field(default_factory=list)
 	payment_type_code: str = ""
 	bank_account: str = ""
+	# The document that the entry pays (a Payment Entry or a Payment Request), for an ACH return
+	source_doctype: str = ""
+	source_name: str = ""
 
 
 @dataclass
@@ -188,6 +191,7 @@ class NachaFile:
 		self.bank = bank
 		self.created = get_datetime(created or now_datetime())
 		self.batches: dict[tuple, Batch] = {}
+		self.traces: dict[str, dict] = {}
 		self.check_bank()
 		# One file at a time for the bank account, so two files never get the same File ID Modifier
 		lock_bank_account(bank.name)
@@ -318,6 +322,20 @@ class NachaFile:
 				sequence += 1
 				trace = f"{odfi}{sequence:07d}"
 				lines += entry_lines(entry, trace)
+				# What each trace number pays: an ACH return names the trace number (BNK-04)
+				self.traces[trace] = {
+					"doctype": entry.source_doctype,
+					"name": entry.source_name,
+					"bank_account": entry.bank_account,
+					"amount": entry.amount,
+					"prenote": entry.prenote,
+					# What the bank sends back in the returned entry, to make the match sure
+					# As the file writes it (uppercase ASCII, 15 characters)
+					"identification": ascii_text(entry.identification)[:15].strip(),
+					"routing": entry.routing[:8],
+					# The last four digits only: the marks never hold a full account number
+					"account_last4": ascii_text(entry.account_no).strip()[-4:],
+				}
 				count += 1 + len(entry.addenda)
 				entry_hash += int(entry.routing[:8])
 			# The hash keeps its last digits that fit in its field
@@ -424,12 +442,13 @@ def make_nacha_file(payment_order, bank_account) -> tuple[str, bytes]:
 	ach.stash_marks(
 		payment_order.name,
 		{
+			"traces": nacha.traces,
 			"live": {
 				entry.bank_account: str(getdate(batch.effective_date))
 				for batch in nacha.batches.values()
 				for entry in batch.entries
 				if entry.bank_account
-			}
+			},
 		},
 	)
 	filename = f"NACHA-{payment_order.name}-{nacha.created:%Y%m%d%H%M}.txt"
@@ -519,6 +538,8 @@ def order_entry(order, row, nacha: NachaFile) -> Entry:
 		debit=debit,
 		payment_type_code=payment_type_code,
 		bank_account=bank.name,
+		source_doctype=source.doctype,
+		source_name=source.name,
 	)
 	if sec == "CTX":
 		entry.addenda = ctx_addenda(order, source, entry, invoices, nacha)
@@ -580,6 +601,15 @@ def check_party_bank(bank_account: str, party_type: str, party: str, debit: bool
 	from erpnext.accounts.doctype.bank_detail_change.bank_detail_change import validate_payment_not_on_hold
 
 	validate_party_bank_account(bank_account, party_type, party)
+	# The bank returned an entry to the account (BNK-04): no file pays it until its details change
+	state, code = frappe.db.get_value("Bank Account", bank_account, ["us_ach_state", "us_ach_return_code"])
+	if state == "Returned":
+		frappe.throw(
+			_(
+				"The bank returned an ACH entry to bank account {0} ({1}). Correct the bank details of the party before the next file."
+			).format(bank_account, code or ""),
+			title=_(TITLE),
+		)
 	if not debit:
 		# On the day the money leaves (today), as core checks it
 		validate_payment_not_on_hold(party_type, party, bank_account=bank_account)
@@ -784,8 +814,10 @@ def build_prenote_file(
 				identification=bank.party[:15],
 				prenote=True,
 				bank_account=bank.name,
+				source_doctype="Bank Account",
+				source_name=bank.name,
 			)
 		)
 	content = nacha.render()
 	filename = f"NACHA-PRENOTE-{company_bank.name}-{nacha.created:%Y%m%d%H%M}.txt"
-	return filename, content.encode("ascii"), nacha.created
+	return filename, content.encode("ascii"), nacha.created, nacha.traces

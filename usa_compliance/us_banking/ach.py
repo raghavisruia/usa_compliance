@@ -68,9 +68,33 @@ def before_validate_bank_account(doc, method=None):
 		doc.branch_code = typed
 
 
+# The ACH state of a party account: only the app sets it (prenote files, live entries, returns, a
+# release by an Accounts Manager), never a save of the form or of the API
+ACH_STATE_FIELDS = ("us_ach_state", "us_ach_return_code", "us_ach_state_before_return", "us_prenote_date")
+
+
+def validate_ach_state_not_set_by_hand(doc):
+	if doc.is_new():
+		for field in ACH_STATE_FIELDS:
+			if field == "us_ach_state":
+				doc.us_ach_state = "None"
+			else:
+				doc.set(field, None)
+		return
+	before = doc.get_doc_before_save()
+	if not before:
+		return
+	# The values in the database stand (a form opened before a file or a return changed them, or a
+	# change through the API): the save keeps them
+	for field in ACH_STATE_FIELDS:
+		if cstr(doc.get(field)) != cstr(before.get(field)):
+			doc.set(field, before.get(field))
+
+
 def validate_bank_account(doc, method=None):
 	"""After the core validate: the US field shows what Branch Code holds (the old number while a
 	change waits for approval), and a new account number or routing number needs a new prenote."""
+	validate_ach_state_not_set_by_hand(doc)
 	if doc.is_company_account:
 		if doc.us_routing_number and applies(doc.company, "ach"):
 			validate_routing_number(doc.us_routing_number, _("ABA Routing Number"))
@@ -85,6 +109,7 @@ def validate_bank_account(doc, method=None):
 	):
 		doc.us_ach_state = "None"
 		doc.us_prenote_date = None
+		doc.us_ach_return_code = None
 
 
 def party_routing_number(bank) -> str:
@@ -176,9 +201,21 @@ def check_bank_file_before_download(bank_file):
 				),
 				title=_("Positive Pay"),
 			)
-	if bank_file.payment_order:
-		return  # core checks the file of an order
 	marks = frappe.parse_json(frappe.db.get_value("Bank File", bank_file.name, "us_ach_marks") or "{}")
+	for trace in (marks.get("traces") or {}).values():
+		# A file made before an ACH return of one of its accounts goes out no more
+		if (
+			trace.get("bank_account")
+			and frappe.db.get_value("Bank Account", trace["bank_account"], "us_ach_state") == "Returned"
+		):
+			frappe.throw(
+				_(
+					"The bank returned an ACH entry to bank account {0} after this file was made. Do not send the file."
+				).format(trace["bank_account"]),
+				title=_(TITLE),
+			)
+	if bank_file.payment_order:
+		return  # core checks the rest of the file of an order
 	for name in marks.get("prenote") or []:
 		bank = frappe.db.get_value("Bank Account", name, ["party_type", "party"], as_dict=True)
 		if not bank:
@@ -217,7 +254,7 @@ def make_prenote_file(company_bank_account: str, party_bank_accounts: list[str] 
 	company_bank.check_permission("read")
 	if not applies(company_bank.company, "ach"):
 		frappe.throw(_("ACH is for a company in the United States with ACH turned on."), title=_(TITLE))
-	filename, content, created = nacha.build_prenote_file(company_bank, accounts)
+	filename, content, created, traces = nacha.build_prenote_file(company_bank, accounts)
 	bank_file = store_bank_file(
 		company=company_bank.company,
 		bank_account=company_bank.name,
@@ -233,7 +270,13 @@ def make_prenote_file(company_bank_account: str, party_bank_accounts: list[str] 
 	# The accounts become Prenote sent when the file is downloaded (apply_marks_of_nacha_file)
 	bank_file.db_set(
 		"us_ach_marks",
-		frappe.as_json({"prenote": list(accounts), "prenote_date": str(getdate(created))}),
+		frappe.as_json(
+			{
+				"prenote": list(accounts),
+				"prenote_date": str(getdate(created)),
+				"traces": traces,
+			}
+		),
 		update_modified=False,
 	)
 	return bank_file.name
@@ -241,13 +284,18 @@ def make_prenote_file(company_bank_account: str, party_bank_accounts: list[str] 
 
 # Change notices of the bank (SEC-01) ---------------------------------------------------------------
 
-# SRC: SRC-BNK-05 [M] notification of change codes: C01 account number, C02 routing number, C03 both
-# (the full list is in the paid Nacha rules; the ACH return import of P06 reads the notices)
-CHANGE_NOTICE_FIELDS = {
-	"C01": ("bank_account_no",),
-	"C02": ("branch_code",),
-	"C03": ("branch_code", "bank_account_no"),
-}
+
+def change_notice_fields() -> dict[str, tuple[str, ...]]:
+	"""The bank details that each notification of change corrects, from the change codes of the
+	Nacha guide (data/nacha_return_codes.json): C01 account number, C02 routing number, C03 both."""
+	# SRC: SRC-BNK-05 nacha-iso20022-camt053-returns-guide.pdf section 5 Table 1 (Corrected Data)
+	from usa_compliance.sources import load_data
+
+	return {
+		row["code"]: tuple(sorted(row["corrected"], key=lambda field: row["corrected"][field][0]))
+		for row in load_data("nacha_return_codes")["tables"]["codes"]
+		if row.get("corrected")
+	}
 
 
 def record_change_notice(
@@ -261,7 +309,8 @@ def record_change_notice(
 	second user approves it after a call-back, and payments to the party wait until then."""
 	from erpnext.accounts.doctype.bank_detail_change.bank_detail_change import request_bank_detail_change
 
-	if code not in CHANGE_NOTICE_FIELDS:
+	fields_of = change_notice_fields()
+	if code not in fields_of:
 		frappe.throw(
 			_("Change notice {0} does not change bank details. Correct the bank account by hand.").format(
 				code
@@ -270,7 +319,7 @@ def record_change_notice(
 		)
 	values = {"bank_account_no": account_number, "branch_code": routing_number}
 	changes = {}
-	for field in CHANGE_NOTICE_FIELDS[code]:
+	for field in fields_of[code]:
 		if not values[field]:
 			frappe.throw(
 				_("Change notice {0} needs the corrected {1}.").format(

@@ -364,6 +364,8 @@ cheque_print_context = ["usa_compliance.us_banking.checks.cheque_print_context"]
 
 # The NACHA file of a payment run (core C5, ACH-02)
 bank_file_generators = {"NACHA": "usa_compliance.us_banking.nacha.make_nacha_file"}
+# Core C9: the meaning of the BAI2 type codes (SRC-BNK-06)
+bai2_type_codes = ["usa_compliance.us_banking.statements.bai2_type_codes"]
 # Core C6 holds a change of these Bank Account fields for approval, as it holds its own (DEC-099)
 bank_detail_change_fields = ["us_account_type"]
 # Core C7: a change of these company bank account fields after an approval needs a new approval,
@@ -404,6 +406,7 @@ doctype_js = {
 	"Purchase Invoice": "public/js/payee_strip.js",
 	"Payment Entry": "public/js/payee_strip.js",
 	"Cheque": "public/js/cheque.js",
+	"Bank Account": "public/js/bank_account.js",
 }
 doctype_list_js = {
 	"Payee Tax Profile": "public/js/payee_tax_profile_list.js",
