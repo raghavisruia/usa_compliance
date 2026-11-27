@@ -21,7 +21,9 @@
   "first_payment_flag_amount",
   "column_break_controls",
   "bank_change_flag_days",
-  "payment_controls_saved"
+  "payment_controls_saved",
+  "retention_section",
+  "record_retention"
  ],
  "fields": [
   {
@@ -116,13 +118,25 @@
    "hidden": 1,
    "default": "0",
    "description": "The guided setup step Payment controls was saved, with the control on or off."
+  },
+  {
+   "fieldname": "retention_section",
+   "fieldtype": "Section Break",
+   "label": "Record retention",
+   "description": "A record of a group cannot be deleted before its period ends (OTH-03). The years count from the end of the tax year of the record, plus one year for the return of that year to be filed."
+  },
+  {
+   "fieldname": "record_retention",
+   "fieldtype": "Table",
+   "label": "Record Retention",
+   "options": "US Record Retention Rule"
   }
  ],
  "grid_page_length": 50,
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-27 12:00:00.000000",
+ "modified": "2026-11-28 09:00:00.000000",
  "modified_by": "Administrator",
  "module": "USA Compliance",
  "name": "USA Compliance Settings",

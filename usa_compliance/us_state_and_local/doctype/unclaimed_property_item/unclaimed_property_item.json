@@ -1,0 +1,121 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "reference_doctype",
+  "reference_name",
+  "party_type",
+  "party",
+  "owner_name",
+  "owner_address",
+  "property_type",
+  "last_activity_date",
+  "dormant_on",
+  "amount",
+  "cheque_no",
+  "escheat_entry"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Document Type",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Document",
+   "options": "reference_doctype",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "party_type",
+   "fieldtype": "Link",
+   "label": "Party Type",
+   "options": "DocType",
+   "read_only": 1
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Dynamic Link",
+   "label": "Owner",
+   "options": "party_type",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "owner_name",
+   "fieldtype": "Data",
+   "label": "Owner Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "owner_address",
+   "fieldtype": "Link",
+   "label": "Owner Address",
+   "options": "Address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "property_type",
+   "fieldtype": "Data",
+   "label": "Property Type (NAUPA)",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_activity_date",
+   "fieldtype": "Date",
+   "label": "Last Activity",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "dormant_on",
+   "fieldtype": "Date",
+   "label": "Presumed Abandoned On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "cheque_no",
+   "fieldtype": "Data",
+   "label": "Check Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "escheat_entry",
+   "fieldtype": "Link",
+   "label": "Unclaimed Property Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US State and Local",
+ "name": "Unclaimed Property Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

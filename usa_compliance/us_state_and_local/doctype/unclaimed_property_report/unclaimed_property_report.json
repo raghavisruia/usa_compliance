@@ -1,0 +1,184 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "description": "The holder report of unclaimed property for one state and year (SL-01), with its NAUPA II file.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "state",
+  "report_year",
+  "column_break_1",
+  "as_of_date",
+  "due_on",
+  "report_type",
+  "report_number",
+  "items_section",
+  "items",
+  "total",
+  "filing_section",
+  "naupa_file",
+  "filed_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "length": 2,
+   "description": "The 2-letter code of the state."
+  },
+  {
+   "fieldname": "report_year",
+   "fieldtype": "Int",
+   "label": "Report Year",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "as_of_date",
+   "fieldtype": "Date",
+   "label": "Property Abandoned By",
+   "reqd": 1,
+   "description": "The end of the report period of the state (for example June 30 for a report due November 1). The report takes the property presumed abandoned on or before this date."
+  },
+  {
+   "fieldname": "due_on",
+   "fieldtype": "Date",
+   "label": "Report Due",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "report_type",
+   "fieldtype": "Select",
+   "label": "Report Type",
+   "options": "Remittance\nTest",
+   "default": "Remittance"
+  },
+  {
+   "fieldname": "report_number",
+   "fieldtype": "Int",
+   "label": "Report Number",
+   "default": "1",
+   "description": "1 for the first report of the year for this state; 2 and more for each later report."
+  },
+  {
+   "fieldname": "items_section",
+   "fieldtype": "Section Break",
+   "label": "Property"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Unclaimed Property Item"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "filing_section",
+   "fieldtype": "Section Break",
+   "label": "Filing"
+  },
+  {
+   "fieldname": "naupa_file",
+   "fieldtype": "Attach",
+   "label": "NAUPA II File",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "filed_on",
+   "fieldtype": "Date",
+   "label": "Filed On",
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Unclaimed Property Report",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US State and Local",
+ "name": "Unclaimed Property Report",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "write": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tax Manager",
+   "write": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "is_submittable": 1,
+ "autoname": "format:UPR-{state}-{report_year}-{##}",
+ "naming_rule": "Expression (old style)"
+}

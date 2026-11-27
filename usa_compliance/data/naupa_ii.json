@@ -1,0 +1,1040 @@
+{
+ "$comment": "Built by scripts/extract/SRC-STL-01.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-STL-01.py",
+ "tables": {
+  "records": [
+   {
+    "record": "holder",
+    "tr_code": "1",
+    "length": 625,
+    "fields": [
+     {
+      "number": "1",
+      "field": "TR-CODE",
+      "start": 1,
+      "length": 1,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "2",
+      "field": "HOLDER-TAXID",
+      "start": 2,
+      "length": 9,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "3",
+      "field": "HOLDER-TAXID-EXT",
+      "start": 11,
+      "length": 4,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "4",
+      "field": "HOLDER-RPT-YEAR",
+      "start": 15,
+      "length": 4,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "5",
+      "field": "HOLDER-RPT-TYPE",
+      "start": 19,
+      "length": 1,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "6",
+      "field": "HOLDER-RPT-NUMBER",
+      "start": 20,
+      "length": 2,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "7",
+      "field": "HOLDER-RPT-FORMAT",
+      "start": 22,
+      "length": 1,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "8",
+      "field": "HOLDER-SIC-CODE",
+      "start": 23,
+      "length": 4,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "9",
+      "field": "HOLDER-INCORPORATED-STATE",
+      "start": 27,
+      "length": 2,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "10(a)",
+      "field": "HOLDER-INC-DATE-CCYY",
+      "start": 29,
+      "length": 4,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "10(b)",
+      "field": "HOLDER-INC-DATE-MM",
+      "start": 33,
+      "length": 2,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "10(c)",
+      "field": "HOLDER-INC-DATE-DD",
+      "start": 35,
+      "length": 2,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "11",
+      "field": "HOLDER-NAME",
+      "start": 37,
+      "length": 40,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "12",
+      "field": "HOLDER-CITY",
+      "start": 77,
+      "length": 30,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "13",
+      "field": "HOLDER-COUNTY",
+      "start": 107,
+      "length": 20,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "14",
+      "field": "HOLDER-STATE",
+      "start": 127,
+      "length": 2,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "15(a)",
+      "field": "HOLDER-CONTACT1-NAME",
+      "start": 129,
+      "length": 40,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "15(b)",
+      "field": "HOLDER-CONTACT1-ADDR1",
+      "start": 169,
+      "length": 30,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "15(c)",
+      "field": "HOLDER-CONTACT1-ADDR2",
+      "start": 199,
+      "length": 30,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "15(d)",
+      "field": "HOLDER-CONTACT1-ADDR3",
+      "start": 229,
+      "length": 30,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "15(e)",
+      "field": "HOLDER-CONTACT1-CITY",
+      "start": 259,
+      "length": 30,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "15(f)",
+      "field": "HOLDER-CONTACT1-STATE",
+      "start": 289,
+      "length": 2,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "15(g)",
+      "field": "HOLDER-CONTACT1-ZIP",
+      "start": 291,
+      "length": 9,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "15(h)",
+      "field": "HOLDER-CONTACT1-COUNTRY",
+      "start": 300,
+      "length": 3,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "15(i)(1)",
+      "field": "HOLDER-CONTACT1-TEL-AC",
+      "start": 303,
+      "length": 3,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "15(i)(2)",
+      "field": "HOLDER-CONTACT1-TEL-NBR",
+      "start": 306,
+      "length": 7,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "15(i)(3)",
+      "field": "HOLDER-CONTACT1-TEL-EXTENSION",
+      "start": 313,
+      "length": 4,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "15(j)",
+      "field": "HOLDER-CONTACT1-EMAIL",
+      "start": 317,
+      "length": 50,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(a)",
+      "field": "HOLDER-CONTACT2-NAME",
+      "start": 367,
+      "length": 40,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(b)",
+      "field": "HOLDER-CONTACT2-ADDR1",
+      "start": 407,
+      "length": 30,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(c)",
+      "field": "HOLDER-CONTACT2-ADDR2",
+      "start": 437,
+      "length": 30,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(d)",
+      "field": "HOLDER-CONTACT2-ADDR3",
+      "start": 467,
+      "length": 30,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(e)",
+      "field": "HOLDER-CONTACT2-CITY",
+      "start": 497,
+      "length": 30,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(f)",
+      "field": "HOLDER-CONTACT2-STATE",
+      "start": 527,
+      "length": 2,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(g)",
+      "field": "HOLDER-CONTACT2-ZIP",
+      "start": 529,
+      "length": 9,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(h)",
+      "field": "HOLDER-CONTACT2-COUNTRY",
+      "start": 538,
+      "length": 3,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(i)(1)",
+      "field": "HOLDER-CONTACT2-TEL-AC",
+      "start": 541,
+      "length": 3,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "16(i)(2)",
+      "field": "HOLDER-CONTACT2-TEL-NBR",
+      "start": 544,
+      "length": 7,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "16(i)(3)",
+      "field": "HOLDER-CONTACT2-TEL-EXTENSION",
+      "start": 551,
+      "length": 4,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "16(j)",
+      "field": "HOLDER-CONTACT2-EMAIL",
+      "start": 555,
+      "length": 50,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "17(1)",
+      "field": "HOLDER-FAX-AC",
+      "start": 605,
+      "length": 3,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "17(2)",
+      "field": "HOLDER-FAX-NBR",
+      "start": 608,
+      "length": 7,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "18",
+      "field": "HOLDER-NAICS-CODE",
+      "start": 615,
+      "length": 6,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "19",
+      "field": "FILLER",
+      "start": 621,
+      "length": 5,
+      "type": "C",
+      "class": "M"
+     }
+    ],
+    "source": "SRC-STL-01 naupa_ii.pdf pages 19 to 20: Holder Record Format"
+   },
+   {
+    "record": "property",
+    "tr_code": "2",
+    "length": 625,
+    "fields": [
+     {
+      "number": "1",
+      "field": "TR-CODE",
+      "start": 1,
+      "length": 1,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "2",
+      "field": "PROP-SEQUENCE-NUMBER",
+      "start": 2,
+      "length": 6,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "3",
+      "field": "PROP-OWNER-TYPE",
+      "start": 8,
+      "length": 1,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "4",
+      "field": "PROP-NAME-ID",
+      "start": 9,
+      "length": 1,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "5",
+      "field": "PROP-OWNER-NAME-LAST",
+      "start": 10,
+      "length": 40,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "6",
+      "field": "PROP-OWNER-NAME-FIRST",
+      "start": 50,
+      "length": 30,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "7",
+      "field": "PROP-OWNER-NAME-MIDDLE",
+      "start": 80,
+      "length": 10,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "8",
+      "field": "PROP-OWNER-NAME-PREFIX",
+      "start": 90,
+      "length": 10,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "9",
+      "field": "PROP-OWNER-NAME-SUFFIX",
+      "start": 100,
+      "length": 10,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "10",
+      "field": "PROP-OWNER-NAME-TITLE",
+      "start": 110,
+      "length": 6,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "11(a)",
+      "field": "PROP-OWNER-ADDRESS1",
+      "start": 116,
+      "length": 30,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "11(b)",
+      "field": "PROP-OWNER-ADDRESS2",
+      "start": 146,
+      "length": 30,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "11(c)",
+      "field": "PROP-OWNER-ADDRESS3",
+      "start": 176,
+      "length": 30,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "12",
+      "field": "PROP-OWNER-CITY",
+      "start": 206,
+      "length": 30,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "13",
+      "field": "PROP-OWNER-COUNTY",
+      "start": 236,
+      "length": 20,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "14",
+      "field": "PROP-OWNER-STATE",
+      "start": 256,
+      "length": 2,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "15",
+      "field": "PROP-OWNER-ZIP",
+      "start": 258,
+      "length": 9,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "16",
+      "field": "PROP-OWNER-COUNTRY",
+      "start": 267,
+      "length": 3,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "17",
+      "field": "PROP-OWNER-TAXID",
+      "start": 270,
+      "length": 9,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "18",
+      "field": "PROP-OWNER-TAXID-EXT",
+      "start": 279,
+      "length": 2,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "19(a)",
+      "field": "PROP-OWNER-DOB-CCYY",
+      "start": 281,
+      "length": 4,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "19(b)",
+      "field": "PROP-OWNER-DOB-MM",
+      "start": 285,
+      "length": 2,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "19(c)",
+      "field": "PROP-OWNER-DOB-DD",
+      "start": 287,
+      "length": 2,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "20(a)",
+      "field": "PROP-ST-TRANS-DATE-CCYY",
+      "start": 289,
+      "length": 4,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "20(b)",
+      "field": "PROP-ST-TRANS-DATE-MM",
+      "start": 293,
+      "length": 2,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "20(c)",
+      "field": "PROP-ST-TRANS-DATE-DD",
+      "start": 295,
+      "length": 2,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "21(a)",
+      "field": "PROP-EN-TRANS-DATE-CCYY",
+      "start": 297,
+      "length": 4,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "21(b)",
+      "field": "PROP-EN-TRANS-DATE-MM",
+      "start": 301,
+      "length": 2,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "21(c)",
+      "field": "PROP-EN-TRANS-DATE-DD",
+      "start": 303,
+      "length": 2,
+      "type": "N",
+      "class": "O"
+     },
+     {
+      "number": "22",
+      "field": "PROP-PROPERTY-TYPE",
+      "start": 305,
+      "length": 4,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "23",
+      "field": "PROP-AMOUNT-REPORTED",
+      "start": 309,
+      "length": 10,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "24",
+      "field": "PROP-DEDUCTION-TYPE",
+      "start": 319,
+      "length": 2,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "25",
+      "field": "PROP-DEDUCTION-AMOUNT",
+      "start": 321,
+      "length": 10,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "26",
+      "field": "PROP-AMOUNT-ADVERTISED",
+      "start": 331,
+      "length": 10,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "27",
+      "field": "PROP-ADDITION-TYPE",
+      "start": 341,
+      "length": 2,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "28",
+      "field": "PROP-ADDITION-AMOUNT",
+      "start": 343,
+      "length": 10,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "29",
+      "field": "PROP-DELETION-TYPE",
+      "start": 353,
+      "length": 2,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "30",
+      "field": "PROP-DELETION-AMOUNT",
+      "start": 355,
+      "length": 10,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "31",
+      "field": "PROP-AMOUNT-REMITTED",
+      "start": 365,
+      "length": 10,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "32",
+      "field": "PROP-INTEREST-FLAG",
+      "start": 375,
+      "length": 1,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "33",
+      "field": "PROP-INTEREST-RATE",
+      "start": 376,
+      "length": 7,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "34",
+      "field": "PROP-STOCK-ISSUE-NAME",
+      "start": 383,
+      "length": 25,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "35",
+      "field": "PROP-STOCK-CUSIP",
+      "start": 408,
+      "length": 9,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "36",
+      "field": "PROP-NUMBER-OF-SHARES",
+      "start": 417,
+      "length": 12,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "37",
+      "field": "PROP-ADD-SHARES",
+      "start": 429,
+      "length": 12,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "38",
+      "field": "PROP-DEL-SHARES",
+      "start": 441,
+      "length": 12,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "39",
+      "field": "PROP-REM-SHARES",
+      "start": 453,
+      "length": 12,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "40",
+      "field": "PROP-UNEXCHANGED-ISSUE-NAME",
+      "start": 465,
+      "length": 25,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "41",
+      "field": "PROP-UNEXCHANGED-CUSIP",
+      "start": 490,
+      "length": 9,
+      "type": "C",
+      "class": "R"
+     },
+     {
+      "number": "42",
+      "field": "PROP-UNEXCHANGED-SHARES",
+      "start": 499,
+      "length": 12,
+      "type": "N",
+      "class": "R"
+     },
+     {
+      "number": "43",
+      "field": "PROP-ACCT-NUMBER",
+      "start": 511,
+      "length": 20,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "44",
+      "field": "PROP-CHECK-NUMBER",
+      "start": 531,
+      "length": 20,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "45",
+      "field": "PROP-DESCRIPTION",
+      "start": 551,
+      "length": 50,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "46",
+      "field": "PROP-RELATIONSHIP-CODE",
+      "start": 601,
+      "length": 2,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "47",
+      "field": "PROP-OWNER-TYPE-CODE",
+      "start": 603,
+      "length": 2,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "48",
+      "field": "FILLER",
+      "start": 605,
+      "length": 21,
+      "type": "C",
+      "class": "M"
+     }
+    ],
+    "source": "SRC-STL-01 naupa_ii.pdf pages 20 to 22: PROPERTY Record"
+   },
+   {
+    "record": "summary",
+    "tr_code": "9",
+    "length": 625,
+    "fields": [
+     {
+      "number": "1",
+      "field": "TR-CODE",
+      "start": 1,
+      "length": 1,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "2",
+      "field": "SUMM-NBR-OF-RECORDS",
+      "start": 2,
+      "length": 6,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "3",
+      "field": "SUMM-NBR-OF-PROPERTIES",
+      "start": 8,
+      "length": 6,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "4",
+      "field": "SUMM-AMOUNT-REPORTED",
+      "start": 14,
+      "length": 12,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "5",
+      "field": "SUMM-DEDUCTION-AMOUNT",
+      "start": 26,
+      "length": 12,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "6",
+      "field": "SUMM-AMOUNT-ADVERTISED",
+      "start": 38,
+      "length": 12,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "7",
+      "field": "SUMM-ADDITION-AMOUNT",
+      "start": 50,
+      "length": 12,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "8",
+      "field": "SUMM-DELETION-AMOUNT",
+      "start": 62,
+      "length": 12,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "9",
+      "field": "SUMM-AMOUNT-REMITTED",
+      "start": 74,
+      "length": 12,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "10",
+      "field": "SUMM-NBR-OF-SHARES",
+      "start": 86,
+      "length": 14,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "11",
+      "field": "SUMM-SHARES-ADD",
+      "start": 100,
+      "length": 14,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "12",
+      "field": "SUMM-SHARES-DEL",
+      "start": 114,
+      "length": 14,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "13",
+      "field": "SUMM-SHARES-REMITTED",
+      "start": 128,
+      "length": 14,
+      "type": "N",
+      "class": "M"
+     },
+     {
+      "number": "14",
+      "field": "SUMM-NEGATIVE-REPORT",
+      "start": 142,
+      "length": 1,
+      "type": "C",
+      "class": "O"
+     },
+     {
+      "number": "15",
+      "field": "SUMM-SOFTWARE-VERSION",
+      "start": 143,
+      "length": 20,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "16",
+      "field": "SUMM-CREATOR",
+      "start": 163,
+      "length": 20,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "17",
+      "field": "SUMM-CREATOR-CONTACT",
+      "start": 183,
+      "length": 70,
+      "type": "C",
+      "class": "M"
+     },
+     {
+      "number": "18",
+      "field": "FILLER",
+      "start": 253,
+      "length": 373,
+      "type": "C",
+      "class": "M"
+     }
+    ],
+    "source": "SRC-STL-01 naupa_ii.pdf pages 24 to 24: Summary Record Format"
+   }
+  ],
+  "rules": [
+   {
+    "rule": "numeric",
+    "text": "All numeric fields (type code N) must be right-justified, zero filled, with decimal points assumed.",
+    "source": "SRC-STL-01 naupa_ii.pdf page 2: Standards"
+   },
+   {
+    "rule": "character",
+    "text": "All character fields (type code C) must be left-justified, space filled.",
+    "source": "SRC-STL-01 naupa_ii.pdf page 2: Standards"
+   },
+   {
+    "rule": "separator",
+    "text": "Each record will be separated by a Carriage-Return and Line-Feed (CR/LF).",
+    "value": "\r\n",
+    "source": "SRC-STL-01 naupa_ii.pdf page 2: Standards"
+   }
+  ],
+  "property_types": [
+   {
+    "code": "CK13",
+    "meaning": "Vendor Checks",
+    "source": "SRC-STL-01 naupa_ii.pdf page 17: Property Type Codes"
+   },
+   {
+    "code": "MS01",
+    "meaning": "Wages, Payroll, Salary",
+    "source": "SRC-STL-01 naupa_ii.pdf page 17: Property Type Codes"
+   },
+   {
+    "code": "MS05",
+    "meaning": "Customer Overpayments",
+    "source": "SRC-STL-01 naupa_ii.pdf page 17: Property Type Codes"
+   },
+   {
+    "code": "MS09",
+    "meaning": "Credit Balance -- Accounts Receivable",
+    "source": "SRC-STL-01 naupa_ii.pdf page 17: Property Type Codes"
+   },
+   {
+    "code": "CK12",
+    "meaning": "Credit Checks or Memos",
+    "source": "SRC-STL-01 naupa_ii.pdf page 17: Property Type Codes"
+   }
+  ],
+  "relationship_codes": [
+   {
+    "code": "SO",
+    "meaning": "Sole Owner",
+    "source": "SRC-STL-01 naupa_ii.pdf page 16: Relationship Codes"
+   }
+  ],
+  "ownership_codes": [
+   {
+    "code": "OT",
+    "meaning": "All Owners except Aggregate or Unknown",
+    "source": "SRC-STL-01 naupa_ii.pdf page 18: Ownership Codes"
+   },
+   {
+    "code": "AP",
+    "meaning": "Aggregate Property",
+    "source": "SRC-STL-01 naupa_ii.pdf page 18: Ownership Codes"
+   }
+  ]
+ }
+}

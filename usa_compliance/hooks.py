@@ -347,7 +347,12 @@ doc_events = {
 			f"{PAYEE}.withholding.check_withholding_account",
 			f"{PAYEE}.sanctions.check_payment_hold",
 		],
+		# OTH-01: cash of more than the Form 8300 threshold from one payer
+		"on_submit": "usa_compliance.us_information_returns.form_8300.on_submit_payment",
+		"on_cancel": "usa_compliance.us_information_returns.form_8300.on_cancel_payment",
 	},
+	# OTH-03: no delete of a record before its retention period ends
+	"*": {"on_trash": "usa_compliance.retention.check_delete"},
 	"Journal Entry": {"before_submit": f"{PAYEE}.sanctions.check_payment_hold"},
 	"Bank Account": {
 		"before_validate": "usa_compliance.us_banking.ach.before_validate_bank_account",
@@ -434,7 +439,7 @@ doctype_js = {
 	"Account": "public/js/account_tax_line.js",
 	"Asset": "public/js/asset_tax.js",
 	"Purchase Invoice": ["public/js/payee_strip.js", "public/js/use_tax_strip.js"],
-	"Payment Entry": "public/js/payee_strip.js",
+	"Payment Entry": ["public/js/payee_strip.js", "public/js/form_8300_strip.js"],
 	"Cheque": "public/js/cheque.js",
 	"Bank Account": "public/js/bank_account.js",
 	"Sales Invoice": "public/js/sales_tax_strip.js",
@@ -445,8 +450,14 @@ doctype_list_js = {
 }
 
 # Core Accounting home: the filing calendar of the tax registrations and the sales tax items (ST-05)
-accounting_home_due_dates = ["usa_compliance.us_sales_tax.registration.home_due_dates"]
-accounting_home_attention = ["usa_compliance.us_sales_tax.registration.home_attention"]
+accounting_home_due_dates = [
+	"usa_compliance.us_sales_tax.registration.home_due_dates",
+	"usa_compliance.us_information_returns.form_8300.home_due_dates",
+]
+accounting_home_attention = [
+	"usa_compliance.us_sales_tax.registration.home_attention",
+	"usa_compliance.us_information_returns.form_8300.home_attention",
+]
 
 # ST-01: the certificates of a customer on its form
 override_doctype_dashboards = {"Customer": "usa_compliance.us_sales_tax.customer_dashboard.get_dashboard"}

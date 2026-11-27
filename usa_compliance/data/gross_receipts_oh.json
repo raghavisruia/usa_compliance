@@ -1,0 +1,15 @@
+{
+ "$comment": "Built by scripts/extract/SRC-STL-08.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-STL-08.py",
+ "rows": [
+  {
+   "state": "OH",
+   "tax": "Commercial activity tax",
+   "class": "all",
+   "rate": 0.0026,
+   "exclusion": 6000000.0,
+   "effective_from": "2025-01-01",
+   "source": "SRC-STL-08 cat_2023_01.pdf page 1: Major Tax Changes"
+  }
+ ]
+}

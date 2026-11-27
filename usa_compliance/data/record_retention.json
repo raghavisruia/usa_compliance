@@ -1,0 +1,34 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-94.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-94.py",
+ "rows": [
+  {
+   "group": "Income tax records",
+   "years": 3,
+   "basis": "return",
+   "source": "SRC-IRS-94 keep_records.html: Period of limitations, (1)",
+   "quote": "Keep records for 3 years if situations (4), (5), and (6) below do not apply to you."
+  },
+  {
+   "group": "Bad debt and worthless securities",
+   "years": 7,
+   "basis": "return",
+   "source": "SRC-IRS-94 keep_records.html: Period of limitations, (4)",
+   "quote": "Keep records for 7 years if you file a claim for a loss from worthless securities or bad debt deduction."
+  },
+  {
+   "group": "Employment tax records",
+   "years": 4,
+   "basis": "tax_due",
+   "source": "SRC-IRS-94 keep_records.html: employment tax records",
+   "quote": "Keep employment tax records for at least 4 years after the date that the tax becomes due or is paid, whichever is later."
+  },
+  {
+   "group": "Property records",
+   "years": 3,
+   "basis": "disposal",
+   "source": "SRC-IRS-94 keep_records.html: Are the records connected to property?",
+   "quote": "Generally, keep records relating to property until the period of limitations expires for the year in which you dispose of the property."
+  }
+ ]
+}

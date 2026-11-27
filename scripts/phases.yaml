@@ -789,3 +789,50 @@ phases:
         expect: [".form-layout", "[data-fieldname='is_tax_book']"]
     golden: []
     blocked: []
+  P10:
+    title: State, local and other federal reports
+    base: gate/P10-base
+    depends_on: [P03, P04, P07]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_state_local
+      - usa_compliance.usa_compliance.tests.test_checks
+      - usa_compliance.usa_compliance.tests.test_sales_tax
+      - usa_compliance.usa_compliance.tests.test_extractors
+      - usa_compliance.usa_compliance.tests.test_sources
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_install
+    core: []
+    sources: [SRC-STL-01, SRC-STL-02, SRC-IRS-23, SRC-IRS-24, SRC-IRS-94, SRC-STL-07, SRC-STL-08, SRC-STL-09]
+    ui:
+      - name: unclaimed-property
+        route: /app/query-report/Unclaimed%20Property
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Unclaimed Property'] !== undefined"
+      - name: unclaimed-property-report-new
+        route: /app/unclaimed-property-report/new
+        users: [accounts_manager]
+        expect: [".form-layout", "[data-fieldname='as_of_date']"]
+      - name: business-personal-property
+        route: /app/query-report/Business%20Personal%20Property
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Business Personal Property'] !== undefined"
+      - name: gross-receipts-by-state
+        route: /app/query-report/Gross%20Receipts%20by%20State
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Gross Receipts by State'] !== undefined"
+      - name: form-8300-cash-receipts
+        route: /app/query-report/Form%208300%20Cash%20Receipts
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Form 8300 Cash Receipts'] !== undefined"
+      - name: related-party-transactions
+        route: /app/query-report/Related%20Party%20Transactions
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Related Party Transactions'] !== undefined"
+      - name: payment-entry-new
+        route: /app/payment-entry/new?payment_type=Receive
+        users: [accounts_manager]
+        expect: [".form-layout"]
+    golden:
+      - file: 2026/naupa_ii_colorado.txt
+        test_module: usa_compliance.usa_compliance.tests.test_state_local
+    blocked: []

@@ -1,0 +1,22 @@
+{# SL-01: the due-diligence letter to each owner of the report #}
+<style>
+	.up-letter { font-family: sans-serif; font-size: 12pt; color: #000; page-break-after: always; max-width: 6.5in; margin: 0.75in auto; }
+	.up-letter table { border-collapse: collapse; margin: 12pt 0; }
+	.up-letter td { padding: 2pt 12pt 2pt 0; }
+</style>
+{% for item in doc.items %}
+<div class="up-letter">
+	<p>{{ frappe.format(today, {"fieldtype": "Date"}) }}</p>
+	<p>{{ (item.owner_name or item.party) | e }}
+	{% if item.owner_address %}{% set a = frappe.db.get_value("Address", item.owner_address, ["address_line1", "address_line2", "city", "us_state_code", "state", "pincode", "country"], as_dict=True) %}{% if a %}<br>{{ (a.address_line1 or "") | e }}{% if a.address_line2 %}<br>{{ a.address_line2 | e }}{% endif %}<br>{{ (a.city or "") | e }} {{ (a.us_state_code or a.state or "") | e }} {{ (a.pincode or "") | e }}{% if a.country and a.country != "United States" %}<br>{{ a.country | e }}{% endif %}{% endif %}{% endif %}</p>
+	<p>{{ _("Unclaimed property held by {0}").format(doc.company) | e }}</p>
+	<p>{{ _("Our records show property in your name that has had no activity since {0}. Unless you contact us, the law of {1} requires us to report it and send it to the state unclaimed property office.").format(frappe.format(item.last_activity_date, {"fieldtype": "Date"}), doc.state) | e }}</p>
+	<table>
+		<tr><td>{{ _("Property") }}</td><td>{{ item.reference_name | e }}{% if item.cheque_no %} ({{ _("check") }} {{ item.cheque_no | e }}){% endif %}</td></tr>
+		<tr><td>{{ _("Amount") }}</td><td>{{ frappe.format(item.amount, {"fieldtype": "Currency"}) }}</td></tr>
+	</table>
+	<p>{{ _("To keep the property, sign below and return this letter to us, or contact us, before {0}.").format(frappe.format(doc.due_on or doc.as_of_date, {"fieldtype": "Date"})) }}</p>
+	<p>{{ _("Signature") }} ______________________________ &nbsp; {{ _("Date") }} ____________</p>
+	<p>{{ doc.company | e }}</p>
+</div>
+{% endfor %}

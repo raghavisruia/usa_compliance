@@ -447,7 +447,162 @@ def get_custom_fields() -> dict:
 		],
 	}
 	fields.update(tax_depreciation_fields(macrs_classes))
+	for doctype, rows in other_report_fields(state_codes).items():
+		fields.setdefault(doctype, []).extend(rows)
 	return fields
+
+
+US_STATE_LOCAL = "eval:(frappe.boot.usa_compliance || {}).state_local"
+US_STATE_LOCAL_COMPANY = "eval:doc.country=='United States' && (frappe.boot.usa_compliance || {}).state_local"
+US_OTHER_FEDERAL = "eval:(frappe.boot.usa_compliance || {}).payee_tax"
+US_OTHER_FEDERAL_COMPANY = "eval:doc.country=='United States' && (frappe.boot.usa_compliance || {}).payee_tax"
+# The forms of cash of Form 8300 (SRC-IRS-23: cash includes U.S. and foreign currency, and a
+# cashier's check, bank draft, traveler's check or money order of $10,000 or less in some cases)
+FORMS_OF_CASH = (
+	"\nU.S. currency\nForeign currency\nCashier's check\nBank draft\nTraveler's check\nMoney order"
+)
+
+
+def other_report_fields(state_codes: list) -> dict:
+	"""P10: unclaimed property (SL-01), property tax list (SL-02), gross receipts (SL-03), Form 8300
+	(OTH-01) and related parties (OTH-02)."""
+	party = [
+		{
+			"fieldname": "us_related_section",
+			"fieldtype": "Section Break",
+			"label": "US Form 5472",
+			"collapsible": 1,
+			"insert_after": "is_frozen",
+			"depends_on": US_OTHER_FEDERAL,
+		},
+		{
+			"fieldname": "us_related_party",
+			"fieldtype": "Check",
+			"label": "Related Party (Form 5472)",
+			"insert_after": "us_related_section",
+			"depends_on": US_OTHER_FEDERAL,
+			"description": "A foreign person related to the company (25% or more ownership, or common control).",
+		},
+		{
+			"fieldname": "us_party_country",
+			"fieldtype": "Link",
+			"options": "Country",
+			"label": "Country of the Related Party",
+			"insert_after": "us_related_party",
+			"depends_on": "eval:doc.us_related_party",
+		},
+	]
+	return {
+		"Company": [
+			{
+				"fieldname": "us_foreign_owned",
+				"fieldtype": "Check",
+				"label": "25% or More Foreign-Owned",
+				"insert_after": "us_de_minimis_limit",
+				"depends_on": US_OTHER_FEDERAL_COMPANY,
+				"description": "A foreign person owns 25% or more of the company: the company files Form 5472.",
+			},
+			{
+				"fieldname": "us_unclaimed_property_account",
+				"fieldtype": "Link",
+				"options": "Account",
+				"label": "Unclaimed Property Liability Account",
+				"insert_after": "us_foreign_owned",
+				"depends_on": US_STATE_LOCAL_COMPANY,
+				"description": "The liability that holds property moved to unclaimed property until it is paid to the state.",
+			},
+			{
+				"fieldname": "us_unclaimed_contact",
+				"fieldtype": "Link",
+				"options": "User",
+				"label": "Unclaimed Property Contact",
+				"insert_after": "us_unclaimed_property_account",
+				"depends_on": US_STATE_LOCAL_COMPANY,
+				"description": "The contact of the holder report (NAUPA contact 1).",
+			},
+		],
+		"Customer": [dict(f) for f in party],
+		"Supplier": [dict(f) for f in party],
+		"Location": [
+			{
+				"fieldname": "us_property_tax_section",
+				"fieldtype": "Section Break",
+				"label": "US Property Tax",
+				"insert_after": "is_group",
+				"depends_on": US_STATE_LOCAL,
+			},
+			{
+				"fieldname": "us_state",
+				"fieldtype": "Select",
+				"label": "US State",
+				"options": "\n" + "\n".join(state_codes),
+				"insert_after": "us_property_tax_section",
+				"depends_on": US_STATE_LOCAL,
+			},
+			{
+				"fieldname": "us_county",
+				"fieldtype": "Data",
+				"label": "US County",
+				"insert_after": "us_state",
+				"depends_on": US_STATE_LOCAL,
+				"description": "The county of the business personal property list.",
+			},
+		],
+		"Item": [
+			{
+				"fieldname": "us_gross_receipts_section",
+				"fieldtype": "Section Break",
+				"label": "US Gross Receipts",
+				"collapsible": 1,
+				"insert_after": "sales_tax_withholding_category",
+				"depends_on": US_STATE_LOCAL,
+			},
+			{
+				"fieldname": "us_revenue_class",
+				"fieldtype": "Select",
+				"label": "Gross Receipts Class",
+				"options": "\nRetailing\nWholesaling\nService and other",
+				"insert_after": "us_gross_receipts_section",
+				"depends_on": US_STATE_LOCAL,
+				"description": "The class of the gross receipts taxes. Empty: Retailing for a stock item, Service and other for an item that is not a stock item.",
+			},
+		],
+		"Payment Entry": [
+			{
+				"fieldname": "us_form_of_cash",
+				"fieldtype": "Select",
+				"label": "Form of Cash (Form 8300)",
+				"options": FORMS_OF_CASH,
+				"insert_after": "us_same_day_ach",
+				"depends_on": "eval:doc.payment_type=='Receive' && (frappe.boot.usa_compliance || {}).payee_tax",
+				"print_hide": 1,
+				"description": "Empty: U.S. currency for a mode of payment of type Cash, else not cash.",
+			},
+			{
+				"fieldname": "us_form_8300_case",
+				"fieldtype": "Link",
+				"options": "Form 8300 Case",
+				"label": "Form 8300 Case",
+				"read_only": 1,
+				"no_copy": 1,
+				"insert_after": "us_form_of_cash",
+				"depends_on": "eval:doc.us_form_8300_case",
+				"print_hide": 1,
+			},
+		],
+		"Cheque": [
+			{
+				"fieldname": "us_escheat_entry",
+				"fieldtype": "Link",
+				"options": "Journal Entry",
+				"label": "Unclaimed Property Entry",
+				"read_only": 1,
+				"no_copy": 1,
+				"insert_after": "stop_payment_reason",
+				"depends_on": "eval:doc.us_escheat_entry",
+			},
+		],
+	}
 
 
 def tax_depreciation_fields(macrs_classes: str) -> dict:

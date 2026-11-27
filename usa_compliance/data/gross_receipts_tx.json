@@ -1,0 +1,30 @@
+{
+ "$comment": "Built by scripts/extract/SRC-STL-09.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-STL-09.py",
+ "rows": [
+  {
+   "state": "TX",
+   "tax": "Franchise tax",
+   "class": "retail_wholesale",
+   "rate": 0.00375,
+   "no_tax_due_threshold": 2650000.0,
+   "report_years": [
+    2026,
+    2027
+   ],
+   "source": "SRC-STL-09 tx_franchise.html: Tax Rates, Thresholds and Deduction Limits, 2026 and 2027"
+  },
+  {
+   "state": "TX",
+   "tax": "Franchise tax",
+   "class": "other",
+   "rate": 0.0075,
+   "no_tax_due_threshold": 2650000.0,
+   "report_years": [
+    2026,
+    2027
+   ],
+   "source": "SRC-STL-09 tx_franchise.html: Tax Rates, Thresholds and Deduction Limits, 2026 and 2027"
+  }
+ ]
+}

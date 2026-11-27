@@ -1,0 +1,50 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "description": "",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "document_group",
+  "years",
+  "source"
+ ],
+ "fields": [
+  {
+   "fieldname": "document_group",
+   "fieldtype": "Select",
+   "label": "Document Group",
+   "options": "Income tax records\nBad debt and worthless securities\nEmployment tax records\nForm 8300 records",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "years",
+   "fieldtype": "Int",
+   "label": "Years",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "USA Compliance",
+ "name": "US Record Retention Rule",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 0,
+ "istable": 1
+}

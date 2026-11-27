@@ -1,0 +1,80 @@
+- id: SRC-STL-01
+  revision_rule: "The date of the document on the NAUPA page (1/29/2025)"
+  effective_rule: "Applies from the date of the document; a new layout gets a new data file version"
+  extractor: scripts/extract/SRC-STL-01.py
+  used_by:
+    area: [state_local]
+    data_files: [data/naupa_ii.json]
+    code: [us_state_and_local/naupa.py]
+    print_formats: []
+    tests: [US-SL-01]
+    docs: []
+- id: SRC-STL-02
+  urls: ["https://unclaimed.org/reporting/", "https://unclaimed.org/reporting/colorado/"]
+  revision_seen: "NAUPA state-by-state reporting information, one page for each state, viewed 27 Nov 2026 (stored)"
+  revision_rule: "The SHA-256 of each state page"
+  effective_rule: "Applies from the date the page was viewed"
+  extractor: scripts/extract/SRC-STL-02.py
+  used_by:
+    area: [state_local]
+    data_files: [data/unclaimed_property_rules.json]
+    code: [us_state_and_local/unclaimed.py]
+    print_formats: []
+    tests: [US-SL-01, SL-01]
+    docs: []
+- id: SRC-IRS-23
+  urls: ["https://www.irs.gov/pub/irs-pdf/f8300.pdf", "https://www.irs.gov/businesses/small-businesses-self-employed/irs-form-8300-reference-guide"]
+  revision_seen: "Form 8300 (stored) and the IRS Form 8300 reference guide, viewed 27 Nov 2026 (stored)"
+  revision_rule: "The SHA-256 of the reference guide page"
+  effective_rule: "Applies from the date the page was viewed"
+  extractor: scripts/extract/SRC-IRS-23.py
+  used_by:
+    area: [payee_tax]
+    data_files: [data/form_8300.json, data/tax_year_values.json]
+    code: [us_information_returns/form_8300.py, retention.py]
+    print_formats: []
+    tests: [US-OTH-01, OTH-01]
+    docs: []
+- id: SRC-IRS-24
+  revision_rule: "\"Rev. Month YYYY\" in the header of the form"
+  effective_rule: "The tax years of the revision"
+  extractor: scripts/extract/SRC-IRS-24.py
+  used_by:
+    area: [payee_tax]
+    data_files: [data/form_5472.json]
+    code: [us_information_returns/report/related_party_transactions/related_party_transactions.py]
+    print_formats: []
+    tests: [OTH-02]
+    docs: []
+- id: SRC-IRS-94
+  used_by:
+    area: [usa_compliance]
+    data_files: [data/record_retention.json]
+    code: [retention.py]
+    print_formats: []
+    tests: [OTH-03]
+    docs: []
+- id: SRC-STL-07
+  used_by:
+    area: [state_local]
+    data_files: [data/gross_receipts_wa.json]
+    code: [us_state_and_local/gross_receipts.py]
+    print_formats: []
+    tests: [SL-03]
+    docs: []
+- id: SRC-STL-08
+  used_by:
+    area: [state_local]
+    data_files: [data/gross_receipts_oh.json]
+    code: [us_state_and_local/gross_receipts.py]
+    print_formats: []
+    tests: [SL-03]
+    docs: []
+- id: SRC-STL-09
+  used_by:
+    area: [state_local]
+    data_files: [data/gross_receipts_tx.json]
+    code: [us_state_and_local/gross_receipts.py]
+    print_formats: []
+    tests: [SL-03]
+    docs: []

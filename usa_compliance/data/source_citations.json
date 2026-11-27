@@ -690,6 +690,62 @@
    ]
   },
   {
+   "source_id": "SRC-IRS-23",
+   "title": "Form 8300",
+   "issuer": "IRS / FinCEN",
+   "revision": "Form 8300",
+   "url": "https://www.irs.gov/pub/irs-pdf/f8300.pdf",
+   "sha256": "b349d66c2c860bda88579989d136ee01e6b052c2b580e757c0720ba21490f34c",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-IRS-23/f8300.pdf",
+     "title": "Form 8300",
+     "revision": "Form 8300",
+     "url": "https://www.irs.gov/pub/irs-pdf/f8300.pdf",
+     "sha256": "b349d66c2c860bda88579989d136ee01e6b052c2b580e757c0720ba21490f34c",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-IRS-23/form_8300_reference_guide.html",
+     "title": "IRS Form 8300 reference guide",
+     "revision": "IRS Form 8300 reference guide, viewed 27 Nov 2026",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/irs-form-8300-reference-guide",
+     "sha256": "40c173be4ef4baefd6ce9cae9a394d992d32d9e2f486719a5839822a7dd763b8",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-IRS-24",
+   "title": "Form 5472",
+   "issuer": "IRS",
+   "revision": "Form 5472",
+   "url": "https://www.irs.gov/pub/irs-pdf/f5472.pdf",
+   "sha256": "7ac5b2c3ea1c1184cde04f52b6f2faa88d30124d8617beda350da1be5e0c2c1d",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-IRS-24/f5472.pdf",
+     "title": "Form 5472",
+     "revision": "Form 5472",
+     "url": "https://www.irs.gov/pub/irs-pdf/f5472.pdf",
+     "sha256": "7ac5b2c3ea1c1184cde04f52b6f2faa88d30124d8617beda350da1be5e0c2c1d",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-IRS-24/i5472.pdf",
+     "title": "Instructions for Form 5472",
+     "revision": "Instructions for Form 5472",
+     "url": "https://www.irs.gov/pub/irs-pdf/i5472.pdf",
+     "sha256": "a2493d8dd967b9ec085984d1e6123dc408522d1f03fe19c9acfe546e755b7ac3",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
    "source_id": "SRC-IRS-25",
    "title": "rp-25-32.pdf",
    "issuer": "IRS",
@@ -774,6 +830,34 @@
      "url": "https://www.irs.gov/pub/irs-pdf/p1915.pdf",
      "sha256": "6fc585bddc8e8de96d07eb3e83a74b819ad53e564a63daa457e19e79b5be7783",
      "retrieved_on": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-IRS-94",
+   "title": "Employment tax recordkeeping",
+   "issuer": "IRS",
+   "revision": "Employment tax recordkeeping, viewed 27 Nov 2026",
+   "url": "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping",
+   "sha256": "3468ca622ae86d47491e437149f9ca4f21c48a7bb47b822bab152a85d196547e",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-IRS-94/employment_records.html",
+     "title": "Employment tax recordkeeping",
+     "revision": "Employment tax recordkeeping, viewed 27 Nov 2026",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/employment-tax-recordkeeping",
+     "sha256": "3468ca622ae86d47491e437149f9ca4f21c48a7bb47b822bab152a85d196547e",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-IRS-94/keep_records.html",
+     "title": "How long should I keep records?",
+     "revision": "How long should I keep records, viewed 27 Nov 2026",
+     "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+     "sha256": "2754d5cf65317301b370d3ca207919751e518ef3e826e1f745a42a2a878b513e",
+     "retrieved_on": "2026-11-27"
     }
    ]
   },
@@ -1010,6 +1094,462 @@
    ]
   },
   {
+   "source_id": "SRC-STL-01",
+   "title": "NAUPA II Standard Electronic File Format",
+   "issuer": "NAUPA (National Association of State Treasurers)",
+   "revision": "NAUPA II, document dated 1/29/2025",
+   "url": "https://unclaimed.org/wp-content/uploads/NAUPAIIStandardElectronicFileFormat-1.29.25.pdf",
+   "sha256": "057217e7342293dff64baa4d74ee32b472244c6c692688a97d2b5dd5358ad8a5",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-STL-01/naupa_ii.pdf",
+     "title": "NAUPA II Standard Electronic File Format",
+     "revision": "NAUPA II, document dated 1/29/2025",
+     "url": "https://unclaimed.org/wp-content/uploads/NAUPAIIStandardElectronicFileFormat-1.29.25.pdf",
+     "sha256": "057217e7342293dff64baa4d74ee32b472244c6c692688a97d2b5dd5358ad8a5",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-STL-02",
+   "title": "State reporting information: alabama",
+   "issuer": "Each state unclaimed property office / statute",
+   "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+   "url": "https://unclaimed.org/reporting/alabama/",
+   "sha256": "986ec479e024845bfdde81da21d346f6b8094a4663dde61a5c17404173581434",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-STL-02/alabama.html",
+     "title": "State reporting information: alabama",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/alabama/",
+     "sha256": "986ec479e024845bfdde81da21d346f6b8094a4663dde61a5c17404173581434",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/alaska.html",
+     "title": "State reporting information: alaska",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/alaska/",
+     "sha256": "bf986f2cf7770bc780846bc2dd690dcd6c646e306b8d1e813d09a09778d2426f",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/arizona.html",
+     "title": "State reporting information: arizona",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/arizona/",
+     "sha256": "b4a3977bb9512e88a54e6603e5d1c261ba668db02dbe5718ffe376c5b7a47fb6",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/arkansas.html",
+     "title": "State reporting information: arkansas",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/arkansas/",
+     "sha256": "517ef92db0b6eaaac2293afa638527e42753d1d18ec6099dab0304c64e5fdecc",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/california.html",
+     "title": "State reporting information: california",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/california/",
+     "sha256": "937c410aef07550c1ec1057fc11847d8ef446810930f69346aca7500b44309d2",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/colorado.html",
+     "title": "State reporting information: colorado",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/colorado/",
+     "sha256": "a3e0898a375d1fc14e63d673a210e5a6e65973b704d190853ef31333166c7913",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/connecticut.html",
+     "title": "State reporting information: connecticut",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/connecticut/",
+     "sha256": "33694d8e86b19a04df5ba26dbf4da953281f3b7f7025524408da7f13bce67e00",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/delaware.html",
+     "title": "State reporting information: delaware",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/delaware/",
+     "sha256": "298745d9d3f7d9132cc01b26feb76c4c0e702e0b94b5ac4f2a053e9cea6e3c03",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/district-of-columbia.html",
+     "title": "State reporting information: district-of-columbia",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/district-of-columbia/",
+     "sha256": "c8fb2896bd3ceb35b33062438d192adc35b6878019521ace0e95d37a719c2404",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/florida.html",
+     "title": "State reporting information: florida",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/florida/",
+     "sha256": "024b5f51686deb93bea4c9a72b44eb11f3e0cd7f9913d4cd7f6a6d16640c2b00",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/georgia.html",
+     "title": "State reporting information: georgia",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/georgia/",
+     "sha256": "34ef948fdd1a6b38526fcf94e5d411c7a0ce4f467bf4cc7a78139552fe764183",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/guam.html",
+     "title": "State reporting information: guam",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/guam/",
+     "sha256": "524c0e0273c770809a3909bd277d12c2757f82742161f5d591d3d89cc13b79b5",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/hawaii.html",
+     "title": "State reporting information: hawaii",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/hawaii/",
+     "sha256": "860d9f0473c4d98074e3b3d7ebf86be47b11821c84c7fc9aa4ad912cdc79542f",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/idaho.html",
+     "title": "State reporting information: idaho",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/idaho/",
+     "sha256": "ec224d35614e2c2bd32289ff9b8fa470e8cc7396831abf3a15ee733cca66f039",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/illinois.html",
+     "title": "State reporting information: illinois",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/illinois/",
+     "sha256": "1d767881abb238062a7e072643e8e61b34b39fc59f34b2ef1312fa468ca133d4",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/indiana.html",
+     "title": "State reporting information: indiana",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/indiana/",
+     "sha256": "8dd6fa421b59f3fa84647a27d211da20ade301da1e9768fd511444b4d563b989",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/iowa.html",
+     "title": "State reporting information: iowa",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/iowa/",
+     "sha256": "1d4abf5217a35bc2fea73a005e8fac21e32732a17649a62b2cb791b8943960fb",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/kansas.html",
+     "title": "State reporting information: kansas",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/kansas/",
+     "sha256": "3e97a5743c2f1928d19922e359f8188c3b38c53d38e43a3da012df328bd6a138",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/kentucky.html",
+     "title": "State reporting information: kentucky",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/kentucky/",
+     "sha256": "254226be4394010b4abd4712a9de3e2beaa3f3e0e867a7f3e8bf77aaf84c5650",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/louisiana.html",
+     "title": "State reporting information: louisiana",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/louisiana/",
+     "sha256": "e112a58af8434f55483055236550306ac43f98a42a531bb094f310c3ea640563",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/maine.html",
+     "title": "State reporting information: maine",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/maine/",
+     "sha256": "acc619654061a0d42f811a572bd2b672bfb1451c26788791327b9a36d375b4fe",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/maryland.html",
+     "title": "State reporting information: maryland",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/maryland/",
+     "sha256": "a5b708239667508eb00ccd8668c6acfbd5d62e295c77175b3122e46d705a21aa",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/massachusetts.html",
+     "title": "State reporting information: massachusetts",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/massachusetts/",
+     "sha256": "c41bbeca2966184f648dea9cc0c8e8007ba75929c107b5fe0bfe29cb08a1bcc5",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/michigan.html",
+     "title": "State reporting information: michigan",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/michigan/",
+     "sha256": "818891b445ba312f71facfb9272cd9f7460909b5984bb9e18409a53b548de8ed",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/minnesota.html",
+     "title": "State reporting information: minnesota",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/minnesota/",
+     "sha256": "7de48e9eb28ebba1272cf9d849c14f0e667f9953d99dc5629cd159b82bbacc57",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/mississippi.html",
+     "title": "State reporting information: mississippi",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/mississippi/",
+     "sha256": "ef879493080d200e01d4bbf31f00d87f3ce552b2d1d7739abd4c6748bf68bf89",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/missouri.html",
+     "title": "State reporting information: missouri",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/missouri/",
+     "sha256": "555e7ac9fe60013b7b9d2341198f2766d0a2beb9f302ed12b90a57e08ae4f55c",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/montana.html",
+     "title": "State reporting information: montana",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/montana/",
+     "sha256": "9298e926d0cf25570c98c902581ad398dd216482dcfc0488eb474464221f2203",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/nebraska.html",
+     "title": "State reporting information: nebraska",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/nebraska/",
+     "sha256": "077bab09c5774276a94a126e54d79b3159716e454a78af3b7297e59172dc19a1",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/nevada.html",
+     "title": "State reporting information: nevada",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/nevada/",
+     "sha256": "28ac2db172f4255b2b195d991c7ee5d3a69587d3fc2c95a102a4c0a99cf55f5d",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/new-hampshire.html",
+     "title": "State reporting information: new-hampshire",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/new-hampshire/",
+     "sha256": "e48451b292e5ab0bbeb9fd8ca31dc882c025480b199712318c94f461ac45b4aa",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/new-jersey.html",
+     "title": "State reporting information: new-jersey",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/new-jersey/",
+     "sha256": "349e98027d3ba0fc36f100782ac700788c59d9bf721bcd6d59167c18e115664b",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/new-mexico.html",
+     "title": "State reporting information: new-mexico",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/new-mexico/",
+     "sha256": "88e45d52c59249e17830f42e8d11bd92a614b4d421b8036c12f167613f690cec",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/new-york.html",
+     "title": "State reporting information: new-york",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/new-york/",
+     "sha256": "074296ddab12bc0e1b28c170724c0b294d000edaf4345358fea84e83708292c1",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/north-carolina.html",
+     "title": "State reporting information: north-carolina",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/north-carolina/",
+     "sha256": "f79639d7e65197f390827e7097644c1a33758c4a20ad2e465d2aa9c0e85a471d",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/north-dakota.html",
+     "title": "State reporting information: north-dakota",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/north-dakota/",
+     "sha256": "f1623cc23b144367cfffcf1906d81eaadc1cfe17d1ce1c0063633d8d48ec4d35",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/ohio.html",
+     "title": "State reporting information: ohio",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/ohio/",
+     "sha256": "4e8a2be14c3fe52b5048b1346c76fed9f241d8cbaa5032d83eeb1b36e6c25160",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/oklahoma.html",
+     "title": "State reporting information: oklahoma",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/oklahoma/",
+     "sha256": "dabbfdb2f9b5687d91d5777d994139a76eb1a441f70f11e1bbe657b375cc7edd",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/oregon.html",
+     "title": "State reporting information: oregon",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/oregon/",
+     "sha256": "f747a6d564382cfee3fa8450423bb9e2a5c81ef0412244f9bffa7b2ba696606d",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/pennsylvania.html",
+     "title": "State reporting information: pennsylvania",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/pennsylvania/",
+     "sha256": "68520341e39753966b458019d69cc9cf810b2e05c44faddd4e60f6b2498b1c7c",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/rhode-island.html",
+     "title": "State reporting information: rhode-island",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/rhode-island/",
+     "sha256": "dae600d40190e43e312c94c1899fc551ffe21410b148c9c96fe3dbd90b86fbb9",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/south-carolina.html",
+     "title": "State reporting information: south-carolina",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/south-carolina/",
+     "sha256": "f318f0645605181ee5d7f5b699700d583f81b53fdcbfaa58ab43ac16ace42118",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/south-dakota.html",
+     "title": "State reporting information: south-dakota",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/south-dakota/",
+     "sha256": "afb01cd4c9d69e9f8eda3ca659c544baa6da427a16023b9581e46ce876131d46",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/tennessee.html",
+     "title": "State reporting information: tennessee",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/tennessee/",
+     "sha256": "484011f533e451075b5aaa31cac7d3aa04410e7a00d85d450cdac61860171889",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/texas.html",
+     "title": "State reporting information: texas",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/texas/",
+     "sha256": "bdcada4595e236d0592a4ee4423667add6933d36d6fb2b4373ec27d9d53ea087",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/us-virgin-islands.html",
+     "title": "State reporting information: us-virgin-islands",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/us-virgin-islands/",
+     "sha256": "deb0aeb9e27adba3d543fddfa02366d63fd6b6e06c462302080f76e29f6cbedb",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/utah.html",
+     "title": "State reporting information: utah",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/utah/",
+     "sha256": "f43f5b42d9b7cbe61500bd4c7e94b68aa74aeaaa4e72ec975b4648365aec6daf",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/vermont.html",
+     "title": "State reporting information: vermont",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/vermont/",
+     "sha256": "92c30b99694dd887b005f8204bba93e5f98f2b7ad8f92d2fd3ce881e64593efd",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/virginia.html",
+     "title": "State reporting information: virginia",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/virginia/",
+     "sha256": "62b3089fd23983cbb008a2ddc58b3cfd9042a243e4b0068cdf7fd7579f56e00b",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/washington.html",
+     "title": "State reporting information: washington",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/washington/",
+     "sha256": "a62eaba0686b589a6cc25b616f80b4b01074cd15ff6930253d0307b628c6e6f6",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/west-virginia.html",
+     "title": "State reporting information: west-virginia",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/west-virginia/",
+     "sha256": "257fe720d77f277800838472f15c4e5ddec75ca8d4f6f855d9652c8959bf64db",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/wisconsin.html",
+     "title": "State reporting information: wisconsin",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/wisconsin/",
+     "sha256": "93b0c1138c151bd85b8c116f4c4e15396272925e1ce55b547958d6a5d3112f9d",
+     "retrieved_on": "2026-11-27"
+    },
+    {
+     "file": "sources/SRC-STL-02/wyoming.html",
+     "title": "State reporting information: wyoming",
+     "revision": "NAUPA state-by-state reporting information, viewed 27 Nov 2026",
+     "url": "https://unclaimed.org/reporting/wyoming/",
+     "sha256": "6cddb2dcfcb79c5ca05152d409cebe538de92533529c9bad0d266c1c25daa76f",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
    "source_id": "SRC-STL-04",
    "title": "USPS Publication 28, Appendix B: Two-Letter State and Possession Abbreviations",
    "issuer": "USPS",
@@ -1066,6 +1606,66 @@
      "url": "https://www.ftb.ca.gov/forms/misc/1017.html",
      "sha256": "e442341062978a98c5ad342beba60c83b5022a7d7ac5af184f2bd680b3716804",
      "retrieved_on": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-STL-07",
+   "title": "Washington B&O tax classifications",
+   "issuer": "Washington Department of Revenue",
+   "revision": "B&O tax classifications, viewed 27 Nov 2026",
+   "url": "https://dor.wa.gov/taxes-rates/business-occupation-tax/business-occupation-tax-classifications",
+   "sha256": "bd25eca9de154725a993de55b3843330455f605177978494a0a141b62c0b42a2",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-STL-07/wa_bo_classifications.html",
+     "title": "Washington B&O tax classifications",
+     "revision": "B&O tax classifications, viewed 27 Nov 2026",
+     "url": "https://dor.wa.gov/taxes-rates/business-occupation-tax/business-occupation-tax-classifications",
+     "sha256": "bd25eca9de154725a993de55b3843330455f605177978494a0a141b62c0b42a2",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-STL-08",
+   "title": "Ohio CAT information release 2023-01",
+   "issuer": "Ohio Department of Taxation",
+   "revision": "CAT 2023-01 information release",
+   "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/commercial_activities/information_releases/CAT_2023-01_info_release.pdf",
+   "sha256": "0e1c2a14a7bf138a9592c8ab8041f25f0b94fca86b2f593f06d51acfde05cfba",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-STL-08/cat_2023_01.pdf",
+     "title": "Ohio CAT information release 2023-01",
+     "revision": "CAT 2023-01 information release",
+     "url": "https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/commercial_activities/information_releases/CAT_2023-01_info_release.pdf",
+     "sha256": "0e1c2a14a7bf138a9592c8ab8041f25f0b94fca86b2f593f06d51acfde05cfba",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-STL-09",
+   "title": "Texas franchise tax",
+   "issuer": "Texas Comptroller of Public Accounts",
+   "revision": "Franchise tax page, viewed 27 Nov 2026",
+   "url": "https://comptroller.texas.gov/taxes/franchise/",
+   "sha256": "e293b7b86eedc212677ed1af392cc9c4551a6c6a02243185c43f6c6dd52f2804",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-STL-09/tx_franchise.html",
+     "title": "Texas franchise tax",
+     "revision": "Franchise tax page, viewed 27 Nov 2026",
+     "url": "https://comptroller.texas.gov/taxes/franchise/",
+     "sha256": "e293b7b86eedc212677ed1af392cc9c4551a6c6a02243185c43f6c6dd52f2804",
+     "retrieved_on": "2026-11-27"
     }
    ]
   }

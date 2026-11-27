@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "description": "The dormancy period and the report due date of one state and property type (SL-01). Shipped rows come from SRC-STL-02; a row you add takes precedence over the shipped row.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "state",
+  "property_kind",
+  "dormancy_years",
+  "column_break_1",
+  "report_due_month",
+  "report_due_day",
+  "due_diligence_days",
+  "source_section",
+  "source",
+  "shipped"
+ ],
+ "fields": [
+  {
+   "fieldname": "state",
+   "fieldtype": "Data",
+   "label": "State",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "length": 2
+  },
+  {
+   "fieldname": "property_kind",
+   "fieldtype": "Select",
+   "label": "Property Type",
+   "options": "Vendor payments\nWages\nCredit balances",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "dormancy_years",
+   "fieldtype": "Float",
+   "label": "Dormancy (Years)",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "report_due_month",
+   "fieldtype": "Int",
+   "label": "Report Due Month",
+   "reqd": 1
+  },
+  {
+   "fieldname": "report_due_day",
+   "fieldtype": "Int",
+   "label": "Report Due Day",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_diligence_days",
+   "fieldtype": "Int",
+   "label": "Due Diligence Letter (Days Before Due)",
+   "description": "Empty: no stored period; the letters are printed on request."
+  },
+  {
+   "fieldname": "source_section",
+   "fieldtype": "Section Break",
+   "label": "Source"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source Document",
+   "reqd": 1,
+   "description": "The stored source (register ID and page) or the state document of a row you add."
+  },
+  {
+   "fieldname": "shipped",
+   "fieldtype": "Check",
+   "label": "Shipped With the App",
+   "read_only": 1,
+   "description": "A shipped row follows the stored source at each update; add your own row to change it."
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US State and Local",
+ "name": "Unclaimed Property Rule",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Accounts Manager",
+   "write": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tax Manager",
+   "write": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "format:{state}-{property_kind}-{##}",
+ "naming_rule": "Expression (old style)"
+}

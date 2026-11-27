@@ -1,0 +1,54 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-24.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-24.py",
+ "rows": [
+  {
+   "line": "9",
+   "caption": "Sales of stock in trade (inventory)",
+   "fills": "received:stock",
+   "source": "SRC-IRS-24 f5472.pdf page 2 Part IV line 9"
+  },
+  {
+   "line": "10",
+   "caption": "Sales of tangible property other than stock in trade",
+   "fills": "received:fixed_asset",
+   "source": "SRC-IRS-24 f5472.pdf page 2 Part IV line 10"
+  },
+  {
+   "line": "15",
+   "caption": "Consideration received for technical, managerial, engineering, construction, scientific, or like services",
+   "fills": "received:service",
+   "source": "SRC-IRS-24 f5472.pdf page 2 Part IV line 15"
+  },
+  {
+   "line": "22",
+   "caption": "Total. Combine amounts on lines 9 through 21",
+   "fills": "received:total",
+   "source": "SRC-IRS-24 f5472.pdf page 2 Part IV line 22"
+  },
+  {
+   "line": "23",
+   "caption": "Purchases of stock in trade (inventory)",
+   "fills": "paid:stock",
+   "source": "SRC-IRS-24 f5472.pdf page 2 Part IV line 23"
+  },
+  {
+   "line": "24",
+   "caption": "Purchases of tangible property other than stock in trade",
+   "fills": "paid:fixed_asset",
+   "source": "SRC-IRS-24 f5472.pdf page 2 Part IV line 24"
+  },
+  {
+   "line": "29",
+   "caption": "Consideration paid for technical, managerial, engineering, construction, scientific, or like services",
+   "fills": "paid:service",
+   "source": "SRC-IRS-24 f5472.pdf page 2 Part IV line 29"
+  },
+  {
+   "line": "36",
+   "caption": "Total. Combine amounts on lines 23 through 35",
+   "fills": "paid:total",
+   "source": "SRC-IRS-24 f5472.pdf page 2 Part IV line 36"
+  }
+ ]
+}

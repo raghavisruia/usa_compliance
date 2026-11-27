@@ -25,6 +25,8 @@ def after_migrate():
 	save_default_settings()
 	sync_shipped_values()
 	make_custom_fields()
+	set_default_retention()
+	sync_unclaimed_rules()
 	set_us_print_defaults()
 	copy_core_1099_flags()
 	frappe.db.add_unique("Payee Tax Profile", ["party_type", "party"], constraint_name="unique_party")
@@ -197,3 +199,17 @@ def make_roles():
 			)
 			created.add(role)
 	frappe.db.set_default(CREATED_ROLES_KEY, frappe.as_json(sorted(created)))
+
+
+def set_default_retention():
+	"""OTH-03: the record retention periods of the sources, when the settings have none."""
+	from usa_compliance.retention import set_default_rules
+
+	set_default_rules()
+
+
+def sync_unclaimed_rules():
+	"""SL-01: the shipped Unclaimed Property Rule rows follow the stored data."""
+	from usa_compliance.us_state_and_local.unclaimed import sync_shipped_rules
+
+	sync_shipped_rules()

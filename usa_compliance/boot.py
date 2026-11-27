@@ -15,6 +15,7 @@ def extend_bootinfo(bootinfo):
 		"sales_tax": has_us_company and area_enabled("sales_tax"),
 		"income_tax": has_us_company and area_enabled("income_tax"),
 		"tax_depreciation": has_us_company and area_enabled("tax_depreciation"),
+		"state_local": has_us_company and area_enabled("state_local"),
 		"inventory_cash_method": has_us_company and inventory_cash_method_available(),
 		# The fields of an account show for an account of a US company only
 		"us_companies": frappe.get_all("Company", filters={"country": US_COUNTRY}, pluck="name")

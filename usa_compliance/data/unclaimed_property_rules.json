@@ -1,0 +1,748 @@
+{
+ "$comment": "Built by scripts/extract/SRC-STL-02.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-STL-02.py",
+ "rows": [
+  {
+   "state": "AL",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 1.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 alabama.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "AK",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 100.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 alaska.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "AR",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 arkansas.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "CA",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 10,
+    "day": 31
+   },
+   "aggregate_amount": null,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 california.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "CO",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 25.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 colorado.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "CT",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 3,
+    "day": 30
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 connecticut.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "DE",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 5.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 3,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 delaware.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "DC",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 district-of-columbia.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "FL",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 5,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 florida.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "GA",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 georgia.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "HI",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 hawaii.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "ID",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": null,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 idaho.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "IN",
+   "dormancy_years": {
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 indiana.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "IA",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 iowa.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "KS",
+   "dormancy_years": {
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 100.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 kansas.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "KY",
+   "dormancy_years": {
+    "wages": 3.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 kentucky.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "LA",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 10.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 louisiana.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "ME",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 maine.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "MD",
+   "dormancy_years": {
+    "wages": 3.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 10,
+    "day": 31
+   },
+   "aggregate_amount": 100.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 maryland.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "MA",
+   "dormancy_years": {
+    "wages": 3.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 100.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 massachusetts.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "MI",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 7,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 michigan.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "MN",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 10,
+    "day": 31
+   },
+   "aggregate_amount": 100.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 minnesota.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "MS",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 5.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 100.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 mississippi.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "MO",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 3.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 missouri.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "MT",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 montana.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "NE",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 nebraska.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "NV",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 10,
+    "day": 31
+   },
+   "aggregate_amount": null,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 nevada.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "NH",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 new-hampshire.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "NJ",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 new-jersey.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "NM",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 new-mexico.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "NC",
+   "dormancy_years": {
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 north-carolina.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "ND",
+   "dormancy_years": {
+    "vendor": 2.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 25.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 north-dakota.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "OH",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 ohio.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "OK",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 oklahoma.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "OR",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 0.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 oregon.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "PA",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 2.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 4,
+    "day": 15
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 pennsylvania.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "RI",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 rhode-island.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "SC",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 south-carolina.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "SD",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": null,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 south-dakota.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "TX",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 7,
+    "day": 1
+   },
+   "aggregate_amount": 25.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 texas.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "UT",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 utah.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "VT",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 5,
+    "day": 1
+   },
+   "aggregate_amount": 25.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 vermont.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "VA",
+   "dormancy_years": {
+    "wages": 1.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 100.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 virginia.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "WA",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 10,
+    "day": 31
+   },
+   "aggregate_amount": null,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 washington.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "WV",
+   "dormancy_years": {
+    "vendor": 3.0,
+    "wages": 1.0,
+    "credit": 3.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 3.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 west-virginia.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "WI",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0,
+    "credit": 5.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": true,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 wisconsin.html: Dormancy Periods; Reporting and Payment Due Dates"
+  },
+  {
+   "state": "WY",
+   "dormancy_years": {
+    "vendor": 5.0,
+    "wages": 1.0
+   },
+   "report_due": {
+    "month": 11,
+    "day": 1
+   },
+   "aggregate_amount": 50.0,
+   "negative_report_required": false,
+   "naupa_ii": true,
+   "source": "SRC-STL-02 wyoming.html: Dormancy Periods; Reporting and Payment Due Dates"
+  }
+ ]
+}

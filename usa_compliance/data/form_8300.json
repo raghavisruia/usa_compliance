@@ -1,0 +1,29 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-23.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-23.py",
+ "rows": [
+  {
+   "threshold": 10000,
+   "threshold_rule": "more than",
+   "due_days": 15,
+   "due_moves_to_next_business_day": true,
+   "window_months": 12,
+   "new_count_after_filing": true,
+   "statement_due": {
+    "month": 1,
+    "day": 31,
+    "year_offset": 1
+   },
+   "keep_years": 5,
+   "source": "SRC-IRS-23 form_8300_reference_guide.html: Introduction; When to report payments; Multiple payments; Required written statement for customers; Recordkeeping",
+   "quotes": [
+    "The law requires trades and businesses report cash payments of more than $10,000",
+    "Generally, a business must file Form 8300 within 15 days after they receive the cash. If the 15th day falls on a Saturday, Sunday, or holiday the business must file the report on the next business day.",
+    "If the first payment is not more than $10,000, the business adds the first payment and any later payments made within one year of the first payment.",
+    "After business files first Form 8300, it must start a new count of cash payments received from the buyer.",
+    "Notification statements must be provided to customers by January 31 of the year following the cash transaction.",
+    "A business should keep a copy of every Form 8300 it files, supporting documentation and the required statement it sends to customers, for at least five years from the date filed."
+   ]
+  }
+ ]
+}
