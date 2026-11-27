@@ -1,0 +1,146 @@
+{
+ "actions": [],
+ "creation": "2026-11-28 09:00:00.000000",
+ "description": "INF-13: the authorization of a company for the transmission of its information returns through IRIS A2A in one tax year.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "tax_year",
+  "transmitter",
+  "column_break_1",
+  "signer_name",
+  "signer_title",
+  "authorization_section",
+  "authorization_text",
+  "signed",
+  "signed_by",
+  "signed_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Int",
+   "label": "Tax Year",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "transmitter",
+   "fieldtype": "Select",
+   "label": "Transmitter",
+   "options": "Own IRIS TCC\nFrappe IRIS service",
+   "reqd": 1,
+   "default": "Own IRIS TCC",
+   "description": "Frappe IRIS service: when the Frappe transmission service is live (owner step X2)."
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signer_name",
+   "fieldtype": "Data",
+   "label": "Signer",
+   "reqd": 1,
+   "description": "An officer of the company who may sign its returns."
+  },
+  {
+   "fieldname": "signer_title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "authorization_section",
+   "fieldtype": "Section Break",
+   "label": "Authorization"
+  },
+  {
+   "fieldname": "authorization_text",
+   "fieldtype": "Small Text",
+   "label": "Authorization Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed",
+   "fieldtype": "Check",
+   "label": "I Sign This Authorization",
+   "description": "The signer authorizes the transmitter to send the information returns of the company for the tax year to the IRS through IRIS A2A."
+  },
+  {
+   "fieldname": "signed_by",
+   "fieldtype": "Link",
+   "label": "Signed By User",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_on",
+   "fieldtype": "Datetime",
+   "label": "Signed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "IRIS Filing Authorization",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-11-28 09:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "US Information Returns",
+ "name": "IRIS Filing Authorization",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "write": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1,
+   "submit": 1,
+   "cancel": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Tax Manager",
+   "write": 1,
+   "email": 1,
+   "print": 1,
+   "export": 1,
+   "submit": 1,
+   "cancel": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "is_submittable": 1,
+ "autoname": "format:IRIS-AUTH-{company}-{tax_year}-{##}",
+ "naming_rule": "Expression (old style)",
+ "title_field": "company"
+}

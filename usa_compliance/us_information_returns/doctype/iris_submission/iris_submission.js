@@ -39,3 +39,20 @@ frappe.ui.form.on("IRIS Submission", {
 		});
 	},
 });
+
+// INF-13: send a submitted A2A submission once (needs the IRIS schemas of the year, owner step X2)
+frappe.ui.form.on("IRIS Submission", {
+	refresh(frm) {
+		if (frm.doc.docstatus !== 1 || frm.doc.channel !== "A2A" || frm.doc.receipt_id) return;
+		if (!frappe.user.has_role(["Tax Manager", "System Manager"])) return;
+		if (frm.doc.status === "Result unknown") return;
+		frm.add_custom_button(__("Send by A2A"), () =>
+			frappe.confirm(
+				__(
+					"Send this submission to IRIS? A file that IRIS received cannot be sent again."
+				),
+				() => frm.call("send_by_a2a").then(() => frm.reload_doc())
+			)
+		);
+	},
+});

@@ -51,6 +51,16 @@ def get_custom_fields() -> dict:
 	fields = {
 		"Address": [
 			{
+				"fieldname": "us_usps_verified_on",
+				"fieldtype": "Datetime",
+				"label": "USPS Verified On",
+				"read_only": 1,
+				"no_copy": 1,
+				"insert_after": "pincode",
+				"depends_on": "eval:doc.us_usps_verified_on",
+				"description": "LOC-09: the date the user took the USPS form of the address for mailing.",
+			},
+			{
 				"fieldname": "us_state_code",
 				"fieldtype": "Select",
 				"label": "State (USPS code)",

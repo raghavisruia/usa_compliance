@@ -23,7 +23,19 @@
   "bank_change_flag_days",
   "payment_controls_saved",
   "retention_section",
-  "record_retention"
+  "record_retention",
+  "iris_section",
+  "iris_channel",
+  "iris_environment",
+  "iris_tcc",
+  "iris_column",
+  "iris_api_client_id",
+  "iris_user_id",
+  "iris_jwk_kid",
+  "usps_section",
+  "usps_client_id",
+  "usps_column",
+  "usps_client_secret"
  ],
  "fields": [
   {
@@ -130,13 +142,88 @@
    "fieldtype": "Table",
    "label": "Record Retention",
    "options": "US Record Retention Rule"
+  },
+  {
+   "fieldname": "iris_section",
+   "fieldtype": "Section Break",
+   "label": "IRIS A2A",
+   "collapsible": 1,
+   "description": "INF-13: the channel of the 1099 filings. A2A with your own IRIS TCC needs an API Client ID, the kid of your JWK and its RSA private key (Pub 5718 sections 1.4 and 3.1). The private key is a PEM file on the server, named by the key usa_iris_private_key_path of the site configuration: it is never stored in the database."
+  },
+  {
+   "fieldname": "iris_channel",
+   "fieldtype": "Select",
+   "label": "IRIS Channel",
+   "options": "CSV\nA2A",
+   "default": "CSV"
+  },
+  {
+   "fieldname": "iris_environment",
+   "fieldtype": "Select",
+   "label": "IRIS Environment",
+   "options": "ATS\nProduction",
+   "default": "ATS",
+   "depends_on": "eval:doc.iris_channel=='A2A'",
+   "description": "ATS is the IRS test system. Production files live returns."
+  },
+  {
+   "fieldname": "iris_tcc",
+   "fieldtype": "Data",
+   "label": "IRIS TCC",
+   "length": 5,
+   "depends_on": "eval:doc.iris_channel=='A2A'"
+  },
+  {
+   "fieldname": "iris_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "iris_api_client_id",
+   "fieldtype": "Data",
+   "label": "API Client ID",
+   "depends_on": "eval:doc.iris_channel=='A2A'"
+  },
+  {
+   "fieldname": "iris_user_id",
+   "fieldtype": "Data",
+   "label": "IRIS User ID",
+   "depends_on": "eval:doc.iris_channel=='A2A'",
+   "description": "The full IRIS User ID of the A2A Setup Complete page."
+  },
+  {
+   "fieldname": "iris_jwk_kid",
+   "fieldtype": "Data",
+   "label": "JWK Key ID (kid)",
+   "depends_on": "eval:doc.iris_channel=='A2A'"
+  },
+  {
+   "fieldname": "usps_section",
+   "fieldtype": "Section Break",
+   "label": "USPS Addresses API",
+   "collapsible": 1,
+   "description": "LOC-09: Verify for mailing on a US address uses your own USPS developer credentials. The USPS terms allow the API for mailing only."
+  },
+  {
+   "fieldname": "usps_client_id",
+   "fieldtype": "Data",
+   "label": "USPS Client ID"
+  },
+  {
+   "fieldname": "usps_column",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "usps_client_secret",
+   "fieldtype": "Password",
+   "label": "USPS Client Secret",
+   "permlevel": 1
   }
  ],
  "grid_page_length": 50,
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-28 09:00:00.000000",
+ "modified": "2026-11-28 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "USA Compliance",
  "name": "USA Compliance Settings",
@@ -155,6 +242,12 @@
   {
    "read": 1,
    "role": "Accounts Manager"
+  },
+  {
+   "permlevel": 1,
+   "read": 1,
+   "write": 1,
+   "role": "System Manager"
   }
  ],
  "row_format": "Dynamic",

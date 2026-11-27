@@ -1598,6 +1598,26 @@
    ]
   },
   {
+   "source_id": "SRC-STL-03",
+   "title": "USPS API examples (Postman collection)",
+   "issuer": "USPS",
+   "revision": "USPS api-examples Postman collection, main branch, viewed 27 Nov 2026",
+   "url": "https://raw.githubusercontent.com/USPS/api-examples/main/Example-Postman.postman_collection.json",
+   "sha256": "47def817b304d6fb9a443a581cbf1add76f5377fb718531ea20424f9c0a11923",
+   "retrieved_on": "2026-11-27",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-STL-03/usps_postman_collection.json",
+     "title": "USPS API examples (Postman collection)",
+     "revision": "USPS api-examples Postman collection, main branch, viewed 27 Nov 2026",
+     "url": "https://raw.githubusercontent.com/USPS/api-examples/main/Example-Postman.postman_collection.json",
+     "sha256": "47def817b304d6fb9a443a581cbf1add76f5377fb718531ea20424f9c0a11923",
+     "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
    "source_id": "SRC-STL-04",
    "title": "USPS Publication 28, Appendix B: Two-Letter State and Possession Abbreviations",
    "issuer": "USPS",

@@ -858,3 +858,31 @@ phases:
         expect: [".form-layout", "[data-fieldname='category_column']"]
     golden: []
     blocked: []
+  P12:
+    title: Live services
+    base: gate/P12-base
+    depends_on: [P03]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_live_services
+      - usa_compliance.usa_compliance.tests.test_information_returns
+      - usa_compliance.usa_compliance.tests.test_locale
+      - usa_compliance.usa_compliance.tests.test_extractors
+      - usa_compliance.usa_compliance.tests.test_sources
+      - usa_compliance.usa_compliance.tests.test_install
+    core: []
+    sources: [SRC-IRS-16, SRC-STL-03]
+    ui:
+      - name: iris-filing-authorization-new
+        route: /app/iris-filing-authorization/new
+        users: [tax_manager]
+        expect: [".form-layout"]
+      - name: usa-compliance-settings
+        route: /app/usa-compliance-settings
+        users: [tax_manager]
+        expect: [".form-layout"]
+    golden: []
+    blocked:
+      - {requirement: "INF-13 (A2A XML and the ATS run)", step: X2, what: "the IRIS schemas of the tax year (Secure Object Repository) and Frappe's TCC, API Client ID and JWK"}
+      - {requirement: "INF-17 (the hosted transmission service)", step: X2, what: "Frappe's IRIS TCC with the Transmitter role and the IRS rules for a transmitter"}
+      - {requirement: "PTP-05 live (TIN Matching bulk run)", step: X5, what: "an IRS e-Services account for TIN Matching"}
+      - {requirement: "LOC-09 live (USPS call)", step: X6, what: "USPS developer credentials and the written check of the permitted use"}

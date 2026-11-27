@@ -1,0 +1,21 @@
+- id: SRC-IRS-16
+  used_by:
+    area: [information_returns]
+    data_files: [data/cfsf_states.json, data/iris_a2a.json]
+    code: [us_information_returns/filing.py, us_information_returns/iris_a2a.py]
+    print_formats: []
+    tests: [INF-11, INF-13]
+    docs: [docs/iris-transmission-service.md]
+- id: SRC-STL-03
+  urls: ["https://developers.usps.com/addressesv3", "https://github.com/USPS/api-examples"]
+  revision_seen: "USPS api-examples Postman collection (main branch), viewed 27 Nov 2026, stored"
+  revision_rule: "The SHA-256 of the collection"
+  effective_rule: "Applies from the date the collection was viewed"
+  extractor: scripts/extract/SRC-STL-03.py
+  used_by:
+    area: [usa_compliance]
+    data_files: [data/usps_addresses.json]
+    code: [us_locale_usps.py]
+    print_formats: []
+    tests: [LOC-09]
+    docs: []

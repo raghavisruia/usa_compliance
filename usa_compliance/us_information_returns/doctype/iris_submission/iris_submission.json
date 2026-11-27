@@ -76,7 +76,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "Draft\nSent\nAccepted\nPartly accepted\nRejected",
+   "options": "Draft\nSent\nAccepted\nPartly accepted\nRejected\nResult unknown",
    "read_only": 1
   },
   {

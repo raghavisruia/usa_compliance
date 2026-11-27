@@ -1,0 +1,31 @@
+{
+ "$comment": "Built by scripts/extract/SRC-STL-03.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-STL-03.py",
+ "rows": [
+  {
+   "token_url": "https://apis.usps.com/oauth2/v3/token",
+   "token_method": "POST",
+   "token_body": [
+    "client_id",
+    "client_secret",
+    "grant_type"
+   ],
+   "grant_type": "client_credentials",
+   "address_url": "https://apis.usps.com/addresses/v3/address",
+   "address_method": "GET",
+   "address_params": [
+    "streetAddress",
+    "secondaryAddress",
+    "city",
+    "state",
+    "ZIPCode",
+    "ZIPPlus4"
+   ],
+   "optional_params": [
+    "ZIPCode",
+    "ZIPPlus4"
+   ],
+   "source": "SRC-STL-03 usps_postman_collection.json: OAuth / 3.0 OAuth Client Credentials Token; Addresses / 3.0 get-address"
+  }
+ ]
+}

@@ -328,7 +328,12 @@ before_uninstall = "usa_compliance.uninstall.before_uninstall"
 PAYEE = "usa_compliance.us_payee_tax"
 
 doc_events = {
-	"Address": {"validate": "usa_compliance.us_locale.validate_address"},
+	"Address": {
+		"validate": [
+			"usa_compliance.us_locale.validate_address",
+			"usa_compliance.us_locale_usps.clear_stale_check",
+		]
+	},
 	"Company": {
 		"validate": [
 			"usa_compliance.us_locale.validate_company",

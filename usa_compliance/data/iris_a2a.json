@@ -1,0 +1,28 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-16.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-16.py",
+ "rows": [
+  {
+   "jwt_algorithm": "RS256",
+   "jwt_lifetime_seconds": 900,
+   "grant_type": "urn:ietf:params:oauth:grant-type:jwt-bearer",
+   "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+   "token_url": {
+    "Production": "https://api.www4.irs.gov/auth/oauth/v2/token",
+    "ATS": "https://api.alt.www4.irs.gov/auth/oauth/v2/token"
+   },
+   "intake_url": {
+    "Production": "https://api.www4.irs.gov/IRIntakeAcceptanceA2A/1.0/irisa2a/v1/intake-acceptance",
+    "ATS": "https://api.alt.www4.irs.gov/IRIntakeAcceptanceA2A/1.0/irisa2a/v1/intake-acceptance"
+   },
+   "status_url": {
+    "Production": "https://api.www4.irs.gov/IRIntakeAcceptanceA2A/1.0/iris/transstatusorack",
+    "ATS": "https://api.alt.www4.irs.gov/IRIntakeAcceptanceA2A/1.0/iris/transstatusorack"
+   },
+   "max_file_bytes": 104857600,
+   "intake_file_field": "file",
+   "intake_file_type": "text/xml",
+   "source": "SRC-IRS-16 p5718.pdf pages 31 to 38, section 3"
+  }
+ ]
+}
