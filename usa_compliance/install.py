@@ -13,6 +13,10 @@ def before_install():
 
 
 def after_install():
+	from usa_compliance.maintenance.data_notice import mark_all_shown
+
+	# MNT-11: a new site shows no notice of the records of the release it starts with
+	mark_all_shown()
 	after_migrate()
 
 
@@ -27,6 +31,7 @@ def after_migrate():
 	make_custom_fields()
 	set_default_retention()
 	sync_unclaimed_rules()
+	notify_data_update()
 	set_us_print_defaults()
 	copy_core_1099_flags()
 	frappe.db.add_unique("Payee Tax Profile", ["party_type", "party"], constraint_name="unique_party")
@@ -213,3 +218,10 @@ def sync_unclaimed_rules():
 	from usa_compliance.us_state_and_local.unclaimed import sync_shipped_rules
 
 	sync_shipped_rules()
+
+
+def notify_data_update():
+	"""MNT-11: a notice to the Tax Managers for each new change record of the release."""
+	from usa_compliance.maintenance.data_notice import notify
+
+	notify()

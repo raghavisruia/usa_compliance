@@ -184,12 +184,13 @@ def liability(company: str, from_date, to_date, state: str | None = None, regist
 
 
 def invoice_taxes(company: str, names: list[str]) -> dict:
-	"""{invoice: its sales tax rows} with one query for each 1000 invoices. Only the rows on the
-	sales tax accounts count (freight and other charges are not sales tax)."""
+	"""{invoice: its sales tax rows}. Only the rows on the sales tax accounts count (freight and
+	other charges are not sales tax)."""
 	accounts = sorted(sales_tax_accounts(company))
 	found = {}
 	if not accounts:
 		return found
+	# One query for each 1000 invoices: the query is bounded by the invoices of the period
 	for start in range(0, len(names), 1000):
 		for row in frappe.get_all(
 			"Sales Taxes and Charges",
@@ -253,8 +254,12 @@ def tie_out(company: str, from_date, to_date, accounts: list[str]) -> float:
 		.where(gl.account.isin(accounts))
 		.where(gl.is_cancelled == 0)
 		.where(gl.posting_date.between(from_date, to_date))
-		.where((gl.voucher_type != "Journal Entry") | gl.voucher_no.notin(payment_entries(company)))
-		.run()
 	)
+	# The few Journal Entries that pay returns, read first (a NOT IN subquery is slow on a large
+	# ledger)
+	paying = [r[0] for r in payment_entries(company).run()]
+	if paying:
+		rows = rows.where((gl.voucher_type != "Journal Entry") | gl.voucher_no.notin(paying))
+	rows = rows.run()
 	credit, debit = (flt(rows[0][0]), flt(rows[0][1])) if rows else (0.0, 0.0)
 	return flt(credit - debit, 2)

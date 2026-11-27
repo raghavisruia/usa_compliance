@@ -89,6 +89,8 @@ const can_mark = computed(
 		selected.value.every((r) => r.us_use_tax_state === "Not reviewed")
 );
 const money = (value) => window.format_currency(value);
+// UX-06: the colour of a status from the one lookup of the app
+const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state] || "gray";
 
 async function run_each(method, args_of, done) {
 	busy.value = true;
@@ -279,7 +281,9 @@ function not_taxable() {
 								money(item.base_net_total)
 							}}</ListCell>
 							<ListCell
-								><Badge :label="__(item.us_use_tax_state)" theme="gray"
+								><Badge
+									:label="__(item.us_use_tax_state)"
+									:theme="pill(item.us_use_tax_state)"
 							/></ListCell>
 							<ListCell class="justify-end tabular-nums text-ink-gray-7">{{
 								item.use_tax_net ? money(item.use_tax_net) : ""

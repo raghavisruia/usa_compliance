@@ -107,6 +107,10 @@ def request_w9s(parties: list[str] | str, party_type: str = "Supplier", company:
 	if not company:
 		frappe.throw(_("Select the company that requests the W-9."), title=_(TITLE))
 	frappe.has_permission("Company", "read", company, throw=True)
+	from usa_compliance.scope import US_COUNTRY
+
+	if frappe.get_cached_value("Company", company, "country") != US_COUNTRY:
+		frappe.throw(_("A W-9 request is for a US company: select a US company."), title=_(TITLE))
 	names = frappe.parse_json(parties) if isinstance(parties, str) else parties
 	sent, no_email = [], []
 	for name in names or []:

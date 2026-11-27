@@ -51,7 +51,7 @@ APP_GROUPS = [
 		"users-round",
 		[
 			link("1099 workbench", "Page", "1099-workbench", "file-spreadsheet", "payee_tax"),
-			link("Payee tax profiles", "DocType", "Payee Tax Profile", "users", "payee_tax"),
+			link("Payee tax profiles", "Page", "payee-tax-review", "users", "payee_tax"),
 			link("IRS filings", "DocType", "IRIS Submission", "upload", "payee_tax"),
 			link("Copy B, 1096 and 945", "Report", "Form 945 Backup Withholding", "printer", "payee_tax"),
 			link("1099-K reconciliation", "DocType", "US 1099-K Statement", "scale", "payee_tax"),

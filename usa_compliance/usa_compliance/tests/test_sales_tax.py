@@ -13,6 +13,20 @@ from usa_compliance.tests.utils import set_area, source
 from usa_compliance.us_sales_tax import exemption, liability, nexus, provider, registration, use_tax
 
 
+def core_function(doctype_folder: str, name: str):
+	"""A mapper function of ERPNext: in the module "mapper" on develop, in the DocType module on
+	version-16 (the app runs on both, P13)."""
+	for path in (
+		f"erpnext.accounts.doctype.{doctype_folder}.mapper.{name}",
+		f"erpnext.accounts.doctype.{doctype_folder}.{doctype_folder}.{name}",
+	):
+		try:
+			return frappe.get_attr(path)
+		except (ImportError, AttributeError):
+			continue
+	raise ImportError(name)
+
+
 def account(company: str, name: str, parent_root: str, account_type: str = "") -> str:
 	abbr = frappe.get_cached_value("Company", company, "abbr")
 	full = f"{name} - {abbr}"
@@ -392,7 +406,7 @@ class TestExemption(SalesTaxCase):
 	def test_a_credit_note_follows_its_invoice(self):
 		"""Review 2 finding 1: a certificate made after a taxed sale does not take the tax out of its
 		credit note."""
-		from erpnext.accounts.doctype.sales_invoice.mapper import make_sales_return
+		make_sales_return = core_function("sales_invoice", "make_sales_return")
 
 		buyer = customer(f"_Test ST Return CN {self.suffix}")
 		inv = self.invoice(buyer, "WA", posting_date="2026-01-10")
@@ -518,7 +532,7 @@ class TestUseTax(SalesTaxCase):
 
 	def test_a_debit_note_takes_back_its_part_of_the_use_tax(self):
 		"""Review 3 M2."""
-		from erpnext.accounts.doctype.purchase_invoice.mapper import make_debit_note
+		make_debit_note = core_function("purchase_invoice", "make_debit_note")
 
 		supplier = fx.supplier(f"_Test ST Vendor DN {self.suffix}")
 		bill = make_bill(self.company, supplier, 400, posting_date="2026-03-20")
@@ -541,7 +555,7 @@ class TestUseTax(SalesTaxCase):
 
 	def test_use_tax_counts_only_the_goods_kept(self):
 		"""Review 4 B2, M3: a debit note before the assessment; a debit note is not assessed."""
-		from erpnext.accounts.doctype.purchase_invoice.mapper import make_debit_note
+		make_debit_note = core_function("purchase_invoice", "make_debit_note")
 
 		supplier = fx.supplier(f"_Test ST Vendor Kept {self.suffix}")
 		bill = make_bill(self.company, supplier, 400, posting_date="2026-03-26")
@@ -558,7 +572,7 @@ class TestUseTax(SalesTaxCase):
 
 	def test_all_goods_back_leaves_no_use_tax(self):
 		"""Review 5 B1: debit note, assessment, then a second debit note for the rest."""
-		from erpnext.accounts.doctype.purchase_invoice.mapper import make_debit_note
+		make_debit_note = core_function("purchase_invoice", "make_debit_note")
 
 		supplier = fx.supplier(f"_Test ST Vendor All {self.suffix}")
 		source = frappe.copy_doc(

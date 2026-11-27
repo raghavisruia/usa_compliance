@@ -134,6 +134,8 @@ function download(file) {
 function edit_bank_account() {
 	frappe.set_route("Form", "Bank Account", bank_account.value);
 }
+// UX-06: the colour of a status from the one lookup of the app
+const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state] || "gray";
 </script>
 
 <template>
@@ -320,7 +322,9 @@ function edit_bank_account() {
 								<ListCell class="justify-end tabular-nums text-ink-gray-7">
 									{{ money(item.amount) }}
 								</ListCell>
-								<ListCell><Badge :label="__(item.kind)" theme="gray" /></ListCell>
+								<ListCell
+									><Badge :label="__(item.kind)" :theme="pill(item.kind)"
+								/></ListCell>
 								<ListCell class="truncate text-ink-gray-7">
 									{{ item.file || __("Next file") }}
 								</ListCell>
@@ -346,7 +350,10 @@ function edit_bank_account() {
 								])
 							}}
 						</span>
-						<Badge :label="__(file.status || 'Created')" theme="gray" />
+						<Badge
+							:label="__(file.status || 'Created')"
+							:theme="pill(file.status || 'Created')"
+						/>
 						<Button
 							class="ml-auto"
 							:label="__('Download')"

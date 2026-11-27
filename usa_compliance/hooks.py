@@ -40,7 +40,8 @@ use_json_request_body = True
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/usa_compliance/css/usa_compliance.css"
-# app_include_js = "/assets/usa_compliance/js/usa_compliance.js"
+# UX-06: the list indicator of the app DocTypes with a status, from the one lookup
+app_include_js = "status_list.bundle.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/usa_compliance/css/usa_compliance.css"
@@ -435,6 +436,8 @@ scheduler_events = {
 		"usa_compliance.us_banking.checks.remind_stop_payments",
 		"usa_compliance.us_banking.positive_pay.make_scheduled_files",
 		"usa_compliance.us_sales_tax.exemption.update_statuses",
+		# MNT-12: anonymous health counters of a canary site (with consent only)
+		"usa_compliance.maintenance.canary.send_counters",
 	],
 	"weekly_long": [f"{PAYEE}.sanctions.screen_all"],
 }

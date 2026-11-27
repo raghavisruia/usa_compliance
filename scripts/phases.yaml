@@ -886,3 +886,226 @@ phases:
       - {requirement: "INF-17 (the hosted transmission service)", step: X2, what: "Frappe's IRIS TCC with the Transmitter role and the IRS rules for a transmitter"}
       - {requirement: "PTP-05 live (TIN Matching bulk run)", step: X5, what: "an IRS e-Services account for TIN Matching"}
       - {requirement: "LOC-09 live (USPS call)", step: X6, what: "USPS developer credentials and the written check of the permitted use"}
+  P13:
+    title: Hardening
+    base: gate/P13-base
+    depends_on: [P12]
+    test_modules:
+      - usa_compliance.usa_compliance.tests.test_maintenance
+      - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_install
+      - usa_compliance.usa_compliance.tests.test_sources
+      - usa_compliance.usa_compliance.tests.test_extractors
+    core: []
+    sources: []
+    ui:
+      - name: report-check-register
+        route: /app/query-report/Check%20Register
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Check Register'] !== undefined"
+      - name: report-payment-controls-review
+        route: /app/query-report/Payment%20Controls%20Review
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Payment Controls Review'] !== undefined"
+      - name: report-accounting-method-change
+        route: /app/query-report/Accounting%20Method%20Change
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Accounting Method Change'] !== undefined"
+      - name: report-book-tax-worksheet
+        route: /app/query-report/Book-Tax%20Worksheet
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Book-Tax Worksheet'] !== undefined"
+      - name: report-form-8300-cash-receipts
+        route: /app/query-report/Form%208300%20Cash%20Receipts
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Form 8300 Cash Receipts'] !== undefined"
+      - name: report-form-945-backup-withholding
+        route: /app/query-report/Form%20945%20Backup%20Withholding
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Form 945 Backup Withholding'] !== undefined"
+      - name: report-related-party-transactions
+        route: /app/query-report/Related%20Party%20Transactions
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Related Party Transactions'] !== undefined"
+      - name: report-economic-nexus
+        route: /app/query-report/Economic%20Nexus
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Economic Nexus'] !== undefined"
+      - name: report-sales-tax-liability
+        route: /app/query-report/Sales%20Tax%20Liability
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Sales Tax Liability'] !== undefined"
+      - name: report-business-personal-property
+        route: /app/query-report/Business%20Personal%20Property
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Business Personal Property'] !== undefined"
+      - name: report-gross-receipts-by-state
+        route: /app/query-report/Gross%20Receipts%20by%20State
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Gross Receipts by State'] !== undefined"
+      - name: report-unclaimed-property
+        route: /app/query-report/Unclaimed%20Property
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Unclaimed Property'] !== undefined"
+      - name: report-form-4562
+        route: /app/query-report/Form%204562
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Form 4562'] !== undefined"
+      - name: report-form-4797
+        route: /app/query-report/Form%204797
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Form 4797'] !== undefined"
+      - name: report-tax-depreciation-schedule
+        route: /app/query-report/Tax%20Depreciation%20Schedule
+        users: [accounts_manager]
+        evaluate: "frappe.query_reports['Tax Depreciation Schedule'] !== undefined"
+      - name: page-payment-runs
+        route: /app/payment-runs
+        users: [accounts_manager]
+        expect: [".page-container"]
+      - name: page-payee-tax-review
+        route: /app/payee-tax-review
+        users: [accounts_manager]
+        expect: [".page-container"]
+      - name: page-positive-pay
+        route: /app/positive-pay
+        users: [accounts_manager]
+        expect: [".page-container"]
+      - name: page-print-checks
+        route: /app/print-checks
+        users: [accounts_manager]
+        expect: [".page-container"]
+      - name: page-tax-lines
+        route: /app/tax-lines
+        users: [accounts_manager]
+        expect: [".page-container"]
+      - name: page-1099-workbench
+        route: /app/1099-workbench
+        users: [accounts_manager]
+        expect: [".page-container"]
+      - name: page-use-tax-review
+        route: /app/use-tax-review
+        users: [accounts_manager]
+        expect: [".page-container"]
+      - name: page-usa-compliance-setup
+        route: /app/usa-compliance-setup
+        users: [accounts_manager]
+        expect: [".page-container"]
+      - name: list-ach-authorization
+        route: /app/ach-authorization
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-ach-return
+        route: /app/ach-return
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-lockbox-import
+        route: /app/lockbox-import
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-positive-pay-file
+        route: /app/positive-pay-file
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-positive-pay-template
+        route: /app/positive-pay-template
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-us-book-tax-adjustment
+        route: /app/us-book-tax-adjustment
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-us-tax-line
+        route: /app/us-tax-line
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-form-8300-case
+        route: /app/form-8300-case
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-iris-filing-authorization
+        route: /app/iris-filing-authorization
+        users: [tax_manager]
+        expect: [".frappe-list"]
+      - name: list-iris-submission
+        route: /app/iris-submission
+        users: [tax_manager]
+        expect: [".frappe-list"]
+      - name: list-us-1099-filing-year
+        route: /app/us-1099-filing-year
+        users: [tax_manager]
+        expect: [".frappe-list"]
+      - name: list-us-1099-form-record
+        route: /app/us-1099-form-record
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-us-1099-k-statement
+        route: /app/us-1099-k-statement
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-payee-tax-profile
+        route: /app/payee-tax-profile
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-sanctions-screening
+        route: /app/sanctions-screening
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-us-sanctions-entry
+        route: /app/us-sanctions-entry
+        users: [tax_manager]
+        expect: [".frappe-list"]
+      - name: list-us-state-withholding-rule
+        route: /app/us-state-withholding-rule
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-w-9-request
+        route: /app/w-9-request
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-payroll-journal-import
+        route: /app/payroll-journal-import
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-payroll-provider-map
+        route: /app/payroll-provider-map
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-economic-nexus-rule
+        route: /app/economic-nexus-rule
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-exemption-certificate
+        route: /app/exemption-certificate
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-sales-tax-return
+        route: /app/sales-tax-return
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-tax-registration
+        route: /app/tax-registration
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-unclaimed-property-report
+        route: /app/unclaimed-property-report
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-unclaimed-property-rule
+        route: /app/unclaimed-property-rule
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: list-us-service-log
+        route: /app/us-service-log
+        users: [tax_manager]
+        expect: [".frappe-list"]
+      - name: list-us-tax-year-value
+        route: /app/us-tax-year-value
+        users: [accounts_manager]
+        expect: [".frappe-list"]
+      - name: single-usa-compliance-settings
+        route: /app/usa-compliance-settings
+        users: [accounts_manager]
+        expect: [".form-layout"]
+    golden: []
+    blocked: []

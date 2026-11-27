@@ -122,6 +122,9 @@ class TestInstall(IntegrationTestCase):
 				{"doctype": "User", "email": email, "first_name": "Role", "send_welcome_email": 0}
 			).insert(ignore_permissions=True)
 		)
+		# The test role of a run that stopped before its rollback: the install must create it again
+		frappe.db.delete("Has Role", {"role": TEST_ROLE})
+		frappe.db.delete("Role", TEST_ROLE)
 		with patch.object(install, "APP_ROLES", (TEST_ROLE, "Tax Manager")):
 			frappe.db.set_default(install.CREATED_ROLES_KEY, "[]")
 			install.make_roles()

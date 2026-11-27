@@ -32,7 +32,8 @@ const TABS = [
 	{ value: "Excluded", label: __("Excluded") },
 	{ value: "All", label: __("All") },
 ];
-const BADGE_THEME = { Ready: "green", Exception: "red" };
+// UX-06: the colour of a status from the one lookup of the app
+const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state] || "gray";
 
 const company = ref(props.query.company || frappe.defaults.get_user_default("Company") || null);
 const tax_year = ref(Number(props.query.tax_year) || new Date().getFullYear() - 1);
@@ -332,7 +333,7 @@ function export_csv() {
 							<ListCell>
 								<Badge
 									:label="__(item.record_status || item.status)"
-									:theme="BADGE_THEME[item.status] || 'gray'"
+									:theme="pill(item.record_status || item.status)"
 								/>
 							</ListCell>
 							<ListCell class="truncate text-sm text-ink-gray-5">{{

@@ -186,7 +186,9 @@ async function map(account, tax_line) {
 							<ListCell class="truncate text-ink-gray-7">{{
 								item.caption
 							}}</ListCell>
-							<ListCell><Badge :label="__(item.section)" theme="gray" /></ListCell>
+							<ListCell
+								><Badge data-kind="label" :label="__(item.section)" theme="gray"
+							/></ListCell>
 							<ListCell class="justify-end tabular-nums">{{
 								money(item.amount)
 							}}</ListCell>

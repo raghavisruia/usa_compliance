@@ -1,0 +1,158 @@
+# MNT-10: tests on develop and version-16 (with the self-check and the docs check), the release with
+# the version rule and the changelog (a tag that does not agree with the rule fails), and the backport
+# of data-only changes.
+# The app needs the core changes C1 to C17 of the branch feat/us-accounting: until they are in
+# frappe and erpnext upstream (owner step X7), the tests job fails on the stock branches.
+# The marketplace publish is not a job: the Frappe Cloud GitHub app of the marketplace listing takes
+# each new release of the branch (owner step after X7: the listing of the app).
+name: CI
+
+on:
+  push:
+    branches: [develop, version-16]
+    tags: ["v*"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # A push run is never cancelled: its backport would be lost
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        frappe: [develop, version-16]
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=2s --health-retries=20
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: usa_compliance
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Bench
+        run: |
+          pip install frappe-bench
+          bench init --frappe-branch ${{ matrix.frappe }} --skip-assets --skip-redis-config-generation bench
+          cd bench
+          bench get-app --branch ${{ matrix.frappe }} erpnext
+          bench get-app "$GITHUB_WORKSPACE/usa_compliance"
+          bench new-site ci.localhost --db-root-password root --admin-password admin --install-app erpnext --install-app usa_compliance
+          bench --site ci.localhost set-config allow_tests true
+      - name: Tests
+        working-directory: bench
+        run: bench --site ci.localhost run-tests --app usa_compliance
+      - name: Self-check
+        working-directory: bench
+        run: bench --site ci.localhost usa-compliance-self-check
+      - name: Docs are current
+        run: python usa_compliance/scripts/build_docs.py --check
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Version and changelog
+        run: |
+          # The first release has no earlier tag: all files of the repository are its changes
+          PREVIOUS=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || echo "")
+          if [ -n "$PREVIOUS" ]; then
+            CHANGED=$(git diff --name-only "$PREVIOUS" "$GITHUB_REF_NAME")
+            # A change of the __version__ line only is the version of the release, not a code change
+            if ! git diff -U0 "$PREVIOUS" "$GITHUB_REF_NAME" -- usa_compliance/__init__.py \
+                | grep '^[-+][^-+]' | grep -qv '__version__'; then
+              CHANGED=$(echo "$CHANGED" | grep -v '^usa_compliance/__init__.py$' || true)
+            fi
+            CURRENT="${PREVIOUS#v}"
+          else
+            CHANGED=$(git ls-files)
+            CURRENT="0.0.0"
+          fi
+          EXPECTED=$(python scripts/release.py version "$CURRENT" $CHANGED)
+          if [ "${GITHUB_REF_NAME#v}" != "$EXPECTED" ]; then
+            echo "The tag $GITHUB_REF_NAME does not agree with the version rule: use v$EXPECTED."
+            exit 1
+          fi
+          SHIPPED=$(python -c "import re; print(re.search(r'__version__ = \"([^\"]+)\"', open('usa_compliance/__init__.py').read()).group(1))")
+          if [ "$SHIPPED" != "$EXPECTED" ]; then
+            echo "Set __version__ in usa_compliance/__init__.py to $EXPECTED before the tag (it is $SHIPPED)."
+            exit 1
+          fi
+          IDS=$(echo "$CHANGED" | grep -o 'CHG-[0-9]\{4\}-[0-9]\{4\}' | sort -u | tr '\n' ' ')
+          python scripts/release.py changelog "$GITHUB_REF_NAME" $IDS > CHANGELOG-release.md
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --notes-file CHANGELOG-release.md --verify-tag
+
+  backport:
+    # A data-only change on develop is cherry-picked to version-16 (a code change is backported by a person)
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    needs: tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # The push must use BACKPORT_TOKEN (a push with GITHUB_TOKEN starts no workflow)
+          token: ${{ secrets.BACKPORT_TOKEN || github.token }}
+      - name: Data-only changes
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git config user.name "release bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          # Each commit of the push, oldest first (a new branch has no "before" commit: only the head)
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            COMMITS="$GITHUB_SHA"
+          else
+            COMMITS=$(git rev-list --reverse --first-parent "$BEFORE..$GITHUB_SHA")
+          fi
+          git fetch origin version-16
+          git checkout version-16
+          for COMMIT in $COMMITS; do
+            if [ "$(git rev-list --parents -n 1 "$COMMIT" | wc -w)" -gt 2 ]; then
+              CHANGED=$(git diff --name-only "$COMMIT^1" "$COMMIT")
+              PICK="-m 1"
+            else
+              CHANGED=$(git diff --name-only "$COMMIT~1" "$COMMIT")
+              PICK=""
+            fi
+            # A code change stops the backport: a person backports it and the commits after it
+            if [ -z "$CHANGED" ] || echo "$CHANGED" | grep -qv -e '^usa_compliance/data/' -e '^CHANGES/' -e '^docs/'; then
+              echo "Commit $COMMIT changes code: the backport stops here."
+              break
+            fi
+            # A commit that is on version-16 already (its -x trailer) is not picked again
+            if git log origin/version-16 --grep "cherry picked from commit $COMMIT" --format=%H | grep -q .; then
+              continue
+            fi
+            # Each good pick is pushed at once: a later conflict does not lose it
+            git cherry-pick -x $PICK "$COMMIT" && git push origin version-16 || {
+              echo "Commit $COMMIT does not apply to version-16: a person backports it."
+              exit 1
+            }
+          done

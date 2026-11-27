@@ -2,11 +2,10 @@
 frappe.listview_settings["Exemption Certificate"] = {
 	add_fields: ["status", "received"],
 	get_indicator(doc) {
-		if (doc.status === "Not received")
-			return [__("Not received"), "orange", "status,=,Not received"];
-		if (doc.status === "Expired") return [__("Expired"), "red", "status,=,Expired"];
-		if (doc.status === "Expiring") return [__("Expiring"), "orange", "status,=,Expiring"];
-		return [__("Valid"), "green", "status,=,Valid"];
+		// UX-06: the colour of a status from the one lookup of the app
+		const status = doc.status || "Valid";
+		const colour = ((frappe.boot.usa_compliance || {}).status || {})[status] || "gray";
+		return [__(status), colour, `status,=,${status}`];
 	},
 	onload(listview) {
 		const views = [

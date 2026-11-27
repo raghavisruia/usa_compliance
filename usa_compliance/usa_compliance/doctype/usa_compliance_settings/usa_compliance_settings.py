@@ -25,6 +25,14 @@ class USAComplianceSettings(Document):
 		first_payment_flag_amount: DF.Currency
 	# end: auto-generated types
 
+	def validate(self):
+		"""MNT-12: the canary endpoint is an https URL."""
+		import frappe
+		from frappe import _
+
+		if self.get("canary_endpoint") and not self.canary_endpoint.startswith("https://"):
+			frappe.throw(_("The Canary Endpoint must be an https:// URL."), title=_("Canary"))
+
 	def on_update(self):
 		"""WS-04: the links of an area that is off leave the US sidebar on save, and come back on."""
 		from usa_compliance.workspace import sync_sidebar

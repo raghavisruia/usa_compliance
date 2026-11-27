@@ -145,6 +145,8 @@ async function reprint_spoiled() {
 function toggle_spoiled(name, value) {
 	spoiled.value = value ? [...spoiled.value, name] : spoiled.value.filter((n) => n !== name);
 }
+// UX-06: the colour of a status from the one lookup of the app
+const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state] || "gray";
 </script>
 
 <template>
@@ -318,7 +320,7 @@ function toggle_spoiled(name, value) {
 											? __('Ready, no. {0}', [item.cheque_no])
 											: item.name
 									"
-									theme="gray"
+									:theme="pill(item.cheque_no ? 'Ready' : 'Open')"
 								/>
 							</ListCell>
 						</ListRow>

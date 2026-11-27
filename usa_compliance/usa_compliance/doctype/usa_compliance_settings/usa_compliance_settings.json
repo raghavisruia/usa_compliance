@@ -35,7 +35,12 @@
   "usps_section",
   "usps_client_id",
   "usps_column",
-  "usps_client_secret"
+  "usps_client_secret",
+  "canary_section",
+  "canary_site",
+  "canary_consent",
+  "canary_endpoint",
+  "canary_last_sent"
  ],
  "fields": [
   {
@@ -216,6 +221,43 @@
    "fieldname": "usps_client_secret",
    "fieldtype": "Password",
    "label": "USPS Client Secret",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "canary_section",
+   "fieldtype": "Section Break",
+   "label": "Canary site",
+   "collapsible": 1,
+   "description": "A canary site gets new tax data first and sends anonymous health counters once a day (no names, no amounts, no tax IDs), only with the consent of the site owner. Only a System Manager can change these fields."
+  },
+  {
+   "fieldname": "canary_site",
+   "fieldtype": "Check",
+   "label": "Canary Site",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "canary_consent",
+   "fieldtype": "Check",
+   "label": "Consent to Send Health Counters",
+   "depends_on": "eval:doc.canary_site",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "canary_endpoint",
+   "fieldtype": "Data",
+   "label": "Health Counter Endpoint",
+   "options": "URL",
+   "depends_on": "eval:doc.canary_site",
+   "description": "The HTTPS address that the owner gives for the counters.",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "canary_last_sent",
+   "fieldtype": "Datetime",
+   "label": "Counters Last Sent",
+   "read_only": 1,
+   "depends_on": "eval:doc.canary_site",
    "permlevel": 1
   }
  ],

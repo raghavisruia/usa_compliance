@@ -201,6 +201,8 @@ function new_run() {
 		payment_order_type: "Payment Entry",
 	});
 }
+// UX-06: the colour of a status from the one lookup of the app
+const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state] || "gray";
 </script>
 
 <template>
@@ -381,7 +383,7 @@ function new_run() {
 								{{ money(item.amount) }}
 							</ListCell>
 							<ListCell>
-								<Badge :label="__(item.state)" theme="gray" />
+								<Badge :label="__(item.state)" :theme="pill(item.state)" />
 							</ListCell>
 							<ListCell class="flex-col items-start gap-0.5 text-sm">
 								<span class="truncate text-ink-gray-5" data-approval-hint>
