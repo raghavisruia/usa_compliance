@@ -48,17 +48,21 @@ def basis_of(registration) -> str:
 
 
 def price_reduction_accounts(company: str) -> set[str]:
-	"""The accounts of a discount or a write-off of the company: an amount on them settles an
-	invoice but lowers its price, so it is no sale paid in cash. A bank or card fee is not one of
-	them: the customer paid the full price."""
-	accounts = frappe.get_cached_value("Company", company, ["write_off_account", "default_discount_account"])
-	return {a for a in accounts if a}
+	"""The accounts on which ERPNext books a discount or a write-off of a payment: the write-off,
+	discount and round-off accounts of the company, and the sales tax accounts (the tax part of an
+	early payment discount). An amount on them settles an invoice but lowers its price. A bank or
+	card fee is not one of them: the customer paid the full price."""
+	accounts = frappe.get_cached_value(
+		"Company", company, ["write_off_account", "default_discount_account", "round_off_account"]
+	)
+	return {a for a in accounts if a} | set(sales_tax_accounts(company))
 
 
 def cash_shares(company: str, vouchers: set[tuple[str, str]]) -> dict:
 	"""{(voucher type, voucher no): the part of what the payment allocates to invoices that is a
 	payment of the price}. A deduction row of a Payment Entry, or a line of a Journal Entry, on a
-	discount or write-off account lowers it; a fee or an exchange gain or loss does not."""
+	price reduction account lowers it (an amount the other way, such as a small overpayment that
+	is written off, raises it, at most to the whole); a fee or an exchange gain or loss does not."""
 	reductions = price_reduction_accounts(company)
 	shares = {key: 1.0 for key in vouchers}
 	if not reductions:
@@ -67,14 +71,14 @@ def cash_shares(company: str, vouchers: set[tuple[str, str]]) -> dict:
 	journals = sorted(no for kind, no in vouchers if kind == "Journal Entry")
 	for start in range(0, len(payments), 1000):
 		batch = payments[start : start + 1000]
-		allocated = dict(
-			frappe.get_all(
+		entries = {
+			row.name: row
+			for row in frappe.get_all(
 				"Payment Entry",
 				filters={"name": ["in", batch]},
-				fields=["name", "base_total_allocated_amount"],
-				as_list=True,
+				fields=["name", "payment_type", "base_total_allocated_amount"],
 			)
-		)
+		}
 		reduced = {}
 		for row in frappe.get_all(
 			"Payment Entry Deduction",
@@ -86,10 +90,12 @@ def cash_shares(company: str, vouchers: set[tuple[str, str]]) -> dict:
 			},
 			fields=["parent", "amount"],
 		):
-			reduced[row.parent] = reduced.get(row.parent, 0.0) + abs(flt(row.amount))
+			# A receipt books a discount as a positive deduction; a refund (Pay) as a negative one
+			sign = -1.0 if entries.get(row.parent) and entries[row.parent].payment_type == "Pay" else 1.0
+			reduced[row.parent] = reduced.get(row.parent, 0.0) + sign * flt(row.amount)
 		for name, amount in reduced.items():
-			total = abs(flt(allocated.get(name)))
-			shares[("Payment Entry", name)] = max(1.0 - amount / total, 0.0) if total else 1.0
+			total = abs(flt(entries[name].base_total_allocated_amount)) if name in entries else 0.0
+			shares[("Payment Entry", name)] = min(max(1.0 - amount / total, 0.0), 1.0) if total else 1.0
 	for start in range(0, len(journals), 1000):
 		batch = journals[start : start + 1000]
 		settled, reduced = {}, {}
@@ -98,14 +104,14 @@ def cash_shares(company: str, vouchers: set[tuple[str, str]]) -> dict:
 			filters={"parenttype": "Journal Entry", "parent": ["in", batch]},
 			fields=["parent", "account", "debit", "credit", "reference_type"],
 		):
-			amount = abs(flt(line.debit) - flt(line.credit))
 			if line.reference_type == "Sales Invoice":
-				settled[line.parent] = settled.get(line.parent, 0.0) + amount
+				# A receipt credits the customer: a discount is a debit on a reduction account
+				settled[line.parent] = settled.get(line.parent, 0.0) + flt(line.credit) - flt(line.debit)
 			elif line.account in reductions:
-				reduced[line.parent] = reduced.get(line.parent, 0.0) + amount
+				reduced[line.parent] = reduced.get(line.parent, 0.0) + flt(line.debit) - flt(line.credit)
 		for name, amount in reduced.items():
 			total = settled.get(name, 0.0)
-			shares[("Journal Entry", name)] = max(1.0 - amount / total, 0.0) if total else 1.0
+			shares[("Journal Entry", name)] = min(max(1.0 - amount / total, 0.0), 1.0) if total else 1.0
 	return shares
 
 

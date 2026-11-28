@@ -54,15 +54,18 @@ def lock_year(company: str, tax_year: int) -> dict:
 	# A Filed year still takes a late original form (a payee missed before); the forms that are
 	# used (in a submission or furnished) never change, so a lock only adds or refreshes unused forms.
 	refresh, remove, exceptions = changes(year)
-	# A rejected form stays (it is in a submission); the export leaves it out while the books do
-	# not support it
+	# A rejected form stays (it is in a submission) as Withdrawn: the IRS holds no form of it, and
+	# a later lock files it again if the books support it again
+	for record in remove:
+		if record.status == "Rejected":
+			frappe.db.set_value(RECORD, record.name, "status", "Withdrawn")
 	remove = [r for r in remove if r.status != "Rejected"]
 	for record in remove:
 		# Not used: the books no longer support the form (below the threshold, or no payment)
 		frappe.delete_doc(RECORD, record.name, ignore_permissions=True, force=True)
 	added = 0
 	for row, record in refresh:
-		if record and record.status == "Rejected":
+		if record and record.status in ("Rejected", "Withdrawn"):
 			refresh_rejected(year, row, record)
 			added += 1
 			continue
@@ -118,13 +121,26 @@ def changes(year) -> tuple[list, list, int]:
 	results = engine.results(year.company, year.tax_year)
 	# INF-11: the state rows of a payee go on one form only (a filed form that has them, else its
 	# 1099-NEC, else its first form), so a payee with two forms does not report them two times
-	# A form that was filed with the state rows keeps them: a later form of the payee gets none
-	state_form = {
-		party: form
-		for (party, form), record in locked.items()
-		if record.status in ("Sent", "Accepted", "Partly accepted", "Corrected")
-		and json.loads(record.state_rows or "[]")
-	}
+	# A used form (filed, furnished or in a submission) that carries the state rows keeps them: a
+	# later form of the payee gets none. A corrected form carries the rows of its latest version
+	# (a Zero correction carries none).
+	latest = {}
+	for version in frappe.get_all(
+		RECORD,
+		{"filing_year": year.name, "original": ("is", "set")},
+		["original", "version", "state_rows"],
+		order_by="version asc",
+	):
+		latest[version.original] = version.state_rows
+	state_form = {}
+	for (party, form), record in locked.items():
+		if is_unused(record) or record.status in ("Rejected", "Withdrawn"):
+			continue
+		rows = (
+			latest.get(record.name, record.state_rows) if record.status == "Corrected" else record.state_rows
+		)
+		if any(flt(r.get("tax")) or flt(r.get("income")) for r in json.loads(rows or "[]")):
+			state_form[party] = form
 	used_state = set(state_form)
 	for row in results:
 		if row["status"] == engine.STATUS_READY and row["party"] not in used_state:
@@ -146,7 +162,7 @@ def changes(year) -> tuple[list, list, int]:
 			continue
 		refresh.append((row, record))
 	remove = [r for key, r in locked.items() if key not in ready and is_unused(r)]
-	# A rejected form that no Ready row supports now is not filed again as it was
+	# A rejected form that no Ready row supports now is not filed again as it was: it is withdrawn
 	remove += [r for key, r in locked.items() if key not in ready and r.status == "Rejected"]
 	return refresh, remove, exceptions
 
@@ -206,6 +222,8 @@ def refresh_rejected(year, row: dict, record) -> None:
 	its record, its submission history and its status."""
 	doc = frappe.get_doc(RECORD, record.name)
 	doc.update(record_values(year, row))
+	# A withdrawn form that the books support again is filed again
+	doc.status = "Rejected"
 	doc.flags.ignore_permissions = True
 	doc.save()
 
@@ -224,6 +242,8 @@ def payee_address(profile) -> str:
 def is_open_and_changed(record, row, tax_year: int, year=None) -> bool:
 	"""A locked form that nothing has used yet, or that the IRS rejected, whose amounts (review
 	P03-3) or payee (name, TIN, address, state rows) changed since the lock."""
+	if record.status == "Withdrawn":
+		return True
 	if not (is_unused(record) or record.status == "Rejected"):
 		return False
 	amounts = {boxes.form_box_of_year(row["form"], b, tax_year): flt(a, 2) for b, a in row["amounts"].items()}
@@ -577,7 +597,7 @@ def update_year_status(filing_year_name: str):
 	statuses = frappe.get_all(
 		RECORD, {"filing_year": year.name, "original": ("is", "not set")}, pluck="status"
 	)
-	filed = bool(statuses) and all(s in ("Sent", "Accepted", "Corrected") for s in statuses)
+	filed = bool(statuses) and all(s in ("Sent", "Accepted", "Corrected", "Withdrawn") for s in statuses)
 	status = "Filed" if filed else "Locked"
 	if year.status != status:
 		year.db_set("status", status)

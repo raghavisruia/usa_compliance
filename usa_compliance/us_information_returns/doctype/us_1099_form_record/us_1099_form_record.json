@@ -88,7 +88,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "Ready\nSent\nAccepted\nRejected\nCorrected",
+   "options": "Ready\nSent\nAccepted\nRejected\nCorrected\nWithdrawn",
    "read_only": 1
   },
   {
@@ -272,7 +272,7 @@
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-27 21:35:43.153955",
+ "modified": "2026-11-28 02:59:32.140298",
  "modified_by": "Administrator",
  "module": "US Information Returns",
  "name": "US 1099 Form Record",

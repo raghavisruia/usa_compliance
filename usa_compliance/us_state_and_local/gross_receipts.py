@@ -105,11 +105,15 @@ def state_rows(company: str, year: int) -> list:
 			row.update(tax=_("CAT"), rate=flt(rule["rate"] * 100, 6), note=older_rate_note(rule, year))
 		elif state == "TX" and tx:
 			rule = next(
-				r
-				for r in tx
-				if r["class"] == ("retail_wholesale" if kind in ("Retailing", "Wholesaling") else "other")
+				(
+					r
+					for r in tx
+					if r["class"] == ("retail_wholesale" if kind in ("Retailing", "Wholesaling") else "other")
+				),
+				None,
 			)
-			row.update(tax=_("Franchise"), rate=flt(rule["rate"] * 100, 6))
+			if rule:
+				row.update(tax=_("Franchise"), rate=flt(rule["rate"] * 100, 6))
 		rows.append(row)
 	if oh and state_total.get("OH"):
 		rule = oh[0]

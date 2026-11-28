@@ -327,6 +327,51 @@ class TestFiling(IntegrationTestCase):
 		filed = {row.form_record for name in names for row in frappe.get_doc(filing.SUBMISSION, name).records}
 		self.assertNotIn(rejected, filed)
 		self.assertIn(frappe.db.get_value(filing.RECORD, {"party": kept, "tax_year": 2026}, "name"), filed)
+		# A lock withdraws it (review 5 A-M1): the IRS holds no form of it
+		filing.lock_year(self.company, 2026)
+		self.assertEqual(frappe.db.get_value(filing.RECORD, rejected, "status"), "Withdrawn")
+
+	def test_a_zero_correction_gives_the_state_rows_to_the_new_form(self):
+		"""Final review 5 A-B1: a 1099-MISC filed with state rows and corrected to zero (a wrong form
+		type) gives the state rows to the 1099-NEC of the payee."""
+		from usa_compliance.us_information_returns import filing
+
+		supplier = ready_payee(self.company, "_Test Zero State")
+		filing.lock_year(self.company, 2026)
+		year = frappe.get_doc(filing.YEAR, {"company": self.company, "tax_year": 2026})
+		record = frappe.get_doc(filing.RECORD, {"party": supplier, "tax_year": 2026})
+		state = [{"state": "CO", "state_id": "", "income": 2500.0, "tax": 100.0}]
+		record.db_set({"form": "1099-MISC", "status": "Sent", "state_rows": json.dumps(state)})
+		profile = record.payee_profile
+		row = {
+			"party": supplier,
+			"form": "1099-NEC",
+			"status": engine.STATUS_READY,
+			"profile": profile,
+			"amounts": {"1a": 2500.0},
+			"withheld": 0.0,
+			"state_rows": state,
+		}
+		with patch.object(engine, "results", return_value=[dict(row)]):
+			refresh, _remove, _exceptions = filing.changes(year)
+		# The MISC is Sent with state rows: the NEC gets none
+		self.assertEqual([r["state_rows"] for r, _record in refresh if r["form"] == "1099-NEC"], [[]])
+		zero = frappe.get_doc(
+			{
+				**{k: v for k, v in record.as_dict().items() if k not in ("name", "creation", "modified")},
+				"doctype": filing.RECORD,
+				"original": record.name,
+				"version": 2,
+				"correction_kind": "Zero",
+				"state_rows": json.dumps([{**state[0], "income": 0.0, "tax": 0.0}]),
+				"status": "Ready",
+			}
+		).insert(ignore_permissions=True)
+		record.db_set("status", "Corrected")
+		with patch.object(engine, "results", return_value=[dict(row)]):
+			refresh, _remove, _exceptions = filing.changes(year)
+		self.assertEqual([r["state_rows"] for r, _record in refresh if r["form"] == "1099-NEC"], [state])
+		self.assertTrue(zero.name)
 
 	@source("SRC-IRS-90", "SRC-IRS-15")
 	def test_iris_csv_follows_the_template_and_the_limits(self):

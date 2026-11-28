@@ -42,6 +42,7 @@ STATUS = {
 	"Expired": PROBLEM,
 	"Revoked": PROBLEM,
 	"Cancelled": OPEN,
+	"Withdrawn": OPEN,
 	# Steps of the batch pages
 	"Missing form": ATTENTION,
 	"Backup withholding": PROBLEM,
