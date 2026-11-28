@@ -172,7 +172,8 @@ phases:
         absent_for:
           accounts_user: [".page-actions .primary-action:visible"]
       - name: payment-without-w9
-        route: /app/payment-entry/new?payment_type=Pay&party_type=Supplier&party=UI%20Check%20Payee%20Without%20W-9&company=Ridgeline%20Outfitters%20Inc
+        # A saved draft: a new form filled from the route can lose its party to the party type event
+        route: /app/payment-entry/UI-PAY-WITHOUT-W9
         users: [accounts_manager]
         expect: [".form-layout", "[data-payee-status='no_w9']"]
       - name: bill-without-w9

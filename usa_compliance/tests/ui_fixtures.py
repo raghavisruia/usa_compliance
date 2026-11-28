@@ -31,6 +31,7 @@ def make_ui_fixtures():
 	make_payee_fixtures()
 	make_check_fixtures()
 	make_payment_fixtures()
+	make_draft_payment_without_w9()
 	# The gate runs this once, outside a request, before a browser reads the users.
 	frappe.db.commit()  # nosemgrep
 
@@ -231,3 +232,41 @@ def make_payment_fixtures():
 		}
 	)
 	doc.save(ignore_permissions=True)
+
+
+UI_PAYMENT_WITHOUT_W9 = "UI-PAY-WITHOUT-W9"
+
+
+def make_draft_payment_without_w9():
+	"""A draft Payment Entry to the payee without a W-9 (the strip of PTP-02). A saved draft opens
+	with its party: a new form filled from the route can lose the party to the party type event."""
+	if frappe.db.exists("Payment Entry", UI_PAYMENT_WITHOUT_W9):
+		return
+	from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
+
+	bill = frappe.get_doc(
+		{
+			"doctype": "Purchase Invoice",
+			"company": US_COMPANY,
+			"supplier": UI_PAYEE,
+			"posting_date": "2026-11-03",
+			"set_posting_time": 1,
+			"bill_no": "UI-BILL-W9",
+			"items": [
+				{
+					"item_name": "UI check service",
+					"description": "UI check service",
+					"qty": 1,
+					"rate": 400,
+					"uom": "Nos",
+					"expense_account": frappe.db.get_value(
+						"Account", {"company": US_COMPANY, "root_type": "Expense", "is_group": 0}
+					),
+				}
+			],
+		}
+	).insert(ignore_permissions=True)
+	bill.submit()
+	payment = get_payment_entry("Purchase Invoice", bill.name)
+	payment.update({"reference_no": "UI-W9", "reference_date": "2026-11-03", "posting_date": "2026-11-03"})
+	payment.insert(ignore_permissions=True, set_name=UI_PAYMENT_WITHOUT_W9)
