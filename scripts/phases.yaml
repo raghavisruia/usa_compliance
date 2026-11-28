@@ -421,6 +421,7 @@ phases:
           erpnext/patches.txt: [erpnext.accounts.doctype.bank_file.test_bank_file]
           erpnext/patches/v17_0/add_payment_control_roles.py: [erpnext.accounts.doctype.bank_file.test_bank_file]
           erpnext/patches/v17_0/set_payment_order_total_amount.py: [erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
+          erpnext/patches/v17_0/set_payment_order_controlled.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
           erpnext/accounts/doctype/payment_request/payment_request.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
           erpnext/accounts/doctype/payment_request/payment_request.json: [erpnext.accounts.doctype.payment_approval_rule.test_payment_approval_rule]
           erpnext/accounts/doctype/purchase_invoice/purchase_invoice.py: [erpnext.accounts.doctype.bank_detail_change.test_bank_detail_change]
