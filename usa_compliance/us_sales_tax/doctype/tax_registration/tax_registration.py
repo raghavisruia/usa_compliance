@@ -13,7 +13,7 @@ class TaxRegistration(Document):
 	def validate(self):
 		if self.end_date and getdate(self.end_date) < getdate(self.start_date):
 			frappe.throw(_("The end date is before the start date."), title=_(TITLE))
-		if self.due_day and not 1 <= int(self.due_day) <= 31:
+		if not 1 <= int(self.due_day or 0) <= 31:
 			frappe.throw(_("The due day is a day of the month, 1 to 31."), title=_(TITLE))
 		if self.reporting_basis == "Cash":
 			from usa_compliance.us_sales_tax.liability import cash_basis_states

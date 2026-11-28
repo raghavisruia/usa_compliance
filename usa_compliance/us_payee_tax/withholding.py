@@ -187,8 +187,20 @@ def account_of(category: str, company: str) -> str | None:
 	return frappe.db.get_value("Tax Withholding Account", {"parent": category, "company": company}, "account")
 
 
+def is_card_payment(doc) -> bool:
+	"""A payment by a card or a payment processor: the card company reports it (Form 1099-K), and
+	the payer does not withhold on it."""
+	from usa_compliance.us_information_returns.engine import CARD
+
+	return bool(doc.get("mode_of_payment")) and (
+		frappe.get_cached_value("Mode of Payment", doc.mode_of_payment, "us_payment_kind") == CARD
+	)
+
+
 def withholding_plan(doc) -> tuple[str, float, float] | None:
 	"""(category, rate, taxable amount) for the payment, or None."""
+	if is_card_payment(doc):
+		return None
 	# The withholding is in the company currency (the base amount of the payment).
 	amount = flt(flt(doc.paid_amount) * flt(doc.source_exchange_rate or 1), doc.precision("base_paid_amount"))
 	if amount <= 0:
@@ -273,13 +285,7 @@ def refuse_payment_without_backup_withholding(doc, method=None):
 	or a Bank or Cash Journal Entry cannot withhold, so it is refused for such a payee."""
 	if not applies(doc.company, "payee_tax"):
 		return
-	from usa_compliance.us_information_returns.engine import CARD
-
-	# A card payment is reported by the card company (Form 1099-K), not withheld by the payer
-	if (
-		doc.get("mode_of_payment")
-		and frappe.get_cached_value("Mode of Payment", doc.mode_of_payment, "us_payment_kind") == CARD
-	):
+	if is_card_payment(doc):
 		return
 	for supplier in paid_suppliers_without_withholding(doc):
 		if needs_backup_withholding(doc.company, "Supplier", supplier, doc.posting_date):

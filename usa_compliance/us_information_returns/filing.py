@@ -54,6 +54,9 @@ def lock_year(company: str, tax_year: int) -> dict:
 	# A Filed year still takes a late original form (a payee missed before); the forms that are
 	# used (in a submission or furnished) never change, so a lock only adds or refreshes unused forms.
 	refresh, remove, exceptions = changes(year)
+	# A rejected form stays (it is in a submission): the export refuses it until the books
+	# support it again or it is corrected in the IRIS Taxpayer Portal
+	remove = [r for r in remove if r.status != "Rejected"]
 	for record in remove:
 		# Not used: the books no longer support the form (below the threshold, or no payment)
 		frappe.delete_doc(RECORD, record.name, ignore_permissions=True, force=True)
@@ -112,7 +115,19 @@ def changes(year) -> tuple[list, list, int]:
 		)
 	}
 	refresh, ready, exceptions = [], set(), 0
-	for row in engine.results(year.company, year.tax_year):
+	results = engine.results(year.company, year.tax_year)
+	# INF-11: the state rows of a payee go on one form only (its 1099-NEC, else its first form), so
+	# a payee with two forms does not report the state income and tax two times
+	state_form = {}
+	for row in results:
+		if row["status"] == engine.STATUS_READY:
+			current = state_form.get(row["party"])
+			if current is None or (row["form"] == "1099-NEC" and current != "1099-NEC"):
+				state_form[row["party"]] = row["form"]
+	for row in results:
+		if row["status"] == engine.STATUS_READY and state_form.get(row["party"]) != row["form"]:
+			row["state_rows"] = []
+	for row in results:
 		if row["status"] == engine.STATUS_EXCEPTION:
 			exceptions += 1
 		if row["status"] != engine.STATUS_READY:
@@ -124,6 +139,8 @@ def changes(year) -> tuple[list, list, int]:
 			continue
 		refresh.append((row, record))
 	remove = [r for key, r in locked.items() if key not in ready and is_unused(r)]
+	# A rejected form that no Ready row supports now cannot be filed again as it was
+	remove += [r for key, r in locked.items() if key not in ready and r.status == "Rejected"]
 	return refresh, remove, exceptions
 
 

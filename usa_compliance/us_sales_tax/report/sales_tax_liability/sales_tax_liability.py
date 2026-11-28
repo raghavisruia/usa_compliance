@@ -12,6 +12,8 @@ from usa_compliance.us_sales_tax.exemption import sales_tax_accounts
 
 def execute(filters=None):
 	filters = frappe._dict(filters or {})
+	if not filters.get("from_date") or not filters.get("to_date"):
+		frappe.throw(_("Select the From Date and the To Date of the period."), title=_("Sales Tax Liability"))
 	frappe.has_permission("Company", "read", filters.company, throw=True)
 	frappe.has_permission("Sales Invoice", "read", throw=True)
 	columns = [

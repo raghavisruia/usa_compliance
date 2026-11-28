@@ -47,11 +47,37 @@ def basis_of(registration) -> str:
 	return "Accrual"
 
 
+def cash_share(voucher_type: str, voucher_no: str) -> float:
+	"""The part of what a payment allocates to invoices that is cash: a discount or a write-off
+	(a deduction row of a Payment Entry, a line of a Journal Entry on an account that is not a bank
+	or cash account) settles the invoice but moves no cash."""
+	if voucher_type == "Payment Entry":
+		received, allocated = frappe.db.get_value(
+			"Payment Entry", voucher_no, ["base_received_amount", "base_total_allocated_amount"]
+		)
+		return min(abs(flt(received)) / abs(flt(allocated)), 1.0) if flt(allocated) else 1.0
+	lines = frappe.get_all(
+		"Journal Entry Account",
+		filters={"parent": voucher_no, "parenttype": "Journal Entry"},
+		fields=["account", "debit", "credit", "reference_type"],
+	)
+	cash = sum(
+		abs(flt(line.debit) - flt(line.credit))
+		for line in lines
+		if frappe.get_cached_value("Account", line.account, "account_type") in ("Bank", "Cash")
+	)
+	settled = sum(
+		abs(flt(line.debit) - flt(line.credit)) for line in lines if line.reference_type == "Sales Invoice"
+	)
+	return min(cash / settled, 1.0) if settled else 1.0
+
+
 def paid_in_period(company: str, from_date, to_date) -> dict:
 	"""{Sales Invoice: cash received in the period}. Only payments count: a Payment Entry, a
 	Journal Entry with a line on a bank or cash account (a credit card payment is cash when it
-	reaches a bank or cash account), and the payment of a POS invoice on its date. A credit note allocated to an invoice, a reconciliation against a credit note, or a
-	write-off moves no cash. A refund paid against a credit note is cash out: it counts on the
+	reaches a bank or cash account), and the payment of a POS invoice on its date. A credit note
+	allocated to an invoice, a reconciliation against a credit note, or a write-off moves no cash,
+	and only the cash part of a payment counts (`cash_share`). A refund paid against a credit note is cash out: it counts on the
 	credit note (a negative invoice), so the tax of the refund goes back in its period."""
 	ple, jea, acc = (
 		frappe.qb.DocType("Payment Ledger Entry"),
@@ -65,24 +91,27 @@ def paid_in_period(company: str, from_date, to_date) -> dict:
 		.select(jea.parent)
 		.where(acc.account_type.isin(("Bank", "Cash")))
 	)
-	paid = {
-		name: -flt(amount)
-		for name, amount in (
-			frappe.qb.from_(ple)
-			.select(ple.against_voucher_no, Sum(ple.amount))
-			.where(ple.company == company)
-			.where(ple.against_voucher_type == "Sales Invoice")
-			.where(ple.voucher_no != ple.against_voucher_no)
-			.where(
-				(ple.voucher_type == "Payment Entry")
-				| ((ple.voucher_type == "Journal Entry") & ple.voucher_no.isin(cash_journals))
-			)
-			.where(ple.delinked == 0)
-			.where(ple.posting_date.between(from_date, to_date))
-			.groupby(ple.against_voucher_no)
-			.run()
+	rows = (
+		frappe.qb.from_(ple)
+		.select(ple.voucher_type, ple.voucher_no, ple.against_voucher_no, Sum(ple.amount))
+		.where(ple.company == company)
+		.where(ple.against_voucher_type == "Sales Invoice")
+		.where(ple.voucher_no != ple.against_voucher_no)
+		.where(
+			(ple.voucher_type == "Payment Entry")
+			| ((ple.voucher_type == "Journal Entry") & ple.voucher_no.isin(cash_journals))
 		)
-	}
+		.where(ple.delinked == 0)
+		.where(ple.posting_date.between(from_date, to_date))
+		.groupby(ple.voucher_type, ple.voucher_no, ple.against_voucher_no)
+		.run()
+	)
+	paid, factors = {}, {}
+	for voucher_type, voucher_no, invoice, amount in rows:
+		key = (voucher_type, voucher_no)
+		if key not in factors:
+			factors[key] = cash_share(voucher_type, voucher_no)
+		paid[invoice] = flt(paid.get(invoice)) - flt(amount) * factors[key]
 	# A POS invoice is paid when it is made: its own payments, less the change given back
 	for pos in frappe.get_all(
 		"Sales Invoice",

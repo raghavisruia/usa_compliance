@@ -209,6 +209,31 @@ class TestEngine(IntegrationTestCase):
 		self.assertEqual((row["amounts"]["1a"], row["withheld"]), (500, 120))
 		self.assertEqual(row["status"], engine.STATUS_EXCEPTION)
 
+	def test_a_card_payment_withholds_nothing(self):
+		"""Final review 3 A-B1: a payment by card to a payee with no TIN withholds nothing (the card
+		company reports it on Form 1099-K)."""
+		card = "_Test Card Mode"
+		if not frappe.db.exists("Mode of Payment", card):
+			frappe.get_doc(
+				{
+					"doctype": "Mode of Payment",
+					"mode_of_payment": card,
+					"type": "General",
+					"us_payment_kind": engine.CARD,
+				}
+			).insert()
+		supplier = make_supplier("_Test 1099 Card No TIN")
+		payment = pay_on(
+			bill_with_box(self.company, supplier, 500, "2026-06-01", box=NEC), "2026-06-05", mode=card
+		)
+		self.assertFalse(payment.tax_withholding_entries)
+		self.assertFalse(
+			frappe.db.exists(
+				"Tax Withholding Entry",
+				{"parent": payment.name, "tax_withholding_category": withholding.BACKUP_CATEGORY},
+			)
+		)
+
 
 def ready_payee(company, name, amount=2500, posting_date="2026-03-01"):
 	supplier = make_supplier(name, email=f"{frappe.scrub(name)}@example.com")

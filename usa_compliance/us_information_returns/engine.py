@@ -94,9 +94,10 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 		return payees.setdefault(party, Payee(party))
 
 	# ACH-03: a payment that the bank returned withholds nothing
-	from usa_compliance.us_banking.returns import reversed_payment_entries
+	from usa_compliance.us_banking.returns import payment_reversal_journals, reversed_payment_entries
 
 	returned = reversed_payment_entries(company, tax_year)
+	reversals = payment_reversal_journals(company)
 	# Payment Entries to a supplier.
 	for pe in frappe.get_all(
 		"Payment Entry",
@@ -116,6 +117,9 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 			"unallocated_amount",
 		],
 	):
+		if pe.name in returned:
+			# The bank returned the payment in its year: nothing reached the payee
+			continue
 		payee = payee_of(pe.party)
 		if pe.mode_of_payment in cards:
 			payee.card_amount += flt(pe.base_paid_amount)
@@ -154,8 +158,7 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 			},
 			[{"SUM": "withholding_amount", "as": "total"}],
 		)
-		if pe.name not in returned:
-			payee.withheld += flt(withheld[0].total) if withheld else 0.0
+		payee.withheld += flt(withheld[0].total) if withheld else 0.0
 
 	# Purchase Invoices paid on the spot.
 	for pi in frappe.get_all(
@@ -201,6 +204,9 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 		.run(as_dict=True)
 	)
 	for row in rows:
+		if row.parent in reversals:
+			# The reversal of a returned Payment Entry (see `returned` above)
+			continue
 		if row.voucher_type not in ("Bank Entry", "Cash Entry") and not has_bank_row(row.parent):
 			continue
 		payee = payee_of(row.party)

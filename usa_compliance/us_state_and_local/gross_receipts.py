@@ -58,6 +58,16 @@ def in_force(rows: list, year: int) -> list:
 	return [r for r in rows if getdate(r.get("effective_from") or "1900-01-01").year <= year]
 
 
+def older_rate_note(rule: dict, year: int) -> str:
+	"""A rate stored for an earlier year is used until a newer one is stored: say so."""
+	start = getdate(rule.get("effective_from") or "1900-01-01").year
+	if start >= year:
+		return ""
+	return _("The latest stored rate is in force from {0}. Check the state source for {1}.").format(
+		start, year
+	)
+
+
 def wa_rate(kind: str, prior_service: float, year: int):
 	rows = [r for r in in_force(load_data("gross_receipts_wa")["rows"], year) if r["class"] == WA_CLASS[kind]]
 	for r in rows:
@@ -83,11 +93,14 @@ def state_rows(company: str, year: int) -> list:
 			rule = wa_rate(kind, prior_wa_service, year)
 			if rule:
 				row.update(
-					tax=_("B&O"), rate=flt(rule["rate"] * 100, 6), estimated_tax=flt(amount * rule["rate"], 2)
+					tax=_("B&O"),
+					rate=flt(rule["rate"] * 100, 6),
+					estimated_tax=flt(amount * rule["rate"], 2),
+					note=older_rate_note(rule, year),
 				)
 		elif state == "OH" and oh:
 			rule = oh[-1]
-			row.update(tax=_("CAT"), rate=flt(rule["rate"] * 100, 6))
+			row.update(tax=_("CAT"), rate=flt(rule["rate"] * 100, 6), note=older_rate_note(rule, year))
 		elif state == "TX" and tx:
 			rule = next(
 				r
@@ -109,6 +122,7 @@ def state_rows(company: str, year: int) -> list:
 				"tax": _("CAT"),
 				"rate": flt(rule["rate"] * 100, 6),
 				"estimated_tax": flt(taxable * rule["rate"], 2),
+				"note": older_rate_note(rule, year),
 			}
 		)
 	if tx and state_total.get("TX"):
