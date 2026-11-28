@@ -54,8 +54,8 @@ def lock_year(company: str, tax_year: int) -> dict:
 	# A Filed year still takes a late original form (a payee missed before); the forms that are
 	# used (in a submission or furnished) never change, so a lock only adds or refreshes unused forms.
 	refresh, remove, exceptions = changes(year)
-	# A rejected form stays (it is in a submission): the export refuses it until the books
-	# support it again or it is corrected in the IRIS Taxpayer Portal
+	# A rejected form stays (it is in a submission); the export leaves it out while the books do
+	# not support it
 	remove = [r for r in remove if r.status != "Rejected"]
 	for record in remove:
 		# Not used: the books no longer support the form (below the threshold, or no payment)
@@ -116,11 +116,18 @@ def changes(year) -> tuple[list, list, int]:
 	}
 	refresh, ready, exceptions = [], set(), 0
 	results = engine.results(year.company, year.tax_year)
-	# INF-11: the state rows of a payee go on one form only (its 1099-NEC, else its first form), so
-	# a payee with two forms does not report the state income and tax two times
-	state_form = {}
+	# INF-11: the state rows of a payee go on one form only (a filed form that has them, else its
+	# 1099-NEC, else its first form), so a payee with two forms does not report them two times
+	# A form that was filed with the state rows keeps them: a later form of the payee gets none
+	state_form = {
+		party: form
+		for (party, form), record in locked.items()
+		if record.status in ("Sent", "Accepted", "Partly accepted", "Corrected")
+		and json.loads(record.state_rows or "[]")
+	}
+	used_state = set(state_form)
 	for row in results:
-		if row["status"] == engine.STATUS_READY:
+		if row["status"] == engine.STATUS_READY and row["party"] not in used_state:
 			current = state_form.get(row["party"])
 			if current is None or (row["form"] == "1099-NEC" and current != "1099-NEC"):
 				state_form[row["party"]] = row["form"]
@@ -139,7 +146,7 @@ def changes(year) -> tuple[list, list, int]:
 			continue
 		refresh.append((row, record))
 	remove = [r for key, r in locked.items() if key not in ready and is_unused(r)]
-	# A rejected form that no Ready row supports now cannot be filed again as it was
+	# A rejected form that no Ready row supports now is not filed again as it was
 	remove += [r for key, r in locked.items() if key not in ready and r.status == "Rejected"]
 	return refresh, remove, exceptions
 
@@ -253,7 +260,7 @@ def state_rows(year, row, profile) -> list[dict]:
 	from usa_compliance.us_banking.returns import reversed_payment_entries
 
 	# A payment that the bank returned (ACH-03) withholds nothing, as in the federal box
-	returned = sorted(reversed_payment_entries(year.company, year.tax_year))
+	returned = sorted(reversed_payment_entries(year.company))
 	withheld = frappe.get_all(
 		"Tax Withholding Entry",
 		{
@@ -475,8 +482,11 @@ def export_iris_csv(company: str, tax_year: int, form: str) -> list[str]:
 	if not year or year.status == "Preparing":
 		frappe.throw(_("Lock the 1099 year {0} first.").format(tax_year), title=_(TITLE))
 	refresh, remove, _exceptions = changes(year)
+	# A rejected form that the books no longer support is not filed again (it stays as the IRS
+	# rejected it); it does not stop the other forms
+	withdrawn = {r.name for r in remove if r.status == "Rejected"}
 	stale = sorted({row["party"] for row, _record in refresh if row["form"] == form})
-	stale += sorted(r.party for r in remove if r.form == form)
+	stale += sorted(r.party for r in remove if r.form == form and r.name not in withdrawn)
 	if stale:
 		# The books changed after the lock: the file would hold forms they no longer support
 		frappe.throw(
@@ -494,7 +504,9 @@ def export_iris_csv(company: str, tax_year: int, form: str) -> list[str]:
 		order_by="legal_name",
 	)
 	records = [
-		r.name for r in records if r.status == "Rejected" or (r.status == "Ready" and not r.submission)
+		r.name
+		for r in records
+		if (r.status == "Rejected" and r.name not in withdrawn) or (r.status == "Ready" and not r.submission)
 	]
 	if not records:
 		frappe.throw(_("No {0} form of {1} is ready to file.").format(form, tax_year), title=_(TITLE))

@@ -96,7 +96,7 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 	# ACH-03: a payment that the bank returned withholds nothing
 	from usa_compliance.us_banking.returns import payment_reversal_journals, reversed_payment_entries
 
-	returned = reversed_payment_entries(company, tax_year)
+	returned = reversed_payment_entries(company)
 	reversals = payment_reversal_journals(company)
 	# Payment Entries to a supplier.
 	for pe in frappe.get_all(
@@ -118,7 +118,7 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 		],
 	):
 		if pe.name in returned:
-			# The bank returned the payment in its year: nothing reached the payee
+			# The bank returned the payment (in its year or later): nothing reached the payee
 			continue
 		payee = payee_of(pe.party)
 		if pe.mode_of_payment in cards:

@@ -55,7 +55,9 @@ def receipts(company: str, year: int) -> dict:
 
 
 def in_force(rows: list, year: int) -> list:
-	return [r for r in rows if getdate(r.get("effective_from") or "1900-01-01").year <= year]
+	"""The rows in force in the year, the latest first: a later row replaces an earlier one."""
+	found = [r for r in rows if getdate(r.get("effective_from") or "1900-01-01").year <= year]
+	return sorted(found, key=lambda r: r.get("effective_from") or "1900-01-01", reverse=True)
 
 
 def older_rate_note(rule: dict, year: int) -> str:
@@ -99,7 +101,7 @@ def state_rows(company: str, year: int) -> list:
 					note=older_rate_note(rule, year),
 				)
 		elif state == "OH" and oh:
-			rule = oh[-1]
+			rule = oh[0]
 			row.update(tax=_("CAT"), rate=flt(rule["rate"] * 100, 6), note=older_rate_note(rule, year))
 		elif state == "TX" and tx:
 			rule = next(
@@ -110,7 +112,7 @@ def state_rows(company: str, year: int) -> list:
 			row.update(tax=_("Franchise"), rate=flt(rule["rate"] * 100, 6))
 		rows.append(row)
 	if oh and state_total.get("OH"):
-		rule = oh[-1]
+		rule = oh[0]
 		taxable = max(state_total["OH"] - rule["exclusion"], 0)
 		rows.append(
 			{

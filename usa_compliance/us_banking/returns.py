@@ -565,8 +565,8 @@ def reversed_payment_entries(company: str, tax_year: int | None = None) -> set[s
 
 def payment_reversal_journals(company: str) -> set[str]:
 	"""The Bank Entries that reverse a returned Payment Entry of the company. The 1099 engine leaves
-	them out: the payment itself is left out in its year when the return is in the same year, and
-	a return in a later year does not lower the payments of that later year."""
+	them out, and leaves out the returned payment itself in its year: a payment of December
+	returned in January and paid again counts once, in the year of the payment that arrived."""
 	rows = frappe.get_all(
 		"ACH Return Entry",
 		filters={

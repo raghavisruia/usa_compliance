@@ -307,6 +307,27 @@ class TestFiling(IntegrationTestCase):
 		self.assertEqual(frappe.db.get_value(filing.RECORD, record, "legal_name"), "Lock Renamed New LLC")
 		self.assertEqual(get_decrypted_password(filing.RECORD, record, "tin"), new_tin)
 
+	def test_a_rejected_form_the_books_no_longer_support_is_left_out(self):
+		"""Final review 4 A-M1: a rejected form whose payment was cancelled is not filed again and
+		does not stop the export of the other forms."""
+		from usa_compliance.us_information_returns import filing
+
+		kept = ready_payee(self.company, "_Test Reject Kept")
+		gone = ready_payee(self.company, "_Test Reject Gone")
+		give_company_ein_and_address(self.company)
+		filing.lock_year(self.company, 2026)
+		rejected = frappe.db.get_value(filing.RECORD, {"party": gone, "tax_year": 2026}, "name")
+		frappe.db.set_value(filing.RECORD, rejected, "status", "Rejected")
+		for name in frappe.get_all("Payment Entry", {"party": gone, "docstatus": 1}, pluck="name"):
+			frappe.get_doc("Payment Entry", name).cancel()
+		with patch.object(
+			filing, "limits", return_value={"forms_per_submission": 100, "records_per_file": 250}
+		):
+			names = filing.export_iris_csv(self.company, 2026, "1099-NEC")
+		filed = {row.form_record for name in names for row in frappe.get_doc(filing.SUBMISSION, name).records}
+		self.assertNotIn(rejected, filed)
+		self.assertIn(frappe.db.get_value(filing.RECORD, {"party": kept, "tax_year": 2026}, "name"), filed)
+
 	@source("SRC-IRS-90", "SRC-IRS-15")
 	def test_iris_csv_follows_the_template_and_the_limits(self):
 		"""INF-08: the CSV has the columns of the template; a submission holds at most 100 forms."""

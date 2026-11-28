@@ -47,29 +47,66 @@ def basis_of(registration) -> str:
 	return "Accrual"
 
 
-def cash_share(voucher_type: str, voucher_no: str) -> float:
-	"""The part of what a payment allocates to invoices that is cash: a discount or a write-off
-	(a deduction row of a Payment Entry, a line of a Journal Entry on an account that is not a bank
-	or cash account) settles the invoice but moves no cash."""
-	if voucher_type == "Payment Entry":
-		received, allocated = frappe.db.get_value(
-			"Payment Entry", voucher_no, ["base_received_amount", "base_total_allocated_amount"]
+def price_reduction_accounts(company: str) -> set[str]:
+	"""The accounts of a discount or a write-off of the company: an amount on them settles an
+	invoice but lowers its price, so it is no sale paid in cash. A bank or card fee is not one of
+	them: the customer paid the full price."""
+	accounts = frappe.get_cached_value("Company", company, ["write_off_account", "default_discount_account"])
+	return {a for a in accounts if a}
+
+
+def cash_shares(company: str, vouchers: set[tuple[str, str]]) -> dict:
+	"""{(voucher type, voucher no): the part of what the payment allocates to invoices that is a
+	payment of the price}. A deduction row of a Payment Entry, or a line of a Journal Entry, on a
+	discount or write-off account lowers it; a fee or an exchange gain or loss does not."""
+	reductions = price_reduction_accounts(company)
+	shares = {key: 1.0 for key in vouchers}
+	if not reductions:
+		return shares
+	payments = sorted(no for kind, no in vouchers if kind == "Payment Entry")
+	journals = sorted(no for kind, no in vouchers if kind == "Journal Entry")
+	for start in range(0, len(payments), 1000):
+		batch = payments[start : start + 1000]
+		allocated = dict(
+			frappe.get_all(
+				"Payment Entry",
+				filters={"name": ["in", batch]},
+				fields=["name", "base_total_allocated_amount"],
+				as_list=True,
+			)
 		)
-		return min(abs(flt(received)) / abs(flt(allocated)), 1.0) if flt(allocated) else 1.0
-	lines = frappe.get_all(
-		"Journal Entry Account",
-		filters={"parent": voucher_no, "parenttype": "Journal Entry"},
-		fields=["account", "debit", "credit", "reference_type"],
-	)
-	cash = sum(
-		abs(flt(line.debit) - flt(line.credit))
-		for line in lines
-		if frappe.get_cached_value("Account", line.account, "account_type") in ("Bank", "Cash")
-	)
-	settled = sum(
-		abs(flt(line.debit) - flt(line.credit)) for line in lines if line.reference_type == "Sales Invoice"
-	)
-	return min(cash / settled, 1.0) if settled else 1.0
+		reduced = {}
+		for row in frappe.get_all(
+			"Payment Entry Deduction",
+			filters={
+				"parenttype": "Payment Entry",
+				"parent": ["in", batch],
+				"account": ["in", sorted(reductions)],
+				"is_exchange_gain_loss": 0,
+			},
+			fields=["parent", "amount"],
+		):
+			reduced[row.parent] = reduced.get(row.parent, 0.0) + abs(flt(row.amount))
+		for name, amount in reduced.items():
+			total = abs(flt(allocated.get(name)))
+			shares[("Payment Entry", name)] = max(1.0 - amount / total, 0.0) if total else 1.0
+	for start in range(0, len(journals), 1000):
+		batch = journals[start : start + 1000]
+		settled, reduced = {}, {}
+		for line in frappe.get_all(
+			"Journal Entry Account",
+			filters={"parenttype": "Journal Entry", "parent": ["in", batch]},
+			fields=["parent", "account", "debit", "credit", "reference_type"],
+		):
+			amount = abs(flt(line.debit) - flt(line.credit))
+			if line.reference_type == "Sales Invoice":
+				settled[line.parent] = settled.get(line.parent, 0.0) + amount
+			elif line.account in reductions:
+				reduced[line.parent] = reduced.get(line.parent, 0.0) + amount
+		for name, amount in reduced.items():
+			total = settled.get(name, 0.0)
+			shares[("Journal Entry", name)] = max(1.0 - amount / total, 0.0) if total else 1.0
+	return shares
 
 
 def paid_in_period(company: str, from_date, to_date) -> dict:
@@ -77,7 +114,7 @@ def paid_in_period(company: str, from_date, to_date) -> dict:
 	Journal Entry with a line on a bank or cash account (a credit card payment is cash when it
 	reaches a bank or cash account), and the payment of a POS invoice on its date. A credit note
 	allocated to an invoice, a reconciliation against a credit note, or a write-off moves no cash,
-	and only the cash part of a payment counts (`cash_share`). A refund paid against a credit note is cash out: it counts on the
+	and a discount or a write-off in a payment is no payment of the price (`cash_shares`). A refund paid against a credit note is cash out: it counts on the
 	credit note (a negative invoice), so the tax of the refund goes back in its period."""
 	ple, jea, acc = (
 		frappe.qb.DocType("Payment Ledger Entry"),
@@ -106,12 +143,10 @@ def paid_in_period(company: str, from_date, to_date) -> dict:
 		.groupby(ple.voucher_type, ple.voucher_no, ple.against_voucher_no)
 		.run()
 	)
-	paid, factors = {}, {}
+	shares = cash_shares(company, {(kind, no) for kind, no, _invoice, _amount in rows})
+	paid = {}
 	for voucher_type, voucher_no, invoice, amount in rows:
-		key = (voucher_type, voucher_no)
-		if key not in factors:
-			factors[key] = cash_share(voucher_type, voucher_no)
-		paid[invoice] = flt(paid.get(invoice)) - flt(amount) * factors[key]
+		paid[invoice] = flt(paid.get(invoice)) - flt(amount) * shares[(voucher_type, voucher_no)]
 	# A POS invoice is paid when it is made: its own payments, less the change given back
 	for pos in frappe.get_all(
 		"Sales Invoice",

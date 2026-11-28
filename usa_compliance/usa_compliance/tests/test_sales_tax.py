@@ -822,6 +822,46 @@ class TestLiabilityAndReturns(SalesTaxCase):
 		self.assertEqual(april, [])
 		self.assertEqual(sum(r["tax"] for r in may), 6)
 
+	def test_a_fee_is_cash_and_a_discount_is_not(self):
+		"""Final review 4 B1: on the cash basis, a bank fee kept from the payment is still a payment
+		of the full price; a discount (on the write-off account) is no payment."""
+		from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
+
+		self.registration("WA", "Cash")
+		expense = frappe.db.get_value(
+			"Account", {"company": self.company, "root_type": "Expense", "is_group": 0}, "name"
+		)
+		fee_account = frappe.db.get_value(
+			"Account",
+			{"company": self.company, "root_type": "Expense", "is_group": 0, "name": ["!=", expense]},
+			"name",
+		)
+		frappe.db.set_value("Company", self.company, "write_off_account", expense)
+		frappe.clear_document_cache("Company", self.company)
+		cost_center = frappe.get_cached_value("Company", self.company, "cost_center")
+		totals = {}
+		for key, account in (("fee", fee_account), ("discount", expense)):
+			buyer = customer(f"_Test ST Fee {key} {self.suffix}")
+			inv = self.invoice(buyer, "WA", amount=200, posting_date="2027-02-03")
+			pay = get_payment_entry("Sales Invoice", inv.name)
+			pay.update(
+				{
+					"posting_date": "2027-02-10",
+					"paid_amount": 202,
+					"received_amount": 202,
+					"reference_no": f"FEE-{key}",
+					"reference_date": "2027-02-10",
+				}
+			)
+			pay.append("deductions", {"account": account, "cost_center": cost_center, "amount": 10})
+			pay.insert(ignore_permissions=True)
+			pay.submit()
+			rows = liability.liability(self.company, "2027-02-10", "2027-02-10", "WA")
+			totals[key] = flt(sum(r["tax"] for r in rows), 2) - sum(totals.values())
+		# 212 owed: the fee keeps the full tax of 12, the discount of 10 lowers it to 12 * 202 / 212
+		self.assertEqual(totals["fee"], 12)
+		self.assertEqual(totals["discount"], flt(12 * 202 / 212, 2))
+
 	@source("SRC-SST-06")
 	def test_the_registration_in_force_gives_the_basis(self):
 		"""Review 2 finding 3: WA accrual to June, cash from July; an unpaid August sale has no tax

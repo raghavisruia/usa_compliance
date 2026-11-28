@@ -196,15 +196,16 @@ class TestACHReturns(IntegrationTestCase):
 		# The corrected data of the entry keeps the last 4 characters only
 		self.assertEqual(by_code["C01"].corrected_data, "******7776")
 
-		# Final review 3 A-B2: the 1099 engine leaves out the reversal, and the payment counts as
-		# returned only when the return is in the year of the payment
+		# Final review 3 A-B2, 4 A-B1: the 1099 engine leaves out the reversal and the returned
+		# payment, also when the return is in the next year (a payment of December returned in
+		# January and paid again counts once, in the year of the payment that arrived)
 		reversal = by_code["R03"].document
 		payment = by_code["R03"].source_name
 		company = frappe.db.get_value("Journal Entry", reversal, "company")
 		self.assertIn(reversal, returns.payment_reversal_journals(company))
-		self.assertIn(payment, returns.reversed_payment_entries(company, 2026))
+		self.assertIn(payment, returns.reversed_payment_entries(company))
 		frappe.db.set_value("Journal Entry", reversal, "posting_date", "2027-01-05")
-		self.assertNotIn(payment, returns.reversed_payment_entries(company, 2026))
+		self.assertIn(payment, returns.reversed_payment_entries(company))
 		self.assertIn(reversal, returns.payment_reversal_journals(company))
 		frappe.db.set_value("Journal Entry", reversal, "posting_date", "2026-03-06")
 

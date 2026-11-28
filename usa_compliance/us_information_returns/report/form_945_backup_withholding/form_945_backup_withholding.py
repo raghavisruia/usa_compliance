@@ -43,7 +43,7 @@ def monthly(company: str, tax_year: int) -> dict[int, tuple[int, float]]:
 	from usa_compliance.us_banking.returns import reversed_payment_entries
 
 	# A payment that the bank returned (ACH-03) withholds nothing
-	returned = sorted(reversed_payment_entries(company, tax_year)) or [""]
+	returned = sorted(reversed_payment_entries(company)) or [""]
 	twe = frappe.qb.DocType("Tax Withholding Entry")
 	month = frappe.query_builder.functions.Extract("month", twe.withholding_date)
 	rows = (
