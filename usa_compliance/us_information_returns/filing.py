@@ -59,6 +59,10 @@ def lock_year(company: str, tax_year: int) -> dict:
 		frappe.delete_doc(RECORD, record.name, ignore_permissions=True, force=True)
 	added = 0
 	for row, record in refresh:
+		if record and record.status == "Rejected":
+			refresh_rejected(year, row, record)
+			added += 1
+			continue
 		if record:
 			# Not filed, not furnished and not in a submission: the form takes the new values.
 			frappe.delete_doc(RECORD, record.name, ignore_permissions=True, force=True)
@@ -100,6 +104,7 @@ def changes(year) -> tuple[list, list, int]:
 				"boxes",
 				"federal_withheld",
 				"legal_name",
+				"tin_type",
 				"tin_masked",
 				"address",
 				"state_rows",
@@ -122,14 +127,35 @@ def changes(year) -> tuple[list, list, int]:
 	return refresh, remove, exceptions
 
 
-def make_record(
-	year, row: dict, original: str | None = None, version: int = 1, correction_kind: str | None = None
-) -> str:
+def record_values(year, row: dict) -> dict:
+	"""The values of a form record from an engine row and the payee profile."""
 	profile = frappe.get_doc("Payee Tax Profile", row["profile"])
 	amounts = {
 		boxes.form_box_of_year(row["form"], box, year.tax_year): amount
 		for box, amount in row["amounts"].items()
 	}
+	return {
+		"payee_profile": profile.name,
+		"legal_name": profile.legal_name,
+		"payer_tin": company_ein(year.company),
+		"tin_type": profile.tin_type,
+		"tin": get_decrypted_password("Payee Tax Profile", profile.name, "tin", raise_exception=False),
+		"tin_masked": profile.tin_masked,
+		"address": payee_address(profile),
+		"boxes": json.dumps(amounts, sort_keys=True),
+		"federal_withheld": row["withheld"],
+		"state_rows": json.dumps(
+			row["state_rows"] if "state_rows" in row else state_rows(year, row, profile)
+		),
+		"second_tin_notice": int(
+			any(b.kind == "Second" and b.company in (year.company, None, "") for b in profile.b_notices)
+		),
+	}
+
+
+def make_record(
+	year, row: dict, original: str | None = None, version: int = 1, correction_kind: str | None = None
+) -> str:
 	doc = frappe.get_doc(
 		{
 			"doctype": RECORD,
@@ -137,23 +163,9 @@ def make_record(
 			"company": year.company,
 			"tax_year": year.tax_year,
 			"form": row["form"],
-			"payee_profile": profile.name,
 			"party_type": "Supplier",
 			"party": row["party"],
-			"legal_name": profile.legal_name,
-			"payer_tin": company_ein(year.company),
-			"tin_type": profile.tin_type,
-			"tin": get_decrypted_password("Payee Tax Profile", profile.name, "tin", raise_exception=False),
-			"tin_masked": profile.tin_masked,
-			"address": payee_address(profile),
-			"boxes": json.dumps(amounts, sort_keys=True),
-			"federal_withheld": row["withheld"],
-			"state_rows": json.dumps(
-				row["state_rows"] if "state_rows" in row else state_rows(year, row, profile)
-			),
-			"second_tin_notice": int(
-				any(b.kind == "Second" and b.company in (year.company, None, "") for b in profile.b_notices)
-			),
+			**record_values(year, row),
 			"version": version,
 			"original": original,
 			"correction_kind": correction_kind,
@@ -163,6 +175,15 @@ def make_record(
 	doc.insert(ignore_permissions=True)
 	doc.db_set("record_id", record_id(doc))
 	return doc.name
+
+
+def refresh_rejected(year, row: dict, record) -> None:
+	"""A form that the IRS rejected is filed again: it takes the values of the books now and keeps
+	its record, its submission history and its status."""
+	doc = frappe.get_doc(RECORD, record.name)
+	doc.update(record_values(year, row))
+	doc.flags.ignore_permissions = True
+	doc.save()
 
 
 def is_unused(record) -> bool:
@@ -177,17 +198,21 @@ def payee_address(profile) -> str:
 
 
 def is_open_and_changed(record, row, tax_year: int, year=None) -> bool:
-	"""A locked form that nothing has used yet, whose amounts (review P03-3) or payee (name, TIN,
-	address, state rows) changed since the lock."""
-	if not is_unused(record):
+	"""A locked form that nothing has used yet, or that the IRS rejected, whose amounts (review
+	P03-3) or payee (name, TIN, address, state rows) changed since the lock."""
+	if not (is_unused(record) or record.status == "Rejected"):
 		return False
 	amounts = {boxes.form_box_of_year(row["form"], b, tax_year): flt(a, 2) for b, a in row["amounts"].items()}
 	kept = {b: flt(a, 2) for b, a in json.loads(record.boxes or "{}").items()}
 	if amounts != kept or flt(row["withheld"], 2) != flt(record.federal_withheld, 2):
 		return True
 	profile = frappe.get_doc("Payee Tax Profile", row["profile"])
-	payee = (profile.legal_name, profile.tin_masked, payee_address(profile))
-	if payee != (record.legal_name, record.tin_masked, record.address):
+	payee = (profile.legal_name, profile.tin_type, profile.tin_masked, payee_address(profile))
+	if payee != (record.legal_name, record.tin_type, record.tin_masked, record.address):
+		return True
+	# A TIN with other digits and the same last 4
+	tin = get_decrypted_password("Payee Tax Profile", profile.name, "tin", raise_exception=False)
+	if tin != get_decrypted_password(RECORD, record.name, "tin", raise_exception=False):
 		return True
 	if year is None:
 		return False
@@ -208,6 +233,10 @@ def state_rows(year, row, profile) -> list[dict]:
 	if not profile.state_withholding_rule:
 		return []
 	rule = frappe.get_cached_doc(RULE, profile.state_withholding_rule)
+	from usa_compliance.us_banking.returns import reversed_payment_entries
+
+	# A payment that the bank returned (ACH-03) withholds nothing, as in the federal box
+	returned = sorted(reversed_payment_entries(year.company, year.tax_year))
 	withheld = frappe.get_all(
 		"Tax Withholding Entry",
 		{
@@ -218,6 +247,7 @@ def state_rows(year, row, profile) -> list[dict]:
 			"docstatus": 1,
 			"withholding_date": ["between", engine.year_range(year.tax_year)],
 			"status": ("!=", "Duplicate"),
+			**({"parent": ("not in", returned)} if returned else {}),
 		},
 		[{"SUM": "withholding_amount", "as": "tax"}, {"SUM": "taxable_amount", "as": "income"}],
 	)

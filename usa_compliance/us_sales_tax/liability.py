@@ -180,7 +180,12 @@ def liability(company: str, from_date, to_date, state: str | None = None, regist
 		taxable = 0.0
 		if taxed:
 			item_amount = taxable_of.get(inv.name)
-			taxable = net if item_amount is None else min(flt(item_amount) * share, net)
+			if item_amount is None:
+				taxable = net
+			else:
+				# A credit note is negative: the taxed items are at most the net, by size
+				items = flt(item_amount) * share
+				taxable = min(items, net) if net >= 0 else max(items, net)
 		add(
 			rows,
 			(code, "", basis, ""),
@@ -226,11 +231,10 @@ def taxable_item_amounts(taxes_of: dict) -> dict:
 	"""{invoice: the net amount of its items that carry sales tax}, from the item-wise tax detail
 	of the sales tax rows. An invoice with no item-wise detail (a tax of type Actual) is left out:
 	all its sales count as taxable."""
-	tax_rows = {row.name: row.parent for rows in taxes_of.values() for row in rows}
-	found = {}
-	names = sorted(tax_rows)
+	names = sorted({row.name for rows in taxes_of.values() for row in rows})
+	details = []
 	for start in range(0, len(names), 1000):
-		details = frappe.get_all(
+		details += frappe.get_all(
 			"Item Wise Tax Detail",
 			filters={
 				"parenttype": "Sales Invoice",
@@ -239,18 +243,17 @@ def taxable_item_amounts(taxes_of: dict) -> dict:
 			},
 			fields=["parent", "item_row"],
 		)
-		items = sorted({d.item_row for d in details})
-		amounts = {}
-		for item_start in range(0, len(items), 1000):
-			for item in frappe.get_all(
-				"Sales Invoice Item",
-				filters={"name": ["in", items[item_start : item_start + 1000]]},
-				fields=["name", "base_net_amount"],
-			):
-				amounts[item.name] = flt(item.base_net_amount)
-		for parent, rows in group(details).items():
-			found[parent] = sum(amounts.get(item, 0.0) for item in rows)
-	return found
+	# The items of all the batches first: the tax rows of one invoice can be in two batches
+	items = sorted({d.item_row for d in details})
+	amounts = {}
+	for start in range(0, len(items), 1000):
+		for item in frappe.get_all(
+			"Sales Invoice Item",
+			filters={"name": ["in", items[start : start + 1000]]},
+			fields=["name", "base_net_amount"],
+		):
+			amounts[item.name] = flt(item.base_net_amount)
+	return {parent: sum(amounts.get(item, 0.0) for item in rows) for parent, rows in group(details).items()}
 
 
 def group(details) -> dict:

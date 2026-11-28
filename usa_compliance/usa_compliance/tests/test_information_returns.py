@@ -125,6 +125,65 @@ class TestEngine(IntegrationTestCase):
 		payment.submit()
 		self.assertEqual(result(self.company, 2026, supplier)["amounts"]["1a"], 2940)
 
+	def test_a_payment_of_a_journal_entry_is_reported(self):
+		"""Final review 2 A-B1: a Payment Entry against a Journal Entry (opening payables) is on the
+		1099 in the default box."""
+		supplier = make_supplier("_Test 1099 Opening")
+		make_profile(supplier, address_line1="1 Test Way", city="Denver", state="CO", pincode="80202")
+		payable = frappe.get_cached_value("Company", self.company, "default_payable_account")
+		expense = frappe.get_cached_value(
+			"Company", self.company, "default_expense_account"
+		) or frappe.db.get_value("Account", {"company": self.company, "root_type": "Expense", "is_group": 0})
+		cost_center = frappe.get_cached_value("Company", self.company, "cost_center")
+		entry = frappe.get_doc(
+			{
+				"doctype": "Journal Entry",
+				"company": self.company,
+				"posting_date": "2026-02-01",
+				"accounts": [
+					{"account": expense, "debit_in_account_currency": 4000, "cost_center": cost_center},
+					{
+						"account": payable,
+						"party_type": "Supplier",
+						"party": supplier,
+						"credit_in_account_currency": 4000,
+						"cost_center": cost_center,
+					},
+				],
+			}
+		)
+		entry.insert()
+		entry.submit()
+		bank = frappe.get_cached_value(
+			"Company", self.company, "default_cash_account"
+		) or frappe.db.get_value("Account", {"company": self.company, "account_type": "Cash", "is_group": 0})
+		payment = frappe.get_doc(
+			{
+				"doctype": "Payment Entry",
+				"payment_type": "Pay",
+				"company": self.company,
+				"posting_date": "2026-06-05",
+				"party_type": "Supplier",
+				"party": supplier,
+				"paid_from": bank,
+				"paid_to": payable,
+				"paid_amount": 4000,
+				"received_amount": 4000,
+				"reference_no": "TEST-OPENING",
+				"reference_date": "2026-06-05",
+				"references": [
+					{
+						"reference_doctype": "Journal Entry",
+						"reference_name": entry.name,
+						"allocated_amount": 4000,
+					}
+				],
+			}
+		)
+		payment.insert()
+		payment.submit()
+		self.assertEqual(sum(result(self.company, 2026, supplier)["amounts"].values()), 4000)
+
 	def test_payment_date_decides_the_year(self):
 		"""US-INF-03: bill dated 12/28/2025, paid 01/03/2026: the amount is in 2026."""
 		supplier = make_supplier("_Test 1099 Cash Basis")
@@ -208,15 +267,20 @@ class TestFiling(IntegrationTestCase):
 			frappe.get_doc("Payment Entry", name).cancel()
 		profile = frappe.get_doc("Payee Tax Profile", {"party": renamed})
 		profile.db_set("legal_name", "Lock Renamed New LLC")
+		# Other digits of the TIN with the same last 4 (review 2 A-M1)
+		from frappe.utils.password import get_decrypted_password, set_encrypted_password
+
+		old_tin = get_decrypted_password("Payee Tax Profile", profile.name, "tin")
+		new_tin = "9" + old_tin[1:]
+		set_encrypted_password("Payee Tax Profile", profile.name, new_tin, "tin")
 		with self.assertRaisesRegex(frappe.ValidationError, "Lock the year again"):
 			filing.export_iris_csv(self.company, 2026, "1099-NEC")
 		result = filing.lock_year(self.company, 2026)
 		self.assertGreaterEqual(result["removed"], 1)
 		self.assertFalse(frappe.db.exists(filing.RECORD, {"party": dropped, "tax_year": 2026}))
-		self.assertEqual(
-			frappe.db.get_value(filing.RECORD, {"party": renamed, "tax_year": 2026}, "legal_name"),
-			"Lock Renamed New LLC",
-		)
+		record = frappe.db.get_value(filing.RECORD, {"party": renamed, "tax_year": 2026}, "name")
+		self.assertEqual(frappe.db.get_value(filing.RECORD, record, "legal_name"), "Lock Renamed New LLC")
+		self.assertEqual(get_decrypted_password(filing.RECORD, record, "tin"), new_tin)
 
 	@source("SRC-IRS-90", "SRC-IRS-15")
 	def test_iris_csv_follows_the_template_and_the_limits(self):

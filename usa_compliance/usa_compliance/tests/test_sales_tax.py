@@ -334,6 +334,27 @@ class TestExemption(SalesTaxCase):
 			(sum(r["gross_sales"] for r in rows), sum(r["taxable_sales"] for r in rows)), (150, 100)
 		)
 		self.assertEqual(sum(r["non_taxable_sales"] for r in rows), 50)
+		# A full credit note of the invoice in the same period takes both back (review 2 B1)
+		from erpnext.controllers.sales_and_purchase_return import make_return_doc
+
+		note = make_return_doc("Sales Invoice", inv.name)
+		note.posting_date = note.due_date = "2026-06-17"
+		note.set_posting_time = 1
+		note.insert(ignore_permissions=True)
+		note.submit()
+		rows = [
+			r
+			for r in liability.liability(self.company, "2026-06-17", "2026-06-17", "NM")
+			if not r["jurisdiction"]
+		]
+		self.assertEqual(
+			(
+				sum(r["gross_sales"] for r in rows),
+				sum(r["taxable_sales"] for r in rows),
+				sum(r["non_taxable_sales"] for r in rows),
+			),
+			(0, 0, 0),
+		)
 
 	def test_tax_added_after_the_exemption_is_removed_again(self):
 		"""Review 5 B2: a path that adds taxes after `before_validate` (the POS Profile of a POS

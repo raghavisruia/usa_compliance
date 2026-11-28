@@ -9,8 +9,9 @@ current data files and the golden files:
 - the data files: each one loads and each row has a source tag.
 
 Run: `bench --site <site> usa-compliance-self-check [--force]`. The golden part runs only the golden
-tests of each module, and only on a site with allow_tests (or with --force). It writes no record and
-calls no outside service (HTTP, sockets to other hosts and SMTP are refused).
+tests of each module, and only on a site with allow_tests (or with --force). Their writes are
+rolled back (only the commits of frappe.db are held back: a statement that commits by itself is
+not) and it calls no outside service (HTTP, sockets to other hosts and SMTP are refused).
 """
 
 import json

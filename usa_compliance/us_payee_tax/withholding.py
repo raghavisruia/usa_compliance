@@ -273,6 +273,14 @@ def refuse_payment_without_backup_withholding(doc, method=None):
 	or a Bank or Cash Journal Entry cannot withhold, so it is refused for such a payee."""
 	if not applies(doc.company, "payee_tax"):
 		return
+	from usa_compliance.us_information_returns.engine import CARD
+
+	# A card payment is reported by the card company (Form 1099-K), not withheld by the payer
+	if (
+		doc.get("mode_of_payment")
+		and frappe.get_cached_value("Mode of Payment", doc.mode_of_payment, "us_payment_kind") == CARD
+	):
+		return
 	for supplier in paid_suppliers_without_withholding(doc):
 		if needs_backup_withholding(doc.company, "Supplier", supplier, doc.posting_date):
 			frappe.throw(

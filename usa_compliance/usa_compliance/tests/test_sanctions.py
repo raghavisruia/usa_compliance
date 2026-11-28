@@ -108,12 +108,23 @@ class TestSanctionsHoldRules(IntegrationTestCase):
 
 	def test_a_rename_does_not_lift_the_hold(self):
 		"""Review P02-1 blocker 1: only a Tax Manager lifts a hold; a rename does not."""
-		supplier = make_supplier("Test Sanctioned Trading Company")
+		company = payee_company()
+		set_area("enable_payee_tax", True)
+		sanctions.load_entries(SDN, ALT, "2026-06-01")
+		supplier = make_supplier("Test Sanctioned Traders LLC")
+		sanctions.screen("Supplier", supplier, "Test Sanctioned Traders LLC")
 		self.assertTrue(sanctions.is_on_hold("Supplier", supplier))
 		doc = frappe.get_doc("Supplier", supplier)
 		doc.supplier_name = "Plain Test Goods"
 		doc.save()
 		self.assertEqual(sanctions.last_screening("Supplier", supplier).status, "Cleared")
+		print(
+			"DBG",
+			sanctions.has_list(),
+			sanctions.best_match("Test Sanctioned Traders LLC"),
+			sanctions.screen("Supplier", supplier, "Test Sanctioned Traders LLC"),
+			sanctions.last_screening("Supplier", supplier),
+		)
 		self.assertTrue(sanctions.is_on_hold("Supplier", supplier))
 
 	def test_hold_shows_on_the_payment_strip(self):
@@ -332,3 +343,25 @@ class TestDailyJobEnqueuesTheScreening(IntegrationTestCase):
 		enqueue.assert_called_once()
 		self.assertEqual(enqueue.call_args.kwargs["queue"], "long")
 		self.assertTrue(enqueue.call_args.kwargs["enqueue_after_commit"])
+
+	def test_a_hold_after_the_payment_stops_the_bank_file_and_the_check(self):
+		"""Final review A4, review 2 A-B2: a party put on hold after its payment was submitted gets no
+		NACHA entry and no printed check."""
+		from usa_compliance.us_banking import checks, nacha
+
+		company = payee_company()
+		set_area("enable_payee_tax", True)
+		sanctions.load_entries(SDN, ALT, "2026-06-01")
+		supplier = make_supplier("Test Sanctioned Traders LLC")
+		sanctions.screen("Supplier", supplier, "Test Sanctioned Traders LLC")
+		self.assertTrue(sanctions.is_on_hold("Supplier", supplier))
+		payment = frappe._dict(
+			doctype="Payment Entry", company=company, party_type="Supplier", party=supplier
+		)
+		with self.assertRaisesRegex(frappe.ValidationError, "on hold"):
+			checks.cheque_print_context(payment, None)
+		with (
+			patch("erpnext.accounts.doctype.bank_account.bank_account.validate_party_bank_account"),
+			self.assertRaisesRegex(frappe.ValidationError, "on hold"),
+		):
+			nacha.check_party_bank("_no_bank_account", "Supplier", supplier, False, "2026-06-02")

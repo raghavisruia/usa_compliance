@@ -31,6 +31,10 @@ def cheque_print_context(payment, template) -> dict:
 	account is the cheque's own (review P04-2)."""
 	from erpnext.accounts.doctype.cheque.cheque_payment import cheque_bank_account
 
+	from usa_compliance.us_payee_tax.sanctions import check_payment_hold
+
+	# PTP-07: no check prints for a party that went on hold after its payment was submitted
+	check_payment_hold(payment)
 	if not applies(payment.company, "checks"):
 		return {}
 	values = {"void_text": _("Void after {0} months").format(rule("stale_check_months"))}

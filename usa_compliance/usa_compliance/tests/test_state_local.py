@@ -694,6 +694,7 @@ class TestStateLocal(IntegrationTestCase):
 					"tax_type": tax_type,
 					"registration_number": f"_SL-{tax_type}",
 					"frequency": "Annual",
+					"due_day": 15,
 					"start_date": "2026-01-01",
 				}
 			).insert()

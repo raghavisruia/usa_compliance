@@ -96,7 +96,7 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 	# ACH-03: a payment that the bank returned withholds nothing
 	from usa_compliance.us_banking.returns import reversed_payment_entries
 
-	returned = reversed_payment_entries(company)
+	returned = reversed_payment_entries(company, tax_year)
 	# Payment Entries to a supplier.
 	for pe in frappe.get_all(
 		"Payment Entry",
@@ -123,15 +123,20 @@ def collect(company: str, tax_year: int) -> dict[str, Payee]:
 		payee.payments.append(pe.name)
 		# The allocated amounts are in the currency of the party account (paid to).
 		rate = flt(pe.target_exchange_rate) or 1.0
-		refs = frappe.get_all(
+		all_refs = frappe.get_all(
 			"Payment Entry Reference",
-			{"parent": pe.name, "parenttype": "Payment Entry", "reference_doctype": "Purchase Invoice"},
-			["reference_name", "allocated_amount"],
+			{"parent": pe.name, "parenttype": "Payment Entry"},
+			["reference_doctype", "reference_name", "allocated_amount"],
 		)
-		# The payee gets what the bills take plus the advance, and never more than the payment: a
-		# discount (a deduction row) pays less than the bills take, and a fee row is not the payee's
+		refs = [r for r in all_refs if r.reference_doctype == "Purchase Invoice"]
+		# The payee gets what the bills take plus the rest of the payment (an advance, or a Purchase
+		# Order or a Journal Entry that it pays, in the default box), and never more than the payment:
+		# a discount (a deduction row) pays less than the bills take, and a fee row is not the payee's
 		allocated = sum(flt(ref.allocated_amount) * rate for ref in refs)
-		advance = max(flt(pe.unallocated_amount) * rate, 0.0)
+		other = sum(
+			flt(r.allocated_amount) * rate for r in all_refs if r.reference_doctype != "Purchase Invoice"
+		)
+		advance = max(flt(pe.unallocated_amount) * rate, 0.0) + max(other, 0.0)
 		paid = min(flt(pe.base_paid_amount), allocated + advance)
 		scale = min(paid / allocated, 1.0) if allocated > 0.005 else 0.0
 		for ref in refs:

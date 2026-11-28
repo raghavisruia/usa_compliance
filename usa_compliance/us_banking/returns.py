@@ -172,6 +172,10 @@ def process(doc) -> None:
 			frappe.db.rollback(save_point="ach_return_entry")
 			frappe.clear_last_message()
 			review(row, _("It could not be done: {0}").format(str(e)))
+		# The corrected details are in the return file (and a Bank Detail Change): the entry keeps
+		# the last 4 characters, whatever path it took
+		data = (row.corrected_data or "").strip()
+		row.corrected_data = "*" * max(len(data) - 4, 0) + data[-4:]
 	doc.status = "Review" if any(row.status == "Review" for row in doc.entries) else "Processed"
 	doc.processed_on = now_datetime()
 	doc.processed_by = frappe.session.user
@@ -484,9 +488,6 @@ def act_on_change(doc, row, code):
 		reference=f"{doc.name} {row.trace_number}",
 	)
 	row.document_type, row.document = "Bank Detail Change", change.name
-	# The Bank Detail Change holds the corrected details: the return keeps the last 4 characters
-	data = (row.corrected_data or "").strip()
-	row.corrected_data = "*" * max(len(data) - 4, 0) + data[-4:]
 	row.status = "Done"
 	row.action = _("Change {0} ({1}): Bank Detail Change {2} waits for approval.").format(
 		row.code, code["name"], change.name
@@ -533,10 +534,11 @@ def read_file(file_url: str) -> str:
 	return content.decode("ascii", errors="replace") if isinstance(content, bytes) else content
 
 
-def reversed_payment_entries(company: str) -> set[str]:
+def reversed_payment_entries(company: str, tax_year: int | None = None) -> set[str]:
 	"""The Payment Entries of the company that an ACH return reversed with a submitted Bank Entry:
 	the payment did not reach the payee, so its withholding is not a tax withheld (the reversal
-	undoes its ledger rows too)."""
+	undoes its ledger rows too). With `tax_year`, only a reversal in the year of the payment
+	counts: a payment of December returned in January stays a payment of its year."""
 	rows = frappe.get_all(
 		"ACH Return Entry",
 		filters={
@@ -546,9 +548,16 @@ def reversed_payment_entries(company: str) -> set[str]:
 		},
 		fields=["source_name", "document"],
 	)
-	return {
-		r.source_name
-		for r in rows
-		if frappe.db.get_value("Journal Entry", r.document, ["docstatus", "company"], as_dict=True)
-		in ({"docstatus": 1, "company": company},)
-	}
+	found = set()
+	for r in rows:
+		entry = frappe.db.get_value(
+			"Journal Entry", r.document, ["docstatus", "company", "posting_date"], as_dict=True
+		)
+		if not entry or entry.docstatus != 1 or entry.company != company:
+			continue
+		if tax_year is not None:
+			paid_on = frappe.db.get_value("Payment Entry", r.source_name, "posting_date")
+			if not paid_on or getdate(paid_on).year != getdate(entry.posting_date).year:
+				continue
+		found.add(r.source_name)
+	return found

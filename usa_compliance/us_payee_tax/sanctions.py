@@ -293,11 +293,10 @@ def check_payment_hold(doc, method=None):
 
 
 def check_cheque_hold(doc, method=None):
-	"""PTP-07: a check is not issued or printed for a party that went on hold after its payment was
-	submitted (a Print Later check is printed later)."""
-	if not doc.payment_entry or not (
-		doc.has_value_changed("payment_entry") or (doc.printed_on and doc.has_value_changed("printed_on"))
-	):
+	"""PTP-07: a check is not issued for a party that went on hold after its payment was submitted
+	(a Print Later check is issued when it prints; the print itself is checked in
+	checks.cheque_print_context)."""
+	if not doc.payment_entry or not doc.has_value_changed("payment_entry"):
 		return
 	payment = frappe.db.get_value(
 		"Payment Entry", doc.payment_entry, ["company", "party_type", "party"], as_dict=True
