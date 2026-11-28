@@ -56,9 +56,9 @@ def lock_year(company: str, tax_year: int) -> dict:
 	refresh, remove, exceptions = changes(year)
 	# A rejected form stays (it is in a submission) as Withdrawn: the IRS holds no form of it, and
 	# a later lock files it again if the books support it again
-	for record in remove:
-		if record.status == "Rejected":
-			frappe.db.set_value(RECORD, record.name, "status", "Withdrawn")
+	withdrawn = [r for r in remove if r.status == "Rejected"]
+	for record in withdrawn:
+		frappe.db.set_value(RECORD, record.name, "status", "Withdrawn")
 	remove = [r for r in remove if r.status != "Rejected"]
 	for record in remove:
 		# Not used: the books no longer support the form (below the threshold, or no payment)
@@ -83,15 +83,18 @@ def lock_year(company: str, tax_year: int) -> dict:
 				"payer_tin": company_ein(company),
 			}
 		)
+	if withdrawn and not added:
+		# The last open form was withdrawn: the year may be Filed now
+		update_year_status(year.name)
 	return {
 		"added": added,
-		"removed": len(remove),
+		"removed": len(remove) + len(withdrawn),
 		"exceptions": exceptions,
 		"filing_year": year.name,
 	}
 
 
-def changes(year) -> tuple[list, list, int]:
+def changes(year, results: list | None = None) -> tuple[list, list, int]:
 	"""What a lock of the year changes: the Ready engine rows with no form or with an unused form
 	that the books changed, the unused forms that no Ready row supports now, and the count of
 	exceptions."""
@@ -118,7 +121,7 @@ def changes(year) -> tuple[list, list, int]:
 		)
 	}
 	refresh, ready, exceptions = [], set(), 0
-	results = engine.results(year.company, year.tax_year)
+	results = engine.results(year.company, year.tax_year) if results is None else [dict(r) for r in results]
 	# INF-11: the state rows of a payee go on one form only (a filed form that has them, else its
 	# 1099-NEC, else its first form), so a payee with two forms does not report them two times
 	# A used form (filed, furnished or in a submission) that carries the state rows keeps them: a
@@ -143,6 +146,10 @@ def changes(year) -> tuple[list, list, int]:
 			state_form[party] = form
 	used_state = set(state_form)
 	for row in results:
+		record = locked.get((row["party"], row["form"]))
+		if record and not is_unused(record) and record.status not in ("Rejected", "Withdrawn"):
+			# A used form that has no state rows cannot take them now
+			continue
 		if row["status"] == engine.STATUS_READY and row["party"] not in used_state:
 			current = state_form.get(row["party"])
 			if current is None or (row["form"] == "1099-NEC" and current != "1099-NEC"):

@@ -75,7 +75,12 @@ const rows = computed(() =>
 const new_ready = computed(
 	() => (data.value?.rows || []).filter((r) => r.status === "Ready" && !r.record).length
 );
-const can_lock = computed(() => data.value?.can_file && new_ready.value > 0);
+// A lock also refreshes the unused or rejected forms that the books changed, and withdraws the
+// forms that the books no longer support
+const pending = computed(() => data.value?.pending || 0);
+const can_lock = computed(
+	() => data.value?.can_file && (new_ready.value > 0 || pending.value > 0)
+);
 const tab_options = computed(() =>
 	TABS.map((t) => ({
 		value: t.value,
@@ -95,8 +100,8 @@ function lock() {
 	const c = data.value.counts;
 	frappe.confirm(
 		__(
-			"Lock {0} forms that are ready? {1} exceptions stay out until you fix them; a locked form does not change.",
-			[new_ready.value, c.Exception]
+			"Lock {0} new forms and update {1} forms that the books changed? {2} exceptions stay out until you fix them; a form that is filed or furnished does not change.",
+			[new_ready.value, pending.value, c.Exception]
 		),
 		() =>
 			frappe
@@ -106,7 +111,10 @@ function lock() {
 				})
 				.then((r) => {
 					frappe.ui.toast({
-						message: __("{0} forms locked.", [r.added]),
+						message: __("{0} forms locked or updated, {1} withdrawn or removed.", [
+							r.added,
+							r.removed,
+						]),
 						type: "success",
 					});
 					workbench.reload();

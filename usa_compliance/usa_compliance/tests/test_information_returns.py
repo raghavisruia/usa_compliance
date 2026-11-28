@@ -300,6 +300,13 @@ class TestFiling(IntegrationTestCase):
 		set_encrypted_password("Payee Tax Profile", profile.name, new_tin, "tin")
 		with self.assertRaisesRegex(frappe.ValidationError, "Lock the year again"):
 			filing.export_iris_csv(self.company, 2026, "1099-NEC")
+		# The workbench keeps the Lock button for these changes (final review 6 A-B1)
+		import importlib
+
+		workbench = importlib.import_module(
+			"usa_compliance.us_information_returns.page.1099_workbench.1099_workbench"
+		)
+		self.assertGreaterEqual(workbench.get_workbench(self.company, 2026)["pending"], 2)
 		result = filing.lock_year(self.company, 2026)
 		self.assertGreaterEqual(result["removed"], 1)
 		self.assertFalse(frappe.db.exists(filing.RECORD, {"party": dropped, "tax_year": 2026}))

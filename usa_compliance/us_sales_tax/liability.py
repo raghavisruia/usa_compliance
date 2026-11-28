@@ -224,7 +224,9 @@ def liability(company: str, from_date, to_date, state: str | None = None, regist
 		for inv in base.where(invoice.name.isin(list(paid))).run(as_dict=True):
 			# The share of the amount due (the rounded total when the invoice is rounded)
 			due = flt(inv.base_rounded_total) or flt(inv.base_grand_total)
-			share = min(max(paid[inv.name] / due, 0.0), 1.0) if due else 0.0
+			# A reversal in a later period (a returned ACH debit, a bounced check) is negative cash:
+			# its tax goes back in its own period
+			share = min(max(paid[inv.name] / due, -1.0), 1.0) if due else 0.0
 			chosen.append(("Cash", inv, share))
 	codes = ship_to_states([inv for _basis, inv, _share in chosen])
 	names = sorted({inv.name for _basis, inv, _share in chosen})

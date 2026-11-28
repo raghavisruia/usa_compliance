@@ -125,6 +125,10 @@ def furnish(record: str) -> dict:
 	frappe.only_for(("Tax Manager", "System Manager"))
 	doc = frappe.get_doc(RECORD, record)
 	frappe.has_permission("Company", "read", doc.company, throw=True)
+	if doc.status in ("Corrected", "Withdrawn"):
+		frappe.throw(
+			_("Form {0} is {1}: it gets no Copy B.").format(doc.name, _(doc.status)), title=_("Copy B")
+		)
 	profile = frappe.get_doc("Payee Tax Profile", doc.payee_profile)
 	email = frappe.db.get_value("Supplier", doc.party, "email_id")
 	if not has_consent(profile, doc.company) or not email:
@@ -151,8 +155,9 @@ def record_of_token(token: str):
 	if not name:
 		return None
 	doc = frappe.get_doc(RECORD, name)
-	# A corrected form is replaced: its old link shows nothing (review P03-1).
-	if doc.status == "Corrected":
+	# A corrected form is replaced and a withdrawn form is not filed: the old link shows nothing
+	# (review P03-1, final review 6)
+	if doc.status in ("Corrected", "Withdrawn"):
 		return None
 	return doc if getdate(nowdate()) <= posted_until(doc.tax_year) else None
 
@@ -179,7 +184,12 @@ def form_1096_context(year) -> dict:
 	for form in boxes.FORMS:
 		records = frappe.get_all(
 			RECORD,
-			{"filing_year": doc.name, "form": form, "original": ("is", "not set")},
+			{
+				"filing_year": doc.name,
+				"form": form,
+				"original": ("is", "not set"),
+				"status": ("!=", "Withdrawn"),
+			},
 			["boxes", "federal_withheld"],
 		)
 		if not records:

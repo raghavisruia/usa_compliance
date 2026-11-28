@@ -8,7 +8,7 @@ frappe.ui.form.on("US 1099 Form Record", {
 	refresh(frm) {
 		frm.disable_save();
 		if (frm.is_new() || !frappe.user.has_role(["Tax Manager", "System Manager"])) return;
-		if (frm.doc.status !== "Corrected") {
+		if (!["Corrected", "Withdrawn"].includes(frm.doc.status)) {
 			frm.add_custom_button(__("Furnish Copy B"), () => furnish(frm));
 		}
 		if (["Sent", "Accepted"].includes(frm.doc.status)) {

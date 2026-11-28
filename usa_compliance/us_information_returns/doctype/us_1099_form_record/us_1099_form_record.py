@@ -34,7 +34,7 @@ class US1099FormRecord(Document):
 		record_id: DF.Data | None
 		second_tin_notice: DF.Check
 		state_rows: DF.Code | None
-		status: DF.Literal["Ready", "Sent", "Accepted", "Rejected", "Corrected"]
+		status: DF.Literal["Ready", "Sent", "Accepted", "Rejected", "Corrected", "Withdrawn"]
 		submission: DF.Link | None
 		tax_year: DF.Int
 		tin: DF.Password | None

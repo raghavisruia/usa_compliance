@@ -111,12 +111,14 @@ class IRISSubmission(Document):
 		self.update_year()
 
 	def own_rows(self) -> list:
-		"""The rows whose form is still in this submission (a rejected form may be in a newer one)."""
-		return [
-			row
-			for row in self.records
-			if frappe.db.get_value(RECORD, row.form_record, "submission") == self.name
-		]
+		"""The rows whose form is still in this submission (a rejected form may be in a newer one; a
+		withdrawn form is out of every submission)."""
+		rows = []
+		for row in self.records:
+			record = frappe.db.get_value(RECORD, row.form_record, ["submission", "status"], as_dict=True)
+			if record and record.submission == self.name and record.status != "Withdrawn":
+				rows.append(row)
+		return rows
 
 	def update_year(self):
 		from usa_compliance.us_information_returns.filing import update_year_status

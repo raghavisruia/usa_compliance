@@ -21,6 +21,12 @@ def get_workbench(company: str, tax_year: int) -> dict:
 		return {"applies": False}
 	year = filing.filing_year(company, tax_year)
 	rows = engine.results(company, tax_year)
+	# The forms that a lock would refresh or withdraw (the books changed after the lock, a form
+	# rejected and then fixed): the Lock button stays for them, so the export can go on
+	pending = 0
+	if year and year.status != "Preparing":
+		refresh, remove, _exceptions = filing.changes(year, rows)
+		pending = sum(1 for _row, record in refresh if record) + len(remove)
 	locked = {}
 	if year:
 		for r in frappe.get_all(
@@ -41,4 +47,5 @@ def get_workbench(company: str, tax_year: int) -> dict:
 		"tcc_business_days": load_data("pub_1099")["tables"]["tcc"][0]["business_days"],
 		"can_file": bool(set(frappe.get_roles()) & {"Tax Manager", "System Manager"}),
 		"has_1042s": any(r.get("w8") for r in rows),
+		"pending": pending,
 	}

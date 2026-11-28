@@ -831,10 +831,22 @@ class TestLiabilityAndReturns(SalesTaxCase):
 		expense = frappe.db.get_value(
 			"Account", {"company": self.company, "root_type": "Expense", "is_group": 0}, "name"
 		)
-		fee_account = frappe.db.get_value(
-			"Account",
-			{"company": self.company, "root_type": "Expense", "is_group": 0, "name": ["!=", expense]},
-			"name",
+		parent = frappe.db.get_value(
+			"Account", {"company": self.company, "root_type": "Expense", "is_group": 1}, "name"
+		)
+		fee_account = (
+			frappe.db.get_value("Account", {"company": self.company, "account_name": "_Test ST Bank Fees"})
+			or frappe.get_doc(
+				{
+					"doctype": "Account",
+					"account_name": "_Test ST Bank Fees",
+					"company": self.company,
+					"parent_account": parent,
+					"root_type": "Expense",
+				}
+			)
+			.insert(ignore_permissions=True)
+			.name
 		)
 		frappe.db.set_value("Company", self.company, "write_off_account", expense)
 		frappe.clear_document_cache("Company", self.company)
@@ -861,6 +873,53 @@ class TestLiabilityAndReturns(SalesTaxCase):
 		# 212 owed: the fee keeps the full tax of 12, the discount of 10 lowers it to 12 * 202 / 212
 		self.assertEqual(totals["fee"], 12)
 		self.assertEqual(totals["discount"], flt(12 * 202 / 212, 2))
+
+	def test_a_reversal_in_a_later_month_takes_the_tax_back(self):
+		"""Final review 6 B-B1: on the cash basis, a receipt in one month and its reversal (a returned
+		debit) in the next give the tax, then the tax back."""
+		from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
+
+		self.registration("WA", "Cash")
+		buyer = customer(f"_Test ST Reversal {self.suffix}")
+		inv = self.invoice(buyer, "WA", amount=100, posting_date="2027-03-02")
+		pay = get_payment_entry("Sales Invoice", inv.name)
+		pay.update({"posting_date": "2027-03-30", "reference_no": "REV-1", "reference_date": "2027-03-30"})
+		pay.insert(ignore_permissions=True)
+		pay.submit()
+		receivable = inv.debit_to
+		bank = pay.paid_to
+		cost_center = frappe.get_cached_value("Company", self.company, "cost_center")
+		reversal = frappe.get_doc(
+			{
+				"doctype": "Journal Entry",
+				"voucher_type": "Bank Entry",
+				"company": self.company,
+				"posting_date": "2027-04-02",
+				"cheque_no": "RETURNED",
+				"cheque_date": "2027-04-02",
+				"accounts": [
+					{
+						"account": receivable,
+						"party_type": "Customer",
+						"party": buyer,
+						"debit_in_account_currency": flt(inv.grand_total),
+						"reference_type": "Sales Invoice",
+						"reference_name": inv.name,
+						"cost_center": cost_center,
+					},
+					{
+						"account": bank,
+						"credit_in_account_currency": flt(inv.grand_total),
+						"cost_center": cost_center,
+					},
+				],
+			}
+		)
+		reversal.insert(ignore_permissions=True)
+		reversal.submit()
+		march = sum(r["tax"] for r in liability.liability(self.company, "2027-03-01", "2027-03-31", "WA"))
+		april = sum(r["tax"] for r in liability.liability(self.company, "2027-04-01", "2027-04-30", "WA"))
+		self.assertEqual((flt(march, 2), flt(april, 2)), (6, -6))
 
 	@source("SRC-SST-06")
 	def test_the_registration_in_force_gives_the_basis(self):
