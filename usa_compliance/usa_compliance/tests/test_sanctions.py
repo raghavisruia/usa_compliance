@@ -108,23 +108,12 @@ class TestSanctionsHoldRules(IntegrationTestCase):
 
 	def test_a_rename_does_not_lift_the_hold(self):
 		"""Review P02-1 blocker 1: only a Tax Manager lifts a hold; a rename does not."""
-		company = payee_company()
-		set_area("enable_payee_tax", True)
-		sanctions.load_entries(SDN, ALT, "2026-06-01")
-		supplier = make_supplier("Test Sanctioned Traders LLC")
-		sanctions.screen("Supplier", supplier, "Test Sanctioned Traders LLC")
+		supplier = make_supplier("Test Sanctioned Trading Company")
 		self.assertTrue(sanctions.is_on_hold("Supplier", supplier))
 		doc = frappe.get_doc("Supplier", supplier)
 		doc.supplier_name = "Plain Test Goods"
 		doc.save()
 		self.assertEqual(sanctions.last_screening("Supplier", supplier).status, "Cleared")
-		print(
-			"DBG",
-			sanctions.has_list(),
-			sanctions.best_match("Test Sanctioned Traders LLC"),
-			sanctions.screen("Supplier", supplier, "Test Sanctioned Traders LLC"),
-			sanctions.last_screening("Supplier", supplier),
-		)
 		self.assertTrue(sanctions.is_on_hold("Supplier", supplier))
 
 	def test_hold_shows_on_the_payment_strip(self):
