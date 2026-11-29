@@ -1,0 +1,5 @@
+# Golden file: Positive Pay issue file, Truist preset (US-PP-01)
+
+Source: SRC-BNK-11, Truist "File Specifications – Direct Transmission – Input, Positive Pay/Payee Positive Pay, Check Issues File" (Rev. 09/21), page 1, "Standard File Format (fixed)": field 1 Record Code 01-01 (C (Check) or V (Void)), 2 Account Number 02-14 (13, right justified with leading zeros), 3 Check Number 15-24 (10, right justified with leading zeros), 4 Amount 25-34 (10, format $$$$$$$$cc), 5 Date 35-40 (MMDDYY), 6 Payee Data 41-120 (80, left justified). Page 2: numeric fields right justified with leading zeros, alphanumeric fields left justified and space filled, no decimal symbol in the amount (two decimals implied).
+
+Method: written by hand from the table: the three checks of `positive_pay_first_horizon.txt` (2026-03-02: 5001 $1,250.50 "_Test PP Payee One", 5002 $300.00 "_Test PP Payee Two", 5003 $75.25 "_Test PP Payee Three") on account 000123456789 (fictitious). Each line is 120 characters: the payee is space-filled to position 120 (DEC-210).

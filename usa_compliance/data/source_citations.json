@@ -119,14 +119,22 @@
   },
   {
    "source_id": "SRC-BNK-11",
-   "title": "First Horizon: TreasuryConnect Check Positive Pay",
+   "title": "First Citizens: Commercial Advantage file mapping, Check Issue / Void Mapping for Positive Pay",
    "issuer": "Each bank",
-   "revision": "First Horizon TreasuryConnect Check Positive Pay, as published 2026-11-27",
-   "url": "https://www.firsthorizon.com/-/media/Files/Corporate/TreasuryConnect-Check-Positive-Pay.pdf",
-   "sha256": "e0c11b2d469cc179e9af2c3ebb2624223f80183ff4d47d5e544089ab929390e4",
-   "retrieved_on": "2026-11-26",
+   "revision": "First Citizens Payment Automation File Mapping Specifications, published 04/01/2025",
+   "url": "https://www.firstcitizens.com/content/dam/firstcitizens/pdfs/commercial/commercial-advantage/payment-automation-file-mapping-specifications.pdf",
+   "sha256": "f9c931fbf6a1c25ef1bcf2940f53ef87932db82276c1fb7d8fb63f9dec4ea890",
+   "retrieved_on": "2026-11-28",
    "superseded": false,
    "files": [
+    {
+     "file": "sources/SRC-BNK-11/firstcitizens-payment-automation-mapping.pdf",
+     "title": "First Citizens: Commercial Advantage file mapping, Check Issue / Void Mapping for Positive Pay",
+     "revision": "First Citizens Payment Automation File Mapping Specifications, published 04/01/2025",
+     "url": "https://www.firstcitizens.com/content/dam/firstcitizens/pdfs/commercial/commercial-advantage/payment-automation-file-mapping-specifications.pdf",
+     "sha256": "f9c931fbf6a1c25ef1bcf2940f53ef87932db82276c1fb7d8fb63f9dec4ea890",
+     "retrieved_on": "2026-11-28"
+    },
     {
      "file": "sources/SRC-BNK-11/firsthorizon-check-positive-pay.pdf",
      "title": "First Horizon: TreasuryConnect Check Positive Pay",
@@ -150,6 +158,14 @@
      "url": "https://synovus.com/-/media/files/business/online-banking/commercial-gateway/positive-pay-file-mapping-requirements.pdf",
      "sha256": "da460ad42f8a98fbb2260ab36b20ad0a677abfa8bd5a5be3db04e1e8970a3edb",
      "retrieved_on": "2026-11-26"
+    },
+    {
+     "file": "sources/SRC-BNK-11/truist-positive-pay-input.pdf",
+     "title": "Truist: Positive Pay check issues file (direct transmission input)",
+     "revision": "Truist Positive Pay/Payee Positive Pay input file specifications, Rev. 09/21",
+     "url": "https://treasuryresources.truist.com/content/dam/treasuryresources/us/en/documents/fraud-mitigation/positive-pay-file-specs-pp-input.pdf",
+     "sha256": "42091352a2f3792a1404c9b7ffc1393f552e25da3f7b3bd46cd981c6e06304f2",
+     "retrieved_on": "2026-11-28"
     }
    ]
   },
@@ -198,6 +214,170 @@
      "url": "https://www.law.cornell.edu/ucc/4/4-404",
      "sha256": "fa457fdb89ce222fbe3f27e1682fa952f7eb3d4a1dffc1c1e9f3e59a5cbda3a5",
      "retrieved_on": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-BNK-14",
+   "title": "Nacha ISO 20022 Mapping Guide (pain.001 credit): CTX entry detail record and STP 820",
+   "issuer": "Nacha",
+   "revision": "Nacha ISO 20022 Mapping Guide, pain.001 credit, version 4.01 (August 2023)",
+   "url": "https://www.nacha.org/system/files/2023-08/NACHA_ISO20022_Guide_pain.001_credit%2008-09-23.pdf",
+   "sha256": "296a13408f453799210a169b82d12d60b0bdb883f53ba1b08b73392009b2ab86",
+   "retrieved_on": "2026-11-28",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-14/nacha-iso20022-pain001-credit.pdf",
+     "title": "Nacha ISO 20022 Mapping Guide (pain.001 credit): CTX entry detail record and STP 820",
+     "revision": "Nacha ISO 20022 Mapping Guide, pain.001 credit, version 4.01 (August 2023)",
+     "url": "https://www.nacha.org/system/files/2023-08/NACHA_ISO20022_Guide_pain.001_credit%2008-09-23.pdf",
+     "sha256": "c27a088b17affc786cb2889ccdb300136b4001b7e6d4dfce15327c1b0305e32d",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-BNK-14/nacha-iso20022-pain001-credit.pdf.pages.txt",
+     "title": "Nacha ISO 20022 Mapping Guide (pain.001 credit): CTX entry detail record and STP 820",
+     "revision": "Nacha ISO 20022 Mapping Guide, pain.001 credit, version 4.01 (August 2023)",
+     "url": "https://www.nacha.org/system/files/2023-08/NACHA_ISO20022_Guide_pain.001_credit%2008-09-23.pdf",
+     "sha256": "296a13408f453799210a169b82d12d60b0bdb883f53ba1b08b73392009b2ab86",
+     "retrieved_on": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-BNK-15",
+   "title": "First Citizens: NACHA file specifications (CTX entry and addenda)",
+   "issuer": "Each bank",
+   "revision": "First Citizens NACHA File Specifications, PPD, CCD and CTX with Addenda, Rev 02/2024",
+   "url": "https://www.firstcitizens.com/content/dam/firstcitizens/pdfs/commercial/commercial-advantage/nacha-file-specs.pdf",
+   "sha256": "d4696e776e43719be4f4af581ac4a1ca105ce1123897e10e99ce77068fdde168",
+   "retrieved_on": "2026-11-28",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-15/firstcitizens-nacha-file-specs.pdf",
+     "title": "First Citizens: NACHA file specifications (CTX entry and addenda)",
+     "revision": "First Citizens NACHA File Specifications, PPD, CCD and CTX with Addenda, Rev 02/2024",
+     "url": "https://www.firstcitizens.com/content/dam/firstcitizens/pdfs/commercial/commercial-advantage/nacha-file-specs.pdf",
+     "sha256": "d4696e776e43719be4f4af581ac4a1ca105ce1123897e10e99ce77068fdde168",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-BNK-15/truist-nacha-ccd-ctx.pdf",
+     "title": "Truist: NACHA CCD and CTX file specifications",
+     "revision": "Truist NACHA corporate debits and credits (CCD) files, Rev. 12/21",
+     "url": "https://treasuryresources.truist.com/content/dam/treasuryresources/us/en/documents/payables/ach-services/nacha-corporate-debits-and-credits-(ccd)-files.pdf",
+     "sha256": "2dd41c3ccd0ba1fe4b8e6fba2357c65b4664b2d11689afbae84429819fd98a14",
+     "retrieved_on": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-BNK-16",
+   "title": "ASC X9 TR 100-2013, Organization of Check-related Standards: definitions of the MICR line fields",
+   "issuer": "Accredited Standards Committee X9 (ASC X9)",
+   "revision": "ASC X9 TR 100-2013, registered November 28, 2013",
+   "url": "https://x9.org/wp-content/uploads/2016/11/X9-TR-100-2013.pdf",
+   "sha256": "b353c9d204967b157f33c3413b11c50ec209d826ef72896c9e41a1b846571361",
+   "retrieved_on": "2026-11-28",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-16/x9-tr-100-2013.pdf",
+     "title": "ASC X9 TR 100-2013, Organization of Check-related Standards: definitions of the MICR line fields",
+     "revision": "ASC X9 TR 100-2013, registered November 28, 2013",
+     "url": "https://x9.org/wp-content/uploads/2016/11/X9-TR-100-2013.pdf",
+     "sha256": "e4fd47b87815bc40e7c53432b53a6a3da023b270c5675bc3b2f602686118307b",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-BNK-16/x9-tr-100-2013.pdf.pages.txt",
+     "title": "ASC X9 TR 100-2013, Organization of Check-related Standards: definitions of the MICR line fields",
+     "revision": "ASC X9 TR 100-2013, registered November 28, 2013",
+     "url": "https://x9.org/wp-content/uploads/2016/11/X9-TR-100-2013.pdf",
+     "sha256": "b353c9d204967b157f33c3413b11c50ec209d826ef72896c9e41a1b846571361",
+     "retrieved_on": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-BNK-17",
+   "title": "Payments Canada Standard 006: reference edges and fields of the MICR encoding line",
+   "issuer": "Payments Canada (Canadian Payments Association)",
+   "revision": "Payments Canada Standard 006, Part A (2024 edition)",
+   "url": "https://payments.ca/sites/default/files/standard006eng.pdf",
+   "sha256": "ea44b2b9aa50faacc23ee56035f50d331c18f7a4d63b43d4c7ec95f8f002a576",
+   "retrieved_on": "2026-11-28",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-17/payments-canada-standard-006.pdf",
+     "title": "Payments Canada Standard 006: reference edges and fields of the MICR encoding line",
+     "revision": "Payments Canada Standard 006, Part A (2024 edition)",
+     "url": "https://payments.ca/sites/default/files/standard006eng.pdf",
+     "sha256": "9ac4a4b62d9d4f917185bee73d8735dec4ff707559df55782014a3ed3d3b4342",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-BNK-17/payments-canada-standard-006.pdf.pages.txt",
+     "title": "Payments Canada Standard 006: reference edges and fields of the MICR encoding line",
+     "revision": "Payments Canada Standard 006, Part A (2024 edition)",
+     "url": "https://payments.ca/sites/default/files/standard006eng.pdf",
+     "sha256": "ea44b2b9aa50faacc23ee56035f50d331c18f7a4d63b43d4c7ec95f8f002a576",
+     "retrieved_on": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-BNK-18",
+   "title": "GnuMICR E-13B MICR font, GPL version 2 or later",
+   "issuer": "Eric Sandeen (author); repository github.com/alerque/gnumicr",
+   "revision": "GnuMICR 0.30 (Eric Sandeen, 2000-2003), git commit 1e94676f26709922ce5627621f8ccb8590e5c35a",
+   "url": "https://raw.githubusercontent.com/alerque/gnumicr/1e94676f26709922ce5627621f8ccb8590e5c35a/COPYING",
+   "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad",
+   "retrieved_on": "2026-11-28",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-BNK-18/gnumicr-COPYING",
+     "title": "GnuMICR E-13B MICR font, GPL version 2 or later",
+     "revision": "GnuMICR 0.30 (Eric Sandeen, 2000-2003), git commit 1e94676f26709922ce5627621f8ccb8590e5c35a",
+     "url": "https://raw.githubusercontent.com/alerque/gnumicr/1e94676f26709922ce5627621f8ccb8590e5c35a/COPYING",
+     "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-BNK-18/gnumicr-GnuMICR.otf",
+     "title": "GnuMICR E-13B MICR font, GPL version 2 or later",
+     "revision": "GnuMICR 0.30 (Eric Sandeen, 2000-2003), git commit 1e94676f26709922ce5627621f8ccb8590e5c35a",
+     "url": "https://raw.githubusercontent.com/alerque/gnumicr/1e94676f26709922ce5627621f8ccb8590e5c35a/GnuMICR.otf",
+     "sha256": "6cfd20bb111ec680c1da3f321b9f4f8fa50cacd7127f0556b1115109933f39af",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-BNK-18/gnumicr-GnuMICR.pfa",
+     "title": "GnuMICR E-13B MICR font, GPL version 2 or later",
+     "revision": "GnuMICR 0.30 (Eric Sandeen, 2000-2003), git commit 1e94676f26709922ce5627621f8ccb8590e5c35a",
+     "url": "https://raw.githubusercontent.com/alerque/gnumicr/1e94676f26709922ce5627621f8ccb8590e5c35a/GnuMICR.pfa",
+     "sha256": "6515bbfdfd8c0dc20add6290dcc8d7fe337040800c4eef4cde06617fd2ebc381",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-BNK-18/gnumicr-GnuMICR.raw",
+     "title": "GnuMICR E-13B MICR font, GPL version 2 or later",
+     "revision": "GnuMICR 0.30 (Eric Sandeen, 2000-2003), git commit 1e94676f26709922ce5627621f8ccb8590e5c35a",
+     "url": "https://raw.githubusercontent.com/alerque/gnumicr/1e94676f26709922ce5627621f8ccb8590e5c35a/GnuMICR.raw",
+     "sha256": "ce82ac5c6467b8f416a335992ed5cebd594226546802f749e755aa9f1f852325",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-BNK-18/gnumicr-README",
+     "title": "GnuMICR E-13B MICR font, GPL version 2 or later",
+     "revision": "GnuMICR 0.30 (Eric Sandeen, 2000-2003), git commit 1e94676f26709922ce5627621f8ccb8590e5c35a",
+     "url": "https://raw.githubusercontent.com/alerque/gnumicr/1e94676f26709922ce5627621f8ccb8590e5c35a/README",
+     "sha256": "f39c9a4bdb6a0c90abda45686ec443c37c15ff482d67b69b1c4f9152a865f07a",
+     "retrieved_on": "2026-11-28"
     }
    ]
   },
@@ -858,6 +1038,34 @@
      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
      "sha256": "2754d5cf65317301b370d3ca207919751e518ef3e826e1f745a42a2a878b513e",
      "retrieved_on": "2026-11-27"
+    }
+   ]
+  },
+  {
+   "source_id": "SRC-IRS-95",
+   "title": "Pub 5719: IRIS Test Package for Information Returns (ATS)",
+   "issuer": "IRS",
+   "revision": "Publication 5719 (Rev. 10-2026)",
+   "url": "https://www.irs.gov/pub/irs-pdf/p5719.pdf",
+   "sha256": "976f41bc916d1b62fc6469c57ba34a1c088546724ec831049001bdd9a55ea1dd",
+   "retrieved_on": "2026-11-28",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-IRS-95/p5719.pdf",
+     "title": "Pub 5719: IRIS Test Package for Information Returns (ATS)",
+     "revision": "Publication 5719 (Rev. 10-2026)",
+     "url": "https://www.irs.gov/pub/irs-pdf/p5719.pdf",
+     "sha256": "976f41bc916d1b62fc6469c57ba34a1c088546724ec831049001bdd9a55ea1dd",
+     "retrieved_on": "2026-11-28"
+    },
+    {
+     "file": "sources/SRC-IRS-95/ty2026-iris-ats-examples.pdf",
+     "title": "IRIS ATS scenario examples, tax year 2026",
+     "revision": "Tax Year 2026 IRIS ATS Examples (posted 16 Jul 2026)",
+     "url": "https://www.irs.gov/pub/foia/ig/wi/Tax%20Year%202026%20IRIS%20ATS%20Examples.pdf",
+     "sha256": "358f7bf7c4375359827501eb5ad6166fcc5b42b5b0728b220325cca049179a4c",
+     "retrieved_on": "2026-11-28"
     }
    ]
   },

@@ -108,13 +108,61 @@ class TestUSChecks(IntegrationTestCase):
 	def pay(self, **args):
 		return check_payment(self.bank_account, self.ledger, self.book, self.supplier, **args)
 
-	@source("SRC-BNK-10")
+	@source("SRC-BNK-16", "SRC-BNK-17")
 	def test_micr_line_equals_the_golden_string(self):
-		"""US-CHK-05 (PROVISIONAL, X3): the MICR line of a test account, character by character."""
+		"""US-CHK-05, DEC-212: the MICR line of a test account, one character for each position."""
 		with open(GOLDEN_MICR, encoding="utf-8") as fh:
 			golden = fh.read().rstrip("\n")
-		self.assertEqual(checks.micr_line("004517", ROUTING, ON_US), golden)
+		line = checks.micr_line("004517", ROUTING, ON_US)
+		self.assertEqual(line, golden)
 
+		def at(first: int, last: int) -> str:
+			# Position n is the character n - 14 from the right end (the line ends at position 14)
+			return line[len(line) - last + 13 : len(line) - first + 14]
+
+		self.assertEqual(at(33, 43), f"⑆{ROUTING}⑆")
+		self.assertEqual(at(44, 44), " ")
+		self.assertEqual(at(14, 14), "⑈")
+		self.assertEqual(at(45, 52), "⑈004517⑈")
+		# A longer check number or on-us field never moves the routing field
+		longer = checks.micr_line("12345678", ROUTING, "123-4567-890")
+		self.assertEqual(longer[len(longer) - 43 + 13 : len(longer) - 33 + 14], f"⑆{ROUTING}⑆")
+		self.assertTrue(longer.endswith("123⑉4567⑉890⑈"))
+
+	@source("SRC-BNK-16", "SRC-BNK-17")
+	def test_the_on_us_field_fits_positions_14_to_32_and_holds_micr_characters(self):
+		# 18 characters and the closing symbol fill 14 to 32; "⑈1⑈" fills 45 to 47
+		full = checks.micr_line("1", ROUTING, "1" * 18)
+		self.assertEqual(len(full), 47 - 14 + 1)
+		self.assertTrue(full.endswith(f"⑆{ROUTING}⑆{'1' * 18}⑈"))
+		for bad in ("1" * 19, "12AB34", "12²34"):
+			self.assertRaises(frappe.ValidationError, checks.micr_line, "1", ROUTING, bad)
+		self.assertRaises(frappe.ValidationError, checks.micr_line, "1", "12345678", ON_US)
+		for cheque_no in ("A1", "1" * 19, "\uff11\uff12"):  # the last: full-width digits
+			self.assertRaises(frappe.ValidationError, checks.micr_line, cheque_no, ROUTING, ON_US)
+		# The field given with its closing symbol prints one symbol; spaces around the number go
+		self.assertEqual(
+			checks.micr_line(" 004517 ", ROUTING, f"{ON_US}⑈"), checks.micr_line("004517", ROUTING, ON_US)
+		)
+		# 18 digits of check number end at position 64, 1/8 inch from the left edge of the check
+		self.assertEqual(len(checks.micr_line("1" * 18, ROUTING, ON_US)), 64 - 14 + 1)
+		# An on-us field with no number is refused
+		for empty in ("⑈", " ⑈ ", "-"):
+			self.assertRaises(frappe.ValidationError, checks.micr_line, "1", ROUTING, empty)
+		# The face of the layout sets the last position: Letter 64, A4 62, a wallet cheque 46
+		letter = frappe._dict(cheque_size="Letter", layout="Voucher, cheque on top")
+		a4 = frappe._dict(cheque_size="A4", layout="Voucher, cheque on top")
+		wallet = frappe._dict(cheque_size="Letter", layout="Wallet")
+		self.assertEqual([checks.last_position(t) for t in (letter, a4, wallet)], [64, 62, 46])
+		self.assertRaisesRegex(
+			frappe.ValidationError, "ends at position 46", checks.micr_line, "1", ROUTING, ON_US, 46
+		)
+		self.assertRaises(frappe.ValidationError, checks.micr_line, "1" * 17, ROUTING, ON_US, 62)
+		bank = frappe.get_doc("Bank Account", self.bank_account)
+		bank.us_micr_on_us = "12AB34"
+		self.assertRaises(frappe.ValidationError, bank.save)
+
+	@source("SRC-BNK-16", "SRC-BNK-17", "SRC-BNK-18")
 	def test_blank_stock_prints_the_micr_line_and_the_stale_text(self):
 		from erpnext.accounts.doctype.cheque_print_template.cheque_layout import cheque_values
 
@@ -123,6 +171,18 @@ class TestUSChecks(IntegrationTestCase):
 		values = cheque_values(frappe.get_doc("Payment Entry", payment.name), template)
 		self.assertEqual(values["micr_line"], checks.micr_line("004501", ROUTING, ON_US))
 		self.assertEqual(values["void_text"], "Void after 6 months")
+		# Position 14 ends 5/16 + 13/8 inch from the right edge; the characters stand 3/16 inch above
+		# the bottom; one character is 1/8 inch: the font is 751/1000 em wide
+		css = values["micr_css"]
+		self.assertIn("bottom: 0.1875in; right: 1.9375in;", css)
+		self.assertIn("font-size: 0.16644in; line-height: 1em;", css)
+		self.assertIn("white-space: pre;", css)
+		self.assertTrue(values["micr_font"].startswith("data:font/otf;base64,"))
+		# The print view is a copy: the hook builds no MICR line, so a bad number cannot stop it
+		self.assertEqual(
+			checks.cheque_print_context(frappe.get_doc("Payment Entry", payment.name), template, copy=True),
+			{"void_text": "Void after 6 months"},
+		)
 
 	def test_print_later_jam_and_reissue(self):
 		"""US-CHK-01: print 3 checks, the second jams: it becomes Cancelled (Spoiled), its payment gets

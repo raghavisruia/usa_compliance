@@ -20,6 +20,8 @@ from usa_compliance.usa_compliance.tests.test_checks import check_payment
 FIRST_HORIZON = "First Horizon, fixed width"
 HUNTINGTON = "Huntington, delimited"
 SYNOVUS = "Synovus, delimited"
+TRUIST = "Truist, fixed width"
+FIRST_CITIZENS = "First Citizens, CSV"
 
 
 def download(bank_file: str):
@@ -83,8 +85,18 @@ class TestPositivePay(IntegrationTestCase):
 		for template, golden in (
 			(HUNTINGTON, "positive_pay_huntington.csv"),
 			(SYNOVUS, "positive_pay_synovus.csv"),
+			(TRUIST, "positive_pay_truist.txt"),
+			(FIRST_CITIZENS, "positive_pay_first_citizens.csv"),
 		):
-			text = positive_pay.render(frappe.get_doc("Positive Pay Template", template), bank, first.records)
+			doc = frappe.get_doc("Positive Pay Template", template)
+			if template == FIRST_CITIZENS:
+				# Page 27: the bank code is mandatory, so a template without it makes no file
+				self.assertRaisesRegex(
+					frappe.ValidationError, "Bank Code", positive_pay.render, doc, bank, first.records
+				)
+				# The code First Citizens assigns to the account (its page 27: mandatory); fictitious
+				doc.bank_code = "BC123456"
+			text = positive_pay.render(doc, bank, first.records)
 			self.assertEqual(text, fx.golden(golden), template)
 
 		self.assertEqual(positive_pay.next_records(self.bank_account), [])
@@ -118,15 +130,49 @@ class TestPositivePay(IntegrationTestCase):
 
 	@source("SRC-BNK-11")
 	def test_the_presets_come_only_from_the_public_specifications(self):
-		"""PP-02: three presets, each row citing its page; other banks wait for owner step X1."""
+		"""PP-02: five presets, each row citing its page; other banks wait for owner step X1."""
 		from usa_compliance.sources import load_data
 
 		data = load_data("positive_pay_presets")["tables"]
-		self.assertEqual({p["bank"] for p in data["presets"]}, {"Huntington", "Synovus", "First Horizon"})
+		self.assertEqual(
+			{p["bank"] for p in data["presets"]},
+			{"Huntington", "Synovus", "First Horizon", "Truist", "First Citizens"},
+		)
 		for row in data["presets"] + data["fields"]:
 			self.assertTrue(row["source"].startswith("SRC-BNK-11 "), row)
 		fh = frappe.get_doc("Positive Pay Template", FIRST_HORIZON)
 		self.assertEqual(max(r.start + r.length - 1 for r in fh.fields), 161)
+
+	@source("SRC-BNK-11")
+	def test_each_preset_installs_on_a_site_with_no_template(self):
+		"""DEC-210: a fresh install makes every preset (a source tag longer than 140 characters stopped
+		the insert); the same names come back, so the links of the bank accounts still hold."""
+		from usa_compliance.sources import load_data
+
+		frappe.db.delete("Positive Pay Template Field")
+		frappe.db.delete("Positive Pay Template")
+		make_presets()
+		data = load_data("positive_pay_presets")["tables"]
+		for preset in data["presets"]:
+			doc = frappe.get_doc("Positive Pay Template", preset["title"])
+			fields = [r for r in data["fields"] if r["preset"] == preset["preset"]]
+			self.assertEqual([r.source for r in doc.fields], [r["source"] for r in fields], preset["preset"])
+
+	@source("SRC-BNK-11")
+	def test_the_truist_preset_makes_the_sample_of_the_truist_specification(self):
+		"""US-PP-01, DEC-210: the values of the sample of the Truist page 2 give its two lines."""
+		bank = frappe._dict(bank_account_no="123456789", us_routing_number="")
+		records = [
+			frappe._dict(
+				kind=kind, cheque_no=no, amount=amount, cheque_date="2021-03-08", payee=payee, void_date=None
+			)
+			for kind, no, amount, payee in (
+				("Issue", "55551", 986.32, "John Doe Enterprises"),
+				("Void", "55552", 1165.75, "Jane Doe Enterprises"),
+			)
+		]
+		text = positive_pay.render(frappe.get_doc("Positive Pay Template", TRUIST), bank, records)
+		self.assertEqual(text, fx.golden("positive_pay_truist_bank_sample.txt"))
 
 	def test_a_template_needs_the_check_fields_and_no_overlap(self):
 		doc = frappe.copy_doc(frappe.get_doc("Positive Pay Template", FIRST_HORIZON))

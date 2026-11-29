@@ -250,9 +250,13 @@ class TestNachaFile(IntegrationTestCase):
 		# A normal entry posted in the past settles on the next business day
 		self.assertEqual(str(nacha.effective_date("2026-02-27", False, 100, file)), "2026-03-03")
 
-	@source("SRC-BNK-01", "SRC-BNK-02")
+	@source("SRC-BNK-01", "SRC-BNK-14", "SRC-BNK-15")
 	def test_ctx_carries_the_820_in_80_character_addenda(self):
-		"""ACH-06 (PROVISIONAL, X1): CTX entry with the number of addenda, each addenda 80 characters."""
+		"""ACH-06, DEC-211: CTX entry with the number of addenda (55-58) and the receiver name (59-74),
+		each addenda 80 characters, the STP 820 segments N1*PR with the payer EIN and RMR*IV."""
+		from frappe.utils.password import set_encrypted_password
+
+		set_encrypted_password("Company", payee_company(), "04-5550009", "us_ein")
 		invoice = fx.bill("_Test ACH Supplier B", 64.10, "B-501")
 		payment = fx.ach_payment(
 			"_T-ACH-PE-5",
@@ -268,12 +272,29 @@ class TestNachaFile(IntegrationTestCase):
 		entry = next(line for line in lines if line.startswith("6"))
 		addenda = [line for line in lines if line.startswith("7")]
 		self.assertEqual(int(entry[54:58]), len(addenda))
+		self.assertEqual(entry[58:74].rstrip(), "_TEST ACH SUPPLI")
+		self.assertEqual(entry[74:76], "  ")
 		self.assertGreater(len(addenda), 1)
 		message = "".join(a[3:83] for a in addenda).rstrip()
-		self.assertTrue(
-			message.startswith("ISA*") and "ST*820*0001" in message and "RMR*IV*B-501*PI*64.10" in message
-		)
+		self.assertTrue(message.startswith("ISA*") and "ST*820*0001" in message, message)
+		self.assertIn(f"N1*PR*{nacha.ascii_text(payee_company())}*24*045550009\\", message)
+		self.assertIn("RMR*IV*B-501**64.10\\", message)
 		self.assertEqual([int(a[83:87]) for a in addenda], list(range(1, len(addenda) + 1)))
+
+		# The STP 820 needs the payer's tax ID (N104 mandatory): no EIN stops the file
+		other = fx.ach_payment(
+			"_T-ACH-PE-14",
+			fx.bill("_Test ACH Supplier B", 12.00, "B-502"),
+			self.company_bank,
+			self.ledger,
+			self.accounts["B"],
+			us_ach_entry_class="CTX",
+		)
+		with patch("usa_compliance.us_information_returns.filing.company_ein", return_value=""):
+			with freeze_time("2026-03-10 09:30:00"):
+				self.assertRaisesRegex(
+					frappe.ValidationError, "EIN", make_file, fx.payment_order(self.company_bank, [other])
+				)
 
 	def test_the_file_pays_only_an_enabled_account_of_the_party(self):
 		"""The generator checks again what core checks: the account is the party's and enabled, and

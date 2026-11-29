@@ -37,8 +37,10 @@ NO_TRUNCATE = ("dfi_account_number",)
 # The references of a Payment Entry that make it a salary payment (PAYROLL, ACH-03)
 SALARY_DOCTYPES = ("Payroll Entry", "Salary Slip")
 
-# SRC: SRC-BNK-02 [M] PROVISIONAL CTX entry detail fields 55-78, which replace field 8 of the CCD
-# entry (the layout of the paid Nacha rules; owner step X1 brings a bank's ACH specification)
+# SRC: SRC-BNK-14 nacha-iso20022-pain001-credit.pdf p.71 (CTX Entry Detail Record: 8 Number of
+# Addenda 4 55-58 M, 9 Name of Receiver 16 59-74 R, 10 Reserved 2 75-76 N/A) and SRC-BNK-15
+# firstcitizens-nacha-file-specs.pdf p.9 (CTX Entry Detail - Number SIX Record, the same positions);
+# they replace field 8 (Receiving Company Name 55-76) of the CCD entry (DEC-211)
 CTX_FIELDS = [
 	{"field": "number_of_addenda_records", "start": 55, "length": 4, "kind": "N", "required": "Y"},
 	{"field": "receiving_company_name", "start": 59, "length": 16, "kind": "AN", "required": "Y"},
@@ -734,9 +736,22 @@ CTX_MAX_ADDENDA = 9999
 
 
 def x12_820(order, source, entry: Entry, invoices: list, nacha: NachaFile) -> str:
-	"""A minimal X12 820 (version 004010) with one RMR segment for each paid bill. The X12 standard
-	is paid: the segments follow common bank guides and are PROVISIONAL until a bank's ACH
-	specification (owner step X1) confirms them."""
+	"""An X12 820 (version 004010) in the STP 820 convention of Nacha (DEC-211): the payer N1 with
+	its EIN, the payee N1 and one RMR segment for each paid bill. The envelope (ISA, GS, ST, BPR,
+	TRN, ENT, SE, GE, IEA) is in no free source: the X12 standard is paid, so it stays PROVISIONAL
+	until a bank's EDI specification (owner step X1) confirms it."""
+	from usa_compliance.us_information_returns.filing import company_ein
+
+	# SRC: SRC-BNK-14 nacha-iso20022-pain001-credit.pdf p.100 N1 - Originator Name Identification:
+	# N102 Payer Name {Mandatory field}; N103 "24 = Employer ID"; N104 Payer Tax ID {Mandatory field}
+	ein = "".join(c for c in company_ein(order.company) if c.isdigit())
+	if len(ein) != 9:
+		frappe.throw(
+			_(
+				"A CTX payment carries the EIN of the payer in its remittance. Set the EIN of company {0}."
+			).format(order.company),
+			title=_(TITLE),
+		)
 	created = nacha.created
 	control = f"{cint(''.join(c for c in order.name if c.isdigit())[-9:] or 1):09d}"
 	sender = ascii_text(nacha.bank.us_ach_company_id)[:15].ljust(15)
@@ -748,11 +763,13 @@ def x12_820(order, source, entry: Entry, invoices: list, nacha: NachaFile) -> st
 		"ST*820*0001",
 		f"BPR*{'D' if entry.debit else 'C'}*{total}*C*ACH",
 		f"TRN*1*{ascii_text(source.name)}",
-		f"N1*PR*{ascii_text(order.company)}",
+		f"N1*PR*{ascii_text(order.company)}*24*{ein}",
 		f"N1*PE*{ascii_text(entry.name)}",
 		"ENT*1",
 	]
-	segments += [f"RMR*IV*{ascii_text(number)}*PI*{flt(amount):.2f}" for number, amount in invoices]
+	# SRC: SRC-BNK-14 nacha-iso20022-pain001-credit.pdf p.99 Table 4: RMR01 IV (invoice), RMR02 the
+	# invoice number, RMR03 Payment Action Code "not typically used" (empty), RMR04 Amount Paid
+	segments += [f"RMR*IV*{ascii_text(number)}**{flt(amount):.2f}" for number, amount in invoices]
 	segments.append(f"SE*{len(segments) - 1}*0001")
 	segments += [f"GE*1*{int(control)}", f"IEA*1*{control}"]
 	return "".join(segment + "\\" for segment in segments)

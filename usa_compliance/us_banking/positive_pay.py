@@ -17,6 +17,7 @@ from frappe import _
 from frappe.utils import cstr, flt, getdate, nowdate
 
 from usa_compliance.scope import applies
+from usa_compliance.sources import load_data
 
 TITLE = "Positive Pay"
 FORMAT = "Positive Pay"
@@ -191,10 +192,29 @@ def fixed_value(value: str, row) -> str:
 	return value.rjust(row.length, fill) if row.align == "Right" else value.ljust(row.length, fill)
 
 
+def required_fields(template) -> set[str]:
+	"""The fields that the bank specification of the template's preset marks mandatory."""
+	if not template.get("preset"):
+		return set()
+	# SRC: SRC-BNK-11 (data/positive_pay_presets.json, required_fields of a preset)
+	presets = load_data("positive_pay_presets")["tables"]["presets"]
+	preset = next((p for p in presets if p["preset"] == template.preset), None)
+	return set((preset or {}).get("required_fields") or [])
+
+
 def render(template, bank, records) -> str:
 	"""The text of the file in the layout of the template; each line ends with a line feed."""
 	fields = sorted(template.fields, key=lambda r: (r.start or 0, r.idx))
 	values = [record_values(template, bank, r) for r in records]
+	required = required_fields(template)
+	for row in fields:
+		if row.field in required and any(not v[row.field] for v in values):
+			frappe.throw(
+				_(
+					"The Positive Pay file of {0} needs {1} on each record. Set it (the bank code on the template, the routing and account numbers on the bank account, the payee on the check)."
+				).format(template.name, row.title or row.field),
+				title=_(TITLE),
+			)
 	if template.layout == "Fixed width":
 		lines = []
 		for row_values in values:

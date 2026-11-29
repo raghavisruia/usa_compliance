@@ -362,7 +362,6 @@ phases:
       - file: 2026/micr_line.txt
         test_module: usa_compliance.usa_compliance.tests.test_checks
     blocked:
-      - {requirement: "CHK-10 (MICR line positions and E-13B font)", step: X3, what: "the MICR line, its symbols and field order are built and tested; its positions on the check and the E-13B font follow ANSI X9.100-160-1, which the owner buys; the golden line US-CHK-05 is PROVISIONAL"}
       - {requirement: "CHK-01 (positions from measured voucher stock and #10 envelope)", step: X4, what: "the layouts, stubs, remittance page and printer offsets are built and tested; the US voucher template has PROVISIONAL positions until the owner measures Intuit-compatible stock and prints on 2 printers"}
   P05:
     title: Payments out and controls
@@ -493,9 +492,15 @@ phases:
         test_module: usa_compliance.usa_compliance.tests.test_positive_pay
       - file: 2026/positive_pay_first_horizon_void.txt
         test_module: usa_compliance.usa_compliance.tests.test_positive_pay
+      - file: 2026/positive_pay_truist.txt
+        test_module: usa_compliance.usa_compliance.tests.test_positive_pay
+      - file: 2026/positive_pay_truist_bank_sample.txt
+        test_module: usa_compliance.usa_compliance.tests.test_positive_pay
+      - file: 2026/positive_pay_first_citizens.csv
+        test_module: usa_compliance.usa_compliance.tests.test_positive_pay
     blocked:
-      - {requirement: "PP-02 (Positive Pay presets of Chase, Bank of America, Wells Fargo, US Bank and PNC)", step: X1, what: "the Positive Pay Template, its fixed-width and delimited layouts and the three presets of the public specifications (Huntington, Synovus, First Horizon) are built and tested; the presets of the five main banks are not shipped until the owner obtains their specifications, which then become extractor data"}
-      - {requirement: "ACH-06 (CTX entry layout and X12 820 addenda)", step: X1, what: "CTX entries with an X12 820 message in 80-character 05 addenda are built and tested; the CTX entry fields 55-78 come from the paid Nacha rules and the 820 segments from no stored source, so both are PROVISIONAL until a bank's ACH specification confirms them"}
+      - {requirement: "PP-02 (Positive Pay presets of Chase, Bank of America, Wells Fargo, US Bank and PNC)", step: X1, what: "the Positive Pay Template, its fixed-width and delimited layouts and the five presets of the public specifications (Huntington, Synovus, First Horizon, Truist, First Citizens; DEC-210) are built and tested; the five main banks publish no specification (checked 2026-11-28), so their presets are not shipped until the owner or a customer obtains them, which then become extractor data"}
+      - {requirement: "ACH-06 (X12 820 envelope of the CTX addenda)", step: X1, what: "CTX entries with an X12 820 message in 80-character 05 addenda are built and tested; the CTX entry fields 55-76 and the STP 820 segments N1 and RMR come from free sources (SRC-BNK-14, SRC-BNK-15, DEC-211); the envelope segments ISA, GS, ST, BPR, TRN, ENT, SE, GE and IEA are in no free source (the X12 standard is paid), so they stay PROVISIONAL until a bank's EDI specification confirms them"}
   P06:
     title: Bank data in and deposits
     base: gate/P06-base

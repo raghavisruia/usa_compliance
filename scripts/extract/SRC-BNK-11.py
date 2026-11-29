@@ -11,6 +11,12 @@ wait for owner step X1. Each preset row and each field row cites the page it com
 - First Horizon: the standard bank-defined fixed-width layout (page 25), positions read from the
   table of the page. Its "Issue/Void Date" is the date of the issue or of the void (page 19), so a
   void record carries the void date.
+- Truist: the standard fixed-width check issues file (page 1), positions read from the table of the
+  page; record code C or V, amount with two implied decimals, date MMDDYY (DEC-210).
+- First Citizens: the Commercial Advantage input CSV for check issues and voids (page 27): bank code,
+  ABA, account, record indicator I or V, amount, issue date MMDDYYYY, check number, payee. The page
+  gives no amount format; the CSVs of the same document carry the decimal point (page 14 "Validated
+  to two decimal places", sample 10100.97), so the amount has one (DEC-210).
 The extractor stops when a quoted fact is no longer in the source.
 """
 
@@ -25,6 +31,8 @@ SOURCE = "SRC-BNK-11"
 HUNTINGTON = "huntington-check-positive-pay.pdf"
 SYNOVUS = "synovus-positive-pay-mapping.pdf"
 FIRST_HORIZON = "firsthorizon-check-positive-pay.pdf"
+TRUIST = "truist-positive-pay-input.pdf"
+FIRST_CITIZENS = "firstcitizens-payment-automation-mapping.pdf"
 
 
 def tag(file, where):
@@ -215,9 +223,134 @@ def first_horizon():
 	return preset, fields
 
 
+# Truist page 1: (name in the source, app field, alignment and fill)
+TRUIST_FIELDS = [
+	("Record Code", "record_type", "Left", "Space"),
+	("Account Number", "account_number", "Right", "Zero"),
+	("Check Number", "check_number", "Right", "Zero"),
+	("Amount", "amount", "Right", "Zero"),
+	("Date", "issue_date", "Right", "Zero"),
+	("Payee Data", "payee", "Left", "Space"),
+]
+
+
+def truist():
+	page1 = poppler_page(SOURCE, TRUIST, 1)
+	page2 = poppler_page(SOURCE, TRUIST, 2)
+	require(
+		page1, "Standard File Format (fixed) You can combine multiple accounts into one input file.", SOURCE
+	)
+	require(page1, "Contains one of two values: C (Check) or V (Void)", SOURCE)
+	require(page1, "Amount 10 Numeric Format: $$$$$$$$cc", SOURCE)
+	require(page1, "Date 06 Numeric Format: MMDDYY", SOURCE)
+	require(page2, "Numeric fields must be right justified with leading zeros.", SOURCE)
+	require(page2, "Alphanumeric fields must be left justified and space (blank) filled.", SOURCE)
+	require(page2, "Amount field cannot accept a decimal symbol (two decimals are implied)", SOURCE)
+	where = tag(TRUIST, "p.1 Standard File Format (fixed)")
+	preset = {
+		"preset": "truist_fixed",
+		"title": "Truist, fixed width",
+		"bank": "Truist",
+		"layout": "Fixed width",
+		"delimiter": "",
+		"header_row": 0,
+		"issue_code": "C",
+		"void_code": "V",
+		"codes_source": tag(TRUIST, "p.1 Record Code: C (Check) or V (Void) (bank-set)"),
+		"date_format": "MMDDYY",
+		"amount_format": "Implied decimal",
+		# The page names one "Date" for both records and says nothing of a void date (DEC-210)
+		"void_record_date": "Issue date",
+		"source": where,
+	}
+	table = page1.split("Standard File Format (fixed)")[1]
+	fields, end = [], 0
+	for idx, (name, field, align, pad) in enumerate(TRUIST_FIELDS, 1):
+		m = re.search(rf"{idx} (\d+)-(\d+) {re.escape(name)} (\d+) ", table)
+		if not m:
+			raise SystemExit(f"{SOURCE}: {TRUIST} page 1 has no positions for {name!r}")
+		start, stop, length = (int(g) for g in m.groups())
+		if stop - start + 1 != length or start != end + 1:
+			raise SystemExit(f"{SOURCE}: {TRUIST} page 1: {name} {start}-{stop} ({length})")
+		end = stop
+		fields.append(
+			{
+				"preset": preset["preset"],
+				"idx": idx,
+				"field": field,
+				"title": name,
+				"start": start,
+				"length": length,
+				"align": align,
+				"pad": pad,
+				"source": f"{where} field {idx} {name}",
+			}
+		)
+	return preset, fields
+
+
+# First Citizens page 27: (name in the source, app field, maximum length in the source)
+FIRST_CITIZENS_FIELDS = [
+	("Bank Code", "bank_code", 8),
+	("ABA", "routing_number", 9),
+	("Account Number", "account_number", 34),
+	("Record Indicator", "record_type", 1),
+	("Check Amount", "amount", 11),
+	("Issue Date", "issue_date", 8),
+	("Check Number", "check_number", 10),
+	("Payee Name", "payee", 80),
+]
+
+
+def first_citizens():
+	page27 = poppler_page(SOURCE, FIRST_CITIZENS, 27)
+	page14 = poppler_page(SOURCE, FIRST_CITIZENS, 14)
+	require(poppler_page(SOURCE, FIRST_CITIZENS, 1), "Published 04/01/2025", SOURCE)
+	require(page27, "Check Issue / Void Mapping for Positive Pay", SOURCE)
+	require(page27, "There is no fixed width equivalent. Input CSV Specifications", SOURCE)
+	require(page27, "I: Issue. V: Void. MMDDYYYY.", SOURCE)
+	require(page14, "Validated to two decimal places.", SOURCE)
+	require(page14, "10100.97", SOURCE)
+	where = tag(FIRST_CITIZENS, "p.27 Positive Pay Input CSV Specifications")
+	preset = {
+		"preset": "first_citizens_csv",
+		"title": "First Citizens, CSV",
+		"bank": "First Citizens",
+		"layout": "Delimited",
+		"delimiter": ",",
+		"header_row": 0,
+		"issue_code": "I",
+		"void_code": "V",
+		"codes_source": tag(FIRST_CITIZENS, "p.27 Record Indicator: I: Issue. V: Void. (bank-set)"),
+		"date_format": "MMDDYYYY",
+		"amount_format": "Decimal",
+		"amount_format_source": tag(
+			FIRST_CITIZENS, "p.14 Amount 10100.97, Validated to two decimal places (the CSVs of the document)"
+		),
+		"void_record_date": "Issue date",
+		# Page 27 marks each of the eight fields Mandatory: a record with one of them empty is refused
+		"required_fields": [field for _name, field, _length in FIRST_CITIZENS_FIELDS],
+		"source": where,
+	}
+	fields = []
+	for idx, (name, field, length) in enumerate(FIRST_CITIZENS_FIELDS, 1):
+		require(page27, f"{idx} {name} {length} Mandatory", SOURCE)
+		fields.append(
+			{
+				"preset": preset["preset"],
+				"idx": idx,
+				"field": field,
+				"title": name,
+				"length": length,
+				"source": f"{where} field {idx} {name} {length}",
+			}
+		)
+	return preset, fields
+
+
 def main():
 	presets, fields = [], []
-	for make in (huntington, synovus, first_horizon):
+	for make in (huntington, synovus, first_horizon, truist, first_citizens):
 		preset, rows = make()
 		presets.append(preset)
 		fields += rows

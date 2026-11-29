@@ -48,6 +48,47 @@
     "void_record_date": "Void date",
     "void_record_date_source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.19 Date - Date of the issue or void",
     "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format"
+   },
+   {
+    "preset": "truist_fixed",
+    "title": "Truist, fixed width",
+    "bank": "Truist",
+    "layout": "Fixed width",
+    "delimiter": "",
+    "header_row": 0,
+    "issue_code": "C",
+    "void_code": "V",
+    "codes_source": "SRC-BNK-11 truist-positive-pay-input.pdf p.1 Record Code: C (Check) or V (Void) (bank-set)",
+    "date_format": "MMDDYY",
+    "amount_format": "Implied decimal",
+    "void_record_date": "Issue date",
+    "source": "SRC-BNK-11 truist-positive-pay-input.pdf p.1 Standard File Format (fixed)"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "title": "First Citizens, CSV",
+    "bank": "First Citizens",
+    "layout": "Delimited",
+    "delimiter": ",",
+    "header_row": 0,
+    "issue_code": "I",
+    "void_code": "V",
+    "codes_source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Record Indicator: I: Issue. V: Void. (bank-set)",
+    "date_format": "MMDDYYYY",
+    "amount_format": "Decimal",
+    "amount_format_source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.14 Amount 10100.97, Validated to two decimal places (the CSVs of the document)",
+    "void_record_date": "Issue date",
+    "required_fields": [
+     "bank_code",
+     "routing_number",
+     "account_number",
+     "record_type",
+     "amount",
+     "issue_date",
+     "check_number",
+     "payee"
+    ],
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications"
    }
   ],
   "fields": [
@@ -231,6 +272,136 @@
     "align": "Left",
     "pad": "Space",
     "source": "SRC-BNK-11 firsthorizon-check-positive-pay.pdf p.25 Fixed-width Format Issue Payee Name"
+   },
+   {
+    "preset": "truist_fixed",
+    "idx": 1,
+    "field": "record_type",
+    "title": "Record Code",
+    "start": 1,
+    "length": 1,
+    "align": "Left",
+    "pad": "Space",
+    "source": "SRC-BNK-11 truist-positive-pay-input.pdf p.1 Standard File Format (fixed) field 1 Record Code"
+   },
+   {
+    "preset": "truist_fixed",
+    "idx": 2,
+    "field": "account_number",
+    "title": "Account Number",
+    "start": 2,
+    "length": 13,
+    "align": "Right",
+    "pad": "Zero",
+    "source": "SRC-BNK-11 truist-positive-pay-input.pdf p.1 Standard File Format (fixed) field 2 Account Number"
+   },
+   {
+    "preset": "truist_fixed",
+    "idx": 3,
+    "field": "check_number",
+    "title": "Check Number",
+    "start": 15,
+    "length": 10,
+    "align": "Right",
+    "pad": "Zero",
+    "source": "SRC-BNK-11 truist-positive-pay-input.pdf p.1 Standard File Format (fixed) field 3 Check Number"
+   },
+   {
+    "preset": "truist_fixed",
+    "idx": 4,
+    "field": "amount",
+    "title": "Amount",
+    "start": 25,
+    "length": 10,
+    "align": "Right",
+    "pad": "Zero",
+    "source": "SRC-BNK-11 truist-positive-pay-input.pdf p.1 Standard File Format (fixed) field 4 Amount"
+   },
+   {
+    "preset": "truist_fixed",
+    "idx": 5,
+    "field": "issue_date",
+    "title": "Date",
+    "start": 35,
+    "length": 6,
+    "align": "Right",
+    "pad": "Zero",
+    "source": "SRC-BNK-11 truist-positive-pay-input.pdf p.1 Standard File Format (fixed) field 5 Date"
+   },
+   {
+    "preset": "truist_fixed",
+    "idx": 6,
+    "field": "payee",
+    "title": "Payee Data",
+    "start": 41,
+    "length": 80,
+    "align": "Left",
+    "pad": "Space",
+    "source": "SRC-BNK-11 truist-positive-pay-input.pdf p.1 Standard File Format (fixed) field 6 Payee Data"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "idx": 1,
+    "field": "bank_code",
+    "title": "Bank Code",
+    "length": 8,
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications field 1 Bank Code 8"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "idx": 2,
+    "field": "routing_number",
+    "title": "ABA",
+    "length": 9,
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications field 2 ABA 9"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "idx": 3,
+    "field": "account_number",
+    "title": "Account Number",
+    "length": 34,
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications field 3 Account Number 34"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "idx": 4,
+    "field": "record_type",
+    "title": "Record Indicator",
+    "length": 1,
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications field 4 Record Indicator 1"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "idx": 5,
+    "field": "amount",
+    "title": "Check Amount",
+    "length": 11,
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications field 5 Check Amount 11"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "idx": 6,
+    "field": "issue_date",
+    "title": "Issue Date",
+    "length": 8,
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications field 6 Issue Date 8"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "idx": 7,
+    "field": "check_number",
+    "title": "Check Number",
+    "length": 10,
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications field 7 Check Number 10"
+   },
+   {
+    "preset": "first_citizens_csv",
+    "idx": 8,
+    "field": "payee",
+    "title": "Payee Name",
+    "length": 80,
+    "source": "SRC-BNK-11 firstcitizens-payment-automation-mapping.pdf p.27 Positive Pay Input CSV Specifications field 8 Payee Name 80"
    }
   ]
  }

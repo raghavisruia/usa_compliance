@@ -1,0 +1,22 @@
+GnuMICR-E13B.otf is a modified version of GnuMICR 0.30 by Eric Sandeen (Copyright (c) 2000-2003),
+released under the GNU General Public License version 2 or (at your option) any later version
+(header of GnuMICR.raw; full text in COPYING). It is distributed under the same licence.
+
+Source: https://github.com/alerque/gnumicr at commit 1e94676f26709922ce5627621f8ccb8590e5c35a
+(stored with its SHA-256 as SRC-BNK-18 in compliance-maintenance). GnuMICR.raw is the source code
+of the font; README is the author's file.
+
+Changes (usa_compliance, 2026-11-28, scripts/build_micr_font.py):
+- The outlines and widths of GnuMICR.pfa are drawn into an OpenType (CFF) font. The outlines and
+  widths are not changed.
+- The Unicode code points U+2446 (transit), U+2447 (amount), U+2448 (on-us) and U+2449 (dash) map
+  to the glyphs A, B, C and D of GnuMICR.
+- The vertical metrics are ascent 1000, descent 0 and line gap 0.
+- The family name is "GnuMICR E13B".
+
+Notes on the licence:
+- The GPL has no font exception. A check PDF that embeds a subset of this font may count as a copy
+  of the font; the font, its source and this notice ship with the app, which is GPL-3.0.
+- The author's README asks that the font not be "hard-coded or embedded" in a proprietary
+  application. That is a wish, not a term of the licence. This app is free software under the GPL,
+  and it loads the font from this folder as a data URL when it prints a check.

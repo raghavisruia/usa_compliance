@@ -226,7 +226,7 @@ class TestInformationReturnExtractors(UnitTestCase):
 
 	@source("SRC-BNK-11")
 	def test_positive_pay_presets(self):
-		"""PP-02: three public presets; First Horizon positions from its page 25."""
+		"""PP-02: five public presets; First Horizon positions from its page 25, Truist from its page 1."""
 		data = extract_file("SRC-BNK-11")["tables"]
 		presets = {p["preset"]: p for p in data["presets"]}
 		self.assertEqual(
@@ -235,8 +235,42 @@ class TestInformationReturnExtractors(UnitTestCase):
 				"huntington_delimited": ("IS", "CN"),
 				"synovus_delimited": ("I", "V"),
 				"first_horizon_fixed": ("I", "V"),
+				"truist_fixed": ("C", "V"),
+				"first_citizens_csv": ("I", "V"),
 			},
 		)
+		# Truist page 1 (DEC-210): positions 1, 2-14, 15-24, 25-34, 35-40, 41-120
+		truist = [
+			(f["field"], f["start"], f["length"]) for f in data["fields"] if f["preset"] == "truist_fixed"
+		]
+		self.assertEqual(
+			truist,
+			[
+				("record_type", 1, 1),
+				("account_number", 2, 13),
+				("check_number", 15, 10),
+				("amount", 25, 10),
+				("issue_date", 35, 6),
+				("payee", 41, 80),
+			],
+		)
+		self.assertEqual(presets["truist_fixed"]["amount_format"], "Implied decimal")
+		# First Citizens page 27: eight CSV fields; the amount carries the decimal point (DEC-210)
+		citizens = [f["field"] for f in data["fields"] if f["preset"] == "first_citizens_csv"]
+		self.assertEqual(
+			citizens,
+			[
+				"bank_code",
+				"routing_number",
+				"account_number",
+				"record_type",
+				"amount",
+				"issue_date",
+				"check_number",
+				"payee",
+			],
+		)
+		self.assertEqual(presets["first_citizens_csv"]["amount_format"], "Decimal")
 		# Synovus sets no codes: the client maps the file, so I and V are the app's choice
 		self.assertTrue(presets["synovus_delimited"]["codes_source"].startswith("app choice"))
 		self.assertIn("bank-set", presets["first_horizon_fixed"]["codes_source"])
@@ -252,6 +286,8 @@ class TestInformationReturnExtractors(UnitTestCase):
 				"huntington_delimited": "Issue date",
 				"synovus_delimited": "Issue date",
 				"first_horizon_fixed": "Void date",
+				"truist_fixed": "Issue date",
+				"first_citizens_csv": "Issue date",
 			},
 		)
 		fh = [

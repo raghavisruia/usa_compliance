@@ -6,6 +6,10 @@ reissue, void with a reversal date, the layouts and the signature. This module a
 through the core hook `cheque_print_context` and its own reports and jobs.
 """
 
+import base64
+import os
+import re
+
 import frappe
 from frappe import _
 from frappe.utils import add_days, add_months, getdate, nowdate
@@ -14,11 +18,44 @@ from usa_compliance.scope import applies
 from usa_compliance.sources import load_data
 
 TITLE = "Checks"
-# E-13B symbols in Unicode (OCR block): transit (routing) and on-us. The positions of the MICR line
-# follow ANSI X9.100-160-1, a purchased standard (owner step X3): they are provisional until then.
+# E-13B symbols in Unicode (OCR block): transit (routing), on-us and dash
 TRANSIT = "⑆"
 ON_US = "⑈"
-PROVISIONAL_MICR_CSS = "bottom: 0.1875in; right: 0.3125in;"
+DASH = "⑉"
+# The MICR line (DEC-212). Positions count from the right edge of the check, one character space each.
+# SRC: SRC-BNK-16 x9-tr-100-2013.pdf p.21 "A 0.125 inch space in the MICR print band within which
+# one MICR character may appear"
+PITCH = 0.125
+# SRC: SRC-BNK-17 payments-canada-standard-006.pdf p.21 4.3 (all measurements from the right and
+# bottom edges), 4.4 (the lower edge of the encoding line "at least .48 cm (3/16") above the bottom
+# edge"), 4.4.1 (the right edge of the rightmost symbol of the amount field "(5/16")" from the right
+# edge): position 1 ends 5/16 inch from the right edge, the characters stand 3/16 inch above the bottom
+FIRST_POSITION_RIGHT = 5 / 16
+LINE_BOTTOM = 3 / 16
+# SRC: SRC-BNK-16 x9-tr-100-2013.pdf p.24 "amount field: Positions 1-12"; p.46 "routing field:
+# Positions 33 through 43"; p.33 the EPC field, "An optional single digit field located to the left
+# of the routing field" (44); p.25 the auxiliary On-Us field "located to the left of the routing
+# field"; p.41 the On-Us field "between the closing amount symbol and the opening transit symbol".
+# SRC: SRC-BNK-17 payments-canada-standard-006.pdf p.21 4.4 "Whenever adjacent fields are printed at
+# different times ... a minimum of one blank space between those fields": the bank encodes the
+# amount after the check is written, so position 13 stays blank and the on-us field ends at 14.
+ROUTING_FIELD = (33, 43)
+ON_US_FIELD = (14, 32)
+AUX_ON_US_END = 45
+# SRC: SRC-BNK-17 payments-canada-standard-006.pdf p.21 4.3 "The left-most symbol of the left-most
+# field must be .32 cm (1/8") or more from the left-hand edge": on an 8.5 inch check the last
+# position is 64, so the auxiliary on-us field (45 to 64) holds 18 digits between its symbols
+MAX_CHECK_DIGITS = 18
+LEFT_MARGIN = 1 / 8
+# The font of the line: GnuMICR (SRC-BNK-18, GPL version 2 or later), built by
+# scripts/build_micr_font.py; its characters are 751/1000 em wide, so this size gives 1/8 inch each
+MICR_FONT = ("public", "fonts", "micr", "GnuMICR-E13B.otf")
+FONT_SIZE = PITCH / 0.751
+MICR_CSS = (
+	f"bottom: {LINE_BOTTOM}in; right: {FIRST_POSITION_RIGHT + (ON_US_FIELD[0] - 1) * PITCH}in; "
+	f'font-family: "MICR E-13B"; font-size: {FONT_SIZE:.5f}in; line-height: 1em; '
+	"letter-spacing: 0; white-space: pre;"
+)
 
 
 def rule(key: str) -> int:
@@ -26,7 +63,7 @@ def rule(key: str) -> int:
 	return next(r["value"] for r in load_data("check_rules")["rows"] if r["key"] == key)
 
 
-def cheque_print_context(payment, template) -> dict:
+def cheque_print_context(payment, template, copy: bool = False) -> dict:
 	"""The core hook of the cheque layout: the MICR line on blank stock and the stale text. The bank
 	account is the cheque's own (review P04-2)."""
 	from erpnext.accounts.doctype.cheque.cheque_payment import cheque_bank_account
@@ -39,21 +76,73 @@ def cheque_print_context(payment, template) -> dict:
 		return {}
 	values = {"void_text": _("Void after {0} months").format(rule("stale_check_months"))}
 	bank_account = cheque_bank_account(payment)
-	if not bank_account or not payment.reference_no:
-		# No number yet (a Print Later payment in the print view): no MICR line
+	if copy or not bank_account or not payment.reference_no:
+		# A copy (the print view) and a payment with no number yet print no MICR line
 		return values
 	bank = frappe.db.get_value(
 		"Bank Account", bank_account, ["us_check_stock", "us_routing_number", "us_micr_on_us"], as_dict=True
 	)
 	if bank and bank.us_check_stock == "Blank":
-		values["micr_line"] = micr_line(payment.reference_no, bank.us_routing_number, bank.us_micr_on_us)
-		values["micr_css"] = PROVISIONAL_MICR_CSS
+		values["micr_line"] = micr_line(
+			payment.reference_no, bank.us_routing_number, bank.us_micr_on_us, last_position(template)
+		)
+		values["micr_css"] = MICR_CSS
+		values["micr_font"] = micr_font_url()
 	return values
 
 
-def micr_line(cheque_no: str | None, routing: str | None, on_us: str | None) -> str:
-	"""The MICR line of a business check: the auxiliary on-us field (check number), the transit field
-	(routing number) and the on-us field (account), each between its symbols."""
+def last_position(template) -> int:
+	"""The leftmost MICR position that keeps 1/8 inch from the left edge of the check face (Standard
+	006 4.3): the face is the page width, less the stub of a wallet layout."""
+	from erpnext.accounts.doctype.cheque_print_template.cheque_layout import PAGES, WALLET_STUB
+
+	width = PAGES.get(template.get("cheque_size"), PAGES["Letter"])[0]
+	if template.get("layout") == "Wallet":
+		width -= WALLET_STUB
+	# Position n has its left edge 5/16 + n/8 inch from the right edge
+	return int((width - LEFT_MARGIN - FIRST_POSITION_RIGHT) / PITCH)
+
+
+def micr_font_url() -> str:
+	"""The MICR font as a data URL: the PDF needs no request to the site to load it."""
+	path = frappe.get_app_path("usa_compliance", *MICR_FONT)
+	if not os.path.exists(path):
+		return ""
+	# The fixed font file of the app (MICR_FONT), not a path from input
+	with open(path, "rb") as fh:  # nosemgrep
+		return "data:font/otf;base64," + base64.b64encode(fh.read()).decode()
+
+
+def on_us_text(on_us: str | None) -> str:
+	"""The on-us field as it prints: digits, spaces, dashes (the E-13B dash) and on-us symbols. With
+	its closing on-us symbol it fits positions 14 to 32."""
+	text = (on_us or "").strip().replace("-", DASH)
+	# The bank may give the field with its closing symbol; the line adds that symbol itself
+	if text.endswith(ON_US):
+		text = text[:-1].rstrip()
+	if not re.fullmatch(f"[0-9 {DASH}{ON_US}]*", text) or not re.search("[0-9]", text):
+		frappe.throw(
+			_("The MICR on-us field {0} holds digits, spaces and dashes only, as the bank prints it.").format(
+				frappe.bold(on_us)
+			),
+			title=_(TITLE),
+		)
+	room = ON_US_FIELD[1] - ON_US_FIELD[0]  # one position is the closing on-us symbol
+	if len(text) > room:
+		frappe.throw(
+			_("The MICR on-us field {0} has more than the {1} characters of the on-us field.").format(
+				frappe.bold(on_us), room
+			),
+			title=_(TITLE),
+		)
+	return text
+
+
+def micr_line(cheque_no: str | None, routing: str | None, on_us: str | None, last: int = 64) -> str:
+	"""The MICR line of a business check from its leftmost character to position 14 (DEC-212): the
+	auxiliary on-us field (check number) ends at position 45, the EPC position 44 is blank, the
+	routing field fills positions 33 to 43, and the on-us field ends at position 14. Each character
+	of the string is one position; the blanks keep each field at its position."""
 	if not (cheque_no and routing and on_us):
 		frappe.throw(
 			_(
@@ -61,7 +150,33 @@ def micr_line(cheque_no: str | None, routing: str | None, on_us: str | None) -> 
 			),
 			title=_(TITLE),
 		)
-	return f"{ON_US}{cheque_no}{ON_US} {TRANSIT}{routing}{TRANSIT} {on_us}{ON_US}"
+	cheque_no, routing = str(cheque_no).strip(), str(routing).strip()
+	if not (
+		re.fullmatch(r"[0-9]{1,%d}" % MAX_CHECK_DIGITS, cheque_no) and re.fullmatch(r"[0-9]{9}", routing)
+	):
+		frappe.throw(
+			_(
+				"The MICR line needs a check number of 1 to {0} digits and a routing number of 9 digits."
+			).format(MAX_CHECK_DIGITS),
+			title=_(TITLE),
+		)
+	positions = {}
+
+	def put(text: str, last: int):
+		for i, char in enumerate(reversed(text)):
+			positions[last + i] = char
+
+	put(on_us_text(on_us) + ON_US, ON_US_FIELD[0])
+	put(TRANSIT + routing + TRANSIT, ROUTING_FIELD[0])
+	put(ON_US + str(cheque_no) + ON_US, AUX_ON_US_END)
+	if max(positions) > last:
+		frappe.throw(
+			_(
+				"The MICR line of check {0} needs position {1}, but this check layout ends at position {2}. Print blank stock on a voucher or three-per-page layout."
+			).format(cheque_no, max(positions), last),
+			title=_(TITLE),
+		)
+	return "".join(positions.get(n, " ") for n in range(max(positions), ON_US_FIELD[0] - 1, -1))
 
 
 def validate_bank_account(doc, method=None):
@@ -78,6 +193,8 @@ def validate_bank_account(doc, method=None):
 			),
 			title=_(TITLE),
 		)
+	if doc.us_check_stock == "Blank":
+		on_us_text(doc.us_micr_on_us)
 
 
 def is_stale(cheque_date, on_date=None) -> bool:
