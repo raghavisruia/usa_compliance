@@ -28,7 +28,7 @@ const BASE = "usa_compliance.us_information_returns.";
 const TABS = [
 	{ value: "Exception", label: __("Exceptions") },
 	{ value: "Ready", label: __("Ready") },
-	{ value: "Below threshold", label: __("Below threshold") },
+	{ value: "Below threshold", label: __("Below Threshold") },
 	{ value: "Excluded", label: __("Excluded") },
 	{ value: "All", label: __("All") },
 ];
@@ -90,8 +90,15 @@ const tab_options = computed(() =>
 	}))
 );
 const can_export = computed(() => data.value?.can_file && data.value.phase !== "Preparing");
+// Where the year stands, in words: a Filing Year is Preparing, Locked or Filed
+const phase_text = computed(() => {
+	const phase = data.value?.phase;
+	if (phase === "Locked") return __("The forms of {0} are locked for filing.", [tax_year.value]);
+	if (phase === "Filed") return __("The forms of {0} are filed.", [tax_year.value]);
+	return __("The forms of {0} are not locked yet: lock them to file.", [tax_year.value]);
+});
 
-emit("title", __("1099 workbench"));
+emit("title", __("1099 Workbench"));
 emit("actions", []);
 
 const money = (value) => window.format_currency(value);
@@ -180,7 +187,7 @@ function export_csv() {
 </script>
 
 <template>
-	<div class="us-1099 flex flex-col gap-4 p-4 text-ink-gray-8">
+	<div class="us-1099 h-full overflow-y-auto flex flex-col gap-4 p-4 text-ink-gray-8">
 		<div class="flex flex-wrap items-end gap-3">
 			<div class="w-64">
 				<Combobox
@@ -192,7 +199,7 @@ function export_csv() {
 				/>
 			</div>
 			<div class="w-32">
-				<FormControl v-model="tax_year" type="number" :label="__('Tax year')" />
+				<FormControl v-model="tax_year" type="number" :label="__('Tax Year')" />
 			</div>
 			<div class="ml-auto flex gap-2">
 				<Button
@@ -205,7 +212,7 @@ function export_csv() {
 					v-if="can_lock"
 					variant="solid"
 					theme="gray"
-					:label="__('Lock forms')"
+					:label="__('Lock Forms')"
 					@click="lock"
 				/>
 			</div>
@@ -272,10 +279,11 @@ function export_csv() {
 				{{ __("A Tax Manager locks the forms and exports the IRS files.") }}
 			</p>
 			<p class="text-sm text-ink-gray-5" :data-phase="data.phase">
+				{{ phase_text }}
 				{{
 					__(
-						"Phase: {0}. To file through IRIS the company needs its own IRIS TCC; the IRS takes up to {1} business days to issue one, so apply early.",
-						[__(data.phase), data.tcc_business_days]
+						"To file through IRIS the company needs its own IRIS TCC. Publication 1099 says the IRS processes a typical application within {0} business days, so apply early.",
+						[data.tcc_business_days]
 					)
 				}}
 			</p>

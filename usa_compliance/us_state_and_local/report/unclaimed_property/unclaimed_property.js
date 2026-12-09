@@ -11,7 +11,7 @@ frappe.query_reports["Unclaimed Property"] = {
 		},
 		{
 			fieldname: "on_date",
-			label: __("As of"),
+			label: __("As Of"),
 			fieldtype: "Date",
 			reqd: 1,
 			default: frappe.datetime.get_today(),
@@ -24,8 +24,19 @@ frappe.query_reports["Unclaimed Property"] = {
 		},
 		{
 			fieldname: "only_reportable",
-			label: __("Only presumed abandoned"),
+			label: __("Abandoned Only"),
 			fieldtype: "Check",
 		},
 	],
+	onload(report) {
+		// The report of a state is the next step: it moves the property to the liability and makes
+		// the NAUPA II file
+		report.page.add_inner_button(__("Make State Report"), () => {
+			const filters = report.get_values() || {};
+			frappe.new_doc("Unclaimed Property Report", {
+				company: filters.company,
+				state: (filters.state || "").toUpperCase() || undefined,
+			});
+		});
+	},
 };

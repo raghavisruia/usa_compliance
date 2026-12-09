@@ -1,4 +1,5 @@
-"""Form 1096 (2026): its boxes and the form type codes of box 6 -> data/form_1096.json."""
+"""Form 1096 (2026): its boxes, the form type codes of box 6 and its due dates ("When to file")
+-> data/form_1096.json."""
 
 import os
 import re
@@ -15,6 +16,42 @@ BOXES = [
 	("4", "Federal income tax withheld"),
 	("5", "Total amount reported with this Form 1096"),
 ]
+# When to file (page 2): in the calendar year after the tax year, by the date of the forms it sends.
+WHEN = "File Form 1096 in the calendar year following the year for which the information is being reported, as follows."
+WEEKEND = (
+	"If any date shown falls on a Saturday, Sunday, or legal holiday in the District of Columbia or where "
+	"the return is to be filed, the due date is the next business day."
+)
+DUE = [
+	(
+		["1097", "1098", "1099", "3921", "3922", "W-2G"],
+		"With Forms 1097, 1098, 1099, 3921, 3922, or W-2G, file by February 28.",
+	),
+	(["1099-NEC"], "With Forms 1099-NEC, file by January 31."),
+]
+MONTHS = {"January": 1, "February": 2, "March": 3}
+
+
+def due_dates(text):
+	for quote in (WHEN, WEEKEND):
+		require(text, quote, SOURCE)
+	rows = []
+	for forms, quote in DUE:
+		require(text, quote, SOURCE)
+		month, day = re.search(r"file by (January|February|March) (\d{1,2})\.", quote).groups()
+		rows.append(
+			{
+				"form": "Form 1096",
+				"with_forms": forms,
+				"to": ["irs"],
+				"filing": "paper",
+				"month": MONTHS[month],
+				"day": int(day),
+				"source": f"{SOURCE} f1096.pdf page 2 When to file",
+				"quote": quote,
+			}
+		)
+	return rows
 
 
 def main():
@@ -50,6 +87,14 @@ def main():
 					for form, code in codes.items()
 				],
 				"total_boxes": total_boxes,
+				"due_dates": due_dates(text),
+				"business_day": [
+					{
+						"rule": "next_business_day",
+						"text": WEEKEND,
+						"source": f"{SOURCE} f1096.pdf page 2 When to file",
+					}
+				],
 			},
 		},
 	)

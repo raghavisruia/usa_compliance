@@ -283,7 +283,7 @@ def home_attention(company, on_date) -> list[dict]:
 	)
 	return [
 		{
-			"label": _("Form 8300 cases past their date to file by"),
+			"label": _("Form 8300 Cases Past Their Due Date"),
 			"count": len(overdue),
 			"route": f"/app/form-8300-case?status=Open&due_on=%5B%22%3C%22%2C%22{getdate(on_date)}%22%5D",
 		}

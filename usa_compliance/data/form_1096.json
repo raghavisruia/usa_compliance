@@ -82,6 +82,48 @@
     ],
     "source": "SRC-IRS-06 f1096.pdf page 3 box 5"
    }
+  ],
+  "due_dates": [
+   {
+    "form": "Form 1096",
+    "with_forms": [
+     "1097",
+     "1098",
+     "1099",
+     "3921",
+     "3922",
+     "W-2G"
+    ],
+    "to": [
+     "irs"
+    ],
+    "filing": "paper",
+    "month": 2,
+    "day": 28,
+    "source": "SRC-IRS-06 f1096.pdf page 2 When to file",
+    "quote": "With Forms 1097, 1098, 1099, 3921, 3922, or W-2G, file by February 28."
+   },
+   {
+    "form": "Form 1096",
+    "with_forms": [
+     "1099-NEC"
+    ],
+    "to": [
+     "irs"
+    ],
+    "filing": "paper",
+    "month": 1,
+    "day": 31,
+    "source": "SRC-IRS-06 f1096.pdf page 2 When to file",
+    "quote": "With Forms 1099-NEC, file by January 31."
+   }
+  ],
+  "business_day": [
+   {
+    "rule": "next_business_day",
+    "text": "If any date shown falls on a Saturday, Sunday, or legal holiday in the District of Columbia or where the return is to be filed, the due date is the next business day.",
+    "source": "SRC-IRS-06 f1096.pdf page 2 When to file"
+   }
   ]
  }
 }

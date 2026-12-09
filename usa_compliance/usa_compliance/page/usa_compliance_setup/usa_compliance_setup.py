@@ -15,10 +15,10 @@ from usa_compliance.us_locale import state_codes, tax_return_of
 
 STEPS = [
 	{"key": "company", "label": "Company"},
-	{"key": "tax_ids", "label": "Tax IDs and address"},
+	{"key": "tax_ids", "label": "Tax IDs and Address"},
 	{"key": "checks", "label": "Checks", "area": "checks"},
-	{"key": "payment_controls", "label": "Payment controls", "area": "ach"},
-	{"key": "deposits", "label": "Bank deposits"},
+	{"key": "payment_controls", "label": "Payment Controls", "area": "ach"},
+	{"key": "deposits", "label": "Bank Deposits"},
 ]
 US_TERMS_LANGUAGE = "en-US"
 

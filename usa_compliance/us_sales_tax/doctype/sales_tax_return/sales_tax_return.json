@@ -217,7 +217,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-27 21:34:02.819660",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Sales Tax",
  "name": "Sales Tax Return",
@@ -267,5 +267,5 @@
  "autoname": "STR-.YYYY.-.#####",
  "naming_rule": "Expression",
  "is_submittable": 1,
- "description": "A sales tax return of a registration for a period (ST-10): tax due from the liability, vendor discount and credits; Record payment makes the payment to the agency."
+ "description": "A sales tax return of a registration for a period: tax due from the liability, vendor discount and credits; Record payment makes the payment to the agency."
 }

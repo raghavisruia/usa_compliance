@@ -18,14 +18,14 @@ const __ = window.__;
 const RELOAD_DELAY_MS = 2 * 1000;
 const ORDER = "erpnext.accounts.doctype.payment_order.payment_order.";
 const TABS = [
-	{ value: "Needs approval", label: __("Needs approval") },
-	{ value: "Ready", label: __("Ready for a file") },
-	{ value: "File made", label: __("File made") },
+	{ value: "Needs approval", label: __("Needs Approval") },
+	{ value: "Ready", label: __("Ready for a File") },
+	{ value: "File made", label: __("File Made") },
 	{ value: "Draft", label: __("Draft") },
 	{ value: "All", label: __("All") },
 ];
 
-emit("title", __("Payment runs"));
+emit("title", __("Payment Runs"));
 emit("actions", []);
 
 const company = ref(props.query.company || frappe.defaults.get_user_default("Company") || null);
@@ -113,12 +113,25 @@ const can_download = computed(
 );
 const make_reason = computed(() => {
 	if (!data.value?.can_make_file) return __("A Bank File Manager makes the bank file.");
-	if (!selected.value.length) return __("Select the runs that are ready.");
+	if (!selected.value.length)
+		return __("Select the runs that are ready to make their bank file.");
 	return can_make.value
 		? ""
 		: __(
 				"Only a submitted, approved run with no hold gets a file, or a run whose file holds old bank details."
 		  );
+});
+
+const download_reason = computed(() => {
+	if (!data.value || can_download.value) return "";
+	if (!data.value.can_download) return __("A Bank File Manager downloads files.");
+	if (selected.value.length !== 1) return __("Select one run to download its bank file.");
+	return __("This run has no bank file yet. Make the bank file first.");
+});
+const approve_reason = computed(() => {
+	if (!data.value || can_approve.value) return "";
+	if (!selected.value.length) return __("Select the runs that need approval.");
+	return selected.value.find((r) => !r.approval.can_approve)?.approval.reason || "";
 });
 
 watch(rows, () => {
@@ -195,6 +208,14 @@ function open_order(item) {
 	frappe.set_route("Form", "Payment Order", item.name);
 }
 
+function open_due_bills() {
+	frappe.set_route("List", "Purchase Invoice", {
+		company: company.value,
+		docstatus: 1,
+		outstanding_amount: [">", 0],
+	});
+}
+
 function new_run() {
 	frappe.new_doc("Payment Order", {
 		company: company.value,
@@ -206,7 +227,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 </script>
 
 <template>
-	<div class="us-payment-runs flex flex-col gap-4 p-4 text-ink-gray-8">
+	<div class="us-payment-runs h-full overflow-y-auto flex flex-col gap-4 p-4 text-ink-gray-8">
 		<div class="flex flex-wrap items-end gap-3">
 			<div class="w-56">
 				<Combobox
@@ -221,36 +242,28 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 				<Combobox
 					v-model="bank_account"
 					:options="data?.bank_accounts || []"
-					:label="__('Bank account')"
-					:placeholder="__('All bank accounts')"
+					:label="__('Bank Account')"
+					:placeholder="__('All Bank Accounts')"
 				/>
 			</div>
 			<div class="ml-auto flex flex-wrap gap-2">
-				<Button :label="__('New payment run')" @click="new_run" />
+				<Button :label="__('New Payment Run')" @click="new_run" />
 				<Button
-					:label="__('Download file')"
+					:label="__('Download File')"
 					:disabled="!can_download"
-					:tooltip="
-						data && !data.can_download
-							? __('A Bank File Manager downloads files.')
-							: ''
-					"
+					:tooltip="download_reason"
 					@click="download"
 				/>
 				<Button
 					:label="__('Approve')"
 					:disabled="!can_approve || busy"
-					:tooltip="
-						selected.length && !can_approve
-							? selected.find((r) => !r.approval.can_approve)?.approval.reason
-							: ''
-					"
+					:tooltip="approve_reason"
 					@click="approve"
 				/>
 				<Button
 					variant="solid"
 					theme="gray"
-					:label="__('Make bank file')"
+					:label="__('Make Bank File')"
 					:loading="busy"
 					:disabled="!can_make"
 					:tooltip="make_reason"
@@ -326,10 +339,18 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 
 			<TabButtons v-model="tab" :options="tab_options" />
 
+			<p
+				v-if="total && make_reason"
+				data-disabled-reason="make_bank_file"
+				class="text-p-sm text-ink-gray-5"
+			>
+				{{ make_reason }}
+			</p>
+
 			<div v-if="data.not_sorted" data-not-sorted class="text-p-sm text-ink-gray-5">
 				{{
 					__(
-						"Needs approval and Ready count the latest {0} submitted runs without a file. {1} older runs are only in All: approve or cancel them, or filter by bank account.",
+						"Needs Approval and Ready count the latest {0} submitted runs without a file. {1} older runs are only in All: approve or cancel them, or filter by bank account.",
 						[data.live_limit, data.not_sorted]
 					)
 				}}
@@ -338,13 +359,16 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 			<div
 				v-if="!total"
 				data-empty="runs"
-				class="px-3 py-10 text-center text-p-sm text-ink-gray-4"
+				class="flex flex-col items-center gap-3 px-3 py-10 text-center"
 			>
-				{{
-					__(
-						"No payment run yet. Submit the payments by ACH, then add them to a new payment run."
-					)
-				}}
+				<p class="text-p-sm text-ink-gray-5">
+					{{
+						__(
+							"No payment run yet. Submit the payments by ACH, then add them to a new payment run."
+						)
+					}}
+				</p>
+				<Button :label="__('Open Due Bills')" @click="open_due_bills" />
 			</div>
 			<div
 				v-else-if="!rows.length"
@@ -364,10 +388,10 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 				<ListHeader>
 					<ListHeaderCell>{{ __("Run") }}</ListHeaderCell>
 					<ListHeaderCell>{{ __("Date") }}</ListHeaderCell>
-					<ListHeaderCell>{{ __("Bank account") }}</ListHeaderCell>
+					<ListHeaderCell>{{ __("Bank Account") }}</ListHeaderCell>
 					<ListHeaderCell class="justify-end">{{ __("Amount") }}</ListHeaderCell>
 					<ListHeaderCell>{{ __("State") }}</ListHeaderCell>
-					<ListHeaderCell>{{ __("Approval and flags") }}</ListHeaderCell>
+					<ListHeaderCell>{{ __("Approval and Flags") }}</ListHeaderCell>
 				</ListHeader>
 				<ListRows :items="rows">
 					<template #default="{ item }">

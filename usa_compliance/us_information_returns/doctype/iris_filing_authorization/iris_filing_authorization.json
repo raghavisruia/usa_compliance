@@ -1,7 +1,7 @@
 {
  "actions": [],
  "creation": "2026-11-28 09:00:00.000000",
- "description": "INF-13: the authorization of a company for the transmission of its information returns through IRIS A2A in one tax year.",
+ "description": "The authorization of a company for the transmission of its information returns through IRIS A2A in one tax year.",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -103,7 +103,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-28 09:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Information Returns",
  "name": "IRIS Filing Authorization",

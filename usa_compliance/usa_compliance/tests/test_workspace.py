@@ -47,7 +47,7 @@ class TestAccountingSidebar(IntegrationTestCase):
 		self.assertEqual(groups[-1], "Setup")
 		self.assertEqual(rows[0].label, "Home")
 		setup = labels(rows)[labels(rows).index("Setup") :]
-		for link in ("Guided setup", "USA Compliance Settings", "Tax year values"):
+		for link in ("Guided Setup", "USA Compliance Settings", "Tax Year Values"):
 			self.assertIn(link, setup)
 
 	def test_other_company_sees_todays_accounts_sidebar(self):
@@ -62,12 +62,12 @@ class TestAccountingSidebar(IntegrationTestCase):
 		test_link = workspace.link(
 			"Test state link", "DocType", "US Tax Year Value", "map-pin", "state_local"
 		)
-		groups = [("State and local", "map-pin", [test_link])]
+		groups = [("State and Local", "map-pin", [test_link])]
 		with patch.object(workspace, "APP_GROUPS", groups):
 			workspace.sync_sidebar()
-			self.assertIn("State and local", labels(rows_for("United States")["Accounting"].rows))
+			self.assertIn("State and Local", labels(rows_for("United States")["Accounting"].rows))
 			set_area("enable_state_local", False)
-			self.assertNotIn("State and local", labels(rows_for("United States")["Accounting"].rows))
+			self.assertNotIn("State and Local", labels(rows_for("United States")["Accounting"].rows))
 			set_area("enable_state_local", True)
 			self.assertIn("Test state link", labels(rows_for("United States")["Accounting"].rows))
 
@@ -78,7 +78,7 @@ class TestAccountingSidebar(IntegrationTestCase):
 		present = workspace.link(
 			"Test present doctype", "DocType", "US Tax Year Value", "map-pin", "payee_tax"
 		)
-		with patch.object(workspace, "APP_GROUPS", [("1099 and payees", "users-round", [missing, present])]):
+		with patch.object(workspace, "APP_GROUPS", [("1099 and Payees", "users-round", [missing, present])]):
 			workspace.sync_sidebar()
 			rows = labels(rows_for("United States")["Accounting"].rows)
 		self.assertNotIn("Test missing report", rows)
@@ -239,3 +239,125 @@ class TestUSSidebarOfTheApp(IntegrationTestCase):
 		links = [r.link_to for r in frappe.get_doc("Sidebar", "Accounting").items]
 		self.assertIn("Cheque Book", links)
 		self.assertNotIn("Cheque", links)
+
+
+class TestAppShell(IntegrationTestCase):
+	"""DEC-218, DEC-219: the app has its own icon on the apps screen, a rail, a sidebar and a Home page."""
+
+	def setUp(self):
+		for field in SWITCHES:
+			set_area(field, True)
+		workspace.sync_app_shell()
+
+	def tearDown(self):
+		for field in SWITCHES:
+			set_area(field, True)
+		workspace.sync_app_shell()
+
+	def sidebar_labels(self, kind=None):
+		doc = frappe.get_doc("Sidebar", workspace.APP_SIDEBAR)
+		return [row.label for row in doc.items if kind is None or row.type == kind]
+
+	def test_sidebar_and_home_are_made(self):
+		doc = frappe.get_doc("Sidebar", workspace.APP_SIDEBAR)
+		self.assertEqual(
+			(doc.module, doc.country, doc.app, doc.standard),
+			(workspace.APP_MODULE, workspace.REGION, workspace.APP_NAME, 0),
+		)
+		self.assertEqual(
+			(doc.items[0].label, doc.items[0].link_type, doc.items[0].link_to),
+			("Home", "Page", workspace.APP_HOME_PAGE),
+		)
+		self.assertTrue(frappe.db.exists("Page", workspace.APP_HOME_PAGE))
+		groups = self.sidebar_labels("Section Break")
+		self.assertEqual(groups[0], "Pay")
+		self.assertEqual(groups[-1], workspace.ALL_SCREENS_GROUP)
+
+	def test_sidebar_groups_screens_by_job(self):
+		doc = frappe.get_doc("Sidebar", workspace.APP_SIDEBAR)
+		links = [row.label for row in doc.items if row.type == "Link" and row.label != "Home"]
+		shown = [item.label for _l, _i, items in workspace.shown_groups() for item in items]
+		# Every screen of the app is in the sidebar, or a tab of a job page in it
+		from usa_compliance import jobs
+
+		tabs = {
+			t.link_label for page, _icon in workspace.JOB_PAGES.values() for t, _i in jobs.shown_tabs(page)
+		}
+		self.assertEqual(set(shown) - tabs, set(links) - set(workspace.JOB_PAGES) - {"Setup"} - tabs)
+		self.assertEqual(len(links), len(set(links)))
+		sections = [row for row in doc.items if row.type == "Section Break"]
+		self.assertEqual(
+			[row.label for row in sections][:5], [label for label, _i, _l in workspace.JOB_GROUPS]
+		)
+		closed = [row.label for row in sections if row.keep_closed]
+		self.assertIn(closed, ([], [workspace.ALL_SCREENS_GROUP]))
+
+	def test_old_link_list_workspace_is_removed(self):
+		frappe.get_doc(
+			{
+				"doctype": "Workspace",
+				"label": workspace.OLD_APP_WORKSPACE,
+				"title": workspace.OLD_APP_WORKSPACE,
+				"module": workspace.APP_MODULE,
+				"public": 1,
+				"standard": 0,
+				"content": "[]",
+			}
+		).insert(ignore_permissions=True, ignore_if_duplicate=True)
+		workspace.sync_app_shell()
+		self.assertFalse(frappe.db.exists("Workspace", workspace.OLD_APP_WORKSPACE))
+
+	def test_links_of_the_app_open_in_its_sidebar(self):
+		doc = frappe.get_doc("Sidebar", workspace.APP_SIDEBAR)
+		links = [row for row in doc.items if row.type == "Link" and row.label != "Home"]
+		self.assertTrue(links)
+		self.assertTrue(all(row.is_default_module for row in links))
+
+	def test_area_off_removes_its_group_from_sidebar_and_home(self):
+		self.assertIn("Sales Tax", self.sidebar_labels())
+		set_area("enable_sales_tax", False)
+		self.assertNotIn("Sales Tax", self.sidebar_labels())
+		self.assertNotIn("Sales Tax", [label for label, _icon, _links in workspace.shown_groups()])
+		set_area("enable_sales_tax", True)
+		self.assertIn("Sales Tax", self.sidebar_labels())
+
+	def test_sync_is_idempotent(self):
+		first = self.sidebar_labels()
+		workspace.sync_app_shell()
+		self.assertEqual(self.sidebar_labels(), first)
+
+	def test_apps_screen_icon_only_for_a_us_desk_with_a_role(self):
+		target = "frappe.desk.doctype.sidebar.sidebar.get_desk_country"
+		with patch(target, return_value="United States"):
+			self.assertTrue(workspace.has_app_permission())
+		with patch(target, return_value="India"):
+			self.assertFalse(workspace.has_app_permission())
+		with patch(target, return_value="United States"), patch("frappe.get_roles", return_value=["Guest"]):
+			self.assertFalse(workspace.has_app_permission())
+
+	def test_hook_and_dock_name_the_shell(self):
+		entry = frappe.get_hooks("add_to_apps_screen", app_name=workspace.APP_NAME)[0]
+		self.assertEqual(entry["route"], "/desk/" + workspace.APP_HOME_PAGE)
+		dock = frappe.get_file_json(
+			frappe.get_app_path(workspace.APP_NAME, "dock", workspace.APP_NAME, f"{workspace.APP_NAME}.json")
+		)
+		self.assertEqual(
+			[(row["link_type"], row["link_to"]) for row in dock["items"]],
+			[("Sidebar", workspace.APP_SIDEBAR)],
+		)
+
+	def test_icons_exist(self):
+		doc = frappe.get_doc("Sidebar", workspace.APP_SIDEBAR)
+		dock = frappe.get_file_json(
+			frappe.get_app_path(workspace.APP_NAME, "dock", workspace.APP_NAME, f"{workspace.APP_NAME}.json")
+		)
+		names = [row.icon for row in doc.items if row.icon] + [doc.header_icon]
+		names += [row["icon"] for row in dock["items"]]
+		names += [icon for _label, icon, _links in workspace.app_groups()]
+		self.assertEqual(rules.unknown_icons(names), [])
+
+	def test_uninstall_removes_the_shell(self):
+		workspace.remove_app_shell()
+		self.assertFalse(frappe.db.exists("Sidebar", workspace.APP_SIDEBAR))
+		self.assertFalse(frappe.db.exists("Workspace", workspace.OLD_APP_WORKSPACE))
+		workspace.sync_app_shell()

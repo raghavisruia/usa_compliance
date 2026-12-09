@@ -12,7 +12,7 @@ from frappe import _
 from frappe.utils import add_years, getdate
 
 from usa_compliance.scope import is_us_company
-from usa_compliance.sources import load_data
+from usa_compliance.sources import load_data, source_name
 
 # The documents of each group: {doctype: group}; a Journal Entry of a write off is a bad debt record
 GROUPS = {
@@ -29,7 +29,7 @@ def default_rules() -> list:
 	# ERPNext cancels only an asset that is not sold or scrapped, and a cancelled purchase deletes
 	# the asset it made: no deletable asset is a property record, so that group is not a rule (DEC-184)
 	rows = [
-		{"document_group": r["group"], "years": r["years"], "source": r["source"].split(":")[0]}
+		{"document_group": r["group"], "years": r["years"], "source": source_name(r["source"])}
 		for r in load_data("record_retention")["rows"]
 		if r["group"] != "Property records"
 	]
@@ -38,7 +38,7 @@ def default_rules() -> list:
 		{
 			"document_group": "Form 8300 records",
 			"years": rule["keep_years"],
-			"source": rule["source"].split(":")[0],
+			"source": source_name(rule["source"]),
 		}
 	)
 	return rows

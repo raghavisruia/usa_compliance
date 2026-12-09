@@ -452,7 +452,7 @@ def validate_company(doc, method=None):
 		frappe.db.set_value("Account", name, "us_tax_line", None, update_modified=False)
 	if stale:
 		frappe.msgprint(
-			_("{0} accounts had a tax line of the old return. Map them again on the Tax lines page.").format(
+			_("{0} accounts had a tax line of the old return. Map them again on the Tax Lines page.").format(
 				len(stale)
 			),
 			title=_("Tax Lines"),

@@ -22,7 +22,13 @@ def execute(filters=None):
 	if not filters.company or not filters.tax_year:
 		return columns, []
 	if not applies(filters.company, "tax_depreciation"):
-		return columns, [], _("Tax depreciation is for a US company with the area turned on.")
+		return (
+			columns,
+			[],
+			_(
+				"Tax depreciation is for a US company with Tax Depreciation turned on in USA Compliance Settings."
+			),
+		)
 	frappe.has_permission("Company", "read", filters.company, throw=True)
 	frappe.has_permission("Asset", "read", throw=True)
 	amounts = line_amounts(
@@ -37,7 +43,7 @@ def execute(filters=None):
 		for r in form["lines"]
 	]
 	message = _(
-		"The captions are those of the {0} form (line 17: the assets placed in service before the tax year). Line 12 does not apply the business income limitation (line 11). Not figured: ADS for listed property used 50% or less for business, and the 280F excess after the recovery period (DEC-164)."
+		"The captions are those of the {0} form (line 17: the assets placed in service before the tax year). Line 12 does not apply the business income limitation (line 11). Not figured: ADS for listed property used 50% or less for business, and the 280F excess after the recovery period."
 	).format(form["form"][0]["revision"])
 	return columns, rows, " ".join([message, *amounts["notes"]])
 

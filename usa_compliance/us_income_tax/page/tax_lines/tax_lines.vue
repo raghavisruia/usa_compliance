@@ -22,7 +22,7 @@ const emit = defineEmits(["title", "actions"]);
 const frappe = window.frappe;
 const __ = window.__;
 const METHOD = "usa_compliance.us_income_tax.tax_lines.";
-emit("title", __("Tax lines"));
+emit("title", __("Tax Lines"));
 emit("actions", []);
 
 // The current fiscal year of the site, else the calendar year
@@ -75,12 +75,28 @@ const lines = computed(() => data.value.lines || []);
 const unmapped = computed(() => data.value.unmapped || []);
 const exceptions = computed(() => data.value.exceptions || []);
 const tab_options = computed(() => [
-	{ value: "lines", label: `${__("By tax line")} ${lines.value.length}` },
-	{ value: "unmapped", label: `${__("Unmapped accounts")} ${unmapped.value.length}` },
+	{ value: "lines", label: `${__("By Tax Line")} ${lines.value.length}` },
+	{ value: "unmapped", label: `${__("Unmapped Accounts")} ${unmapped.value.length}` },
 	...(basis.value === "Cash"
 		? [{ value: "exceptions", label: `${__("Exceptions")} ${exceptions.value.length}` }]
 		: []),
 ]);
+// The page opens where the work is: the unmapped accounts when no line has a balance yet
+let tab_settled = false;
+watch(
+	() => balance.data,
+	(value) => {
+		if (tab_settled || !value) return;
+		tab_settled = true;
+		if (!lines.value.length && unmapped.value.length) tab.value = "unmapped";
+	}
+);
+watch(company, () => {
+	tab_settled = false;
+});
+function set_classification() {
+	frappe.set_route("Form", "Company", company.value);
+}
 const basis_options = [
 	{ value: "Accrual", label: __("Accrual") },
 	{ value: "Cash", label: __("Cash") },
@@ -111,7 +127,7 @@ async function map(account, tax_line) {
 </script>
 
 <template>
-	<div class="us-tax-lines flex flex-col gap-4 p-4 text-ink-gray-8">
+	<div class="us-tax-lines h-full overflow-y-auto flex flex-col gap-4 p-4 text-ink-gray-8">
 		<div class="flex flex-wrap items-end gap-3">
 			<div class="w-56">
 				<Combobox
@@ -125,11 +141,23 @@ async function map(account, tax_line) {
 			<div class="w-40"><DatePicker v-model="to_date" :label="__('To')" /></div>
 			<TabButtons v-model="basis" :options="basis_options" />
 			<div class="ml-auto">
-				<Button :label="__('Export CSV')" :disabled="!company" @click="export_csv" />
+				<Button
+					:label="__('Export CSV')"
+					:disabled="!company"
+					:tooltip="company ? '' : __('Select a company to export its tax lines.')"
+					@click="export_csv"
+				/>
 			</div>
 		</div>
-		<div v-if="data.basis && !data.classification" class="text-p-sm text-ink-gray-5">
-			{{ __("Set the Tax Classification of the company to see the lines of its return.") }}
+		<div
+			v-if="data.basis && !data.classification"
+			data-note="classification"
+			class="flex flex-wrap items-center gap-3 rounded-6 border border-outline-gray-1 p-3 text-p-sm text-ink-gray-7"
+		>
+			<span>{{
+				__("Set the Tax Classification of the company to see the lines of its return.")
+			}}</span>
+			<Button :label="__('Set Tax Classification')" @click="set_classification" />
 		</div>
 		<div v-else-if="data.classification" class="text-p-sm text-ink-gray-5">
 			{{
@@ -199,6 +227,13 @@ async function map(account, tax_line) {
 		</template>
 
 		<template v-else-if="tab === 'unmapped'">
+			<p
+				v-if="unmapped.length && !data.can_map"
+				data-disabled-reason="map"
+				class="text-p-sm text-ink-gray-5"
+			>
+				{{ __("Your role cannot change the tax line of an account.") }}
+			</p>
 			<div
 				v-if="!unmapped.length"
 				data-empty="unmapped"
@@ -216,7 +251,7 @@ async function map(account, tax_line) {
 					<ListHeaderCell>{{ __("Account") }}</ListHeaderCell>
 					<ListHeaderCell>{{ __("Type") }}</ListHeaderCell>
 					<ListHeaderCell class="justify-end">{{ __("Balance") }}</ListHeaderCell>
-					<ListHeaderCell>{{ __("Tax line") }}</ListHeaderCell>
+					<ListHeaderCell>{{ __("Tax Line") }}</ListHeaderCell>
 				</ListHeader>
 				<ListRows :items="unmapped">
 					<template #default="{ item }">
@@ -230,7 +265,7 @@ async function map(account, tax_line) {
 								<div class="w-full" @click.stop>
 									<Combobox
 										:options="data.line_options || []"
-										:placeholder="__('Choose a line')"
+										:placeholder="__('Choose a Line')"
 										:disabled="!data.can_map || saving === item.account"
 										@update:modelValue="(value) => map(item.account, value)"
 									/>

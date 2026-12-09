@@ -4,7 +4,7 @@
  "docstatus": 0,
  "doctype": "Page",
  "idx": 0,
- "modified": "2026-11-26 18:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Information Returns",
  "name": "1099-workbench",
@@ -24,6 +24,6 @@
  "script": null,
  "standard": "Yes",
  "style": null,
- "title": "1099 workbench",
+ "title": "1099 Workbench",
  "type": "Frappe UI"
 }

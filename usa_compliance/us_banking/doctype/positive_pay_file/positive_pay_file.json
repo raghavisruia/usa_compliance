@@ -117,7 +117,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-27 12:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Banking",
  "name": "Positive Pay File",
@@ -165,6 +165,6 @@
  "states": [],
  "autoname": "format:PPF-{YYYY}-{#####}",
  "is_submittable": 1,
- "description": "One Positive Pay check issue file of a bank account: the checks issued and voided since the last file (PP-01, PP-03).",
+ "description": "One Positive Pay check issue file of a bank account: the checks issued and voided since the last file. Made with Create Next File on the Positive Pay page; send it to the bank.",
  "track_changes": 1
 }

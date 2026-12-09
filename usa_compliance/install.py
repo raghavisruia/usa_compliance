@@ -23,7 +23,7 @@ def after_install():
 def after_migrate():
 	from usa_compliance.tax_year import sync_shipped_values
 	from usa_compliance.us_payee_tax.withholding import setup_withholding
-	from usa_compliance.workspace import make_us_sidebar, sync_sidebar
+	from usa_compliance.workspace import make_us_sidebar, sync_app_shell, sync_sidebar
 
 	make_roles()
 	save_default_settings()
@@ -42,6 +42,7 @@ def after_migrate():
 	make_tax_book()
 	make_us_sidebar()
 	sync_sidebar()
+	sync_app_shell()
 
 
 def make_tax_book():

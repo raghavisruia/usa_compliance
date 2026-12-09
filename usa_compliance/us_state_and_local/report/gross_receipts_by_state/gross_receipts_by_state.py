@@ -30,7 +30,13 @@ def execute(filters=None):
 	frappe.has_permission("Sales Invoice", "read", throw=True)
 	rows = state_rows(filters.company, int(filters.year))
 	if not rows:
-		return columns, [], _("No submitted sales invoice in {0}.").format(filters.year)
+		return (
+			columns,
+			[],
+			_(
+				"No sales invoice submitted in {0}. Gross receipts taxes are figured by state from submitted sales invoices; once you submit invoices, each state that taxes gross receipts shows here."
+			).format(filters.year),
+		)
 	return (
 		columns,
 		rows,

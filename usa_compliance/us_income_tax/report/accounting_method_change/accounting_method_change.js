@@ -27,7 +27,7 @@ frappe.query_reports["Accounting Method Change"] = {
 		},
 		{
 			fieldname: "elect_one_year",
-			label: __("Elect a 1-year period"),
+			label: __("Elect a 1-Year Period"),
 			fieldtype: "Check",
 			description: __(
 				"Only for a positive adjustment below the amount of the Form 3115 instructions."

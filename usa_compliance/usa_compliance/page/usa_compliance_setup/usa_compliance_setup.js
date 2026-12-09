@@ -4,7 +4,7 @@ const METHOD = "usa_compliance.usa_compliance.page.usa_compliance_setup.usa_comp
 frappe.pages["usa-compliance-setup"].on_page_load = function (wrapper) {
 	const page = frappe.ui.make_app_page({
 		parent: wrapper,
-		title: __("Guided setup"),
+		title: __("Guided Setup"),
 		single_column: true,
 	});
 	new USASetup(page);
@@ -36,7 +36,7 @@ class USASetup {
 	on_state(state) {
 		this.state = state;
 		const known = state.companies.some((c) => c.name === this.company);
-		this.company = known ? this.company : (state.companies[0] || {}).name;
+		this.company = known ? this.company : this.default_company(state.companies);
 		if (this.step_index === "next") {
 			const open = state.companies.find((c) => state.steps.some((s) => !c.steps[s.key]));
 			if (open) this.company = open.name;
@@ -44,6 +44,14 @@ class USASetup {
 		}
 		if (this.step_index === null) this.step_index = this.is_done() ? "done" : 0;
 		this.render();
+	}
+
+	// The company the user works in, when it is a US company; the only US company; else none, so
+	// that a setup never goes to a company the user did not choose
+	default_company(companies) {
+		const preferred = frappe.defaults.get_user_default("Company");
+		if (companies.some((c) => c.name === preferred)) return preferred;
+		return companies.length === 1 ? companies[0].name : null;
 	}
 
 	show_load_error(xhr) {
@@ -81,7 +89,7 @@ class USASetup {
 						description: __("The US features apply only to such a company."),
 						actions: [
 							{
-								label: __("Create a company"),
+								label: __("Create a Company"),
 								variant: "solid",
 								onclick: () =>
 									frappe.new_doc("Company", { country: "United States" }),
@@ -93,6 +101,7 @@ class USASetup {
 			return;
 		}
 		if (this.step_index === "done") return this.render_done();
+		if (!this.company) return this.render_choose_company();
 		const step = this.state.steps[this.step_index];
 		this.$body.html(`<div class="usa-setup-layout">
 			<div class="usa-setup-rail"></div>
@@ -104,7 +113,7 @@ class USASetup {
 		this.$body.find(".usa-setup-rail").append(
 			frappe.ui.stepper({
 				orientation: "vertical",
-				label: __("Guided setup steps"),
+				label: __("Guided Setup Steps"),
 				current: this.step_index,
 				steps: this.state.steps.map((s) => ({ label: s.label })),
 				is_completed: (i) => Boolean(this.current().steps[this.state.steps[i].key]),
@@ -125,13 +134,23 @@ class USASetup {
 		}
 	}
 
+	render_choose_company() {
+		this.$body.html(`<div class="usa-setup-choose" data-state="choose-company">
+			<h4 class="text-lg-semibold">${__("Choose the Company to Set Up")}</h4>
+			<p class="text-p-sm text-ink-gray-5">${__(
+				"Each company is one legal entity with its own EIN. The setup saves to the company you choose."
+			)}</p>
+			<div class="usa-setup-company"></div></div>`);
+		this.render_company_picker();
+	}
+
 	render_company_picker() {
 		if (this.state.companies.length < 2) return;
 		this.company_control = this.make_control(this.$body.find(".usa-setup-company"), {
 			fieldtype: "Select",
 			label: __("Company"),
-			options: this.state.companies.map((c) => c.name),
-			default: this.company,
+			options: [...(this.company ? [] : [""]), ...this.state.companies.map((c) => c.name)],
+			default: this.company || "",
 			change: () => {
 				const company = this.company_control && this.company_control.get_value();
 				if (company && company !== this.company) {
@@ -231,7 +250,7 @@ class USASetup {
 					),
 					actions: [
 						{
-							label: __("Add bank account"),
+							label: __("Add Bank Account"),
 							onclick: () =>
 								frappe.new_doc("Bank Account", {
 									company: this.company,
@@ -311,7 +330,7 @@ class USASetup {
 		this.fields = {
 			approve_changes: this.make_control($f, {
 				fieldtype: "Check",
-				label: __("Approve bank detail changes"),
+				label: __("Approve Bank Detail Changes"),
 				default: saved ? (state.control ? 1 : 0) : 1,
 				description: __(
 					"A new or changed bank account of a supplier or employee waits for a second user, who calls the party on the phone number on file first. Payments to the party wait until then."
@@ -319,7 +338,7 @@ class USASetup {
 			}),
 			hold_days: this.make_control($f, {
 				fieldtype: "Int",
-				label: __("Hold payments for days after a change"),
+				label: __("Hold Payments for Days After a Change"),
 				default: saved ? state.hold_days ?? 0 : state.default_hold_days,
 				description: __("Only a System Manager saves this step."),
 			}),
@@ -347,7 +366,7 @@ class USASetup {
 		this.fields = {
 			use_undeposited_funds: this.make_control($f, {
 				fieldtype: "Check",
-				label: __("Keep checks and cash for a bank deposit"),
+				label: __("Keep Checks and Cash for a Bank Deposit"),
 				default: state.done ? (state.use_undeposited_funds ? 1 : 0) : 1,
 				description: __(
 					"Checks and cash that you receive go to the Undeposited Funds account. A bank deposit then takes them to the bank together, so one line of the bank statement matches it."
@@ -444,7 +463,7 @@ class USASetup {
 				const open = this.state.steps.filter((s) => !c.steps[s.key]).map((s) => s.label);
 				const left = open.length
 					? `<p data-open-steps>${frappe.ui.badge.html({
-							label: __("Steps left: {0}", [open.join(", ")]),
+							label: __("Steps Left: {0}", [open.join(", ")]),
 							theme: "amber",
 					  })}</p>`
 					: "";
@@ -460,14 +479,14 @@ class USASetup {
 			.join("");
 		this.$body.html(`<div class="usa-setup-done">
 			<h4 class="text-lg-semibold">${this.is_done() ? frappe.utils.icon("check", "md") : ""} ${__(
-			"US setup"
+			"US Setup"
 		)}</h4>
 			<div class="usa-setup-cards">${cards}</div>
 			<div class="usa-setup-actions"></div></div>`);
 		const $actions = this.$body.find(".usa-setup-actions");
 		$actions.append(
 			frappe.ui.button({
-				label: __("Edit configuration"),
+				label: __("Edit Configuration"),
 				onclick: () => {
 					this.step_index = 0;
 					this.render();
@@ -478,7 +497,7 @@ class USASetup {
 			$actions.append(
 				frappe.ui
 					.button({
-						label: __("Use US terms for the users of US companies"),
+						label: __("Use US Terms for the Users of US Companies"),
 						onclick: () => this.confirm_us_terms(),
 					})
 					.attr("data-action", "us-terms")

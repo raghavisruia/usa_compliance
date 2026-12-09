@@ -28,7 +28,7 @@ const CORE = "erpnext.accounts.doctype.";
 const RELOAD_DELAY_MS = 2.5 * 1000;
 const MAX_POLLS = 8;
 
-emit("title", __("Print checks"));
+emit("title", __("Print Checks"));
 emit("actions", []);
 
 const company = ref(props.query.company || frappe.defaults.get_user_default("Company") || null);
@@ -77,6 +77,12 @@ const data = computed(() => queue.data);
 const rows = computed(() => data.value?.rows || []);
 const money = (value, currency) => window.format_currency(value, currency);
 const ready_to_print = computed(() => selection.value.length > 0 && Boolean(template.value));
+// Why Print checks is off, said next to the button
+const print_reason = computed(() => {
+	if (!rows.value.length || ready_to_print.value) return "";
+	if (!template.value) return __("Select the check layout to print.");
+	return __("Select the payments to print checks for.");
+});
 
 // One request gives the numbers and the PDF (core print_cheques): a failed print keeps every
 // number free. The printed checks come back from the server, so a reload keeps them.
@@ -150,7 +156,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 </script>
 
 <template>
-	<div class="flex flex-col gap-4 p-4 text-ink-gray-8">
+	<div class="h-full overflow-y-auto flex flex-col gap-4 p-4 text-ink-gray-8">
 		<div class="flex flex-wrap items-end gap-3">
 			<div class="w-56">
 				<Combobox
@@ -165,16 +171,16 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 				<Combobox
 					v-model="bank_account"
 					:options="data?.bank_accounts || []"
-					:label="__('Bank account')"
-					:placeholder="__('Bank account')"
+					:label="__('Bank Account')"
+					:placeholder="__('Bank Account')"
 				/>
 			</div>
 			<div class="w-56">
 				<Combobox
 					v-model="template"
 					:options="data?.templates || []"
-					:label="__('Check layout')"
-					:placeholder="__('Check layout')"
+					:label="__('Check Layout')"
+					:placeholder="__('Check Layout')"
 				/>
 			</div>
 			<div class="w-40">
@@ -184,14 +190,21 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 				<Button
 					variant="solid"
 					theme="gray"
-					:label="__('Print checks')"
+					:label="__('Print Checks')"
 					:loading="busy"
 					:disabled="!ready_to_print"
-					:tooltip="!template ? __('Select the check layout first') : ''"
+					:tooltip="print_reason"
 					@click="print_selected"
 				/>
 			</div>
 		</div>
+		<p
+			v-if="print_reason"
+			data-disabled-reason="print_checks"
+			class="-mt-2 text-right text-p-sm text-ink-gray-5"
+		>
+			{{ print_reason }}
+		</p>
 
 		<div
 			v-if="!company"
@@ -260,7 +273,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 				</div>
 				<div class="flex items-center gap-3">
 					<Button
-						:label="__('Mark spoiled')"
+						:label="__('Mark Spoiled')"
 						:disabled="!spoiled.length || !data.can_spoil"
 						:loading="busy"
 						@click="reprint_spoiled"
@@ -317,7 +330,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 								<Badge
 									:label="
 										item.cheque_no
-											? __('Ready, no. {0}', [item.cheque_no])
+											? __('Ready, No. {0}', [item.cheque_no])
 											: item.name
 									"
 									:theme="pill(item.cheque_no ? 'Ready' : 'Open')"

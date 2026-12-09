@@ -1,0 +1,137 @@
+{
+ "$comment": "Built by scripts/extract/SRC-IRS-96.py. Do not edit.",
+ "extractor": "scripts/extract/SRC-IRS-96.py",
+ "rows": [
+  {
+   "form": "Form 1099-NEC",
+   "to": [
+    "irs"
+   ],
+   "filing": "any",
+   "month": 1,
+   "day": 31,
+   "source": "SRC-IRS-03 i1099mec.pdf page 1",
+   "quote": "Section 6071(c) requires you to file Form 1099-NEC on or before January 31, using either paper or electronic filing procedures."
+  },
+  {
+   "form": "Form 1099-NEC",
+   "to": [
+    "recipient"
+   ],
+   "filing": "any",
+   "month": 1,
+   "day": 31,
+   "source": "SRC-IRS-03 i1099mec.pdf page 9",
+   "quote": "You are required to furnish the payee statements and file with the IRS by January 31."
+  },
+  {
+   "form": "Form 1099-MISC",
+   "to": [
+    "recipient"
+   ],
+   "filing": "any",
+   "month": 1,
+   "day": 31,
+   "source": "SRC-IRS-03 i1099mec.pdf page 4",
+   "quote": "You are required to furnish the payee statements by January 31 and file with the IRS by February 28 (March 31, if filing electronically)."
+  },
+  {
+   "form": "Form 1099-MISC",
+   "to": [
+    "irs"
+   ],
+   "filing": "paper",
+   "month": 2,
+   "day": 28,
+   "source": "SRC-IRS-03 i1099mec.pdf page 1",
+   "quote": "File Form 1099-MISC by February 28, if you file on paper, or March 31, if you file electronically."
+  },
+  {
+   "form": "Form 1099-MISC",
+   "to": [
+    "irs"
+   ],
+   "filing": "electronic",
+   "month": 3,
+   "day": 31,
+   "source": "SRC-IRS-03 i1099mec.pdf page 1",
+   "quote": "File Form 1099-MISC by February 28, if you file on paper, or March 31, if you file electronically."
+  },
+  {
+   "form": "Form 945",
+   "to": [
+    "irs"
+   ],
+   "filing": "any",
+   "months_after_year_end": 1,
+   "day": "last",
+   "source": "SRC-IRS-96 p509.pdf page 6 Employer's Tax Calendar, Forms you may need to file, 5",
+   "quote": "Form 945, Annual Return of Withheld Federal Income Tax. This form is due the last day of the first calendar month after the calendar year ends."
+  }
+ ],
+ "tables": {
+  "income_tax": [
+   {
+    "return_form": "Form 1120",
+    "form": "Form 1120",
+    "months_after_year_end": 4,
+    "day": 15,
+    "source": "SRC-IRS-96 p509.pdf page 5 Fiscal-Year Taxpayers, Corporations and S Corporations",
+    "quote": "Form 1120 (or Form 7004). This form is due on the 15th day of the 4th month after the end of the corporation's tax year."
+   },
+   {
+    "return_form": "Form 1120-S",
+    "form": "Form 1120-S",
+    "months_after_year_end": 3,
+    "day": 15,
+    "source": "SRC-IRS-96 p509.pdf page 5 Fiscal-Year Taxpayers, Corporations and S Corporations",
+    "quote": "Form 1120-S (or Form 7004). This form is due on the 15th day of the 3rd month after the end of the corporation's tax year."
+   },
+   {
+    "return_form": "Form 1065",
+    "form": "Form 1065",
+    "months_after_year_end": 3,
+    "day": 15,
+    "source": "SRC-IRS-96 p509.pdf page 5 Fiscal-Year Taxpayers, Partnerships",
+    "quote": "Form 1065. This form is due on the 15th day of the 3rd month after the end of the partnership's tax year."
+   },
+   {
+    "return_form": "Schedule C (Form 1040)",
+    "form": "Form 1040",
+    "months_after_year_end": 4,
+    "day": 15,
+    "source": "SRC-IRS-96 p509.pdf page 5 Fiscal-Year Taxpayers, Individuals",
+    "quote": "Form 1040 or Form 1040-SR. This form is due on the 15th day of the 4th month after the end of your tax year."
+   }
+  ],
+  "june_30_short_year": [
+   {
+    "return_form": "Form 1120",
+    "year_end_month": 6,
+    "year_end_day": 30,
+    "began_before": "2026-01-01",
+    "months_after_year_end": 3,
+    "day": 15,
+    "source": "SRC-IRS-96 p509.pdf page 5 Fiscal-Year Taxpayers, Corporations and S Corporations",
+    "quote": "However, corporations with a short tax year that began before January 1, 2026, and ends on June 30, 2026, must file by September 15, 2026."
+   }
+  ],
+  "business_day": [
+   {
+    "rule": "next_business_day",
+    "text": "Generally, if a due date for performing any act for tax purposes falls on a Saturday, Sunday, or legal holiday, the act is considered to be performed timely if it is performed no later than the next day that isn't a Saturday, Sunday, or legal holiday.",
+    "source": "SRC-IRS-96 p509.pdf page 3 Saturday, Sunday, or legal holiday"
+   },
+   {
+    "rule": "legal_holiday",
+    "text": "The term \"legal holiday\" means any legal holiday in the District of Columbia.",
+    "source": "SRC-IRS-96 p509.pdf page 3 Saturday, Sunday, or legal holiday"
+   },
+   {
+    "rule": "next_business_day",
+    "text": "If any date shown falls on a Saturday, Sunday, or legal holiday in the District of Columbia or where the return is to be filed, the due date is the next business day.",
+    "source": "SRC-IRS-03 i1099mec.pdf page 1 Filing dates"
+   }
+  ]
+ }
+}

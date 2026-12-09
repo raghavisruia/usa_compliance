@@ -77,7 +77,9 @@ def execute(filters=None):
 		return (
 			columns,
 			[],
-			_("No asset of the company is in service on {0}.").format(frappe.format(on_date, "Date")),
+			_(
+				"No asset of the company is in service on {0}. The list comes from the submitted assets of the company, by Location; real property is left out."
+			).format(frappe.format(on_date, "Date")),
 		)
 	message = None
 	if any(not r["county"] for r in data):

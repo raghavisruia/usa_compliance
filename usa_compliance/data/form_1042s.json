@@ -100,5 +100,28 @@
    "text": "U.S. corporate withholding agent that is not a financial institution",
    "source": "SRC-IRS-08 i1042s.pdf page 43 Appendix C"
   }
- ]
+ ],
+ "tables": {
+  "due_dates": [
+   {
+    "form": "Form 1042-S",
+    "to": [
+     "irs",
+     "recipient"
+    ],
+    "filing": "any",
+    "month": 3,
+    "day": 15,
+    "source": "SRC-IRS-08 i1042s.pdf page 3 Where, When, and How To File",
+    "quote": "Forms 1042-S, whether filed on paper or electronically, must be filed with the IRS and be furnished to the recipient of the income by March 15 of the following calendar year."
+   }
+  ],
+  "business_day": [
+   {
+    "rule": "next_business_day",
+    "text": "If the 15th falls on a Saturday, Sunday, or legal holiday in the District of Columbia or where the return is to be filed, the due date is the next business day.",
+    "source": "SRC-IRS-08 i1042s.pdf page 3 Where, When, and How To File"
+   }
+  ]
+ }
 }

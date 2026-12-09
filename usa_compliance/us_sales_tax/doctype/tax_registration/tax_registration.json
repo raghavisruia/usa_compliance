@@ -81,7 +81,7 @@
    "options": "Accrual\nCash",
    "default": "Accrual",
    "reqd": 1,
-   "description": "Cash only for a state whose rule allows it (SRC-SST-06)."
+   "description": "Cash only for a state whose rule allows it."
   },
   {
    "fieldname": "start_date",
@@ -135,7 +135,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-27 22:41:42.855940",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Sales Tax",
  "name": "Tax Registration",
@@ -179,5 +179,5 @@
  "autoname": "TXR-.#####",
  "naming_rule": "Expression",
  "title_field": "state",
- "description": "A tax registration of a company in a state (ST-05, SL-04), with its filing calendar."
+ "description": "A tax registration of a company in a state, with its filing calendar. Add one for each state where the company is registered to collect or pay tax; its returns and due dates follow from it."
 }

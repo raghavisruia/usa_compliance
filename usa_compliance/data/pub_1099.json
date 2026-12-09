@@ -57,6 +57,45 @@
     "filer_tin": "may not be truncated on any form",
     "source": "SRC-IRS-05 p1099.pdf page 16 Truncating payee's TIN on payee statements"
    }
+  ],
+  "due_dates": [
+   {
+    "form": "Form 1099-INT",
+    "to": [
+     "irs"
+    ],
+    "filing": "paper",
+    "month": 2,
+    "day": 28,
+    "source": "SRC-IRS-05 p1099.pdf page 30 Guide to Information Returns, 1099-INT"
+   },
+   {
+    "form": "Form 1099-INT",
+    "to": [
+     "irs"
+    ],
+    "filing": "electronic",
+    "month": 3,
+    "day": 31,
+    "source": "SRC-IRS-05 p1099.pdf page 30 Guide to Information Returns, 1099-INT"
+   },
+   {
+    "form": "Form 1099-INT",
+    "to": [
+     "recipient"
+    ],
+    "filing": "any",
+    "month": 1,
+    "day": 31,
+    "source": "SRC-IRS-05 p1099.pdf page 30 Guide to Information Returns, 1099-INT"
+   }
+  ],
+  "business_day": [
+   {
+    "rule": "next_business_day",
+    "text": "If any filing due date in these instructions falls on a Saturday, Sunday, or a legal holiday, you will be considered to have timely filed if you file by the next day that is not a Saturday, Sunday, or a legal holiday.",
+    "source": "SRC-IRS-05 p1099.pdf page 29 Guide to Information Returns"
+   }
   ]
  }
 }

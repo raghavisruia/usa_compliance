@@ -18,21 +18,21 @@ def execute(filters=None):
 			"label": _("Document"),
 			"fieldtype": "Dynamic Link",
 			"options": "reference_doctype",
-			"width": 160,
+			"width": 180,
 		},
 		{
 			"fieldname": "party",
 			"label": _("Owner"),
 			"fieldtype": "Dynamic Link",
 			"options": "party_type",
-			"width": 180,
+			"width": 220,
 		},
-		{"fieldname": "property_type", "label": _("NAUPA Type"), "fieldtype": "Data", "width": 90},
-		{"fieldname": "last_activity_date", "label": _("Last Activity"), "fieldtype": "Date", "width": 110},
-		{"fieldname": "dormancy_years", "label": _("Dormancy (Years)"), "fieldtype": "Float", "width": 110},
-		{"fieldname": "dormant_on", "label": _("Presumed Abandoned"), "fieldtype": "Date", "width": 130},
+		{"fieldname": "property_type", "label": _("NAUPA Type"), "fieldtype": "Data", "width": 120},
+		{"fieldname": "last_activity_date", "label": _("Last Activity"), "fieldtype": "Date", "width": 120},
+		{"fieldname": "dormancy_years", "label": _("Dormancy (Years)"), "fieldtype": "Float", "width": 140},
+		{"fieldname": "dormant_on", "label": _("Presumed Abandoned"), "fieldtype": "Date", "width": 160},
 		{"fieldname": "amount", "label": _("Amount"), "fieldtype": "Currency", "width": 120},
-		{"fieldname": "note", "label": _("Note"), "fieldtype": "Data", "width": 260},
+		{"fieldname": "note", "label": _("Note"), "fieldtype": "Data", "width": 400},
 	]
 	if not filters.company or not filters.on_date:
 		return columns, []
@@ -48,11 +48,25 @@ def execute(filters=None):
 	if filters.only_reportable:
 		rows = [r for r in rows if r.reportable]
 	if not rows:
-		return columns, [], _("No outstanding check or customer credit is open on this date.")
+		if filters.only_reportable:
+			return (
+				columns,
+				[],
+				_(
+					"No property is presumed abandoned on this date. Clear Abandoned Only to see the open checks and credits that are still in their dormancy period."
+				),
+			)
+		return (
+			columns,
+			[],
+			_(
+				"No outstanding check or customer credit is open on this date. A check that is not cashed or a credit that is not used shows here, by the state of the owner's last known address."
+			),
+		)
 	return (
 		columns,
 		rows,
 		_(
-			"The dormancy periods are those of the NAUPA state-by-state reporting information; each state agency verifies them. Make an Unclaimed Property Report for each state to move the property to the liability and get the NAUPA II file."
+			"The dormancy periods are those of the NAUPA state-by-state reporting information; each state agency verifies them. Use Make State Report for each state to move the property to the liability and get the NAUPA II file."
 		),
 	)

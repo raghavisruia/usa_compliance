@@ -4,7 +4,7 @@
  "creation": "2026-11-27 22:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "description": "An ACH return and change file of the bank (BNK-04). Process reverses each returned payment and stops its party bank account; each notification of change becomes a pending bank detail change (core C6).",
+ "description": "The return and notification of change files that the bank sends back for ACH payments. Add one for each file the bank sends; Process reverses each returned payment and stops its party bank account, and each notification of change becomes a pending bank detail change.",
  "field_order": [
   "bank_account",
   "company",
@@ -99,7 +99,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-27 22:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Banking",
  "name": "ACH Return",

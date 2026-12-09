@@ -32,6 +32,10 @@ def execute(filters=None):
 	message = (
 		_("Skipped checks (free numbers below a used one): {0}").format(", ".join(gaps)) if gaps else None
 	)
+	if not rows and not message:
+		message = _(
+			"No check is written by this date for these filters. A check shows here once a payment by check is printed on the Print Checks page."
+		)
 	return columns(), rows, message, None, summary(rows)
 
 

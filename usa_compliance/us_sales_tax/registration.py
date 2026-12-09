@@ -91,12 +91,12 @@ def home_attention(company, on_date) -> list[dict]:
 		return []
 	return [
 		{
-			"label": _("Exemption certificates that expire soon"),
+			"label": _("Exemption Certificates That Expire Soon"),
 			"count": frappe.db.count("Exemption Certificate", {"company": company, "status": "Expiring"}),
 			"route": "/app/exemption-certificate?status=Expiring",
 		},
 		{
-			"label": _("Purchases without tax to review"),
+			"label": _("Purchases Without Tax to Review"),
 			"count": frappe.db.count(
 				"Purchase Invoice", {"company": company, "docstatus": 1, "us_use_tax_state": "Not reviewed"}
 			),

@@ -34,4 +34,13 @@ def execute(filters=None):
 	]
 	if not applies(filters.company, "sales_tax"):
 		return columns, [], _("The nexus tracker is for a US company with Sales and use tax turned on.")
-	return columns, nexus.tracker(filters.company, filters.on_date)
+	rows = nexus.tracker(filters.company, filters.on_date)
+	if not rows:
+		return (
+			columns,
+			[],
+			_(
+				"No submitted sales invoice ships to a state in the periods that the states measure. The tracker compares the sales of each state with its Economic Nexus Rule; a state shows here once the company sells into it."
+			),
+		)
+	return columns, rows

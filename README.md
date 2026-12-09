@@ -31,3 +31,7 @@ Pre-commit is configured to use the following tools for checking and formatting 
 ### License
 
 gpl-3.0
+
+## Credits
+
+The app icon is the US flag emoji of [Twemoji](https://github.com/jdecked/twemoji) 15.1.0, (c) Twitter, Inc. and other contributors, licensed [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/).

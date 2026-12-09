@@ -4,7 +4,7 @@
  "docstatus": 0,
  "doctype": "Page",
  "idx": 0,
- "modified": "2026-11-27 12:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Banking",
  "name": "payment-runs",
@@ -30,6 +30,6 @@
  "script": null,
  "standard": "Yes",
  "style": null,
- "title": "Payment runs",
+ "title": "Payment Runs",
  "type": "Frappe UI"
 }

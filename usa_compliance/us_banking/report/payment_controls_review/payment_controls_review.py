@@ -29,19 +29,36 @@ def execute(filters=None):
 		{"fieldname": "count", "label": _("Count"), "fieldtype": "Int", "width": 90},
 		{"fieldname": "finding", "label": _("Finding"), "fieldtype": "Data", "width": 360},
 		{"fieldname": "status", "label": _("Status"), "fieldtype": "Data", "width": 90},
+		{"fieldname": "fix_label", "label": _("Fix"), "fieldtype": "Data", "width": 220},
 	]
 	if not applies(filters.company, "ach"):
 		return columns, [], _("The review is for a company in the United States with ACH turned on.")
 	return columns, rows(filters)
 
 
-def row(area, control, count, finding, ok):
+def fix_of(key: str) -> tuple[str, str]:
+	"""Where a weak control is fixed: (label, desk route)."""
+	return {
+		"approval_rule": (_("Add a Payment Approval Rule"), "/app/payment-approval-rule/new"),
+		"accounts_settings": (_("Open Accounts Settings"), "/app/accounts-settings"),
+		"payment_runs": (_("Open Payment Runs"), "/app/payment-runs"),
+		"bank_detail_changes": (_("Open Bank Detail Changes"), "/app/bank-detail-change"),
+		"users": (_("Open Users"), "/app/user"),
+		"bank_accounts": (_("Set Positive Pay on the Bank Account"), "/app/bank-account"),
+	}[key]
+
+
+def row(area, control, count, finding, ok, fix=None):
+	"""One control. A control to review carries the label and route of the setting that fixes it."""
+	weak = fix_of(fix) if not ok and fix else None
 	return {
 		"area": area,
 		"control": control,
 		"count": count,
 		"finding": finding,
 		"status": OK if ok else REVIEW,
+		"fix_label": weak[0] if weak else None,
+		"fix_route": weak[1] if weak else None,
 	}
 
 
@@ -114,6 +131,7 @@ def rows(filters) -> list[dict]:
 			len(rules),
 			_("No rule: payment runs need no second user.") if not rules else ", ".join(rules[:5]),
 			bool(rules),
+			"approval_rule",
 		)
 	)
 	order_filters = {"company": company, "docstatus": 1, "posting_date": period}
@@ -158,6 +176,7 @@ def rows(filters) -> list[dict]:
 			run_count,
 			finding,
 			not not_required and left_out <= 0,
+			"approval_rule" if not_required else "payment_runs",
 		)
 	)
 	# A user who made the run or changed what it pays (core C7 keeps them in content_editors)
@@ -174,6 +193,7 @@ def rows(filters) -> list[dict]:
 			len(own),
 			", ".join(own[:5]) or _("None"),
 			not own,
+			"approval_rule",
 		)
 	)
 
@@ -194,6 +214,7 @@ def rows(filters) -> list[dict]:
 			if control_on
 			else _("Off: a changed bank account is paid at once."),
 			bool(control_on),
+			"accounts_settings",
 		)
 	)
 	windows = control_off_windows(start, end)
@@ -204,6 +225,7 @@ def rows(filters) -> list[dict]:
 			len(windows),
 			"; ".join(windows[:5]) or _("None"),
 			not windows,
+			"accounts_settings",
 		)
 	)
 	accounts = frappe.get_all("Bank Account", {"company": company, "is_company_account": 1}, pluck="name")
@@ -238,6 +260,7 @@ def rows(filters) -> list[dict]:
 			len(no_callback),
 			", ".join(no_callback[:5]) or _("None"),
 			not no_callback,
+			"bank_detail_changes",
 		)
 	)
 
@@ -253,6 +276,7 @@ def rows(filters) -> list[dict]:
 			len(both),
 			", ".join(both[:5]) or _("None"),
 			not both,
+			"users",
 		)
 	)
 
@@ -269,6 +293,7 @@ def rows(filters) -> list[dict]:
 			len(without_pp),
 			", ".join(without_pp[:5]) or _("None"),
 			not without_pp,
+			"bank_accounts",
 		)
 	)
 	if frappe.has_permission("Positive Pay File", "read"):
@@ -308,6 +333,7 @@ def bank_file_rows(company: str, creation, approvals: dict) -> list[dict]:
 				sum(1 for f in files if f.status != "Created"), len(unapproved)
 			),
 			not unapproved,
+			"payment_runs",
 		)
 	)
 	same_user = [f.name for f in files if f.downloaded_by and f.downloaded_by == f.created_by]

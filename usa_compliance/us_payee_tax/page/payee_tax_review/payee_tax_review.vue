@@ -12,13 +12,13 @@ const emit = defineEmits(["title", "actions"]);
 const frappe = window.frappe;
 const __ = window.__;
 const TABS = [
-	{ value: "Missing form", label: __("Missing form") },
-	{ value: "Backup withholding", label: __("Backup withholding") },
-	{ value: "TIN not matched", label: __("TIN not matched") },
+	{ value: "Missing form", label: __("Missing Form") },
+	{ value: "Backup withholding", label: __("Backup Withholding") },
+	{ value: "TIN not matched", label: __("TIN Not Matched") },
 	{ value: "Ready", label: __("Ready") },
 	{ value: "All", label: __("All") },
 ];
-emit("title", __("Payee tax review"));
+emit("title", __("Payee Tax Review"));
 emit("actions", []);
 
 const tab = ref(props.query.state || "Missing form");
@@ -56,6 +56,15 @@ watch(
 const data = computed(() => review.data);
 const rows = computed(() => data.value?.rows || []);
 const counts = computed(() => data.value?.counts || {});
+// The page opens on the first tab that holds payees, not on an empty one while others hold rows
+let tab_settled = Boolean(props.query.state);
+watch(data, (value) => {
+	if (tab_settled || !value?.applies) return;
+	tab_settled = true;
+	if (counts.value[tab.value]) return;
+	const first = TABS.find((t) => t.value !== "All" && counts.value[t.value]);
+	tab.value = first ? first.value : "All";
+});
 const tab_options = computed(() =>
 	TABS.map((t) => ({
 		value: t.value,
@@ -74,6 +83,14 @@ const can_request = computed(
 		selected.value.length > 0 &&
 		selected.value.every((r) => r.party_type === "Supplier" && r.state === "Missing form")
 );
+// Why Request W-9 is off, said next to the button
+const request_reason = computed(() => {
+	if (!data.value?.applies || can_request.value) return "";
+	if (!data.value.can_request) return __("Your role cannot send W-9 requests.");
+	if (!company.value) return __("Select the requesting company to send W-9 requests.");
+	if (!selected.value.length) return __("Select suppliers in Missing Form to request a W-9.");
+	return __("A W-9 request goes only to a supplier in Missing Form.");
+});
 
 function request_w9() {
 	const parties = selected.value.map((r) => r.party);
@@ -112,13 +129,13 @@ function request_w9() {
 </script>
 
 <template>
-	<div class="us-payee-tax flex flex-col gap-4 p-4 text-ink-gray-8">
+	<div class="us-payee-tax h-full overflow-y-auto flex flex-col gap-4 p-4 text-ink-gray-8">
 		<div class="flex flex-wrap items-end gap-3">
 			<div class="w-56">
 				<Combobox
 					v-model="company"
 					:options="company_options"
-					:label="__('Requesting company')"
+					:label="__('Requesting Company')"
 					:placeholder="__('Company')"
 				/>
 			</div>
@@ -129,10 +146,18 @@ function request_w9() {
 					:label="__('Request W-9')"
 					:loading="busy"
 					:disabled="!can_request"
+					:tooltip="request_reason"
 					@click="request_w9"
 				/>
 			</div>
 		</div>
+		<p
+			v-if="request_reason"
+			data-disabled-reason="request_w9"
+			class="-mt-2 text-right text-p-sm text-ink-gray-5"
+		>
+			{{ request_reason }}
+		</p>
 		<div
 			v-if="review.loading && !data"
 			data-state="loading"
@@ -207,7 +232,7 @@ function request_w9() {
 					<ListHeaderCell>{{ __("Form") }}</ListHeaderCell>
 					<ListHeaderCell>{{ __("Signed") }}</ListHeaderCell>
 					<ListHeaderCell>{{ __("TIN") }}</ListHeaderCell>
-					<ListHeaderCell>{{ __("TIN match") }}</ListHeaderCell>
+					<ListHeaderCell>{{ __("TIN Match") }}</ListHeaderCell>
 					<ListHeaderCell>{{ __("Step") }}</ListHeaderCell>
 				</ListHeader>
 				<ListRows :items="rows">

@@ -29,6 +29,11 @@ frappe.query_reports["Payment Controls Review"] = {
 		if (column.fieldname === "status" && data && data.status === "Review") {
 			value = `<span class="text-ink-amber-7">${value}</span>`;
 		}
+		// A weak control links to the setting that fixes it
+		if (column.fieldname === "fix_label" && data && data.fix_route) {
+			const href = encodeURI(data.fix_route);
+			value = `<a href="${href}">${frappe.utils.escape_html(data.fix_label)}</a>`;
+		}
 		return value;
 	},
 };

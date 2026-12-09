@@ -86,7 +86,7 @@ def summary(company: str, tax_year: int) -> list[dict]:
 	total = sum(amount for _n, amount in monthly(company, tax_year).values())
 	return [
 		{
-			"label": _("Form 945 line {0}: {1}").format(line["line"], _(line["label"])),
+			"label": _("Form 945 Line {0}: {1}").format(line["line"], _(line["label"])),
 			"value": total,
 			"datatype": "Currency",
 			"indicator": "Blue",

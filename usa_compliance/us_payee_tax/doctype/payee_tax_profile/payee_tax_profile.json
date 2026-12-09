@@ -294,7 +294,7 @@
   },
   {
    "default": "0",
-   "description": "Set by the app from the W-9 and the IRS notice. An open B-notice applies only to the company that got it (DEC-052)",
+   "description": "Set by the app from the W-9 and the IRS notice. An open B-notice applies only to the company that got it.",
    "fieldname": "backup_withholding",
    "fieldtype": "Check",
    "in_list_view": 1,
@@ -416,7 +416,7 @@
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-27 21:35:43.153955",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Payee Tax",
  "name": "Payee Tax Profile",

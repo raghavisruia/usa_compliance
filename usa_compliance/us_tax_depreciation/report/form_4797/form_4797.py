@@ -33,7 +33,13 @@ def execute(filters=None):
 	if not filters.company or not filters.tax_year:
 		return columns, []
 	if not applies(filters.company, "tax_depreciation"):
-		return columns, [], _("Tax depreciation is for a US company with the area turned on.")
+		return (
+			columns,
+			[],
+			_(
+				"Tax depreciation is for a US company with Tax Depreciation turned on in USA Compliance Settings."
+			),
+		)
 	frappe.has_permission("Company", "read", filters.company, throw=True)
 	frappe.has_permission("Asset", "read", throw=True)
 	names = macrs.readable_names(filters.company)

@@ -54,6 +54,9 @@ phases:
     test_modules:
       - usa_compliance.usa_compliance.tests.test_locale
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_setup_page
       - usa_compliance.usa_compliance.tests.test_extractors
     core:
@@ -85,6 +88,7 @@ phases:
           frappe/boot.py: [frappe.tests.test_country_defaults, frappe.tests.test_boot]
           frappe/printing/page/report_print/report_print.js: ["ui:report-print-us"]
           frappe/public/js/frappe/ui/sidebar/sidebar.js: ["ui:accounting-home-us", "ui:accounts-india"]
+          frappe/public/js/frappe/views/reports/query_report.js: ["ui:report-empty-reason-us"]
         known_base_failures:
           - TestCanonicalShellPayload.test_a_user_with_most_modules_blocked_still_lands_everywhere
           - TestLinkTitle.test_link_title_doctypes_in_boot_info
@@ -115,6 +119,10 @@ phases:
         expect: [".body-sidebar .sidebar-item-label:text-is('Sales and receivables')", ".accounting-home-cards"]
         loading: {api: get_home, selector: "[data-state='loading']"}
         evaluate: "frappe.app.sidebar.dock_entry({link_type: 'Sidebar', link_to: 'Accounts', title: 'Accounts'}).label === 'Accounting'"
+      - name: report-empty-reason-us
+        route: /app/query-report/Gross%20Receipts%20by%20State?company=Ridgeline%20Outfitters%20Inc
+        users: [accounts_manager]
+        expect: [".layout-main-section .text-p-sm:has-text('No sales invoice submitted')"]
       - name: report-print-us
         route: /app/report-print/General Ledger
         users: [accounts_manager]
@@ -128,7 +136,7 @@ phases:
       - name: guided-setup
         route: /app/usa-compliance-setup
         users: [administrator]
-        title: Guided setup
+        title: Guided Setup
         expect: [".usa-setup"]
         loading: {api: get_state, selector: "[data-state='loading']"}
       - name: address-us
@@ -206,6 +214,7 @@ phases:
     depends_on: [P02]
     test_modules:
       - usa_compliance.usa_compliance.tests.test_information_returns
+      - usa_compliance.usa_compliance.tests.test_federal_calendar
       - usa_compliance.usa_compliance.tests.test_golden_iris
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_gate_scripts
@@ -229,7 +238,7 @@ phases:
       - name: workbench-1099
         route: /app/1099-workbench
         users: [tax_manager, accounts_manager]
-        title: 1099 workbench
+        title: 1099 Workbench
         expect: [".us-1099-cards", "[data-phase]"]
         loading: {api: get_workbench, selector: "[data-state='loading']"}
       - name: irs-1099-stub
@@ -273,6 +282,9 @@ phases:
       - usa_compliance.usa_compliance.tests.test_checks
       - usa_compliance.usa_compliance.tests.test_setup_page
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_gate_scripts
     core:
@@ -326,7 +338,7 @@ phases:
       - name: print-checks
         route: /app/print-checks?company=Ridgeline%20Outfitters%20Inc
         users: [accounts_manager, accounts_user]
-        title: Print checks
+        title: Print Checks
         expect: ["[data-empty]"]
         loading: {api: get_print_queue, selector: "[data-state='loading']"}
       - name: check-register
@@ -373,6 +385,9 @@ phases:
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_checks
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_setup_page
       - usa_compliance.usa_compliance.tests.test_install
     core:
@@ -432,7 +447,7 @@ phases:
       - name: payment-runs
         route: /app/payment-runs?company=Ridgeline%20Outfitters%20Inc
         users: [accounts_manager, accounts_user]
-        title: Payment runs
+        title: Payment Runs
         expect: [".us-payment-runs-cards", "[data-card='Needs approval']"]
         loading: {api: get_payment_runs, selector: "[data-state='loading']"}
       - name: positive-pay
@@ -512,6 +527,9 @@ phases:
       - usa_compliance.usa_compliance.tests.test_checks
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_setup_page
       - usa_compliance.usa_compliance.tests.test_install
     core:
@@ -596,6 +614,9 @@ phases:
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_sources
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_setup_page
       - usa_compliance.usa_compliance.tests.test_install
     core: []
@@ -622,7 +643,7 @@ phases:
       - name: use-tax-review
         route: /app/use-tax-review
         users: [accounts_manager, accounts_user]
-        title: Use tax review
+        title: Use Tax Review
         expect: [".us-use-tax"]
       - name: sales-tax-liability
         route: /app/query-report/Sales%20Tax%20Liability
@@ -653,6 +674,9 @@ phases:
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_sources
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_setup_page
       - usa_compliance.usa_compliance.tests.test_install
     core:
@@ -712,7 +736,7 @@ phases:
       - name: tax-lines
         route: /app/tax-lines
         users: [accounts_manager, accounts_user]
-        title: Tax lines
+        title: Tax Lines
         expect: [".us-tax-lines"]
       - name: us-tax-lines-list
         route: /app/us-tax-line
@@ -756,6 +780,9 @@ phases:
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_sources
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_install
     core:
       - app: erpnext
@@ -807,6 +834,9 @@ phases:
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_sources
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_install
     core: []
     sources: [SRC-STL-01, SRC-STL-02, SRC-IRS-23, SRC-IRS-24, SRC-IRS-94, SRC-STL-07, SRC-STL-08, SRC-STL-09]
@@ -850,6 +880,9 @@ phases:
     test_modules:
       - usa_compliance.usa_compliance.tests.test_payroll_import
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_install
       - usa_compliance.usa_compliance.tests.test_sources
     core: []
@@ -872,6 +905,7 @@ phases:
     test_modules:
       - usa_compliance.usa_compliance.tests.test_live_services
       - usa_compliance.usa_compliance.tests.test_information_returns
+      - usa_compliance.usa_compliance.tests.test_federal_calendar
       - usa_compliance.usa_compliance.tests.test_locale
       - usa_compliance.usa_compliance.tests.test_extractors
       - usa_compliance.usa_compliance.tests.test_sources
@@ -900,6 +934,9 @@ phases:
     test_modules:
       - usa_compliance.usa_compliance.tests.test_maintenance
       - usa_compliance.usa_compliance.tests.test_workspace
+      - usa_compliance.usa_compliance.tests.test_home
+      - usa_compliance.usa_compliance.tests.test_setup_checklist
+      - usa_compliance.usa_compliance.tests.test_jobs
       - usa_compliance.usa_compliance.tests.test_install
       - usa_compliance.usa_compliance.tests.test_sources
       - usa_compliance.usa_compliance.tests.test_extractors

@@ -1,7 +1,7 @@
 {
  "actions": [],
  "creation": "2026-11-28 09:00:00.000000",
- "description": "One payroll run of a provider imported as one Journal Entry (PAY-01, PAY-02).",
+ "description": "One payroll run of a provider imported as one Journal Entry. Set up the Payroll Provider Map of the provider once, then add an import for each journal export file of the provider.",
  "doctype": "DocType",
  "editable_grid": 1,
  "engine": "InnoDB",
@@ -86,7 +86,7 @@
    "read_only": 1,
    "unique": 1,
    "no_copy": 1,
-   "description": "One import for each payroll run (PAY-02): the SHA-256 of the provider, the company and the run.",
+   "description": "One import for each payroll run: the SHA-256 of the provider, the company and the run.",
    "hidden": 1
   },
   {
@@ -153,7 +153,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-28 09:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Payroll Import",
  "name": "Payroll Journal Import",

@@ -59,7 +59,7 @@ def execute(filters=None):
 	)
 	if data["exceptions"]:
 		message += " " + _(
-			"{0} vouchers stay on the accrual basis in the core calculation and are not in the adjustment: review them on the Tax lines page (Cash, Exceptions)."
+			"{0} vouchers stay on the accrual basis in the core calculation and are not in the adjustment: review them on the Tax Lines page (Cash, Exceptions)."
 		).format(len(data["exceptions"]))
 	if test.get("note"):
 		message += " " + test["note"]

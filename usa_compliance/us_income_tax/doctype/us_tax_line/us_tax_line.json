@@ -4,7 +4,7 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "links": [],
- "modified": "2026-11-28 12:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Income Tax",
  "owner": "Administrator",
@@ -18,7 +18,7 @@
  "search_fields": "caption,form,section",
  "show_title_field_in_link": 1,
  "track_changes": 1,
- "description": "A line of a US business income tax return that an account maps to (TAX-01). Made from the IRS forms (SRC-ITR-01 to SRC-ITR-05); do not edit.",
+ "description": "A line of a US business income tax return that an account maps to. Made from IRS Forms 1120, 1120-S, 1065 and 1125-A and Schedule C (Form 1040); do not edit.",
  "field_order": [
   "code",
   "form",

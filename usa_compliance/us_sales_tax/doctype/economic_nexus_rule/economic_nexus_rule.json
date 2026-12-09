@@ -75,7 +75,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-28 08:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Sales Tax",
  "name": "Economic Nexus Rule",
@@ -116,5 +116,5 @@
  "track_changes": 1,
  "autoname": "field:state",
  "naming_rule": "By fieldname",
- "description": "The economic nexus threshold of a state (ST-08), from the state rows of SRC-SST-05."
+ "description": "The economic nexus threshold of a state, from the Remote Seller State Guidance of the SST Governing Board."
 }

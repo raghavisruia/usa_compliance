@@ -147,7 +147,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-28 12:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Banking",
  "name": "Positive Pay Template",
@@ -200,6 +200,6 @@
  "sort_order": "DESC",
  "states": [],
  "autoname": "field:template_name",
- "description": "The layout of a Positive Pay check issue file of a bank (PP-02).",
+ "description": "The layout of a Positive Pay check issue file of a bank.",
  "track_changes": 1
 }

@@ -97,7 +97,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-11-27 12:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Banking",
  "name": "ACH Authorization",
@@ -141,7 +141,7 @@
  "sort_order": "DESC",
  "states": [],
  "autoname": "hash",
- "description": "A customer's permission to debit a bank account by ACH (ACH-07).",
+ "description": "A customer's permission to debit a bank account by ACH. Add one when a customer signs a debit authorization: a payment run debits a customer only with an active authorization.",
  "title_field": "customer",
  "track_changes": 1
 }

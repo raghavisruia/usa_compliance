@@ -57,3 +57,19 @@ def citation(source_id: str, file: str | None = None) -> dict | None:
 		named = next((f for f in files if f["file"] == file), None)
 		return {**row, **named} if named else None
 	return None
+
+
+def source_name(tag: str) -> str:
+	"""The readable name of a source tag for a user, from its citation:
+	"SRC-IRS-94 keep_records.html: ..." -> "IRS: How long should I keep records?". The tag itself
+	when the source is not fetched."""
+	source_id = source_id_of(tag)
+	parts = tag.split(None, 1)
+	file = parts[1].split(":")[0].split()[0] if len(parts) > 1 else None
+	cited = (file and citation(source_id, f"sources/{source_id}/{file}")) or citation(source_id)
+	if not cited:
+		return tag
+	issuer = cited.get("issuer")
+	if not issuer or any(part.strip() in cited["title"] for part in issuer.split("/")):
+		return cited["title"]
+	return f"{issuer}: {cited['title']}"

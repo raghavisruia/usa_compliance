@@ -15,16 +15,18 @@ use_json_request_body = True
 
 # required_apps = []
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "usa_compliance",
-# 		"logo": "/assets/usa_compliance/logo.png",
-# 		"title": "USA Compliance",
-# 		"route": "/usa_compliance",
-# 		"has_permission": "usa_compliance.api.permission.has_app_permission",
-# 	}
-# ]
+# DEC-218: the app has its own icon on the apps screen, for a user of a US desk. It opens the
+# home workspace; the rail is dock/usa_compliance/usa_compliance.json.
+add_to_apps_screen = [
+	{
+		"name": "usa_compliance",
+		"logo": "/assets/usa_compliance/images/usa-flag.svg",
+		"title": "USA Compliance",
+		"route": "/desk/usa-compliance-home",
+		"has_permission": "usa_compliance.workspace.has_app_permission",
+		"sequence_id": 2,
+	}
+]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
@@ -473,6 +475,7 @@ doctype_list_js = {
 accounting_home_due_dates = [
 	"usa_compliance.us_sales_tax.registration.home_due_dates",
 	"usa_compliance.us_information_returns.form_8300.home_due_dates",
+	"usa_compliance.federal_calendar.home_due_dates",
 ]
 accounting_home_attention = [
 	"usa_compliance.us_sales_tax.registration.home_attention",

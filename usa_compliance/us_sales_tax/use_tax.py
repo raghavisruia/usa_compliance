@@ -442,6 +442,7 @@ def get_use_tax_review(company: str, from_date: str, to_date: str, state: str | 
 		fields=[
 			"name",
 			"supplier",
+			"supplier_name",
 			"posting_date",
 			"base_net_total",
 			"us_use_tax_state",

@@ -105,7 +105,7 @@
    "fieldname": "payment_controls_section",
    "fieldtype": "Section Break",
    "label": "Payment Controls",
-   "description": "Red flags of a payment run (SEC-03). A flag does not block a payment; a pending bank detail change does."
+   "description": "Red flags of a payment run. A flag does not block a payment; a pending bank detail change does."
   },
   {
    "default": "0",
@@ -140,7 +140,7 @@
    "fieldname": "retention_section",
    "fieldtype": "Section Break",
    "label": "Record retention",
-   "description": "A record of a group cannot be deleted before its period ends (OTH-03). The years count from the end of the tax year of the record, plus one year for the return of that year to be filed."
+   "description": "A record of a group cannot be deleted before its period ends. The years count from the end of the tax year of the record, plus one year for the return of that year to be filed."
   },
   {
    "fieldname": "record_retention",
@@ -153,7 +153,7 @@
    "fieldtype": "Section Break",
    "label": "IRIS A2A",
    "collapsible": 1,
-   "description": "INF-13: the channel of the 1099 filings. A2A with your own IRIS TCC needs an API Client ID, the kid of your JWK and its RSA private key (Pub 5718 sections 1.4 and 3.1). The private key is a PEM file on the server, named by the key usa_iris_private_key_path of the site configuration: it is never stored in the database."
+   "description": "The channel of the 1099 filings. A2A with your own IRIS TCC needs an API Client ID, the kid of your JWK and its RSA private key (IRS Publication 5718, sections 1.4 and 3.1). The private key is a PEM file on the server, named by the key usa_iris_private_key_path of the site configuration: it is never stored in the database."
   },
   {
    "fieldname": "iris_channel",
@@ -206,7 +206,7 @@
    "fieldtype": "Section Break",
    "label": "USPS Addresses API",
    "collapsible": 1,
-   "description": "LOC-09: Verify for mailing on a US address uses your own USPS developer credentials. The USPS terms allow the API for mailing only."
+   "description": "Verify for mailing on a US address uses your own USPS developer credentials. The USPS terms allow the API for mailing only."
   },
   {
    "fieldname": "usps_client_id",
@@ -265,7 +265,7 @@
  "issingle": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-28 12:00:00.000000",
+ "modified": "2026-12-04 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "USA Compliance",
  "name": "USA Compliance Settings",

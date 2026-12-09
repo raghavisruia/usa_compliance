@@ -1070,6 +1070,26 @@
    ]
   },
   {
+   "source_id": "SRC-IRS-96",
+   "title": "Publication 509 (2026), Tax Calendars",
+   "issuer": "IRS",
+   "revision": "Publication 509 (2026), For use in 2026",
+   "url": "https://www.irs.gov/pub/irs-pdf/p509.pdf",
+   "sha256": "d7d7e3f816bb3e08782d4628efeee1505ae9740fa0a4633aa8746f02f3f4a0cb",
+   "retrieved_on": "2026-12-04",
+   "superseded": false,
+   "files": [
+    {
+     "file": "sources/SRC-IRS-96/p509.pdf",
+     "title": "Publication 509 (2026), Tax Calendars",
+     "revision": "Publication 509 (2026), For use in 2026",
+     "url": "https://www.irs.gov/pub/irs-pdf/p509.pdf",
+     "sha256": "d7d7e3f816bb3e08782d4628efeee1505ae9740fa0a4633aa8746f02f3f4a0cb",
+     "retrieved_on": "2026-12-04"
+    }
+   ]
+  },
+  {
    "source_id": "SRC-ITR-01",
    "title": "Form 1120 and instructions (includes Schedules L, M-1, M-2)",
    "issuer": "IRS",

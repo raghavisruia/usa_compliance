@@ -58,7 +58,7 @@ def get_custom_fields() -> dict:
 				"no_copy": 1,
 				"insert_after": "pincode",
 				"depends_on": "eval:doc.us_usps_verified_on",
-				"description": "LOC-09: the date the user took the USPS form of the address for mailing.",
+				"description": "The date the user took the USPS form of the address for mailing.",
 			},
 			{
 				"fieldname": "us_state_code",

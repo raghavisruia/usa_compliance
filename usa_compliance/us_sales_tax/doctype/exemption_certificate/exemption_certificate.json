@@ -49,7 +49,7 @@
    "label": "Reason",
    "options": "\nFederal government\nState or local government\nTribal government\nForeign diplomat\nCharitable organization\nReligious organization\nResale\nAgricultural production\nIndustrial production or manufacturing\nDirect pay permit\nDirect mail\nOther\nEducational organization",
    "reqd": 1,
-   "description": "Section 4 of SSTGB Form F0003 (SRC-SST-03). The MTC uniform certificate is for resale only (SRC-SST-04)."
+   "description": "Section 4 of SSTGB Form F0003. The MTC uniform certificate is for resale only."
   },
   {
    "fieldname": "certificate_number",
@@ -62,7 +62,7 @@
    "label": "Form",
    "options": "SST F0003\nMTC uniform\nState form",
    "reqd": 1,
-   "description": "SST F0003 and the MTC uniform certificate are stored sources (SRC-SST-03, SRC-SST-04)."
+   "description": "SST F0003 is the SSTGB Certificate of Exemption. MTC uniform is the MTC Uniform Sales and Use Tax Resale Certificate."
   },
   {
    "fieldname": "column_break_dates",
@@ -148,7 +148,7 @@
    "fieldtype": "Data",
    "label": "TaxJar Exemption Type",
    "read_only": 1,
-   "description": "Set when the draft comes from the TaxJar data of the customer (MIG-02)."
+   "description": "Set when the draft comes from the TaxJar data of the customer."
   },
   {
    "fieldname": "notes",
@@ -157,7 +157,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-28 08:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Sales Tax",
  "name": "Exemption Certificate",
@@ -201,5 +201,5 @@
  "autoname": "EXC-.#####",
  "naming_rule": "Expression",
  "title_field": "customer",
- "description": "A customer's sales tax exemption certificate (ST-01): an invoice to a state that it covers, on a date that it is valid, is exempt in that state."
+ "description": "A customer's sales tax exemption certificate: an invoice to a state that it covers, on a date that it is valid, is exempt in that state. Add one for each certificate a customer gives you."
 }

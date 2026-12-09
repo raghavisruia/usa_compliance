@@ -28,7 +28,13 @@ def execute(filters=None):
 	if not filters.company or not filters.tax_year:
 		return columns, []
 	if not applies(filters.company, "tax_depreciation"):
-		return columns, [], _("Tax depreciation is for a US company with the area turned on.")
+		return (
+			columns,
+			[],
+			_(
+				"Tax depreciation is for a US company with Tax Depreciation turned on in USA Compliance Settings."
+			),
+		)
 	frappe.has_permission("Company", "read", filters.company, throw=True)
 	frappe.has_permission("Asset", "read", throw=True)
 	engine = macrs.Engine(filters.company, filters.finance_book)
@@ -70,7 +76,7 @@ def execute(filters=None):
 	messages += macrs.engine_notes(engine, tax_year, names)
 	messages.append(
 		_(
-			"Not figured: ADS for listed property used 50% or less for business, the 280F excess after the recovery period, and the section 179 business income limitation (DEC-164)."
+			"Not figured: ADS for listed property used 50% or less for business, the 280F excess after the recovery period, and the section 179 business income limitation."
 		)
 	)
 	return columns, rows, " ".join(messages)

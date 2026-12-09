@@ -30,7 +30,7 @@ def execute(filters=None):
 		},
 		{
 			"fieldname": "non_taxable_sales",
-			"label": _("Non-taxable Sales"),
+			"label": _("Non-Taxable Sales"),
 			"fieldtype": "Currency",
 			"width": 140,
 		},
@@ -57,17 +57,24 @@ def execute(filters=None):
 	report_tax = flt(sum(r["tax"] for r in rows), 2)
 	ledger = liability.tie_out(filters.company, filters.from_date, filters.to_date, accounts)
 	summary = [
-		{"label": _("Tax in the report"), "value": report_tax, "datatype": "Currency"},
-		{"label": _("Tax on the payable accounts"), "value": ledger, "datatype": "Currency"},
+		{"label": _("Tax in the Report"), "value": report_tax, "datatype": "Currency"},
+		{"label": _("Tax on the Payable Accounts"), "value": ledger, "datatype": "Currency"},
 		{
 			"label": _("Difference"),
 			"value": flt(report_tax - ledger, 2),
 			"datatype": "Currency",
-			"indicator": difference_indicator(report_tax, ledger, accounts, filters.get("state"), cash),
+			# No tax on either side is nothing to tie out, not a match
+			"indicator": difference_indicator(report_tax, ledger, accounts, filters.get("state"), cash)
+			if rows or ledger
+			else "Gray",
 		},
 	]
 	message = None
-	if cash:
+	if not rows:
+		message = _(
+			"No sales invoice with sales tax is submitted in this period. The liability comes from the tax on submitted sales invoices; check the period and the company, or add a Tax Registration for the states you collect in."
+		)
+	elif cash:
 		message = _(
 			"A registration reports on the cash basis: its tax counts when the customer pays, but the payable accounts take it when the invoice is made, so the two totals differ."
 		)

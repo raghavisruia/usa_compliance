@@ -22,12 +22,12 @@ const frappe = window.frappe;
 const __ = window.__;
 const METHOD = "usa_compliance.us_sales_tax.use_tax.";
 const TABS = [
-	{ value: "Not reviewed", label: __("Not reviewed") },
+	{ value: "Not reviewed", label: __("Not Reviewed") },
 	{ value: "Self-assessed", label: __("Self-assessed") },
-	{ value: "Not taxable", label: __("Not taxable") },
+	{ value: "Not taxable", label: __("Not Taxable") },
 	{ value: "All", label: __("All") },
 ];
-emit("title", __("Use tax review"));
+emit("title", __("Use Tax Review"));
 emit("actions", []);
 
 const company = ref(props.query.company || frappe.defaults.get_user_default("Company") || null);
@@ -88,6 +88,17 @@ const can_mark = computed(
 		selected.value.length > 0 &&
 		selected.value.every((r) => r.us_use_tax_state === "Not reviewed")
 );
+// Why Not taxable and Self-assess use tax are off, said next to the buttons
+const action_reason = computed(() => {
+	if (!rows.value.length || (can_assess.value && can_mark.value)) return "";
+	if (!data.value?.can_assess && !data.value?.can_mark)
+		return __("Your role cannot review use tax.");
+	if (!selected.value.length) return __("Select the purchases to review.");
+	if (!selected.value.every((r) => r.us_use_tax_state === "Not reviewed"))
+		return __("Only a purchase that is not reviewed yet can be marked.");
+	if (!data.value?.can_assess) return __("Your role cannot self-assess use tax.");
+	return __("Your role cannot mark a purchase not taxable.");
+});
 const money = (value) => window.format_currency(value);
 // UX-06: the colour of a status from the one lookup of the app
 const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state] || "gray";
@@ -115,7 +126,7 @@ function assess() {
 		{
 			fieldname: "rate",
 			fieldtype: "Percent",
-			label: __("Use tax rate"),
+			label: __("Use Tax Rate"),
 			reqd: 1,
 			description: __("The combined state and local use tax rate where the goods are used."),
 		},
@@ -132,7 +143,7 @@ function assess() {
 						(n) => __("{0} purchases assessed.", [n])
 					)
 			),
-		__("Self-assess use tax"),
+		__("Self-Assess Use Tax"),
 		__("Next")
 	);
 }
@@ -150,7 +161,7 @@ function not_taxable() {
 </script>
 
 <template>
-	<div class="us-use-tax flex flex-col gap-4 p-4 text-ink-gray-8">
+	<div class="us-use-tax h-full overflow-y-auto flex flex-col gap-4 p-4 text-ink-gray-8">
 		<div class="flex flex-wrap items-end gap-3">
 			<div class="w-56">
 				<Combobox
@@ -164,20 +175,29 @@ function not_taxable() {
 			<div class="w-40"><DatePicker v-model="to_date" :label="__('To')" /></div>
 			<div class="ml-auto flex flex-wrap gap-2">
 				<Button
-					:label="__('Not taxable')"
+					:label="__('Not Taxable')"
 					:disabled="!can_mark || busy"
+					:tooltip="can_mark ? '' : action_reason"
 					@click="not_taxable"
 				/>
 				<Button
 					variant="solid"
 					theme="gray"
-					:label="__('Self-assess use tax')"
+					:label="__('Self-Assess Use Tax')"
 					:loading="busy"
 					:disabled="!can_assess"
+					:tooltip="can_assess ? '' : action_reason"
 					@click="assess"
 				/>
 			</div>
 		</div>
+		<p
+			v-if="action_reason"
+			data-disabled-reason="use_tax"
+			class="-mt-2 text-right text-p-sm text-ink-gray-5"
+		>
+			{{ action_reason }}
+		</p>
 		<div
 			v-if="!company"
 			data-state="filters"
@@ -249,17 +269,17 @@ function not_taxable() {
 			<List
 				v-else
 				data-purchases
-				:columns="['10rem', '7rem', 'minmax(0,1fr)', '8rem', '9rem', '8rem']"
+				:columns="['minmax(0,1fr)', '7rem', '10rem', '8rem', '9rem', '8rem']"
 				:row-height="48"
 				selectable
 				v-model:selection="selection"
 			>
 				<ListHeader>
-					<ListHeaderCell>{{ __("Invoice") }}</ListHeaderCell>
-					<ListHeaderCell>{{ __("Date") }}</ListHeaderCell>
 					<ListHeaderCell>{{ __("Supplier") }}</ListHeaderCell>
-					<ListHeaderCell class="justify-end">{{ __("Net amount") }}</ListHeaderCell>
-					<ListHeaderCell>{{ __("Use tax") }}</ListHeaderCell>
+					<ListHeaderCell>{{ __("Date") }}</ListHeaderCell>
+					<ListHeaderCell>{{ __("Invoice") }}</ListHeaderCell>
+					<ListHeaderCell class="justify-end">{{ __("Net Amount") }}</ListHeaderCell>
+					<ListHeaderCell>{{ __("Use Tax") }}</ListHeaderCell>
 					<ListHeaderCell class="justify-end">{{ __("Tax") }}</ListHeaderCell>
 				</ListHeader>
 				<ListRows :items="rows">
@@ -270,12 +290,14 @@ function not_taxable() {
 								() => frappe.set_route('Form', 'Purchase Invoice', item.name)
 							"
 						>
-							<ListCell class="truncate">{{ item.name }}</ListCell>
+							<ListCell class="truncate">{{
+								item.supplier_name || item.supplier
+							}}</ListCell>
 							<ListCell class="text-ink-gray-7">{{
 								frappe.datetime.str_to_user(item.posting_date)
 							}}</ListCell>
-							<ListCell class="truncate text-ink-gray-7">{{
-								item.supplier
+							<ListCell class="truncate tabular-nums text-ink-gray-5">{{
+								item.name
 							}}</ListCell>
 							<ListCell class="justify-end tabular-nums text-ink-gray-7">{{
 								money(item.base_net_total)

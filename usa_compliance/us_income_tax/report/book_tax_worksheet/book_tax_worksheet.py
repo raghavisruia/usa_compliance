@@ -37,7 +37,7 @@ def execute(filters=None):
 	)
 	if not frappe.db.exists("Account", {"company": filters.company, "us_tax_line": "1120 L25"}):
 		message += " " + _(
-			"No account is on Schedule L line 25 (retained earnings), so Schedule M-2 line 1 is 0. Map the retained earnings accounts on the Tax lines page."
+			"No account is on Schedule L line 25 (retained earnings), so Schedule M-2 line 1 is 0. Map the retained earnings accounts on the Tax Lines page."
 		)
 	for note in data["m1"].get("notes", []):
 		message += " " + note

@@ -4,7 +4,7 @@
  "creation": "2026-11-27 23:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
- "description": "A lockbox file of the bank (BNK-06): one line for each customer check that the bank received. Match finds the open invoices that each line pays; the lines that do not match wait for review. Post makes a Payment Entry for each matched line.",
+ "description": "A lockbox file of the bank: one line for each customer check that the bank received. Add one for each lockbox file the bank sends; Match finds the open invoices that each line pays, the lines that do not match wait for review, and Post makes a Payment Entry for each matched line.",
  "field_order": [
   "bank_account",
   "company",
@@ -105,7 +105,7 @@
   }
  ],
  "links": [],
- "modified": "2026-11-27 23:00:00.000000",
+ "modified": "2026-12-04 13:00:00.000000",
  "modified_by": "Administrator",
  "module": "US Banking",
  "name": "Lockbox Import",

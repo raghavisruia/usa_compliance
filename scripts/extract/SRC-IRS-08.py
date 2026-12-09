@@ -1,8 +1,10 @@
 """Instructions for Form 1042-S (2026), Appendixes A and B: the codes the app uses for a payment to
 a foreign payee -> data/form_1042s.json. Only the codes of a supplier payment are taken; each is
-checked against the stored instructions."""
+checked against the stored instructions. Also the due date of the form ("Where, When, and How To
+File", page 3)."""
 
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -39,11 +41,24 @@ AGENT_EXAMPLE = (
 	"that is not a financial institution"
 )
 AGENT_STATUS = [("12b", "15"), ("12c", "02")]
+WHEN = (
+	"Forms 1042-S, whether filed on paper or electronically, must be filed with the IRS and be furnished "
+	"to the recipient of the income by March 15 of the following calendar year."
+)
+MONTHS = {"January": 1, "February": 2, "March": 3}
+WEEKEND = (
+	"If the 15th falls on a Saturday, Sunday, or legal holiday in the District of Columbia or where the "
+	"return is to be filed, the due date is the next business day."
+)
 
 
 def main():
 	example = poppler_page(SOURCE, "i1042s.pdf", 43)
 	require(example, AGENT_EXAMPLE, SOURCE)
+	when = poppler_page(SOURCE, "i1042s.pdf", 3)
+	require(when, WHEN, SOURCE)
+	require(when, WEEKEND, SOURCE)
+	due = re.search(r"by (January|February|March) (\d{1,2}) of the following calendar year", WHEN)
 	income = poppler_page(SOURCE, "i1042s.pdf", 39)
 	codes = poppler_page(SOURCE, "i1042s.pdf", 40)
 	require(income, "Box 1 Income Codes", SOURCE)
@@ -77,6 +92,26 @@ def main():
 				}
 				for box, c in AGENT_STATUS
 			],
+			"tables": {
+				"due_dates": [
+					{
+						"form": "Form 1042-S",
+						"to": ["irs", "recipient"],
+						"filing": "any",
+						"month": MONTHS[due.group(1)],
+						"day": int(due.group(2)),
+						"source": f"{SOURCE} i1042s.pdf page 3 Where, When, and How To File",
+						"quote": WHEN,
+					}
+				],
+				"business_day": [
+					{
+						"rule": "next_business_day",
+						"text": WEEKEND,
+						"source": f"{SOURCE} i1042s.pdf page 3 Where, When, and How To File",
+					}
+				],
+			},
 		},
 	)
 

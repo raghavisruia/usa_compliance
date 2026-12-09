@@ -18,8 +18,8 @@ const __ = window.__;
 // Time for the download in the new tab before the page reloads its status
 const RELOAD_DELAY_MS = 2 * 1000;
 const TABS = [
-	{ value: "next", label: __("Next file") },
-	{ value: "sent", label: __("In a file") },
+	{ value: "next", label: __("Next File") },
+	{ value: "sent", label: __("In a File") },
 	{ value: "All", label: __("All") },
 ];
 
@@ -139,7 +139,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 </script>
 
 <template>
-	<div class="us-positive-pay flex flex-col gap-4 p-4 text-ink-gray-8">
+	<div class="us-positive-pay h-full overflow-y-auto flex flex-col gap-4 p-4 text-ink-gray-8">
 		<div class="flex flex-wrap items-end gap-3">
 			<div class="w-56">
 				<Combobox
@@ -154,15 +154,15 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 				<Combobox
 					v-model="bank_account"
 					:options="data?.bank_accounts || []"
-					:label="__('Bank account')"
-					:placeholder="__('Bank account')"
+					:label="__('Bank Account')"
+					:placeholder="__('Bank Account')"
 				/>
 			</div>
 			<div class="ml-auto">
 				<Button
 					variant="solid"
 					theme="gray"
-					:label="__('Create next file')"
+					:label="__('Create Next File')"
 					:loading="busy"
 					:disabled="Boolean(make_reason) || !bank_account"
 					:tooltip="make_reason"
@@ -238,7 +238,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 							"This bank account has no Positive Pay Template. Pick the layout of your bank on the bank account."
 						)
 					}}</span>
-					<Button :label="__('Open bank account')" @click="edit_bank_account" />
+					<Button :label="__('Open Bank Account')" @click="edit_bank_account" />
 				</div>
 
 				<div class="us-positive-pay-cards grid grid-cols-3 gap-4">
@@ -248,7 +248,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 						data-card="issues"
 						@click="tab = 'next'"
 					>
-						<div class="text-sm text-ink-gray-5">{{ __("Issued, waiting") }}</div>
+						<div class="text-sm text-ink-gray-5">{{ __("Issued, Waiting") }}</div>
 						<div class="mt-1 text-2xl font-semibold tabular-nums text-ink-gray-9">
 							{{ counts.issues }}
 						</div>
@@ -259,7 +259,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 						data-card="voids"
 						@click="tab = 'next'"
 					>
-						<div class="text-sm text-ink-gray-5">{{ __("Voided, waiting") }}</div>
+						<div class="text-sm text-ink-gray-5">{{ __("Voided, Waiting") }}</div>
 						<div class="mt-1 text-2xl font-semibold tabular-nums text-ink-gray-9">
 							{{ counts.voids }}
 						</div>
@@ -270,7 +270,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 						data-card="files"
 						@click="tab = 'sent'"
 					>
-						<div class="text-sm text-ink-gray-5">{{ __("Files made") }}</div>
+						<div class="text-sm text-ink-gray-5">{{ __("Files Made") }}</div>
 						<div class="mt-1 text-2xl font-semibold tabular-nums text-ink-gray-9">
 							{{ counts.files }}
 						</div>
@@ -278,6 +278,14 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 				</div>
 
 				<TabButtons v-model="tab" :options="tab_options" />
+
+				<p
+					v-if="make_reason && data.template"
+					data-disabled-reason="make_file"
+					class="text-p-sm text-ink-gray-5"
+				>
+					{{ make_reason }}
+				</p>
 
 				<div
 					v-if="!rows.length"
@@ -295,7 +303,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 				<List
 					v-else
 					data-checks
-					:columns="['7rem', 'minmax(0,1fr)', '8rem', '8rem', '6rem', '10rem']"
+					:columns="['7rem', 'minmax(0,1fr)', '8rem', '8rem', '8rem', '10rem']"
 					:row-height="44"
 				>
 					<ListHeader>
@@ -303,8 +311,8 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 						<ListHeaderCell>{{ __("Payee") }}</ListHeaderCell>
 						<ListHeaderCell>{{ __("Date") }}</ListHeaderCell>
 						<ListHeaderCell class="justify-end">{{ __("Amount") }}</ListHeaderCell>
-						<ListHeaderCell>{{ __("Record") }}</ListHeaderCell>
-						<ListHeaderCell>{{ __("File") }}</ListHeaderCell>
+						<ListHeaderCell>{{ __("Issued or Voided") }}</ListHeaderCell>
+						<ListHeaderCell>{{ __("Sent in File") }}</ListHeaderCell>
 					</ListHeader>
 					<ListRows
 						:items="rows"
@@ -326,7 +334,7 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 									><Badge :label="__(item.kind)" :theme="pill(item.kind)"
 								/></ListCell>
 								<ListCell class="truncate text-ink-gray-7">
-									{{ item.file || __("Next file") }}
+									{{ item.file || __("Next File") }}
 								</ListCell>
 							</ListRow>
 						</template>
@@ -340,7 +348,10 @@ const pill = (state) => ((frappe.boot.usa_compliance || {}).status || {})[state]
 						:key="file.name"
 						class="flex flex-wrap items-center gap-3 rounded-6 border border-outline-gray-1 px-3 py-2 text-sm"
 					>
-						<span class="font-medium">{{ file.name }}</span>
+						<span class="font-medium">{{
+							__("Made {0}", [frappe.datetime.str_to_user(file.creation)])
+						}}</span>
+						<span class="tabular-nums text-ink-gray-4">{{ file.name }}</span>
 						<span class="text-ink-gray-5">
 							{{
 								__("{0} issues, {1} voids, {2}", [
