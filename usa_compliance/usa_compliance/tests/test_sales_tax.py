@@ -22,7 +22,7 @@ def core_function(doctype_folder: str, name: str):
 	):
 		try:
 			return frappe.get_attr(path)
-		except (ImportError, AttributeError):
+		except ImportError, AttributeError:
 			continue
 	raise ImportError(name)
 
@@ -1312,12 +1312,14 @@ class TestNexusAndProvider(SalesTaxCase):
 			patch.object(
 				provider.frappe,
 				"get_all",
-				side_effect=lambda doctype, *a, **k: [
-					frappe._dict(region_code="WA"),
-					frappe._dict(region_code="OH"),
-				]
-				if doctype == "TaxJar Nexus"
-				else real_get_all(doctype, *a, **k),
+				side_effect=lambda doctype, *a, **k: (
+					[
+						frappe._dict(region_code="WA"),
+						frappe._dict(region_code="OH"),
+					]
+					if doctype == "TaxJar Nexus"
+					else real_get_all(doctype, *a, **k)
+				),
 			),
 		):
 			self.assertEqual(taxjar.nexus_states(self.company), ["OH", "WA"])

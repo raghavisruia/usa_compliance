@@ -146,7 +146,7 @@ class A2AClient:
 		try:
 			body = response.json()
 			self.access_token = body["access_token"]
-		except (ValueError, KeyError):
+		except ValueError, KeyError:
 			frappe.throw(_("The IRS token endpoint gave no access token."), title=_("IRIS A2A"))
 		self.expires_at = time.time() + int(body.get("expires_in") or rules()["jwt_lifetime_seconds"])
 		return self.access_token

@@ -34,11 +34,9 @@ class USAComplianceSettings(Document):
 			frappe.throw(_("The Canary Endpoint must be an https:// URL."), title=_("Canary"))
 
 	def on_update(self):
-		"""WS-04: the links of an area that is off leave the US sidebar and the app's own sidebar and
-		workspace on save, and come back on."""
-		from usa_compliance.workspace import sync_app_shell, sync_sidebar
+		"""WS-04: the links of an area that is off leave the app's sidebar on save, and come back on."""
+		from usa_compliance.workspace import sync_app_shell
 
-		sync_sidebar(self)
 		sync_app_shell(self)
 		if self.enable_tax_depreciation and self.has_value_changed("enable_tax_depreciation"):
 			from usa_compliance.us_tax_depreciation.assets import make_tax_book_for_site

@@ -23,7 +23,7 @@ def after_install():
 def after_migrate():
 	from usa_compliance.tax_year import sync_shipped_values
 	from usa_compliance.us_payee_tax.withholding import setup_withholding
-	from usa_compliance.workspace import make_us_sidebar, sync_app_shell, sync_sidebar
+	from usa_compliance.workspace import make_us_sidebar, remove_accounting_rows, sync_app_shell
 
 	make_roles()
 	save_default_settings()
@@ -34,15 +34,22 @@ def after_migrate():
 	notify_data_update()
 	set_us_print_defaults()
 	copy_core_1099_flags()
-	frappe.db.add_unique("Payee Tax Profile", ["party_type", "party"], constraint_name="unique_party")
+	setup_payee_permissions()
 	setup_withholding()
 	make_positive_pay_presets()
 	make_nexus_rules()
 	make_tax_lines()
 	make_tax_book()
 	make_us_sidebar()
-	sync_sidebar()
+	remove_accounting_rows()
 	sync_app_shell()
+
+
+def setup_payee_permissions():
+	"""The roles of the US Tax tab of Supplier and Shareholder (us_payee_tax/payee_fields.py)."""
+	from usa_compliance.us_payee_tax.payee_fields import setup_permissions
+
+	setup_permissions()
 
 
 def make_tax_book():

@@ -58,7 +58,7 @@
   used_by:
     area: [payee_tax]
     data_files: [data/b_notice_rules.json]
-    code: [us_payee_tax/payee_tax.py, us_payee_tax/doctype/payee_tax_profile/payee_tax_profile.py]
+    code: [us_payee_tax/payee_tax.py, us_payee_tax/payee_validation.py]
     print_formats: []
     tests: [PTP-04]
     docs: []

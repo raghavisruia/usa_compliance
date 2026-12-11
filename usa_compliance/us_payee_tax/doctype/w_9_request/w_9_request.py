@@ -99,8 +99,8 @@ def party_email(party_type: str, party: str) -> str | None:
 
 @frappe.whitelist(methods=["POST"])
 def request_w9s(parties: list[str] | str, party_type: str = "Supplier", company: str | None = None) -> dict:
-	"""PTP-03 bulk: one request for each selected payee with an email. A name can be a party or a
-	Payee Tax Profile. `company` is the requester; with none, the one US company of the site.
+	"""PTP-03 bulk: one request for each selected party of `party_type` with an email. `company` is
+	the requester; with none, the one US company of the site.
 	Returns the parties sent to and the parties with no email."""
 	frappe.has_permission(TITLE, "create", throw=True)
 	company = company or only_us_company()
@@ -115,8 +115,6 @@ def request_w9s(parties: list[str] | str, party_type: str = "Supplier", company:
 	sent, no_email = [], []
 	for name in names or []:
 		kind, party = party_type, name
-		if frappe.db.exists("Payee Tax Profile", name):
-			kind, party = frappe.db.get_value("Payee Tax Profile", name, ["party_type", "party"])
 		frappe.has_permission(kind, "read", party, throw=True)
 		email = party_email(kind, party)
 		if not email:

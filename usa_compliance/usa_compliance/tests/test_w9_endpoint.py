@@ -6,6 +6,7 @@ from frappe.utils import add_days, now_datetime
 
 from usa_compliance.tests.payee_fixtures import TEST_SSN, make_supplier, payee_company
 from usa_compliance.us_payee_tax.doctype.w_9_request.w_9_request import token_hash
+from usa_compliance.us_payee_tax.payee import FIELDS
 
 TOKEN = "test-w9-endpoint-token"
 SUPPLIER = "_Test W9 Endpoint"
@@ -42,11 +43,15 @@ class TestW9Endpoint(FrappeAPITestCase):
 
 	def tearDown(self):
 		frappe.db.rollback()
-		profile = frappe.db.get_value("Payee Tax Profile", {"party": SUPPLIER})
 		frappe.db.delete("W-9 Request", {"party": SUPPLIER})
-		if profile:
-			frappe.delete_doc("Payee Tax Profile", profile, force=True, ignore_permissions=True)
-		frappe.db.set_value("Supplier", SUPPLIER, "us_payee_tax_profile", None)
+		if frappe.db.exists("Supplier", SUPPLIER):
+			# The W-9 of the test leaves the US Tax tab of the supplier empty again
+			meta = frappe.get_meta("Supplier")
+			fields = [f"us_{field}" for field in FIELDS - {"b_notices"}] + ["us_tin"]
+			numbers = ("Check", "Int", "Float", "Percent", "Currency")
+			empty = {f: 0 if meta.get_field(f).fieldtype in numbers else None for f in fields}
+			frappe.db.set_value("Supplier", SUPPLIER, empty)
+			frappe.db.delete("__Auth", {"doctype": "Supplier", "name": SUPPLIER})
 		# Removes the committed rows of the test.
 		frappe.db.commit()  # nosemgrep
 

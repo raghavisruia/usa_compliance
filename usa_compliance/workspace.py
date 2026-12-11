@@ -1,15 +1,12 @@
-"""The app's rows in the US "Accounting" sidebar (spec section 5.1, WS-03, WS-04, WS-07).
+"""The app's links and sidebars.
 
-ERPNext ships the sidebar "Accounting" (module Accounts, region United States) with the
-daily-work groups. The app adds:
-- its compliance groups, after the daily-work groups and before "Other" and "Setup";
-- its links into the core groups "Purchases and payables", "Banking" and "Setup".
+- The app keeps all of its screens in its own sidebar "USA Compliance", which opens from its icon
+  on the apps screen. It adds no row to the ERPNext "Accounting" sidebar.
+- The app also ships the US "Accounting" sidebar of module Accounts (DEC-060), with core screens only.
 
-A link is added only when its area is on and its target (DocType, Report, Page, Workspace) exists,
-so a later phase adds a link by making its target. The app writes only rows whose name starts with
-ROW_PREFIX and never changes or deletes a core row. The rows are written to the database without a
-document save, so the `modified` time of the ERPNext fixture does not change and a newer fixture of
-ERPNext still imports.
+A link shows only when its area is on and its target (DocType, Report, Page, Workspace) exists, so a
+later phase adds a link by making its target. ROW_PREFIX names the rows that older versions of the
+app wrote into the Accounting sidebar; migrate deletes them.
 """
 
 import os
@@ -20,9 +17,7 @@ from usa_compliance.scope import AREAS, area_enabled
 
 ROW_PREFIX = "usacomp-"
 REGION = "United States"
-SIDEBAR_MODULE = "Accounts"
 SETUP_GROUP = "Setup"
-OTHER_GROUP = "Other"
 
 
 def link(label, link_type, link_to, icon, area, filters=None, when=None):
@@ -51,7 +46,7 @@ APP_GROUPS = [
 		"users-round",
 		[
 			link("1099 Workbench", "Page", "1099-workbench", "file-spreadsheet", "payee_tax"),
-			link("Payee Tax Profiles", "Page", "payee-tax-review", "users", "payee_tax"),
+			link("Payees", "Page", "payee-tax-review", "users", "payee_tax"),
 			link("IRS Filings", "DocType", "IRIS Submission", "upload", "payee_tax"),
 			link("Copy B, 1096 and 945", "Report", "Form 945 Backup Withholding", "printer", "payee_tax"),
 			link("1099-K Reconciliation", "DocType", "US 1099-K Statement", "scale", "payee_tax"),
@@ -102,34 +97,21 @@ APP_GROUPS = [
 	),
 ]
 
-# Links that go into a core group, after the named core link (or at the end of the group).
-CORE_GROUP_LINKS = {
-	"Purchases and payables": [
-		("Pay bills", link("Payment Runs", "Page", "payment-runs", "send", "ach")),
-		("Write a check", link("Print Checks", "Page", "print-checks", "printer", "checks")),
-	],
-	"Banking": [
-		(None, link("Check Register", "Report", "Check Register", "notebook-pen", "checks")),
-		(None, link("Positive Pay", "Page", "positive-pay", "shield-check", "checks")),
-		(None, link("ACH Returns", "DocType", "ACH Return", "repeat", "ach")),
-		(
-			None,
-			link(
-				"Customer Debits",
-				"DocType",
-				"ACH Authorization",
-				"hand-coins",
-				"ach",
-			),
-		),
-		(None, link("Lockbox Import", "DocType", "Lockbox Import", "upload", "ach")),
-	],
-	SETUP_GROUP: [
-		(None, link("Guided Setup", "Page", "usa-compliance-setup", "wand-sparkles", "locale")),
-		(None, link("USA Compliance Settings", "DocType", "USA Compliance Settings", "settings", "locale")),
-		(None, link("Tax Year Values", "DocType", "US Tax Year Value", "calendar-days", "locale")),
-	],
-}
+# The payment and banking screens, and the setup screens. They are in the app sidebar only.
+PAYMENT_LINKS = [
+	link("Payment Runs", "Page", "payment-runs", "send", "ach"),
+	link("Print Checks", "Page", "print-checks", "printer", "checks"),
+	link("Check Register", "Report", "Check Register", "notebook-pen", "checks"),
+	link("Positive Pay", "Page", "positive-pay", "shield-check", "checks"),
+	link("ACH Returns", "DocType", "ACH Return", "repeat", "ach"),
+	link("Customer Debits", "DocType", "ACH Authorization", "hand-coins", "ach"),
+	link("Lockbox Import", "DocType", "Lockbox Import", "upload", "ach"),
+]
+SETUP_LINKS = [
+	link("Guided Setup", "Page", "usa-compliance-setup", "wand-sparkles", "locale"),
+	link("USA Compliance Settings", "DocType", "USA Compliance Settings", "settings", "locale"),
+	link("Tax Year Values", "DocType", "US Tax Year Value", "calendar-days", "locale"),
+]
 
 TARGET_DOCTYPES = {"DocType": "DocType", "Report": "Report", "Page": "Page", "Workspace": "Workspace"}
 
@@ -158,90 +140,6 @@ def shows(item, settings=None) -> bool:
 	return enabled and condition_holds(item) and target_exists(item)
 
 
-def us_sidebars() -> list[str]:
-	return frappe.get_all("Sidebar", {"module": SIDEBAR_MODULE, "country": REGION}, pluck="name")
-
-
-def row_name(sidebar: str, label: str) -> str:
-	return (ROW_PREFIX + frappe.scrub(f"{sidebar} {label}"))[:140]
-
-
-def link_row(sidebar, item):
-	row = {
-		"type": "Link",
-		"label": item.label,
-		"link_type": item.link_type,
-		"link_to": item.link_to,
-		"icon": item.icon,
-		"child": 1,
-		"collapsible": 1,
-	}
-	if item.filters:
-		row["filters"] = frappe.as_json(item.filters)
-	return row_name(sidebar, item.label), row
-
-
-def group_row(sidebar, label, icon):
-	return row_name(sidebar, "group " + label), {
-		"type": "Section Break",
-		"label": label,
-		"icon": icon,
-		"indent": 1,
-		"collapsible": 1,
-		"link_type": "DocType",
-	}
-
-
-def plan_rows(sidebar: str, core_rows: list, settings=None) -> list:
-	"""The full order of rows: each entry is a core row name or (new row name, values)."""
-	groups = split_groups(core_rows)
-	plan = []
-	app_groups_added = False
-	for group_label, rows in groups:
-		if group_label in (OTHER_GROUP, SETUP_GROUP) and not app_groups_added:
-			plan += app_group_rows(sidebar, settings)
-			app_groups_added = True
-		plan += group_with_links(sidebar, group_label, rows, settings)
-	if not app_groups_added:
-		plan += app_group_rows(sidebar, settings)
-	return plan
-
-
-def split_groups(core_rows):
-	"""[(group label or None for the top rows, [rows])] in order."""
-	groups = [(None, [])]
-	for row in core_rows:
-		if row.type == "Section Break":
-			groups.append((row.label, [row]))
-		else:
-			groups[-1][1].append(row)
-	return groups
-
-
-def group_with_links(sidebar, group_label, rows, settings=None):
-	names = [row.name for row in rows]
-	for after_label, item in CORE_GROUP_LINKS.get(group_label, []):
-		if not shows(item, settings):
-			continue
-		entry = link_row(sidebar, item)
-		position = len(names)
-		for row in rows:
-			if after_label and row.label == after_label:
-				position = names.index(row.name) + 1
-		names.insert(position, entry)
-	return names
-
-
-def app_group_rows(sidebar, settings=None):
-	out = []
-	for label, icon, links in APP_GROUPS:
-		shown = [item for item in links if shows(item, settings)]
-		if shown:
-			out.append(group_row(sidebar, label, icon))
-			out += [link_row(sidebar, item) for item in shown]
-	return out
-
-
 US_SIDEBAR = "Accounting"
 US_SIDEBAR_FILE = os.path.join(os.path.dirname(__file__), "sidebar_data", "us_accounting_sidebar.json")
 
@@ -251,6 +149,9 @@ def make_us_sidebar():
 	core keeps the regional sidebar mechanism. Made once; a later edit by an admin stays, and a link
 	new in the app file is added."""
 	shipped = frappe.get_file_json(US_SIDEBAR_FILE)
+	# A link to a core DocType that this ERPNext does not have yet is left out and not recorded as
+	# shipped, so it is added on the first migrate after core has it.
+	shipped["items"] = [row for row in shipped["items"] if link_target_exists(row)]
 	keys = [link_key(row) for row in shipped["items"] if row.get("type") == "Link"]
 	if frappe.db.exists("Sidebar", US_SIDEBAR):
 		add_new_links(shipped, keys)
@@ -294,61 +195,35 @@ def add_new_links(shipped: dict, keys: list[str]):
 	doc.save(ignore_permissions=True)
 
 
+def link_target_exists(row) -> bool:
+	if row.get("type") != "Link" or row.get("link_type") not in TARGET_DOCTYPES:
+		return True
+	return bool(frappe.db.exists(TARGET_DOCTYPES[row["link_type"]], row.get("link_to")))
+
+
 def remove_us_sidebar():
 	if frappe.db.exists("Sidebar", {"name": US_SIDEBAR, "app": "usa_compliance", "standard": 0}):
 		frappe.delete_doc("Sidebar", US_SIDEBAR, ignore_permissions=True, force=True)
 
 
-def sync_sidebar(settings=None):
-	"""Write the app rows into each US Accounting sidebar (idempotent). Called on migrate and on a
-	save of USA Compliance Settings."""
-	for sidebar in us_sidebars():
-		remove_rows(sidebar)
-		core_rows = frappe.get_all(
-			"Sidebar Item",
-			{"parent": sidebar, "parenttype": "Sidebar"},
-			["name", "type", "label", "idx"],
-			order_by="idx asc",
-		)
-		for idx, entry in enumerate(plan_rows(sidebar, core_rows, settings), 1):
-			if isinstance(entry, str):
-				frappe.db.set_value("Sidebar Item", entry, "idx", idx, update_modified=False)
-				continue
-			name, values = entry
-			row = frappe.get_doc(
-				{
-					"doctype": "Sidebar Item",
-					"name": name,
-					"parent": sidebar,
-					"parenttype": "Sidebar",
-					"parentfield": "items",
-					"idx": idx,
-					**values,
-				}
-			)
-			row.db_insert()
+def remove_accounting_rows():
+	"""Delete the rows that older versions of the app wrote into the US Accounting sidebars. The app
+	now keeps all of its screens in its own sidebar."""
+	frappe.db.delete("Sidebar Item", {"name": ("like", ROW_PREFIX + "%"), "parenttype": "Sidebar"})
+	for sidebar in frappe.get_all("Sidebar", {"country": REGION}, pluck="name"):
 		frappe.clear_document_cache("Sidebar", sidebar)
 	frappe.cache.delete_key("bootinfo")
-
-
-def remove_rows(sidebar: str | None = None):
-	filters = {"name": ("like", ROW_PREFIX + "%"), "parenttype": "Sidebar"}
-	if sidebar:
-		filters["parent"] = sidebar
-	frappe.db.delete("Sidebar Item", filters)
 
 
 def app_link_targets() -> list:
 	"""Every link of the app, for the icon and permission tests."""
 	items = [item for _label, _icon, links in APP_GROUPS for item in links]
-	items += [item for links in CORE_GROUP_LINKS.values() for _after, item in links]
-	return items
+	return items + PAYMENT_LINKS + SETUP_LINKS
 
 
 # The app's own place on the desk (DEC-218, DEC-219): an icon on the apps screen, a rail (Dock) with
 # one sidebar, and the Home page (page usa-compliance-home: due dates, what needs attention, the
-# areas). The sidebar is made from the same link list as the Accounting rows, so an area that is
-# off and a target that does not exist hide a link in both places. The sidebar is an app record
+# areas). An area that is off and a target that does not exist hide a link. The sidebar is an app record
 # (standard 0), made again on each migrate and on each save of USA Compliance Settings; the Dock
 # is a file (dock/usa_compliance/usa_compliance.json).
 
@@ -364,10 +239,11 @@ APP_ROLES = ("System Manager", "Accounts Manager", "Accounts User", "Tax Manager
 
 def app_groups():
 	"""The groups of the app sidebar and of the Home page, in order."""
-	payments = [item for _after, item in CORE_GROUP_LINKS["Purchases and payables"]]
-	payments += [item for _after, item in CORE_GROUP_LINKS["Banking"]]
-	setup = [item for _after, item in CORE_GROUP_LINKS[SETUP_GROUP]]
-	return [("Payments and Banking", "landmark", payments), *APP_GROUPS, (SETUP_GROUP, "settings", setup)]
+	return [
+		("Payments and Banking", "landmark", PAYMENT_LINKS),
+		*APP_GROUPS,
+		(SETUP_GROUP, "settings", SETUP_LINKS),
+	]
 
 
 def shown_groups(settings=None):

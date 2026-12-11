@@ -44,7 +44,7 @@
    "fieldtype": "Date",
    "in_list_view": 1,
    "label": "Resolved On",
-   "permlevel": 1
+   "permlevel": 5
   },
   {
    "fieldname": "notes",
@@ -58,7 +58,7 @@
    "fieldname": "validation_received",
    "fieldtype": "Check",
    "label": "TIN Validation Received",
-   "permlevel": 1
+   "permlevel": 5
   },
   {
    "description": "The company that got the notice. Backup withholding from it applies only to this company.",
@@ -74,7 +74,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-04 12:00:00.000000",
+ "modified": "2026-12-11 14:19:06.696841",
  "modified_by": "Administrator",
  "module": "US Payee Tax",
  "name": "US B-Notice",

@@ -13,7 +13,9 @@ FEDERAL_TAX_BOOK = "US Federal Tax"
 def make_tax_book():
 	"""FA-01: the federal tax book (a Finance Book that never posts to the General Ledger)."""
 	if frappe.db.exists("Finance Book", FEDERAL_TAX_BOOK):
-		if not frappe.db.get_value("Finance Book", FEDERAL_TAX_BOOK, "is_tax_book"):
+		# Is Tax Book is a core field; an ERPNext without it has no tax book to check.
+		has_field = frappe.get_meta("Finance Book").has_field("is_tax_book")
+		if has_field and not frappe.db.get_value("Finance Book", FEDERAL_TAX_BOOK, "is_tax_book"):
 			# Review 2 m6: a book of this name that posts is not changed; the log tells the user
 			frappe.log_error(
 				title=f"Finance Book {FEDERAL_TAX_BOOK} is not a tax book",

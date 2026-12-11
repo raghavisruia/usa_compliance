@@ -170,15 +170,12 @@ phases:
     core: []
     sources: [SRC-IRS-09, SRC-IRS-10, SRC-IRS-11, SRC-IRS-21, SRC-IRS-22, SRC-BNK-12, SRC-STL-06]
     ui:
-      - name: payee-profiles
-        route: /app/payee-tax-profile
+      - name: payee-us-tax-tab
+        # The payee tax data is on the US Tax tab of the Supplier (patch payee_tax_on_party)
+        route: /app/supplier
         users: [administrator, tax_manager, accounts_manager, accounts_user]
-        title: Payee Tax Profile
+        title: Supplier
         expect: [".frappe-list"]
-        expect_for:
-          accounts_manager: [".page-actions .primary-action:visible"]
-        absent_for:
-          accounts_user: [".page-actions .primary-action:visible"]
       - name: payment-without-w9
         # A saved draft: a new form filled from the route can lose its party to the party type event
         route: /app/payment-entry/UI-PAY-WITHOUT-W9
@@ -1085,10 +1082,6 @@ phases:
         expect: [".frappe-list"]
       - name: list-us-1099-k-statement
         route: /app/us-1099-k-statement
-        users: [accounts_manager]
-        expect: [".frappe-list"]
-      - name: list-payee-tax-profile
-        route: /app/payee-tax-profile
         users: [accounts_manager]
         expect: [".frappe-list"]
       - name: list-sanctions-screening

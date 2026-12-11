@@ -1,6 +1,7 @@
 """DEC-052: a B-notice row names the company that got it. Rows from before have no company: on a
 site with one US company they get it; else the Error Log lists them for a Tax Manager. Each profile
-with the old reason "B-notice" gets its backup withholding box again from the payee facts."""
+with the old reason "B-notice" loses that reason: patch payee_tax_on_party sets the box again from
+the payee facts when it saves the payee data on its party."""
 
 import frappe
 
@@ -19,15 +20,11 @@ def execute():
 			"Set the company that got each B-notice on these Payee Tax Profiles: "
 			+ ", ".join(sorted({r.parent for r in rows})),
 		)
-	for name in frappe.get_all("Payee Tax Profile", {"backup_withholding_reason": "B-notice"}, pluck="name"):
-		doc = frappe.get_doc("Payee Tax Profile", name)
-		doc.set_backup_withholding()
-		frappe.db.set_value(
-			"Payee Tax Profile",
-			name,
-			{
-				"backup_withholding": doc.backup_withholding,
-				"backup_withholding_reason": doc.backup_withholding_reason,
-			},
-			update_modified=False,
-		)
+	if not frappe.db.table_exists("Payee Tax Profile"):
+		return
+	frappe.db.set_value(
+		"Payee Tax Profile",
+		{"backup_withholding_reason": "B-notice"},
+		{"backup_withholding": 0, "backup_withholding_reason": None},
+		update_modified=False,
+	)

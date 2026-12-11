@@ -66,7 +66,7 @@ def filing_calendar(company: str, on_date, count: int = 3) -> list[dict]:
 
 
 def home_due_dates(company, on_date) -> list[dict]:
-	"""Hook accounting_home_due_dates of core: the returns that are due."""
+	"""Hook usa_compliance_home_due_dates: the returns that are due."""
 	if not applies(company, "sales_tax"):
 		return []
 	return [
@@ -86,7 +86,7 @@ def home_due_dates(company, on_date) -> list[dict]:
 
 
 def home_attention(company, on_date) -> list[dict]:
-	"""Hook accounting_home_attention of core: certificates that expire, purchases to review."""
+	"""Hook usa_compliance_home_attention: certificates that expire, purchases to review."""
 	if not applies(company, "sales_tax"):
 		return []
 	return [

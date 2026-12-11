@@ -9,15 +9,11 @@ from frappe.utils import add_days, getdate, nowdate
 
 from usa_compliance.scope import applies
 from usa_compliance.sources import load_data
+from usa_compliance.us_payee_tax.payee import get_payees, party_tin, payee_of
+from usa_compliance.us_payee_tax.payee_fields import PREFIX
 
-PROFILE = "Payee Tax Profile"
 W9 = "W-9"
 W8_ALERT_DAYS = 60
-
-
-def profile_of(party_type: str, party: str):
-	name = frappe.db.get_value(PROFILE, {"party_type": party_type, "party": party})
-	return frappe.get_doc(PROFILE, name) if name else None
 
 
 def reports_1099(party_type: str, party: str) -> bool:
@@ -60,7 +56,7 @@ def payee_status(company: str, party_type: str, party: str, on_date) -> dict:
 				"Payments to {0} are on hold: the name is a possible match on the OFAC sanctions list. A Tax Manager must clear the match before the payment can be submitted."
 			).format(party),
 		}
-	profile = profile_of(party_type, party)
+	profile = payee_of(party_type, party)
 	# The strip says why money is withheld, from the same decision as the payment.
 	if needs_backup_withholding(company, party_type, party, on_date):
 		return backup_status(company, party_type, party, profile, on_date)
@@ -135,18 +131,19 @@ def state_status(profile, party: str) -> dict:
 
 
 @frappe.whitelist(methods=["GET"])
-def get_full_tin(profile: str) -> str:
-	"""The full TIN of a profile, for a Tax Manager only (spec section 4.4)."""
-	from frappe.utils.password import get_decrypted_password
-
+def get_full_tin(party_type: str, party: str) -> str:
+	"""The full TIN of a payee, for a Tax Manager only (spec section 4.4)."""
 	from usa_compliance import tin
+	from usa_compliance.us_payee_tax.payee_fields import PAYEE_DOCTYPES
 
-	frappe.has_permission(PROFILE, "read", profile, throw=True)
+	if party_type not in PAYEE_DOCTYPES:
+		frappe.throw(_("A TIN is kept only for a Supplier or a Shareholder."), title=_("Payee Tax"))
+	frappe.has_permission(party_type, "read", party, throw=True)
 	if not tin.can_see_full_tin():
 		frappe.throw(
 			_("Only a Tax Manager can see the full TIN."), frappe.PermissionError, title=_("Payee Tax")
 		)
-	return get_decrypted_password(PROFILE, profile, "tin", raise_exception=False) or ""
+	return party_tin(party_type, party)
 
 
 @frappe.whitelist(methods=["GET"])
@@ -158,7 +155,7 @@ def get_payee_status(company: str, party_type: str, party: str, on_date: str) ->
 def open_b_notices(profile, company: str) -> list:
 	"""The open B-notices of the payee that this company got. A B-notice goes to the payer that
 	filed the return (Pub 1281), and each company is its own payer (DEC-052)."""
-	from usa_compliance.us_payee_tax.doctype.payee_tax_profile.payee_tax_profile import b_notice_ended
+	from usa_compliance.us_payee_tax.payee_validation import b_notice_ended
 
 	if not profile:
 		return []
@@ -176,7 +173,7 @@ def needs_backup_withholding(company: str, party_type: str, party: str, on_date=
 	A B-notice applies only to the company that got it (DEC-052)."""
 	if party_type != "Supplier" or not applies(company, "payee_tax"):
 		return False
-	profile = profile_of(party_type, party)
+	profile = payee_of(party_type, party)
 	if profile and (profile.backup_withholding_reason == "IRS notice" or open_b_notices(profile, company)):
 		return True
 	if not reports_1099(party_type, party):
@@ -227,14 +224,14 @@ def alert_w8_expiry():
 	if not area_enabled("payee_tax") or not frappe.db.exists("Company", {"country": "United States"}):
 		return
 	today = getdate(nowdate())
-	rows = frappe.get_all(
-		PROFILE,
+	rows = get_payees(
 		{
 			"form": ("!=", W9),
 			"expires_on": ("between", [today, add_days(today, W8_ALERT_DAYS)]),
 			"w8_alerted_on": ("is", "not set"),
 		},
-		["name", "party", "form", "expires_on"],
+		["form", "expires_on"],
+		check=False,
 	)
 	managers = [
 		u
@@ -248,14 +245,14 @@ def alert_w8_expiry():
 					"doctype": "Notification Log",
 					"for_user": user,
 					"type": "Alert",
-					"document_type": PROFILE,
-					"document_name": row.name,
+					"document_type": row.party_type,
+					"document_name": row.party,
 					"subject": _("The {0} of {1} expires on {2}. Ask the payee for a new {0}.").format(
 						row.form, frappe.utils.escape_html(row.party), frappe.format(row.expires_on, "Date")
 					),
 				}
 			).insert(ignore_permissions=True)
-		frappe.db.set_value(PROFILE, row.name, "w8_alerted_on", today, update_modified=False)
+		frappe.db.set_value(row.party_type, row.party, PREFIX + "w8_alerted_on", today, update_modified=False)
 
 
 def setup_new_company(doc, method=None):

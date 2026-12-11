@@ -91,7 +91,7 @@ class TestGoldenIris(IntegrationTestCase):
 		records = []
 		for i, (name, tin, amount) in enumerate(PAYEES, 1):
 			supplier = make_supplier(name)
-			profile = make_profile(
+			make_profile(
 				supplier,
 				tin=tin,
 				address_line1=f"{i} Test Way",
@@ -105,7 +105,6 @@ class TestGoldenIris(IntegrationTestCase):
 				{
 					"party": supplier,
 					"form": "1099-NEC",
-					"profile": profile,
 					"amounts": {"1a": float(amount)},
 					"withheld": 0.0,
 				},

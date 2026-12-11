@@ -398,7 +398,11 @@ doc_events = {
 		"on_submit": "usa_compliance.us_sales_tax.exemption.on_submit_sales_invoice",
 		"on_cancel": "usa_compliance.us_sales_tax.exemption.on_cancel_sales_invoice",
 	},
-	"Supplier": {"on_update": f"{PAYEE}.sanctions.screen_on_save"},
+	"Supplier": {
+		"validate": f"{PAYEE}.payee_validation.validate_payee",
+		"on_update": f"{PAYEE}.sanctions.screen_on_save",
+	},
+	"Shareholder": {"validate": f"{PAYEE}.payee_validation.validate_payee"},
 	# A check that a Positive Pay file reported can still be voided: it goes in the next file (PP-03)
 	"Cheque": {
 		"before_cancel": "usa_compliance.us_banking.positive_pay.allow_void_of_reported_cheque",
@@ -465,19 +469,22 @@ doctype_js = {
 	"Cheque": "public/js/cheque.js",
 	"Bank Account": "public/js/bank_account.js",
 	"Sales Invoice": "public/js/sales_tax_strip.js",
+	"Supplier": "public/js/payee_form.js",
+	"Shareholder": "public/js/payee_form.js",
 }
 doctype_list_js = {
-	"Payee Tax Profile": "public/js/payee_tax_profile_list.js",
-	"Supplier": "public/js/supplier_list.js",
+	"Supplier": "public/js/payee_list.js",
+	"Shareholder": "public/js/payee_list.js",
 }
 
-# Core Accounting home: the filing calendar of the tax registrations and the sales tax items (ST-05)
-accounting_home_due_dates = [
+# The app's Home page (home.py): the due dates and the items that need attention (ST-05). The names
+# are the app's own, so the ERPNext Accounting home does not show them.
+usa_compliance_home_due_dates = [
 	"usa_compliance.us_sales_tax.registration.home_due_dates",
 	"usa_compliance.us_information_returns.form_8300.home_due_dates",
 	"usa_compliance.federal_calendar.home_due_dates",
 ]
-accounting_home_attention = [
+usa_compliance_home_attention = [
 	"usa_compliance.us_sales_tax.registration.home_attention",
 	"usa_compliance.us_information_returns.form_8300.home_attention",
 ]

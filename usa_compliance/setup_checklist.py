@@ -152,15 +152,17 @@ def checks_row(company):
 def payees_row(company):
 	if not area_enabled("payee_tax"):
 		return not_used("payees", "1099 Payees", "payee_tax", _("1099 reporting is off."))
-	if not frappe.has_permission("Payee Tax Profile", "read"):
+	from usa_compliance.us_payee_tax.payee import can_read_payees, count_payees
+
+	if not can_read_payees():
 		return None
-	count = frappe.db.count("Payee Tax Profile")
+	count = count_payees()
 	if count:
 		return row(
 			"payees",
 			"1099 Payees",
 			DONE,
-			_("{0} payee(s) with a tax profile.").format(count),
+			_("{0} payee(s) with a tax form on file.").format(count),
 			"Review",
 			"/app/1099-year-end?tab=payees",
 		)

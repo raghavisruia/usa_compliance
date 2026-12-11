@@ -189,15 +189,11 @@ def owner_name(item) -> dict:
 
 
 def owner_tin(item) -> str:
-	"""The TIN of the owner from its Payee Tax Profile, when it is stored (PROP-OWNER-TAXID)."""
-	from frappe.utils.password import get_decrypted_password
+	"""The TIN of the owner from the US Tax tab of the party, when it is stored (PROP-OWNER-TAXID)."""
+	from usa_compliance.us_payee_tax.payee import party_tin
+	from usa_compliance.us_payee_tax.payee_fields import PAYEE_DOCTYPES
 
-	profile = frappe.db.get_value("Payee Tax Profile", {"party_type": item.party_type, "party": item.party})
-	tin = (
-		get_decrypted_password("Payee Tax Profile", profile, "tin", raise_exception=False)
-		if profile
-		else None
-	)
+	tin = party_tin(item.party_type, item.party) if item.party_type in PAYEE_DOCTYPES else None
 	tin = digits(tin)
 	return tin if len(tin) == 9 else ""
 

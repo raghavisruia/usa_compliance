@@ -28,7 +28,6 @@ class US1099FormRecord(Document):
 		original: DF.Link | None
 		party: DF.DynamicLink | None
 		party_type: DF.Link | None
-		payee_profile: DF.Link | None
 		payer_tin: DF.Data | None
 		receipt_id: DF.Data | None
 		record_id: DF.Data | None

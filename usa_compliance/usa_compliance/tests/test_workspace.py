@@ -1,4 +1,4 @@
-"""The US Accounting sidebar and the en-US words (spec section 5, US-WS-01, US-WS-02, US-TR-01, MIG-05)."""
+"""The US Accounting sidebar, the app sidebar and the en-US words (spec section 5, US-WS-01, US-WS-02, US-TR-01, MIG-05)."""
 
 from unittest.mock import patch
 
@@ -12,7 +12,7 @@ from usa_compliance.tests import rules
 from usa_compliance.tests.utils import set_area
 
 SWITCHES = [field for field in AREAS.values() if field]
-US_GROUPS_IN_ORDER = ["Sales and receivables", "Purchases and payables", "Banking", "Accounting"]
+US_GROUPS = ["Sales and receivables", "Purchases and payables", "Banking", "Accounting", "Other", "Setup"]
 
 
 def rows_for(region):
@@ -25,30 +25,61 @@ def labels(rows, kind=None):
 	return [row.label for row in rows if kind is None or row.type == kind]
 
 
+def us_accounting_sidebars():
+	return frappe.get_all("Sidebar", {"module": "Accounts", "country": "United States"}, pluck="name")
+
+
 class TestAccountingSidebar(IntegrationTestCase):
+	"""The app keeps its screens in its own sidebar: the US Accounting sidebar has core rows only."""
+
 	def setUp(self):
 		for field in SWITCHES:
 			set_area(field, True)
 		# The app ships the US sidebar (DEC-060); install makes it.
 		workspace.make_us_sidebar()
-		workspace.sync_sidebar()
+		workspace.remove_accounting_rows()
 
-	def tearDown(self):
-		for field in SWITCHES:
-			set_area(field, True)
-		workspace.sync_sidebar()
+	def test_us_accounting_sidebar_has_no_app_rows(self):
+		rows = rows_for("United States")["Accounting"].rows
+		self.assertEqual(labels(rows, "Section Break"), US_GROUPS)
+		app_labels = {item.label for item in workspace.app_link_targets()}
+		app_labels |= {label for label, _icon, _links in workspace.APP_GROUPS}
+		self.assertEqual(app_labels & set(labels(rows)), set())
 
-	def test_us_company_sees_the_groups_in_order(self):
-		"""US-WS-01: a US company sees the core groups in order, the app groups before Setup, Setup last."""
-		bases = rows_for("United States")
-		rows = bases["Accounting"].rows
-		groups = labels(rows, "Section Break")
-		self.assertEqual(groups[: len(US_GROUPS_IN_ORDER)], US_GROUPS_IN_ORDER)
-		self.assertEqual(groups[-1], "Setup")
-		self.assertEqual(rows[0].label, "Home")
-		setup = labels(rows)[labels(rows).index("Setup") :]
-		for link in ("Guided Setup", "USA Compliance Settings", "Tax Year Values"):
-			self.assertIn(link, setup)
+	def test_settings_save_adds_no_row_to_accounting(self):
+		sidebar = us_accounting_sidebars()[0]
+		before = frappe.get_all("Sidebar Item", {"parent": sidebar}, ["name", "idx"], order_by="idx")
+		set_area("enable_state_local", False)
+		set_area("enable_state_local", True)
+		after = frappe.get_all("Sidebar Item", {"parent": sidebar}, ["name", "idx"], order_by="idx")
+		self.assertEqual(before, after)
+
+	def test_migrate_removes_rows_of_older_versions(self):
+		"""An older version wrote rows named ROW_PREFIX... into Accounting; migrate deletes only them."""
+		sidebar = us_accounting_sidebars()[0]
+		core = frappe.get_all("Sidebar Item", {"parent": sidebar}, pluck="name", order_by="idx")
+		frappe.get_doc(
+			{
+				"doctype": "Sidebar Item",
+				"name": workspace.ROW_PREFIX + "_test_old_row",
+				"parent": sidebar,
+				"parenttype": "Sidebar",
+				"parentfield": "items",
+				"idx": len(core) + 1,
+				"type": "Link",
+				"label": "Payment Runs",
+				"link_type": "Page",
+				"link_to": "payment-runs",
+			}
+		).db_insert()
+		workspace.remove_accounting_rows()
+		after = frappe.get_all("Sidebar Item", {"parent": sidebar}, pluck="name", order_by="idx")
+		self.assertEqual(after, core)
+
+	def test_accounting_home_reads_no_hook_of_the_app(self):
+		for hook in ("accounting_home_due_dates", "accounting_home_attention"):
+			methods = frappe.get_hooks(hook)
+			self.assertFalse([m for m in methods if m.startswith("usa_compliance.")], hook)
 
 	def test_other_company_sees_todays_accounts_sidebar(self):
 		"""US-WS-01 and MIG-05: an Indian company sees the Accounts sidebar, with no row of the app."""
@@ -57,71 +88,11 @@ class TestAccountingSidebar(IntegrationTestCase):
 		names = [row.get("name") or "" for row in bases["Accounts"].rows]
 		self.assertFalse([n for n in names if n.startswith(workspace.ROW_PREFIX)])
 
-	def test_area_off_removes_its_group_and_on_brings_it_back(self):
-		"""US-WS-02: switching the area off removes its links on settings save; on again: back."""
-		test_link = workspace.link(
-			"Test state link", "DocType", "US Tax Year Value", "map-pin", "state_local"
-		)
-		groups = [("State and Local", "map-pin", [test_link])]
-		with patch.object(workspace, "APP_GROUPS", groups):
-			workspace.sync_sidebar()
-			self.assertIn("State and Local", labels(rows_for("United States")["Accounting"].rows))
-			set_area("enable_state_local", False)
-			self.assertNotIn("State and Local", labels(rows_for("United States")["Accounting"].rows))
-			set_area("enable_state_local", True)
-			self.assertIn("Test state link", labels(rows_for("United States")["Accounting"].rows))
-
-	def test_link_with_no_target_is_not_shown(self):
-		missing = workspace.link(
-			"Test missing report", "Report", "_Test No Such Report", "map-pin", "payee_tax"
-		)
-		present = workspace.link(
-			"Test present doctype", "DocType", "US Tax Year Value", "map-pin", "payee_tax"
-		)
-		with patch.object(workspace, "APP_GROUPS", [("1099 and Payees", "users-round", [missing, present])]):
-			workspace.sync_sidebar()
-			rows = labels(rows_for("United States")["Accounting"].rows)
-		self.assertNotIn("Test missing report", rows)
-		self.assertIn("Test present doctype", rows)
-		workspace.sync_sidebar()
-
-	def test_sync_is_idempotent_and_never_touches_core_rows(self):
-		"""WS-03: two syncs give the same rows; core rows keep their order and names."""
-		sidebar = workspace.us_sidebars()[0]
-		core_before = frappe.get_all(
-			"Sidebar Item",
-			{"parent": sidebar, "name": ("not like", workspace.ROW_PREFIX + "%")},
-			pluck="name",
-			order_by="idx",
-		)
-		workspace.sync_sidebar()
-		first = frappe.get_all("Sidebar Item", {"parent": sidebar}, ["name", "idx", "label"], order_by="idx")
-		workspace.sync_sidebar()
-		second = frappe.get_all("Sidebar Item", {"parent": sidebar}, ["name", "idx", "label"], order_by="idx")
-		self.assertEqual(first, second)
-		core_after = [r.name for r in second if not r.name.startswith(workspace.ROW_PREFIX)]
-		self.assertEqual(core_before, core_after)
-
-	def test_uninstall_removes_exactly_its_rows(self):
-		sidebar = workspace.us_sidebars()[0]
-		core = frappe.db.count(
-			"Sidebar Item", {"parent": sidebar, "name": ("not like", workspace.ROW_PREFIX + "%")}
-		)
-		workspace.remove_rows()
-		self.assertEqual(frappe.db.count("Sidebar Item", {"parent": sidebar}), core)
-
-	def test_fixture_modified_time_does_not_change(self):
-		"""The rows are written without a document save, so a newer ERPNext fixture still imports."""
-		sidebar = workspace.us_sidebars()[0]
-		before = frappe.db.get_value("Sidebar", sidebar, "modified")
-		workspace.sync_sidebar()
-		self.assertEqual(frappe.db.get_value("Sidebar", sidebar, "modified"), before)
-
 	def test_icons_exist(self):
 		"""WS-06: each icon of the app and of the US sidebar is in the lucide sprite."""
 		names = [item.icon for item in workspace.app_link_targets()]
 		names += [icon for _label, icon, _links in workspace.APP_GROUPS]
-		names += frappe.get_all("Sidebar Item", {"parent": ("in", workspace.us_sidebars())}, pluck="icon")
+		names += frappe.get_all("Sidebar Item", {"parent": ("in", us_accounting_sidebars())}, pluck="icon")
 		self.assertEqual(rules.unknown_icons([n for n in names if n]), [])
 
 	def test_accounts_user_never_gets_a_refused_link(self):

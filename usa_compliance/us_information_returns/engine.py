@@ -17,11 +17,11 @@ from frappe import _
 from frappe.utils import flt
 
 from usa_compliance.us_information_returns import boxes
+from usa_compliance.us_payee_tax.payee import payee_of
 from usa_compliance.us_payee_tax.payee_tax import (
 	has_valid_w9,
 	is_w8,
 	open_b_notices,
-	profile_of,
 	w8_in_effect,
 )
 from usa_compliance.us_payee_tax.withholding import BACKUP_CATEGORY
@@ -259,7 +259,7 @@ def results(company: str, tax_year: int) -> list[dict]:
 	out = []
 	for party, payee in sorted(collect(company, tax_year).items()):
 		reports = frappe.db.get_value("Supplier", party, "us_report_1099")
-		profile = profile_of("Supplier", party)
+		profile = payee_of("Supplier", party)
 		# Backup withholding for no TIN or an unsigned W-9 is for 1099 payees only; an IRS notice
 		# and a B-notice of this company apply to any payee (payee_tax.needs_backup_withholding).
 		subject = (
@@ -356,7 +356,7 @@ def row(party, form, payee, status, reason, profile, amounts=None, withheld=0.0)
 		"form": form,
 		"status": status,
 		"reason": reason,
-		"profile": profile.name if profile else None,
+		"payee_id": profile.payee_id if profile else None,
 		"legal_name": (profile.legal_name if profile else None) or party,
 		"tin_masked": profile.tin_masked if profile else None,
 		"amounts": amounts or {},

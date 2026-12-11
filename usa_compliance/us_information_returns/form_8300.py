@@ -256,7 +256,7 @@ def get_alert(
 
 
 def home_due_dates(company, on_date) -> list[dict]:
-	"""Hook accounting_home_due_dates (WS-08): the open Form 8300 cases and their dates to file by."""
+	"""Hook usa_compliance_home_due_dates (WS-08): the open Form 8300 cases and their dates to file by."""
 	if not applies(company, AREA) or not frappe.has_permission(CASE, "read"):
 		return []
 	return [
@@ -275,7 +275,7 @@ def home_due_dates(company, on_date) -> list[dict]:
 
 
 def home_attention(company, on_date) -> list[dict]:
-	"""Hook accounting_home_attention: the open Form 8300 cases past their date to file by."""
+	"""Hook usa_compliance_home_attention: the open Form 8300 cases past their date to file by."""
 	if not applies(company, AREA) or not frappe.has_permission(CASE, "read"):
 		return []
 	overdue = frappe.get_list(

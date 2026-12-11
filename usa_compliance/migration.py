@@ -2,7 +2,7 @@
 
 A QuickBooks Online vendor has the flag "Vendor1099" (track payments for 1099) and a tax ID. The
 migration app calls `qbo_vendor_fields` for each vendor and sets the returned fields on the
-Supplier; `save_qbo_tax_id` keeps the tax ID in a Payee Tax Profile (encrypted, masked).
+Supplier; `save_qbo_tax_id` keeps the tax ID on the US Tax tab of the Supplier (encrypted, masked).
 """
 
 import frappe
@@ -16,21 +16,22 @@ def qbo_vendor_fields(vendor: dict) -> dict:
 
 
 def save_qbo_tax_id(supplier: str, vendor: dict) -> str | None:
-	"""A Payee Tax Profile with the tax ID of the vendor, when the vendor has one and the supplier
-	has no profile yet. The profile has no signed date: it is a W-9 that is not signed, so backup
-	withholding applies until the payee signs a W-9 (W-9 Request)."""
+	"""The tax ID of the vendor on the US Tax tab of the Supplier, when the vendor has one and the
+	supplier has no tax form yet. There is no signed date: it is a W-9 that is not signed, so backup
+	withholding applies until the payee signs a W-9 (W-9 Request). Returns the supplier."""
+	from usa_compliance.us_payee_tax.payee_fields import PREFIX
+
 	tax_id = (vendor.get("TaxIdentifier") or "").strip()
-	if not tax_id or frappe.db.exists("Payee Tax Profile", {"party_type": "Supplier", "party": supplier}):
+	if not tax_id or frappe.db.get_value("Supplier", supplier, PREFIX + "form"):
 		return None
-	doc = frappe.get_doc(
+	doc = frappe.get_doc("Supplier", supplier)
+	doc.update(
 		{
-			"doctype": "Payee Tax Profile",
-			"party_type": "Supplier",
-			"party": supplier,
-			"legal_name": vendor.get("CompanyName") or vendor.get("DisplayName") or supplier,
-			"form": "W-9",
-			"tin_type": tin.tin_type_of(tax_id),
-			"tin": tax_id,
+			PREFIX + "legal_name": vendor.get("CompanyName") or vendor.get("DisplayName") or supplier,
+			PREFIX + "form": "W-9",
+			PREFIX + "tin_type": tin.tin_type_of(tax_id),
+			PREFIX + "tin": tax_id,
 		}
 	)
-	return doc.insert(ignore_permissions=True).name
+	doc.save(ignore_permissions=True)
+	return doc.name

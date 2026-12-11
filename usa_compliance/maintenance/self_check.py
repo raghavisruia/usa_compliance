@@ -62,7 +62,7 @@ def golden_tests(module: str, files: list[str]) -> unittest.TestSuite:
 		method = getattr(test, getattr(test, "_testMethodName", ""), None)
 		try:
 			source = inspect.getsource(method) if method else ""
-		except (OSError, TypeError):
+		except OSError, TypeError:
 			source = ""
 		if any(stem in source for stem in stems) or "golden" in source.lower():
 			suite.addTest(test)

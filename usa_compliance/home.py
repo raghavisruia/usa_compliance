@@ -3,7 +3,8 @@ and the state of each area, for one US company.
 
 Each row is built only when its area is on and the user can read its source, and each row opens the
 screen that clears it. The due dates are the ones the app figures from its sourced rules (sales tax
-filing calendars, Form 8300); the hooks of core Accounting home give them.
+filing calendars, Form 8300); the app's hooks usa_compliance_home_due_dates and
+usa_compliance_home_attention give them.
 """
 
 import frappe
@@ -11,6 +12,7 @@ from frappe import _
 from frappe.utils import add_days, getdate, nowdate
 
 from usa_compliance.scope import applies, is_us_company
+from usa_compliance.us_payee_tax.payee import can_read_payees, count_payees
 
 APP = "usa_compliance"
 DUE_DATE_WINDOW_DAYS = 120
@@ -48,7 +50,7 @@ def get_due_dates(company, on_date) -> list[dict]:
 	last = add_days(on_date, DUE_DATE_WINDOW_DAYS)
 	rows = [
 		{**row, "route": route_of(row.get("route"))}
-		for row in hook_rows("accounting_home_due_dates", company, on_date)
+		for row in hook_rows("usa_compliance_home_due_dates", company, on_date)
 		if on_date <= getdate(row["date"]) <= last
 	]
 	return sorted(rows, key=lambda row: getdate(row["date"]))
@@ -56,7 +58,7 @@ def get_due_dates(company, on_date) -> list[dict]:
 
 def get_attention(company, on_date) -> list[dict]:
 	rows = setup_rows(company) + payment_rows(company) + payee_rows(company) + income_tax_rows(company)
-	for row in hook_rows("accounting_home_attention", company, on_date):
+	for row in hook_rows("usa_compliance_home_attention", company, on_date):
 		rows.append({**row, "area": area_of_route(row.get("route"))})
 	return [{**row, "route": route_of(row.get("route"))} for row in rows if row.get("count")]
 
@@ -119,21 +121,19 @@ def payment_rows(company) -> list[dict]:
 
 
 def payee_rows(company) -> list[dict]:
-	"""Payee tax profiles are kept for all companies; the company of a 1099 is the payer."""
-	if not (applies(company, "payee_tax") and can_read("Payee Tax Profile")):
+	"""The payee tax data is kept for all companies; the company of a 1099 is the payer."""
+	if not (applies(company, "payee_tax") and can_read_payees()):
 		return []
 	return [
 		{
 			"label": _("Payees Whose TIN Did Not Match"),
-			"count": frappe.db.count(
-				"Payee Tax Profile", {"tin_match_status": ("in", ["Not matched", "Invalid request"])}
-			),
+			"count": count_payees({"tin_match_status": ("in", ["Not matched", "Invalid request"])}),
 			"route": "/app/1099-year-end?tab=payees",
 			"area": "1099 and Payees",
 		},
 		{
 			"label": _("Payees Under Backup Withholding"),
-			"count": frappe.db.count("Payee Tax Profile", {"backup_withholding": 1}),
+			"count": count_payees({"backup_withholding": 1}),
 			"route": "/app/1099-year-end?tab=payees",
 			"area": "1099 and Payees",
 		},

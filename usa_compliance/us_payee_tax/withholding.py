@@ -14,7 +14,8 @@ from frappe.utils import flt, get_year_start, getdate
 from usa_compliance.scope import US_COUNTRY, applies
 from usa_compliance.sources import load_data
 from usa_compliance.tax_year import get_value
-from usa_compliance.us_payee_tax.payee_tax import needs_backup_withholding, profile_of, resident_state_of
+from usa_compliance.us_payee_tax.payee import payee_of
+from usa_compliance.us_payee_tax.payee_tax import needs_backup_withholding, resident_state_of
 
 BACKUP_CATEGORY = "US Backup Withholding"
 BACKUP_ACCOUNT = "Backup Withholding Payable"
@@ -216,7 +217,7 @@ def state_plan(doc, amount) -> tuple[str, float, float] | None:
 	"""A payee whose profile names a state rule and a resident state other than the rule's state,
 	for services in that state. Withholding starts once the payments of the calendar year pass the
 	threshold of the rule; the payment that passes it withholds on its whole amount."""
-	profile = profile_of(doc.party_type, doc.party)
+	profile = payee_of(doc.party_type, doc.party)
 	if not profile or not profile.state_withholding_rule:
 		return None
 	rule = frappe.get_cached_doc(RULE, profile.state_withholding_rule)

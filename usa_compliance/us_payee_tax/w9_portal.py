@@ -1,5 +1,6 @@
 """The W-9 web form of a W-9 Request link (PTP-03). A payee with the link fills and signs Form W-9;
-the data goes into the Payee Tax Profile. The link works once and expires after 30 days."""
+the data goes into the US Tax tab of the party and its primary Address. The link works once and
+expires after 30 days."""
 
 import frappe
 from frappe import _
@@ -9,9 +10,10 @@ from frappe.utils import now_datetime, nowdate
 from usa_compliance import tin
 from usa_compliance.sources import load_data
 from usa_compliance.us_payee_tax.doctype.w_9_request.w_9_request import open_request
+from usa_compliance.us_payee_tax.payee import ADDRESS_FIELDS, primary_address_name
+from usa_compliance.us_payee_tax.payee_fields import PREFIX
 
 TITLE = "Form W-9"
-PROFILE = "Payee Tax Profile"
 LLC = "LLC"
 LLC_CLASSIFICATION = {"C": "LLC (C corporation)", "S": "LLC (S corporation)", "P": "LLC (partnership)"}
 
@@ -102,7 +104,7 @@ def submit_w9(
 			_("For Other, write the federal tax classification next to it (line 3a)."), title=_(TITLE)
 		)
 	number = tin.validate_tin(tin_value, tin_type)
-	profile = save_profile(
+	save_payee(
 		request,
 		{
 			"legal_name": legal_name.strip(),
@@ -133,7 +135,6 @@ def submit_w9(
 	request.db_set(
 		{
 			"status": "Signed",
-			"signed_profile": profile,
 			"signed_name": signed_name.strip(),
 			"signed_at": now_datetime(),
 			"signed_ip": frappe.local.request_ip,
@@ -142,20 +143,44 @@ def submit_w9(
 	return {"message": _("Thank you. Your Form W-9 is signed and sent.")}
 
 
-def save_profile(request, values: dict, notified: int) -> str:
-	"""Create or update the profile of the party. A payee who crossed out item 2 (the IRS notified
-	backup withholding) gets backup withholding with the reason "IRS notice"."""
-	name = frappe.db.get_value(PROFILE, {"party_type": request.party_type, "party": request.party})
-	doc = frappe.get_doc(PROFILE, name) if name else frappe.new_doc(PROFILE)
-	doc.update({"party_type": request.party_type, "party": request.party, "form": "W-9", **values})
+def save_payee(request, values: dict, notified: int):
+	"""Write the W-9 to the US Tax tab of the party and its address to the primary Address of the
+	party. A payee who crossed out item 2 (the IRS notified backup withholding) gets backup
+	withholding with the reason "IRS notice"."""
+	address = {field: values.pop(field) for field in ADDRESS_FIELDS if field in values}
+	if address:
+		save_address(request.party_type, request.party, address)
+	doc = frappe.get_doc(request.party_type, request.party)
+	doc.update({PREFIX + field: value for field, value in {"form": "W-9", **values}.items()})
 	if notified:
-		doc.irs_notice = 1
+		doc.set(PREFIX + "irs_notice", 1)
 	doc.flags.ignore_permissions = True
-	# An older B-notice row may still wait for its company (patch b_notice_company); the payee's own
-	# W-9 must still save. The W-9 values are checked above.
+	# An older B-notice row may still wait for its company (patch b_notice_company), and the party
+	# may miss a field that only the buyer fills; the payee's own W-9 must still save.
 	doc.flags.ignore_mandatory = True
 	doc.save()
-	return doc.name
+
+
+def save_address(party_type: str, party: str, values: dict):
+	"""Update the primary Address of the party, or make one, with the address of line 5 and 6."""
+	name = primary_address_name(party_type, party)
+	if name:
+		doc = frappe.get_doc("Address", name)
+	else:
+		doc = frappe.new_doc("Address")
+		# Form W-9 is for a US person: a new address is in the United States unless it says otherwise.
+		doc.update(
+			{
+				"address_title": party,
+				"address_type": "Billing",
+				"is_primary_address": 1,
+				"country": "United States",
+			}
+		)
+		doc.append("links", {"link_doctype": party_type, "link_name": party})
+	doc.update(values)
+	doc.flags.ignore_permissions = True
+	doc.save()
 
 
 def consent_disclosure(consent) -> str | None:

@@ -1,7 +1,7 @@
 """The job pages of the app (DEC-221, the UX rethink): one page for each job a user comes to do,
 with the screens of that job as tabs in the order of the work.
 
-A tab is a screen of the app's link list (workspace.APP_GROUPS and CORE_GROUP_LINKS), so a tab shows
+A tab is a screen of the app's link list (workspace.app_link_targets()), so a tab shows
 only when its area is on, its target exists and its condition holds, as a sidebar link does. A tab
 either embeds the Vue page of the screen (the page component is given by the job page) or opens a
 report or list, with a count of what is open and one line that says what the screen is for.
@@ -26,16 +26,16 @@ def count_of(doctype, filters):
 
 # Counts: a function (company) -> int or None (None when the user cannot read the source)
 def payees_to_fix(company):
-	if not frappe.has_permission("Payee Tax Profile", "read"):
+	from usa_compliance.us_payee_tax.payee import can_read_payees, get_payees
+
+	if not can_read_payees():
 		return None
 	return len(
-		frappe.get_all(
-			"Payee Tax Profile",
+		get_payees(
 			or_filters={
 				"tin_match_status": ("in", ["Not matched", "Invalid request"]),
 				"backup_withholding": 1,
-			},
-			pluck="name",
+			}
 		)
 	)
 
@@ -85,7 +85,7 @@ JOBS = {
 		"tabs": [
 			tab(
 				"payees",
-				"Payee Tax Profiles",
+				"Payees",
 				"Payees with no form, a TIN that did not match, or under backup withholding.",
 				payees_to_fix,
 			),

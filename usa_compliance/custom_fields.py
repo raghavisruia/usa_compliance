@@ -444,19 +444,10 @@ def get_custom_fields() -> dict:
 				"depends_on": US_PAYEE_AREA,
 				"description": "The payments to this supplier go on Form 1099. Without a signed W-9, backup withholding applies.",
 			},
-			{
-				"fieldname": "us_payee_tax_profile",
-				"fieldtype": "Link",
-				"options": "Payee Tax Profile",
-				"label": "Payee Tax Profile",
-				"read_only": 1,
-				"no_copy": 1,
-				"insert_after": "us_report_1099",
-				"depends_on": US_PAYEE_AREA,
-			},
 		],
 	}
 	fields.update(tax_depreciation_fields(macrs_classes))
+	add_payee_tax_fields(fields)
 	for doctype, rows in other_report_fields(state_codes).items():
 		fields.setdefault(doctype, []).extend(rows)
 	return fields
@@ -471,6 +462,14 @@ US_OTHER_FEDERAL_COMPANY = "eval:doc.country=='United States' && (frappe.boot.us
 FORMS_OF_CASH = (
 	"\nU.S. currency\nForeign currency\nCashier's check\nBank draft\nTraveler's check\nMoney order"
 )
+
+
+def add_payee_tax_fields(fields: dict):
+	"""The payee tax tab of Supplier and Shareholder (us_payee_tax/payee_fields.py)."""
+	from usa_compliance.us_payee_tax.payee_fields import payee_tax_fields
+
+	for doctype, rows in payee_tax_fields().items():
+		fields.setdefault(doctype, []).extend(rows)
 
 
 def other_report_fields(state_codes: list) -> dict:

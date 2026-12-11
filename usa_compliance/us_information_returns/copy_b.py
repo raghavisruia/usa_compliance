@@ -20,6 +20,7 @@ from frappe.utils import flt, get_url, getdate, nowdate
 
 from usa_compliance.sources import load_data
 from usa_compliance.us_information_returns import boxes
+from usa_compliance.us_payee_tax.payee import payee_of
 
 RECORD = "US 1099 Form Record"
 TITLE = "Copy B"
@@ -129,7 +130,7 @@ def furnish(record: str) -> dict:
 		frappe.throw(
 			_("Form {0} is {1}: it gets no Copy B.").format(doc.name, _(doc.status)), title=_("Copy B")
 		)
-	profile = frappe.get_doc("Payee Tax Profile", doc.payee_profile)
+	profile = payee_of(doc.party_type, doc.party)
 	email = frappe.db.get_value("Supplier", doc.party, "email_id")
 	if not has_consent(profile, doc.company) or not email:
 		doc.db_set({"furnished_on": nowdate(), "furnished_by": "Mail"})

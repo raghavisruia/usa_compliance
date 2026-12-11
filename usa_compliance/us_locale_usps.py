@@ -98,7 +98,7 @@ def token() -> str:
 			"access_token": body["access_token"],
 			"expires_at": time.time() + int(body.get("expires_in") or 0),
 		}
-	except (ValueError, KeyError):
+	except ValueError, KeyError:
 		fail(_("USPS gave no access token."))
 	frappe.cache.set_value(key, value, expires_in_sec=max(int(body.get("expires_in") or 0) - 60, 60))
 	return value["access_token"]

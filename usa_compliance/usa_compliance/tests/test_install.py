@@ -76,13 +76,12 @@ class TestInstall(IntegrationTestCase):
 	def tearDownClass(cls):
 		# The install runs with test sources, and its DDL commits: the shipped values come back.
 		from usa_compliance.tax_year import sync_shipped_values
-		from usa_compliance.workspace import make_us_sidebar, sync_app_shell, sync_sidebar
+		from usa_compliance.workspace import make_us_sidebar, sync_app_shell
 
 		sync_shipped_values()
 		# An uninstall test removed the US sidebar of the app (DEC-060) and the app's own sidebar
 		# (DEC-218); both come back.
 		make_us_sidebar()
-		sync_sidebar()
 		sync_app_shell()
 		frappe.db.commit()  # nosemgrep
 		super().tearDownClass()

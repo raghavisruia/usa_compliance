@@ -28,21 +28,35 @@ def make_supplier(name: str, report_1099: int = 1, email: str | None = None) -> 
 	return name
 
 
-def make_profile(supplier: str, **values) -> str:
-	doc = frappe.get_doc(
-		{
-			"doctype": "Payee Tax Profile",
-			"party_type": "Supplier",
-			"party": supplier,
-			"legal_name": f"{supplier} Legal",
-			"form": "W-9",
-			"tin_type": "EIN",
-			"tin": TEST_EIN,
-			"signed_on": "2026-01-10",
-			**values,
-		}
-	)
-	return doc.insert(ignore_permissions=True).name
+def make_shareholder(name: str) -> str:
+	if not frappe.db.exists("Shareholder", {"title": name}):
+		frappe.get_doc({"doctype": "Shareholder", "title": name}).insert(ignore_permissions=True)
+	return frappe.db.get_value("Shareholder", {"title": name})
+
+
+def make_profile(party: str, party_type: str = "Supplier", **values) -> str:
+	"""The US Tax tab of the party: a signed W-9 with an EIN unless `values` say otherwise. Address
+	values (address_line1, city, state, pincode, country) go to the primary Address of the party.
+	Returns the party."""
+	from usa_compliance.us_payee_tax.payee import ADDRESS_FIELDS
+	from usa_compliance.us_payee_tax.w9_portal import save_address
+
+	values = {
+		"legal_name": f"{party} Legal",
+		"form": "W-9",
+		"tin_type": "EIN",
+		"tin": TEST_EIN,
+		"signed_on": "2026-01-10",
+		**values,
+	}
+	address = {field: values.pop(field) for field in ADDRESS_FIELDS if field in values}
+	if address:
+		# An Address needs a line 1 and a city; a test that names only the state gets test values.
+		save_address(party_type, party, {"address_line1": "1 Test Way", "city": "Denver", **address})
+	doc = frappe.get_doc(party_type, party)
+	doc.update({f"us_{field}": value for field, value in values.items()})
+	doc.save(ignore_permissions=True)
+	return party
 
 
 def make_bill(company: str, supplier: str, amount: float, posting_date: str = DATE) -> str:

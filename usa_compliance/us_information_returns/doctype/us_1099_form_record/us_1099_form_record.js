@@ -59,7 +59,7 @@ function correct(frm) {
 				reqd: 1,
 				default: "Amount",
 				description: __(
-					"TIN or name takes the current TIN and name of the Payee Tax Profile. Zero files the form with all amounts at zero."
+					"TIN or name takes the current TIN and name from the US Tax tab of the supplier. Zero files the form with all amounts at zero."
 				),
 			},
 			...box_fields,

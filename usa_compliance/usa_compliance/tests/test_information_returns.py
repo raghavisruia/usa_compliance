@@ -20,6 +20,7 @@ from usa_compliance.tests.payee_fixtures import (
 from usa_compliance.tests.utils import clear_tax_year_values, set_area, set_tax_year_value, source
 from usa_compliance.us_information_returns import engine
 from usa_compliance.us_payee_tax import withholding
+from usa_compliance.us_payee_tax.payee import Payee
 
 NEC = "1099-NEC 1a Nonemployee compensation"
 RENTS = "1099-MISC 1 Rents"
@@ -290,14 +291,13 @@ class TestFiling(IntegrationTestCase):
 		self.assertTrue(frappe.db.exists(filing.RECORD, {"party": dropped, "tax_year": 2026}))
 		for name in frappe.get_all("Payment Entry", {"party": dropped, "docstatus": 1}, pluck="name"):
 			frappe.get_doc("Payment Entry", name).cancel()
-		profile = frappe.get_doc("Payee Tax Profile", {"party": renamed})
-		profile.db_set("legal_name", "Lock Renamed New LLC")
+		frappe.db.set_value("Supplier", renamed, "us_legal_name", "Lock Renamed New LLC")
 		# Other digits of the TIN with the same last 4 (review 2 A-M1)
 		from frappe.utils.password import get_decrypted_password, set_encrypted_password
 
-		old_tin = get_decrypted_password("Payee Tax Profile", profile.name, "tin")
+		old_tin = get_decrypted_password("Supplier", renamed, "us_tin")
 		new_tin = "9" + old_tin[1:]
-		set_encrypted_password("Payee Tax Profile", profile.name, new_tin, "tin")
+		set_encrypted_password("Supplier", renamed, new_tin, "us_tin")
 		with self.assertRaisesRegex(frappe.ValidationError, "Lock the year again"):
 			filing.export_iris_csv(self.company, 2026, "1099-NEC")
 		# The workbench keeps the Lock button for these changes (final review 6 A-B1)
@@ -349,12 +349,10 @@ class TestFiling(IntegrationTestCase):
 		record = frappe.get_doc(filing.RECORD, {"party": supplier, "tax_year": 2026})
 		state = [{"state": "CO", "state_id": "", "income": 2500.0, "tax": 100.0}]
 		record.db_set({"form": "1099-MISC", "status": "Sent", "state_rows": json.dumps(state)})
-		profile = record.payee_profile
 		row = {
 			"party": supplier,
 			"form": "1099-NEC",
 			"status": engine.STATUS_READY,
-			"profile": profile,
 			"amounts": {"1a": 2500.0},
 			"withheld": 0.0,
 			"state_rows": state,
@@ -498,14 +496,14 @@ class TestCopyB(IntegrationTestCase):
 		record = frappe.get_doc(filing.RECORD, {"party": supplier, "tax_year": 2026})
 		self.assertEqual(copy_b.furnish(record.name)["furnished_by"], "Mail")
 		frappe.db.set_value(
-			"Payee Tax Profile",
-			record.payee_profile,
-			{"e_delivery_consent": 1, "e_delivery_disclosure": copy_b.DISCLOSURE_VERSION},
+			"Supplier",
+			record.party,
+			{"us_e_delivery_consent": 1, "us_e_delivery_disclosure": copy_b.DISCLOSURE_VERSION},
 		)
 		# DEC-052: a consent given to another company does not count.
-		frappe.db.set_value("Payee Tax Profile", record.payee_profile, "e_delivery_company", "_Test Other Co")
+		frappe.db.set_value("Supplier", record.party, "us_e_delivery_company", "_Test Other Co")
 		self.assertEqual(copy_b.furnish(record.name)["furnished_by"], "Mail")
-		frappe.db.set_value("Payee Tax Profile", record.payee_profile, "e_delivery_company", self.company)
+		frappe.db.set_value("Supplier", record.party, "us_e_delivery_company", self.company)
 		with patch.object(frappe, "sendmail") as sendmail:
 			self.assertEqual(copy_b.furnish(record.name)["furnished_by"], "Email")
 		token = sendmail.call_args.kwargs["message"].split("token=")[1].split('"')[0]
@@ -598,6 +596,7 @@ class TestReports(IntegrationTestCase):
 			city="Berlin",
 			state="Berlin",
 			pincode="10115",
+			country="Germany",
 		)
 		pay_on(bill_with_box(self.company, supplier, 3000, "2026-04-01", box=NEC), "2026-04-05")
 		row = next(r for r in form_1042s.rows(self.company, 2026) if r["party"] == supplier)
@@ -611,7 +610,7 @@ class TestReports(IntegrationTestCase):
 		line = next(csv.DictReader(io.StringIO(text)))
 		self.assertRegex(line["Unique Form Identifier"], r"^\d{10}$")
 		self.assertEqual(
-			line["Unique Form Identifier"], form_1042s.unique_form_identifier(2026, row["profile"])
+			line["Unique Form Identifier"], form_1042s.unique_form_identifier(2026, row["payee_id"])
 		)
 		self.assertEqual((line["Ch. 3 status code"], line["Ch. 4 status code"]), ("15", "02"))
 		self.assertEqual(form_1042s.missing_required(text), [])
@@ -628,7 +627,7 @@ class TestMigration(IntegrationTestCase):
 		name = migration.save_qbo_tax_id(
 			supplier, {"TaxIdentifier": "04-5550011", "CompanyName": "Test QBO Vendor Inc"}
 		)
-		self.assertEqual(frappe.db.get_value("Payee Tax Profile", name, "tin_masked"), "**-***0011")
+		self.assertEqual(frappe.db.get_value("Supplier", name, "us_tin_masked"), "**-***0011")
 
 	def test_core_flags_are_copied_and_the_core_field_goes(self):
 		"""US-INF-07: 5 suppliers with irs_1099 = 1 have "Report on Form 1099" after the copy."""
@@ -911,12 +910,12 @@ class TestReviewRoundTwo(IntegrationTestCase):
 		from usa_compliance.us_payee_tax import payee_tax
 
 		supplier = make_supplier("_Test 1099 Old B-Notice")
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(supplier))
-		doc.append("b_notices", {"company": self.company, "received_on": "2026-10-01", "kind": "First"})
+		doc = frappe.get_doc("Supplier", make_profile(supplier))
+		doc.append("us_b_notices", {"company": self.company, "received_on": "2026-10-01", "kind": "First"})
 		doc.save()
-		frappe.db.set_value("US B-Notice", doc.b_notices[0].name, "company", None)
+		frappe.db.set_value("US B-Notice", doc.us_b_notices[0].name, "company", None)
 		doc.reload()
-		self.assertEqual(len(payee_tax.open_b_notices(doc, self.company)), 1)
+		self.assertEqual(len(payee_tax.open_b_notices(Payee(doc), self.company)), 1)
 
 	def test_1042s_gross_includes_lines_with_no_box(self):
 		from usa_compliance.us_information_returns import form_1042s
@@ -1023,10 +1022,10 @@ class TestReviewRoundThree(IntegrationTestCase):
 		from usa_compliance.us_payee_tax import w9_portal
 
 		supplier = make_supplier("_Test 1099 W-9 Old Notice")
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(supplier))
-		doc.append("b_notices", {"company": self.company, "received_on": "2026-10-01", "kind": "First"})
+		doc = frappe.get_doc("Supplier", make_profile(supplier))
+		doc.append("us_b_notices", {"company": self.company, "received_on": "2026-10-01", "kind": "First"})
 		doc.save()
-		frappe.db.set_value("US B-Notice", doc.b_notices[0].name, "company", None)
+		frappe.db.set_value("US B-Notice", doc.us_b_notices[0].name, "company", None)
 		request = frappe._dict(party_type="Supplier", party=supplier, company=self.company)
-		w9_portal.save_profile(request, {"legal_name": "Old Notice LLC", "signed_on": "2026-11-01"}, 0)
-		self.assertEqual(frappe.db.get_value("Payee Tax Profile", doc.name, "legal_name"), "Old Notice LLC")
+		w9_portal.save_payee(request, {"legal_name": "Old Notice LLC", "signed_on": "2026-11-01"}, 0)
+		self.assertEqual(frappe.db.get_value("Supplier", supplier, "us_legal_name"), "Old Notice LLC")

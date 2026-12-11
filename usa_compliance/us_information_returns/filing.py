@@ -17,6 +17,7 @@ from frappe.utils.password import get_decrypted_password
 
 from usa_compliance.sources import load_data
 from usa_compliance.us_information_returns import boxes, engine
+from usa_compliance.us_payee_tax.payee import payee_of
 
 YEAR = "US 1099 Filing Year"
 RECORD = "US 1099 Form Record"
@@ -175,18 +176,17 @@ def changes(year, results: list | None = None) -> tuple[list, list, int]:
 
 
 def record_values(year, row: dict) -> dict:
-	"""The values of a form record from an engine row and the payee profile."""
-	profile = frappe.get_doc("Payee Tax Profile", row["profile"])
+	"""The values of a form record from an engine row and the payee record of the supplier."""
+	profile = payee_of("Supplier", row["party"])
 	amounts = {
 		boxes.form_box_of_year(row["form"], box, year.tax_year): amount
 		for box, amount in row["amounts"].items()
 	}
 	return {
-		"payee_profile": profile.name,
 		"legal_name": profile.legal_name,
 		"payer_tin": company_ein(year.company),
 		"tin_type": profile.tin_type,
-		"tin": get_decrypted_password("Payee Tax Profile", profile.name, "tin", raise_exception=False),
+		"tin": profile.tin(),
 		"tin_masked": profile.tin_masked,
 		"address": payee_address(profile),
 		"boxes": json.dumps(amounts, sort_keys=True),
@@ -257,13 +257,12 @@ def is_open_and_changed(record, row, tax_year: int, year=None) -> bool:
 	kept = {b: flt(a, 2) for b, a in json.loads(record.boxes or "{}").items()}
 	if amounts != kept or flt(row["withheld"], 2) != flt(record.federal_withheld, 2):
 		return True
-	profile = frappe.get_doc("Payee Tax Profile", row["profile"])
+	profile = payee_of("Supplier", row["party"])
 	payee = (profile.legal_name, profile.tin_type, profile.tin_masked, payee_address(profile))
 	if payee != (record.legal_name, record.tin_type, record.tin_masked, record.address):
 		return True
 	# A TIN with other digits and the same last 4
-	tin = get_decrypted_password("Payee Tax Profile", profile.name, "tin", raise_exception=False)
-	if tin != get_decrypted_password(RECORD, record.name, "tin", raise_exception=False):
+	if profile.tin() != get_decrypted_password(RECORD, record.name, "tin", raise_exception=False):
 		return True
 	if year is None:
 		return False
@@ -384,7 +383,7 @@ def company_addresses(company: str) -> list[str]:
 def column_value(name: str, record, payer_data: dict, cfsf: set, template_year: int) -> str:
 	"""The value of one template column for a form record. The boxes are numbered as on the form
 	of the template's year (box 1a of 2026 is box 1 of the TY2025 template)."""
-	profile = frappe.get_doc("Payee Tax Profile", record.payee_profile)
+	profile = payee_of(record.party_type, record.party)
 	amounts = {
 		boxes.form_box_of_year(record.form, box, template_year): value
 		for box, value in json.loads(record.boxes or "{}").items()
@@ -657,7 +656,6 @@ def correct_record(record: str, kind: str, boxes_json: str | None = None) -> str
 	row = {
 		"party": original.party,
 		"form": original.form,
-		"profile": original.payee_profile,
 		"amounts": amounts,
 		"withheld": withheld,
 		"state_rows": states,

@@ -11,11 +11,14 @@ from usa_compliance.scope import US_COUNTRY
 def execute():
 	companies = frappe.get_all("Company", {"country": US_COUNTRY}, pluck="name")
 	requests = frappe.get_all("W-9 Request", {"company": ("is", "not set")}, pluck="name")
-	consents = frappe.get_all(
-		"Payee Tax Profile",
-		{"e_delivery_consent": 1, "e_delivery_company": ("is", "not set")},
-		pluck="name",
-	)
+	# A site that never had the profiles has no consent to set (patch payee_tax_on_party).
+	consents = []
+	if frappe.db.table_exists("Payee Tax Profile"):
+		consents = frappe.get_all(
+			"Payee Tax Profile",
+			{"e_delivery_consent": 1, "e_delivery_company": ("is", "not set")},
+			pluck="name",
+		)
 	if len(companies) == 1:
 		for name in requests:
 			frappe.db.set_value("W-9 Request", name, "company", companies[0], update_modified=False)

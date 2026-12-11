@@ -186,7 +186,7 @@ class T(unittest.TestCase):
 		self.assertTrue(golden and golden[0].get("skipped"))
 
 	def test_the_payee_tax_batch_page(self):
-		"""UX-03: the tabs partition the profiles by their first open step."""
+		"""UX-03: the tabs partition the payees by their first open step."""
 		from usa_compliance.tests.payee_fixtures import make_supplier
 		from usa_compliance.tests.utils import set_area
 		from usa_compliance.us_payee_tax import review
@@ -194,7 +194,8 @@ class T(unittest.TestCase):
 		set_area("enable_payee_tax", True)
 		names = {}
 		for key, values in {
-			"missing": {},
+			# A form on file that is not signed
+			"missing": {"form": "W-9"},
 			"backup": {
 				"form": "W-9",
 				"signed_on": "2026-01-05",
@@ -204,18 +205,10 @@ class T(unittest.TestCase):
 			"mismatch": {"form": "W-9", "signed_on": "2026-01-05", "tin_match_status": "Not matched"},
 		}.items():
 			supplier = make_supplier(f"_Test Review {key}")
-			doc = frappe.get_doc(
-				{
-					"doctype": "Payee Tax Profile",
-					"party_type": "Supplier",
-					"party": supplier,
-					"legal_name": supplier,
-					**values,
-				}
-			)
-			doc.flags.ignore_validate = True
-			doc.insert(ignore_permissions=True)
-			names[key] = doc.name
+			# The values as they are, with no validate of the US Tax tab
+			fields = {"legal_name": supplier, **values}
+			frappe.db.set_value("Supplier", supplier, {f"us_{k}": v for k, v in fields.items()})
+			names[key] = f"Supplier::{supplier}"
 		data = review.get_payee_tax_review("All")
 		state = {r.name: r.state for r in data["rows"]}
 		self.assertEqual(
@@ -228,18 +221,10 @@ class T(unittest.TestCase):
 			"ready_w8": {"form": "W-8BEN", "signed_on": "2026-01-05", "tin_match_status": "Not matched"},
 		}.items():
 			supplier = make_supplier(f"_Test Review {key}")
-			doc = frappe.get_doc(
-				{
-					"doctype": "Payee Tax Profile",
-					"party_type": "Supplier",
-					"party": supplier,
-					"legal_name": supplier,
-					**values,
-				}
-			)
-			doc.flags.ignore_validate = True
-			doc.insert(ignore_permissions=True)
-			names[key] = doc.name
+			# The values as they are, with no validate of the US Tax tab
+			fields = {"legal_name": supplier, **values}
+			frappe.db.set_value("Supplier", supplier, {f"us_{k}": v for k, v in fields.items()})
+			names[key] = f"Supplier::{supplier}"
 		data = review.get_payee_tax_review("All")
 		ready = review.get_payee_tax_review("Ready")
 		self.assertTrue(all(r.state == "Ready" for r in ready["rows"]))

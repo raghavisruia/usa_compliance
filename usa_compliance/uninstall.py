@@ -7,14 +7,15 @@ from usa_compliance.install import CREATED_ROLES_KEY
 
 def before_uninstall():
 	from usa_compliance.tax_year import REMOVED_KEY
-	from usa_compliance.workspace import remove_app_shell, remove_rows, remove_us_sidebar
+	from usa_compliance.workspace import remove_accounting_rows, remove_app_shell, remove_us_sidebar
 
 	remove_created_roles()
 	frappe.defaults.clear_default(REMOVED_KEY)
-	remove_rows()
+	remove_accounting_rows()
 	remove_us_sidebar()
 	remove_app_shell()
 	remove_custom_fields()
+	remove_payee_permissions()
 	remove_property_setters()
 	restore_print_defaults()
 	clear_app_keys()
@@ -40,6 +41,14 @@ def restore_core_1099_field():
 		keep = ("fieldname", "fieldtype", "label", "insert_after", "options", "default", "description")
 		create_custom_field("Supplier", {k: definition.get(k) for k in keep if definition.get(k) is not None})
 	frappe.defaults.clear_default(CORE_1099_FIELD_KEY)
+
+
+def remove_payee_permissions():
+	from usa_compliance.us_payee_tax.payee_fields import PAYEE_DOCTYPES, PREFIX, remove_permissions
+
+	remove_permissions()
+	# The encrypted TIN of each payee is kept in __Auth, not in the field.
+	frappe.db.delete("__Auth", {"doctype": ("in", PAYEE_DOCTYPES), "fieldname": PREFIX + "tin"})
 
 
 def remove_custom_fields():

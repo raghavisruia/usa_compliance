@@ -196,7 +196,11 @@ def inventory_cash_method_available() -> bool:
 	(C13), which is not in this spec (O9). The field stays hidden until the core has it."""
 	import importlib.util
 
-	return importlib.util.find_spec("erpnext.accounts.cash_basis.inventory") is not None
+	# find_spec imports the parent packages, and raises when erpnext.accounts.cash_basis is missing.
+	try:
+		return importlib.util.find_spec("erpnext.accounts.cash_basis.inventory") is not None
+	except ModuleNotFoundError:
+		return False
 
 
 def validate_company(doc, method=None):

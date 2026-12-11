@@ -19,7 +19,6 @@
   "original",
   "correction_kind",
   "payee_section",
-  "payee_profile",
   "party_type",
   "party",
   "legal_name",
@@ -116,13 +115,6 @@
    "fieldname": "payee_section",
    "fieldtype": "Section Break",
    "label": "Recipient"
-  },
-  {
-   "fieldname": "payee_profile",
-   "fieldtype": "Link",
-   "label": "Payee Tax Profile",
-   "options": "Payee Tax Profile",
-   "read_only": 1
   },
   {
    "fieldname": "party_type",
@@ -272,7 +264,7 @@
  "grid_page_length": 50,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-28 02:59:32.140298",
+ "modified": "2026-12-11 14:13:02.598117",
  "modified_by": "Administrator",
  "module": "US Information Returns",
  "name": "US 1099 Form Record",

@@ -41,7 +41,6 @@
     - [original, Link, Original Record, {options: US 1099 Form Record, read_only: 1}]
     - [correction_kind, Select, Correction, {options: "\nAmount\nTIN or name\nZero", read_only: 1}]
     - [payee_section, Section Break, Recipient]
-    - [payee_profile, Link, Payee Tax Profile, {options: Payee Tax Profile, read_only: 1}]
     - [party_type, Link, Party Type, {options: DocType, read_only: 1}]
     - [party, Dynamic Link, Party, {options: party_type, read_only: 1, in_standard_filter: 1}]
     - [legal_name, Data, Recipient Name, {read_only: 1, in_list_view: 1}]

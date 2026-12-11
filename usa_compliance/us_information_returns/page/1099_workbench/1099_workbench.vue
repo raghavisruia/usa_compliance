@@ -149,7 +149,6 @@ function export_1042s() {
 // A locked form opens its record; an exception opens the payee record where the fix is made.
 function open_record(item) {
 	if (item.record) frappe.set_route("Form", "US 1099 Form Record", item.record);
-	else if (item.profile) frappe.set_route("Form", "Payee Tax Profile", item.profile);
 	else frappe.set_route("Form", "Supplier", item.party);
 }
 

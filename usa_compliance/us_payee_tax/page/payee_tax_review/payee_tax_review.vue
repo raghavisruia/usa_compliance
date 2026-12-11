@@ -3,7 +3,8 @@ import { computed, ref, watch } from "vue";
 import { Badge, Button, Combobox, Skeleton, TabButtons, useCall, useList } from "frappe-ui";
 import { List, ListCell, ListHeader, ListHeaderCell, ListRow, ListRows } from "frappe-ui/list";
 
-// Payee tax review (UX-03, PTP-01 to PTP-05): the payee tax profiles by their first open step.
+// Payee tax review (UX-03, PTP-01 to PTP-05): the payees (suppliers and shareholders with a tax
+// form) by their first open step.
 const props = defineProps({
 	route: { type: Array, default: () => [] },
 	query: { type: Object, default: () => ({}) },
@@ -81,7 +82,9 @@ const can_request = computed(
 		data.value?.can_request &&
 		company.value &&
 		selected.value.length > 0 &&
-		selected.value.every((r) => r.party_type === "Supplier" && r.state === "Missing form")
+		selected.value.every(
+			(r) => r.party_type === selected.value[0].party_type && r.state === "Missing form"
+		)
 );
 // Why Request W-9 is off, said next to the button
 const request_reason = computed(() => {
@@ -104,7 +107,7 @@ function request_w9() {
 			try {
 				const result = await frappe.xcall(
 					"usa_compliance.us_payee_tax.doctype.w_9_request.w_9_request.request_w9s",
-					{ parties, party_type: "Supplier", company: company.value }
+					{ parties, party_type: selected.value[0].party_type, company: company.value }
 				);
 				const sent = (result.sent || []).length;
 				const missing = result.no_email || [];
@@ -180,7 +183,7 @@ function request_w9() {
 		>
 			{{
 				__(
-					"The profiles could not load. Reload the page; if it fails again, check the Error Log."
+					"The payees could not load. Reload the page; if it fails again, check the Error Log."
 				)
 			}}
 		</div>
@@ -217,7 +220,7 @@ function request_w9() {
 				data-empty="tab"
 				class="px-3 py-10 text-center text-p-sm text-ink-gray-4"
 			>
-				{{ __("No payee tax profile in this tab.") }}
+				{{ __("No payee in this tab.") }}
 			</div>
 			<List
 				v-else
@@ -240,7 +243,7 @@ function request_w9() {
 						<ListRow
 							:value="item.name"
 							:on-click="
-								() => frappe.set_route('Form', 'Payee Tax Profile', item.name)
+								() => frappe.set_route('Form', item.party_type, item.party)
 							"
 						>
 							<ListCell class="truncate">{{
@@ -266,7 +269,7 @@ function request_w9() {
 				</ListRows>
 			</List>
 			<div v-if="data.limited" class="text-p-sm text-ink-gray-5">
-				{{ __("The list shows the latest {0} profiles of this tab.", [rows.length]) }}
+				{{ __("The list shows the latest {0} payees of this tab.", [rows.length]) }}
 			</div>
 		</template>
 	</div>

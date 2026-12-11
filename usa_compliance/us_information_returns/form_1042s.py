@@ -18,7 +18,8 @@ from frappe import _
 from frappe.utils import cint, flt
 
 from usa_compliance.us_information_returns import engine
-from usa_compliance.us_payee_tax.payee_tax import is_w8, profile_of, w8_in_effect
+from usa_compliance.us_payee_tax.payee import payee_of
+from usa_compliance.us_payee_tax.payee_tax import is_w8, w8_in_effect
 
 TITLE = "Form 1042-S"
 CHAPTER_3 = "3"
@@ -45,10 +46,10 @@ def agent_status() -> dict[str, str]:
 	return {r["box"]: r["code"] for r in rows if r["kind"] == "agent_status"}
 
 
-def unique_form_identifier(tax_year: int, profile: str) -> str:
+def unique_form_identifier(tax_year: int, payee_id: str) -> str:
 	"""Exactly 10 digits (i1042s: "Be numeric ... Be exactly 10 digits"), the same for a payee and
 	year on each export, so an amended form can name it."""
-	digest = int(hashlib.sha256(f"{tax_year}:{profile}".encode()).hexdigest(), 16)
+	digest = int(hashlib.sha256(f"{tax_year}:{payee_id}".encode()).hexdigest(), 16)
 	return f"{tax_year % 100:02d}{digest % 10**8:08d}"
 
 
@@ -87,7 +88,7 @@ def nra_withheld(payee) -> float:
 def rows(company: str, tax_year: int) -> list[dict]:
 	out = []
 	for party, payee in sorted(engine.collect(company, tax_year).items()):
-		profile = profile_of("Supplier", party)
+		profile = payee_of("Supplier", party)
 		if not is_w8(profile) or not w8_in_effect(profile, f"{tax_year}-12-31"):
 			continue
 		# All payments are income of the foreign payee, also those for lines with no 1099 box.
@@ -105,7 +106,7 @@ def rows(company: str, tax_year: int) -> list[dict]:
 		out.append(
 			{
 				"party": party,
-				"profile": profile.name,
+				"payee_id": profile.payee_id,
 				"name": profile.legal_name,
 				"country": profile.w8_country,
 				"address": profile.address_line1,
@@ -171,7 +172,7 @@ def csv_text(company: str, tax_year: int, data: list[dict]) -> tuple[str, bool]:
 		"Withholding agent EIN": lambda r: payer_data["tin"],
 		"Withholding agent Name Type": lambda r: "B",
 		"Withholding agent Business or Entity Name Line 1": lambda r: clean_name(payer_data["name"]),
-		"Unique Form Identifier": lambda r: unique_form_identifier(tax_year, r["profile"]),
+		"Unique Form Identifier": lambda r: unique_form_identifier(tax_year, r["payee_id"]),
 		"Box 13a - Recipient Name Type": lambda r: "I" if r["status_code"] == "16" else "B",
 		"Recipient Business or Entity Name Line 1": lambda r: "" if person(r) else clean_name(r["name"]),
 		"Box 13f - Ch. 3 status code": lambda r: r["status_code"],
@@ -229,7 +230,7 @@ def export_csv(company: str, tax_year: int) -> str:
 	incomplete = [f"{r['name']}: {r['missing']}" for r in data if r["missing"]]
 	if incomplete:
 		frappe.throw(
-			_("Set the codes on the Payee Tax Profile first: {0}.").format("; ".join(incomplete)),
+			_("Set the codes on the US Tax tab of the supplier first: {0}.").format("; ".join(incomplete)),
 			title=_(TITLE),
 		)
 	text, _provisional = csv_text(company, tax_year, data)

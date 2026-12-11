@@ -1,4 +1,4 @@
-"""Federal year-end due dates on the Home page (hook accounting_home_due_dates, WS-08).
+"""Federal year-end due dates on the Home page (hook usa_compliance_home_due_dates, WS-08).
 
 Each date comes from a rule of a cited source, in the data file of that source:
 - data/federal_due_dates.json (scripts/extract/SRC-IRS-96.py): Forms 1099-NEC and 1099-MISC

@@ -1,14 +1,22 @@
-"""PTP-01, PTP-02, PTP-04 (B-notice) and PTP-06: the Payee Tax Profile and the payee status."""
+"""PTP-01, PTP-02, PTP-04 (B-notice) and PTP-06: the US Tax tab of the Supplier and the payee status."""
 
 import frappe
 from frappe.tests import IntegrationTestCase
 
-from usa_compliance.tests.payee_fixtures import DATE, TEST_SSN, make_profile, make_supplier, payee_company
+from usa_compliance.tests.payee_fixtures import (
+	DATE,
+	TEST_SSN,
+	make_profile,
+	make_shareholder,
+	make_supplier,
+	payee_company,
+)
 from usa_compliance.tests.utils import set_area, source
 from usa_compliance.us_payee_tax import payee_tax
+from usa_compliance.us_payee_tax.payee import Payee, payee_of
 
 
-class TestPayeeTaxProfile(IntegrationTestCase):
+class TestPayeeTaxFields(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
@@ -20,31 +28,40 @@ class TestPayeeTaxProfile(IntegrationTestCase):
 		"""PTP-01: the TIN is stored encrypted and shown masked; a bad EIN prefix is refused."""
 		supplier = make_supplier("_Test Payee Mask")
 		name = make_profile(supplier)
-		doc = frappe.get_doc("Payee Tax Profile", name)
-		self.assertEqual(doc.tin_masked, "**-***0001")
-		self.assertNotIn("5550001", doc.tin)
+		doc = frappe.get_doc("Supplier", name)
+		self.assertEqual(doc.us_tin_masked, "**-***0001")
+		self.assertNotIn("5550001", doc.us_tin)
 		self.assertRaises(
 			frappe.ValidationError, make_profile, make_supplier("_Test Payee Bad EIN"), tin="07-5550001"
 		)
 
-	def test_one_profile_for_each_party(self):
-		supplier = make_supplier("_Test Payee One")
-		make_profile(supplier)
-		self.assertRaises(frappe.ValidationError, make_profile, supplier)
+	def test_a_payee_gets_a_payee_id_that_stays(self):
+		"""The payee ID is the account of TIN Matching files (20 characters at most) and stays."""
+		supplier = make_supplier("_Test Payee Id")
+		make_profile(supplier, tin_type="SSN", tin=TEST_SSN)
+		payee_id = frappe.db.get_value("Supplier", supplier, "us_payee_id")
+		self.assertTrue(payee_id and len(payee_id) <= 20)
+		frappe.get_doc("Supplier", supplier).save()
+		self.assertEqual(frappe.db.get_value("Supplier", supplier, "us_payee_id"), payee_id)
 
-	def test_supplier_links_its_profile(self):
-		supplier = make_supplier("_Test Payee Link")
-		name = make_profile(supplier, tin_type="SSN", tin=TEST_SSN)
-		self.assertEqual(frappe.db.get_value("Supplier", supplier, "us_payee_tax_profile"), name)
+	def test_a_supplier_with_no_form_is_no_payee(self):
+		supplier = make_supplier("_Test Payee No Form")
+		self.assertIsNone(payee_of("Supplier", supplier))
+		self.assertFalse(frappe.db.get_value("Supplier", supplier, "us_payee_id"))
+
+	def test_a_shareholder_keeps_a_w9(self):
+		shareholder = make_shareholder("_Test Payee Shareholder")
+		make_profile(shareholder, party_type="Shareholder")
+		payee = payee_of("Shareholder", shareholder)
+		self.assertEqual((payee.form, payee.tin_masked), ("W-9", "**-***0001"))
+		self.assertEqual(payee.tin(), "04-5550001")
 
 	@source("SRC-IRS-09")
 	def test_classification_options_are_the_w9_boxes(self):
 		"""The options of the profile come from the boxes of line 3a (the LLC box gives three)."""
 		from usa_compliance.sources import load_data
 
-		options = (
-			frappe.get_meta("Payee Tax Profile").get_field("federal_tax_classification").options.split("\n")
-		)
+		options = frappe.get_meta("Supplier").get_field("us_federal_tax_classification").options.split("\n")
 		boxes = [r["classification"] for r in load_data("w9_form")["rows"]]
 		expected = [""] + [b for b in boxes if b not in ("LLC", "Other")]
 		expected += ["LLC (C corporation)", "LLC (S corporation)", "LLC (partnership)", "Other"]
@@ -57,9 +74,9 @@ class TestPayeeTaxProfile(IntegrationTestCase):
 		name = make_profile(
 			supplier, form="W-8BEN", tin=None, tin_type=None, signed_on="2026-03-15", w8_country="Germany"
 		)
-		doc = frappe.get_doc("Payee Tax Profile", name)
-		self.assertEqual(str(doc.expires_on), "2029-12-31")
-		self.assertFalse(doc.tin_masked)
+		doc = frappe.get_doc("Supplier", name)
+		self.assertEqual(str(doc.us_expires_on), "2029-12-31")
+		self.assertFalse(doc.us_tin_masked)
 		status = payee_tax.payee_status(self.company, "Supplier", supplier, "2030-01-02")
 		self.assertEqual(status["status"], "w8_expired")
 		self.assertEqual(payee_tax.payee_status(self.company, "Supplier", supplier, "2029-06-01"), {})
@@ -91,19 +108,19 @@ class TestPayeeTaxProfile(IntegrationTestCase):
 		self.assertEqual(str(dates["send_by"]), "2026-10-22")
 		self.assertEqual(str(dates["withhold_by"]), "2026-11-12")
 		supplier = make_supplier("_Test Payee B-Notice")
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(supplier))
-		self.assertFalse(doc.backup_withholding)
-		doc.append("b_notices", {"company": payee_company(), "received_on": "2026-10-01", "kind": "First"})
+		doc = frappe.get_doc("Supplier", make_profile(supplier))
+		self.assertFalse(doc.us_backup_withholding)
+		doc.append("us_b_notices", {"company": payee_company(), "received_on": "2026-10-01", "kind": "First"})
 		doc.save()
 		# DEC-052: the B-notice is a fact of the payer, so the profile box stays for payee facts.
-		self.assertEqual(doc.backup_withholding, 0)
+		self.assertEqual(doc.us_backup_withholding, 0)
 		self.assertTrue(payee_tax.needs_backup_withholding(self.company, "Supplier", supplier, DATE))
-		self.assertEqual(str(doc.b_notices[0].response_due), "2026-10-22")
-		doc.b_notices[0].resolved_on = "2026-10-20"
+		self.assertEqual(str(doc.us_b_notices[0].response_due), "2026-10-22")
+		doc.us_b_notices[0].resolved_on = "2026-10-20"
 		# The payee sent a new W-9 after the notice.
-		doc.signed_on = "2026-10-15"
+		doc.us_signed_on = "2026-10-15"
 		doc.save()
-		self.assertEqual(doc.backup_withholding, 0)
+		self.assertEqual(doc.us_backup_withholding, 0)
 		self.assertFalse(payee_tax.needs_backup_withholding(self.company, "Supplier", supplier, DATE))
 
 
@@ -179,15 +196,15 @@ class TestPayeeRulesOfReview(IntegrationTestCase):
 		"""Review P02-1 blocker 6."""
 		supplier = make_supplier("_Test Payee Renewal", report_1099=0)
 		doc = frappe.get_doc(
-			"Payee Tax Profile",
+			"Supplier",
 			make_profile(supplier, form="W-8BEN", tin=None, tin_type=None, signed_on="2026-02-01"),
 		)
-		doc.db_set("w8_alerted_on", "2029-11-15")
+		doc.db_set("us_w8_alerted_on", "2029-11-15")
 		doc.reload()
-		doc.signed_on = "2029-12-01"
+		doc.us_signed_on = "2029-12-01"
 		doc.save()
-		self.assertEqual(str(doc.expires_on), "2032-12-31")
-		self.assertFalse(doc.w8_alerted_on)
+		self.assertEqual(str(doc.us_expires_on), "2032-12-31")
+		self.assertFalse(doc.us_w8_alerted_on)
 
 	def test_core_1099_flag_is_copied_once(self):
 		"""Review P02-1 blocker 4: a later change of the app flag stays."""
@@ -206,10 +223,10 @@ class TestPayeeRulesOfReview(IntegrationTestCase):
 
 	def test_a_new_tin_with_dashes_sets_its_type(self):
 		supplier = make_supplier("_Test Payee Retype")
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(supplier))
-		doc.tin = TEST_SSN
+		doc = frappe.get_doc("Supplier", make_profile(supplier))
+		doc.us_tin = TEST_SSN
 		doc.save()
-		self.assertEqual((doc.tin_type, doc.tin_masked), ("SSN", "***-**-0001"))
+		self.assertEqual((doc.us_tin_type, doc.us_tin_masked), ("SSN", "***-**-0001"))
 
 	def test_full_tin_only_for_a_tax_manager(self):
 		supplier = make_supplier("_Test Payee Full TIN")
@@ -221,11 +238,11 @@ class TestPayeeRulesOfReview(IntegrationTestCase):
 			).insert(ignore_permissions=True).add_roles("Accounts Manager")
 		frappe.set_user(clerk)
 		try:
-			self.assertRaises(frappe.PermissionError, payee_tax.get_full_tin, name)
+			self.assertRaises(frappe.PermissionError, payee_tax.get_full_tin, "Supplier", name)
 		finally:
 			frappe.set_user("Administrator")
 		frappe.get_doc("User", "Administrator").add_roles("Tax Manager")
-		self.assertEqual(payee_tax.get_full_tin(name), "04-5550001")
+		self.assertEqual(payee_tax.get_full_tin("Supplier", name), "04-5550001")
 
 
 class TestPayeeRulesOfReview2(IntegrationTestCase):
@@ -237,77 +254,74 @@ class TestPayeeRulesOfReview2(IntegrationTestCase):
 
 	def test_a_new_tin_resets_the_match_status(self):
 		"""Review P02-2 blocker 1: the result of the old TIN does not apply to a new TIN."""
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(make_supplier("_Test Payee Rematch")))
+		doc = frappe.get_doc("Supplier", make_profile(make_supplier("_Test Payee Rematch")))
 		doc.db_set(
-			{"tin_match_status": "Matched", "tin_match_code": "0 Name/TIN combination matches IRS records"}
+			{
+				"us_tin_match_status": "Matched",
+				"us_tin_match_code": "0 Name/TIN combination matches IRS records",
+			}
 		)
 		doc.reload()
-		doc.tin = "04-5550002"
+		doc.us_tin = "04-5550002"
 		doc.save()
-		self.assertEqual((doc.tin_match_status, doc.tin_match_code), ("Not checked", None))
+		self.assertEqual((doc.us_tin_match_status, doc.us_tin_match_code), ("Not checked", None))
 
 	def test_a_w9_with_no_signature_date_withholds_and_says_so(self):
 		"""Review P02-2 major 5: one rule for the profile and the payments."""
 		supplier = make_supplier("_Test Payee Unsigned")
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(supplier, signed_on=None))
-		self.assertEqual((doc.backup_withholding, doc.backup_withholding_reason), (1, "W-9 not signed"))
+		doc = frappe.get_doc("Supplier", make_profile(supplier, signed_on=None))
+		self.assertEqual((doc.us_backup_withholding, doc.us_backup_withholding_reason), (1, "W-9 not signed"))
 		self.assertTrue(payee_tax.needs_backup_withholding(self.company, "Supplier", supplier, DATE))
 
 	def test_only_a_tax_manager_removes_an_irs_notice(self):
 		"""Review P02-3 blocker: no path of a user who is not a Tax Manager ends an IRS notice."""
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(make_supplier("_Test Payee IRS Notice")))
-		doc.irs_notice = 1
+		doc = frappe.get_doc("Supplier", make_profile(make_supplier("_Test Payee IRS Notice")))
+		doc.us_irs_notice = 1
 		doc.save()
-		self.assertEqual((doc.backup_withholding, doc.backup_withholding_reason), (1, "IRS notice"))
+		self.assertEqual((doc.us_backup_withholding, doc.us_backup_withholding_reason), (1, "IRS notice"))
 		clerk = "_test_payee_clerk2@example.com"
 		if not frappe.db.exists("User", clerk):
 			frappe.get_doc(
 				{"doctype": "User", "email": clerk, "first_name": "Clerk", "send_welcome_email": 0}
 			).insert(ignore_permissions=True).add_roles("Accounts Manager")
+		# A clerk who edits suppliers, with no Tax Manager level of the US Tax tab
+		frappe.get_doc("User", clerk).add_roles("Purchase Master Manager")
 		frappe.set_user(clerk)
 		try:
 			# Path 1: clear only the box.
 			doc.reload()
-			doc.backup_withholding = 0
+			doc.us_backup_withholding = 0
 			doc.save()
-			self.assertEqual(doc.backup_withholding, 1)
+			self.assertEqual(doc.us_backup_withholding, 1)
 			# Path 2: clear the notice itself (permission level 1).
 			doc.reload()
-			doc.irs_notice = 0
+			doc.us_irs_notice = 0
 			doc.save()
 			doc.reload()
-			self.assertEqual((doc.irs_notice, doc.backup_withholding), (1, 1))
+			self.assertEqual((doc.us_irs_notice, doc.us_backup_withholding), (1, 1))
 			# Path 3: clear the TIN, then enter it again.
-			doc.tin = ""
+			doc.us_tin = ""
 			doc.save()
-			doc.tin = "04-5550003"
+			doc.us_tin = "04-5550003"
 			doc.save()
-			self.assertEqual((doc.backup_withholding, doc.backup_withholding_reason), (1, "IRS notice"))
+			self.assertEqual((doc.us_backup_withholding, doc.us_backup_withholding_reason), (1, "IRS notice"))
 			# Path 4 (review P02-4): change the form to a W-8 in effect.
-			doc.form, doc.signed_on, doc.w8_country = "W-8BEN", "2026-11-01", "Germany"
+			doc.us_form, doc.us_signed_on, doc.us_w8_country = "W-8BEN", "2026-11-01", "Germany"
 			doc.save()
-			self.assertEqual((doc.backup_withholding, doc.backup_withholding_reason), (1, "IRS notice"))
+			self.assertEqual((doc.us_backup_withholding, doc.us_backup_withholding_reason), (1, "IRS notice"))
 		finally:
 			frappe.set_user("Administrator")
-		self.assertTrue(payee_tax.needs_backup_withholding(self.company, "Supplier", doc.party, DATE))
-		party = doc.party
-		# Path 6 (review P02-5): move the profile to another party.
-		other = make_supplier("_Test Payee Other Party")
-		doc.reload()
-		doc.party = other
-		doc.flags.ignore_validate_constants = True
-		with self.assertRaises(frappe.ValidationError) as ctx:
-			doc.save()
-		self.assertIn("keeps its party", str(ctx.exception))
+		self.assertTrue(payee_tax.needs_backup_withholding(self.company, "Supplier", doc.name, DATE))
+		party = doc.name
 		# Path 5 (review P02-4): untick the 1099 flag of the supplier.
 		frappe.db.set_value("Supplier", party, "us_report_1099", 0)
 		self.assertTrue(payee_tax.needs_backup_withholding(self.company, "Supplier", party, DATE))
 
 	def test_second_b_notice_ends_only_with_a_tin_validation(self):
 		"""Pub 1281 question 19: after a second notice, a new W-9 does not end backup withholding."""
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(make_supplier("_Test Payee Second Notice")))
+		doc = frappe.get_doc("Supplier", make_profile(make_supplier("_Test Payee Second Notice")))
 		doc.append(
-			"b_notices",
+			"us_b_notices",
 			{
 				"company": payee_company(),
 				"received_on": "2026-10-01",
@@ -318,7 +332,7 @@ class TestPayeeRulesOfReview2(IntegrationTestCase):
 		self.assertRaises(frappe.ValidationError, doc.save)
 		doc.reload()
 		doc.append(
-			"b_notices",
+			"us_b_notices",
 			{
 				"company": payee_company(),
 				"received_on": "2026-10-01",
@@ -328,7 +342,7 @@ class TestPayeeRulesOfReview2(IntegrationTestCase):
 			},
 		)
 		doc.save()
-		self.assertEqual(doc.backup_withholding, 0)
+		self.assertEqual(doc.us_backup_withholding, 0)
 
 
 class TestStripFollowsWithholding(IntegrationTestCase):
@@ -351,8 +365,8 @@ class TestStripFollowsWithholding(IntegrationTestCase):
 		make_profile(with_w9)
 		self.assert_same(with_w9)
 		not_1099 = make_supplier("_Test Strip IRS Notice", report_1099=0)
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(not_1099))
-		doc.irs_notice = 1
+		doc = frappe.get_doc("Supplier", make_profile(not_1099))
+		doc.us_irs_notice = 1
 		doc.save()
 		self.assert_same(not_1099)
 		w8_unsigned = make_supplier("_Test Strip W-8 Unsigned")
@@ -376,43 +390,52 @@ class TestBNoticeRulesOfReview6(IntegrationTestCase):
 			frappe.get_doc(
 				{"doctype": "User", "email": clerk, "first_name": "Clerk", "send_welcome_email": 0}
 			).insert(ignore_permissions=True).add_roles("Accounts Manager")
+		# A clerk who edits suppliers, with no Tax Manager level of the US Tax tab
+		frappe.get_doc("User", clerk).add_roles("Purchase Master Manager")
 		return clerk
 
 	def open_notice(self, name):
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(make_supplier(name)))
-		doc.append("b_notices", {"company": payee_company(), "received_on": "2026-10-01", "kind": "Second"})
+		doc = frappe.get_doc("Supplier", make_profile(make_supplier(name)))
+		doc.append(
+			"us_b_notices", {"company": payee_company(), "received_on": "2026-10-01", "kind": "Second"}
+		)
 		doc.save()
 		return doc
 
 	def test_an_open_b_notice_applies_whatever_the_form(self):
 		doc = self.open_notice("_Test Payee Notice W-8")
-		doc.form, doc.signed_on, doc.w8_country = "W-8BEN", "2026-11-01", "Germany"
+		doc.us_form, doc.us_signed_on, doc.us_w8_country = "W-8BEN", "2026-11-01", "Germany"
 		doc.save()
-		self.assertEqual([row.kind for row in payee_tax.open_b_notices(doc, payee_company())], ["Second"])
-		self.assertTrue(payee_tax.needs_backup_withholding(payee_company(), "Supplier", doc.party, DATE))
+		self.assertEqual(
+			[row.kind for row in payee_tax.open_b_notices(Payee(doc), payee_company())], ["Second"]
+		)
+		self.assertTrue(payee_tax.needs_backup_withholding(payee_company(), "Supplier", doc.name, DATE))
 
 	def test_only_a_tax_manager_ends_or_removes_a_b_notice(self):
 		doc = self.open_notice("_Test Payee Notice Clerk")
 		frappe.set_user(self.clerk())
 		try:
 			doc.reload()
-			doc.b_notices[0].resolved_on = "2026-10-20"
-			doc.b_notices[0].validation_received = 1
+			doc.us_b_notices[0].resolved_on = "2026-10-20"
+			doc.us_b_notices[0].validation_received = 1
 			doc.save()
 			doc.reload()
 			self.assertEqual(
-				(doc.b_notices[0].validation_received, len(payee_tax.open_b_notices(doc, payee_company()))),
+				(
+					doc.us_b_notices[0].validation_received,
+					len(payee_tax.open_b_notices(Payee(doc), payee_company())),
+				),
 				(0, 1),
 			)
-			doc.set("b_notices", [])
+			doc.set("us_b_notices", [])
 			self.assertRaises(frappe.ValidationError, doc.save)
 		finally:
 			frappe.set_user("Administrator")
 
 	def test_a_first_notice_ends_with_a_later_w9(self):
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(make_supplier("_Test Payee First Notice")))
+		doc = frappe.get_doc("Supplier", make_profile(make_supplier("_Test Payee First Notice")))
 		doc.append(
-			"b_notices",
+			"us_b_notices",
 			{
 				"company": payee_company(),
 				"received_on": "2026-10-01",
@@ -422,9 +445,9 @@ class TestBNoticeRulesOfReview6(IntegrationTestCase):
 		)
 		self.assertRaises(frappe.ValidationError, doc.save)
 		doc.reload()
-		doc.signed_on = "2026-10-15"
+		doc.us_signed_on = "2026-10-15"
 		doc.append(
-			"b_notices",
+			"us_b_notices",
 			{
 				"company": payee_company(),
 				"received_on": "2026-10-01",
@@ -433,7 +456,7 @@ class TestBNoticeRulesOfReview6(IntegrationTestCase):
 			},
 		)
 		doc.save()
-		self.assertEqual(doc.backup_withholding, 0)
+		self.assertEqual(doc.us_backup_withholding, 0)
 
 
 class TestBNoticeOfOneCompany(IntegrationTestCase):
@@ -450,8 +473,8 @@ class TestBNoticeOfOneCompany(IntegrationTestCase):
 
 	def test_a_b_notice_applies_only_to_the_company_that_got_it(self):
 		supplier = make_supplier("_Test Payee Payer Notice")
-		doc = frappe.get_doc("Payee Tax Profile", make_profile(supplier))
-		doc.append("b_notices", {"company": self.first, "received_on": "2026-10-01", "kind": "First"})
+		doc = frappe.get_doc("Supplier", make_profile(supplier))
+		doc.append("us_b_notices", {"company": self.first, "received_on": "2026-10-01", "kind": "First"})
 		doc.save()
 		self.assertTrue(payee_tax.needs_backup_withholding(self.first, "Supplier", supplier, DATE))
 		self.assertFalse(payee_tax.needs_backup_withholding(self.other, "Supplier", supplier, DATE))

@@ -10,6 +10,7 @@ from usa_compliance.tests.payee_fixtures import TEST_SSN, make_supplier, payee_c
 from usa_compliance.tests.utils import set_area, source
 from usa_compliance.us_payee_tax import w9_portal
 from usa_compliance.us_payee_tax.doctype.w_9_request import w_9_request
+from usa_compliance.us_payee_tax.payee import payee_of
 
 
 def new_request(supplier: str) -> str:
@@ -61,23 +62,20 @@ class TestW9Request(IntegrationTestCase):
 		set_area("enable_payee_tax", True)
 
 	@source("SRC-IRS-09")
-	def test_sign_fills_the_profile_and_the_link_works_once(self):
-		"""US-PTP-02: sign, the profile is filled, the link is refused after use."""
+	def test_sign_fills_the_us_tax_tab_and_the_link_works_once(self):
+		"""US-PTP-02: sign, the US Tax tab and the Address are filled, the link is refused after use."""
 		supplier = make_supplier("_Test W9 Sign")
 		with freeze_time("2026-06-01 10:00:00"):
 			token = new_request(supplier)
 			sign(token)
-		profile = frappe.get_doc("Payee Tax Profile", {"party": supplier})
+		profile = payee_of("Supplier", supplier)
 		self.assertEqual((profile.form, profile.tin_masked, profile.state), ("W-9", "***-**-0001", "CO"))
 		self.assertEqual((profile.e_delivery_consent, str(profile.signed_on)), (1, "2026-06-01"))
 		# DEC-052: the consent is given to the company that requested the W-9.
 		self.assertEqual(profile.e_delivery_company, payee_company())
 		self.assertFalse(profile.backup_withholding)
 		request = frappe.get_doc("W-9 Request", {"party": supplier})
-		self.assertEqual(
-			(request.status, request.signed_profile, request.signed_ip),
-			("Signed", profile.name, "192.0.2.10"),
-		)
+		self.assertEqual((request.status, request.signed_ip), ("Signed", "192.0.2.10"))
 		self.assertNotIn(token, request.token_hash)
 		with freeze_time("2026-06-02"), self.assertRaises(frappe.PermissionError):
 			sign(token)
@@ -94,7 +92,7 @@ class TestW9Request(IntegrationTestCase):
 		supplier = make_supplier("_Test W9 Notified")
 		with freeze_time("2026-06-01"):
 			sign(new_request(supplier), subject_to_backup_withholding=1)
-		profile = frappe.get_doc("Payee Tax Profile", {"party": supplier})
+		profile = payee_of("Supplier", supplier)
 		self.assertEqual((profile.backup_withholding, profile.backup_withholding_reason), (1, "IRS notice"))
 
 	def test_missing_certification_or_bad_tin_is_refused(self):
@@ -152,7 +150,7 @@ class TestW9Request(IntegrationTestCase):
 			token = new_request(supplier)
 			self.assertRaises(frappe.ValidationError, sign, token, classification="Other")
 			sign(token, classification="Other", other_classification="Test cooperative")
-		profile = frappe.get_doc("Payee Tax Profile", {"party": supplier})
+		profile = payee_of("Supplier", supplier)
 		self.assertEqual(profile.other_classification, "Test cooperative")
 
 	def test_a_signed_request_cannot_be_opened_again(self):

@@ -1,10 +1,12 @@
-"""UX-03, PTP-01 to PTP-05: the batch page of the payee tax profiles. The tabs partition the profiles
-by the first open step: Missing form, Backup withholding, TIN not matched, Ready (and All)."""
+"""UX-03, PTP-01 to PTP-05: the batch page of the payees (the suppliers and shareholders with a tax
+form on file). The tabs partition the payees by the first open step: Missing form, Backup
+withholding, TIN not matched, Ready (and All)."""
 
 import frappe
 from frappe import _
 
 from usa_compliance.scope import area_enabled
+from usa_compliance.us_payee_tax.payee import can_read_payees, get_payees
 
 ROW_LIMIT = 500
 STATES = ("Missing form", "Backup withholding", "TIN not matched", "Ready")
@@ -22,9 +24,6 @@ def state_of(row) -> str:
 
 
 FIELDS = [
-	"name",
-	"party_type",
-	"party",
 	"legal_name",
 	"form",
 	"signed_on",
@@ -63,31 +62,30 @@ READY_OR = [
 
 @frappe.whitelist(methods=["GET"])
 def get_payee_tax_review(state: str | None = None) -> dict:
-	frappe.has_permission("Payee Tax Profile", "read", throw=True)
+	if not can_read_payees():
+		frappe.throw(_("You cannot read suppliers or shareholders."), frappe.PermissionError)
 	if not area_enabled("payee_tax"):
 		return {"applies": False}
 
 	def count(filters):
-		return frappe.get_list("Payee Tax Profile", filters=filters, fields=[{"COUNT": "*", "as": "n"}])[0].n
+		return len(get_payees(filters))
 
 	total = count([])
 	counts = {s: count(state_filters(s)) for s in STATES[:3]}
 	counts["Ready"] = total - sum(counts.values())
 	if state in STATES:
-		rows = frappe.get_list(
-			"Payee Tax Profile",
-			filters=state_filters(state),
+		rows = get_payees(
+			state_filters(state),
+			FIELDS,
 			or_filters=READY_OR if state == "Ready" else None,
-			fields=FIELDS,
-			order_by="modified desc",
 			limit=ROW_LIMIT + 1,
 		)
 	else:
-		rows = frappe.get_list(
-			"Payee Tax Profile", fields=FIELDS, order_by="modified desc", limit=ROW_LIMIT + 1
-		)
+		rows = get_payees(fields=FIELDS, limit=ROW_LIMIT + 1)
 	for row in rows:
 		row.state = state_of(row)
+		# One key for the selection of the page: a supplier and a shareholder can share a name.
+		row.name = f"{row.party_type}::{row.party}"
 	return {
 		"applies": True,
 		"counts": counts,
