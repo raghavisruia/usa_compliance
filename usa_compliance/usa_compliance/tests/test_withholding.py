@@ -52,6 +52,19 @@ class TestBackupWithholding(IntegrationTestCase):
 		self.assertEqual(gl[f"Backup Withholding Payable - {self.abbr}"], 240)
 		self.assertEqual(gl[f"Cash - {self.abbr}"], 760)
 
+	def test_a_payment_recorded_elsewhere_keeps_its_own_withholding(self):
+		"""A payment copied from another system (QuickBooks) was decided there: no withholding is
+		added, and the bank pays the full amount (mock cycle, 18 Dec 2026)."""
+		supplier = make_supplier("_Test BW Recorded Elsewhere")
+		payment = pay(make_bill(self.company, supplier, 1000))
+		payment.flags.recorded_elsewhere = True
+		payment.insert()
+		self.assertFalse(payment.apply_tds)
+		self.assertFalse(payment.tax_withholding_entries)
+		payment.flags.recorded_elsewhere = True
+		payment.submit()
+		self.assertEqual(gl_of(payment.name)[f"Cash - {self.abbr}"], 1000)
+
 	def test_rate_comes_from_the_tax_year_value(self):
 		clear_tax_year_values("backup_withholding_rate")
 		set_tax_year_value("backup_withholding_rate", 28, effective_from="2026-01-01", value_type="Percent")

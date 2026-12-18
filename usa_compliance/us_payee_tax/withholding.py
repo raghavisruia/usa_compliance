@@ -131,10 +131,19 @@ def sync_state_rules():
 # Payment Entry ----------------------------------------------------------------------------------
 
 
+def recorded_elsewhere(doc) -> bool:
+	"""A document that records a payment made in another system, for example one copied from
+	QuickBooks. That system decided the withholding, so this app does not add or demand any.
+	The integration sets doc.flags.recorded_elsewhere before it saves the document."""
+	return bool(doc.flags.get("recorded_elsewhere"))
+
+
 def before_validate_payment_entry(doc, method=None):
 	"""Set the withholding of a payment to a US payee. A draft is never blocked: with no account
 	for the company, the payment saves and a strip says what to set up."""
 	if doc.payment_type != "Pay" or doc.party_type != "Supplier" or not doc.party:
+		return
+	if recorded_elsewhere(doc):
 		return
 	if not applies(doc.company, "payee_tax"):
 		return
@@ -249,6 +258,8 @@ def check_withholding_account(doc, method=None):
 	for the category. The message names the fix."""
 	if doc.payment_type != "Pay" or doc.party_type != "Supplier" or not applies(doc.company, "payee_tax"):
 		return
+	if recorded_elsewhere(doc):
+		return
 	plan = withholding_plan(doc)
 	if plan and not account_of(plan[0], doc.company):
 		frappe.throw(
@@ -286,7 +297,7 @@ def refuse_payment_without_backup_withholding(doc, method=None):
 	or a Bank or Cash Journal Entry cannot withhold, so it is refused for such a payee."""
 	if not applies(doc.company, "payee_tax"):
 		return
-	if is_card_payment(doc):
+	if is_card_payment(doc) or recorded_elsewhere(doc):
 		return
 	for supplier in paid_suppliers_without_withholding(doc):
 		if needs_backup_withholding(doc.company, "Supplier", supplier, doc.posting_date):
