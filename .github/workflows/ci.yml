@@ -52,6 +52,7 @@ jobs:
           cd bench
           bench get-app --branch ${{ matrix.frappe }} erpnext
           bench get-app "$GITHUB_WORKSPACE/usa_compliance"
+          bench pip install freezegun
           bench new-site ci.localhost --db-root-password root --admin-password admin --install-app erpnext --install-app usa_compliance
           bench --site ci.localhost set-config allow_tests true
       - name: Tests

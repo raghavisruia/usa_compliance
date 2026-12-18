@@ -530,7 +530,19 @@ def other_report_fields(state_codes: list) -> dict:
 				"description": "The contact of the holder report (NAUPA contact 1).",
 			},
 		],
-		"Customer": [dict(f) for f in party],
+		"Customer": [
+			*[dict(f) for f in party],
+			{
+				# The resale number of a reseller, from QuickBooks or typed in. A full exemption
+				# needs an Exemption Certificate with its states; this keeps the number until then.
+				"fieldname": "us_resale_number",
+				"fieldtype": "Data",
+				"label": "Resale Number",
+				"insert_after": "tax_id",
+				"depends_on": US_SALES_TAX_AREA,
+				"description": "The resale number of the customer. Add an Exemption Certificate for the states where it applies.",
+			},
+		],
 		"Supplier": [dict(f) for f in party],
 		"Location": [
 			{
