@@ -109,9 +109,11 @@ def copy_core_1099_flags():
 def make_custom_fields():
 	from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
+	from usa_compliance.compat import existing_only
 	from usa_compliance.custom_fields import get_custom_fields
 
-	create_custom_fields(get_custom_fields(), ignore_validate=True)
+	# Release ERPNext has no Bank File or Cheque: their fields are skipped (compat.py).
+	create_custom_fields(existing_only(get_custom_fields()), ignore_validate=True)
 	make_property_setters()
 
 
@@ -122,7 +124,11 @@ def make_property_setters():
 
 	old = frappe.parse_json(frappe.db.get_default(OLD_PROPERTY_SETTERS_KEY) or "{}")
 	written = set(frappe.parse_json(frappe.db.get_default(WRITTEN_PROPERTY_SETTERS_KEY) or "[]"))
+	from usa_compliance.compat import doctype_exists
+
 	for ps in PROPERTY_SETTERS:
+		if not doctype_exists(ps["doctype"]):
+			continue
 		key = f"{ps['doctype']}.{ps['fieldname']}.{ps['property']}"
 		value = frappe.db.get_value(
 			"Property Setter",
@@ -170,15 +176,24 @@ def set_us_print_defaults():
 		return
 	changed = set()
 	page_size = frappe.db.get_single_value("Print Settings", "pdf_page_size")
-	if not frappe.db.get_single_value("Print Settings", "use_country_page_size") and page_size in (
-		None,
-		"",
-		OLD_PAGE_SIZE,
+	# Release Frappe has neither field (compat.py): the step skips what the site does not have.
+	has_country_size = frappe.get_meta("Print Settings").has_field("use_country_page_size")
+	if (
+		has_country_size
+		and not frappe.db.get_single_value("Print Settings", "use_country_page_size")
+		and page_size
+		in (
+			None,
+			"",
+			OLD_PAGE_SIZE,
+		)
 	):
 		frappe.db.set_single_value("Print Settings", "use_country_page_size", 1)
 		changed.add("use_country_page_size")
-	if frappe.db.exists("Currency", "USD") and not frappe.db.get_value(
-		"Currency", "USD", "money_in_words_unit"
+	if (
+		frappe.get_meta("Currency").has_field("money_in_words_unit")
+		and frappe.db.exists("Currency", "USD")
+		and not frappe.db.get_value("Currency", "USD", "money_in_words_unit")
 	):
 		frappe.db.set_value("Currency", "USD", "money_in_words_unit", "Dollars")
 		changed.add("usd_unit")

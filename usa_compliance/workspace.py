@@ -210,7 +210,9 @@ def remove_accounting_rows():
 	"""Delete the rows that older versions of the app wrote into the US Accounting sidebars. The app
 	now keeps all of its screens in its own sidebar."""
 	frappe.db.delete("Sidebar Item", {"name": ("like", ROW_PREFIX + "%"), "parenttype": "Sidebar"})
-	for sidebar in frappe.get_all("Sidebar", {"country": REGION}, pluck="name"):
+	# Release Frappe has no country on Sidebar (compat.py): clear every sidebar there.
+	filters = {"country": REGION} if frappe.db.has_column("Sidebar", "country") else {}
+	for sidebar in frappe.get_all("Sidebar", filters, pluck="name"):
 		frappe.clear_document_cache("Sidebar", sidebar)
 	frappe.cache.delete_key("bootinfo")
 
@@ -257,10 +259,16 @@ def shown_groups(settings=None):
 
 def has_app_permission() -> bool:
 	"""The apps screen shows the icon to a user of a US desk with a role of the app."""
-	from frappe.desk.doctype.sidebar.sidebar import get_desk_country
-
 	user = frappe.session.user
-	if get_desk_country(user) != REGION:
+	try:
+		from frappe.desk.doctype.sidebar.sidebar import get_desk_country
+	except ImportError:
+		# Release Frappe has no desk country (compat.py): a site with a US company counts as US.
+		get_desk_country = None
+	if get_desk_country:
+		if get_desk_country(user) != REGION:
+			return False
+	elif not frappe.db.exists("Company", {"country": REGION}):
 		return False
 	return bool(set(APP_ROLES) & set(frappe.get_roles(user)))
 
@@ -372,10 +380,11 @@ def make_app_sidebar(settings=None):
 			"title": APP_TITLE,
 			"header_icon": "landmark",
 			"app": APP_NAME,
-			"country": REGION,
 			"standard": 0,
 		}
 	)
+	if frappe.db.has_column("Sidebar", "country"):
+		doc.country = REGION
 	doc.set("items", [])
 	for row in sidebar_items(settings):
 		doc.append("items", row)
