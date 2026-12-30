@@ -229,6 +229,15 @@ class TestAppShell(IntegrationTestCase):
 		doc = frappe.get_doc("Sidebar", workspace.APP_SIDEBAR)
 		return [row.label for row in doc.items if kind is None or row.type == kind]
 
+	def test_a_settings_save_outside_developer_mode_updates_the_sidebar(self):
+		"""Frappe lets an app's own sidebar change only as a system write. On a site without developer
+		mode, each save of the settings was refused with "Not Editable", so no area could be turned off."""
+		before = self.sidebar_labels()
+		with patch.dict(frappe.conf, {"developer_mode": 0}):
+			set_area("enable_payee_tax", False)
+		self.assertEqual(frappe.db.get_single_value("USA Compliance Settings", "enable_payee_tax"), 0)
+		self.assertNotEqual(self.sidebar_labels(), before, "the sidebar follows the areas that are on")
+
 	def test_sidebar_and_home_are_made(self):
 		doc = frappe.get_doc("Sidebar", workspace.APP_SIDEBAR)
 		self.assertEqual(

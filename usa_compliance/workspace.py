@@ -388,10 +388,18 @@ def make_app_sidebar(settings=None):
 	doc.set("items", [])
 	for row in sidebar_items(settings):
 		doc.append("items", row)
-	if doc.is_new():
-		doc.insert(ignore_permissions=True, set_name=APP_SIDEBAR)
-	else:
-		doc.save(ignore_permissions=True)
+	# Frappe lets an app's sidebar change only in developer mode or as a system write
+	# (Sidebar.validate_app_content). A save of the settings on a customer site makes this sidebar
+	# again, so the app writes it as an import: without the flag the save is refused.
+	in_import = frappe.flags.in_import
+	frappe.flags.in_import = True
+	try:
+		if doc.is_new():
+			doc.insert(ignore_permissions=True, set_name=APP_SIDEBAR)
+		else:
+			doc.save(ignore_permissions=True)
+	finally:
+		frappe.flags.in_import = in_import
 
 
 def remove_old_workspace():
