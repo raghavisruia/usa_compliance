@@ -315,6 +315,15 @@ class TestAppShell(IntegrationTestCase):
 		with patch(target, return_value="United States"), patch("frappe.get_roles", return_value=["Guest"]):
 			self.assertFalse(workspace.has_app_permission())
 
+	def test_a_site_can_hide_the_app_until_it_is_published(self):
+		"""The site config key hides the app from the apps screen for each user, also a System Manager
+		of a US company."""
+		with patch("frappe.get_roles", return_value=["System Manager"]):
+			shown = workspace.has_app_permission()
+			with patch.dict(frappe.conf, {workspace.HIDE_APP_KEY: 1}):
+				self.assertFalse(workspace.has_app_permission())
+		self.assertEqual(shown, bool(frappe.db.exists("Company", {"country": workspace.REGION})))
+
 	def test_hook_and_dock_name_the_shell(self):
 		entry = frappe.get_hooks("add_to_apps_screen", app_name=workspace.APP_NAME)[0]
 		self.assertEqual(entry["route"], "/desk/" + workspace.APP_HOME_PAGE)

@@ -257,8 +257,15 @@ def shown_groups(settings=None):
 	return out
 
 
+# Site config key: while it is set, no user gets the app on the apps screen or the app rail. A site
+# sets it until the app is published to its users; the pages still open by their URL.
+HIDE_APP_KEY = "usa_compliance_hide_app"
+
+
 def has_app_permission() -> bool:
 	"""The apps screen shows the icon to a user of a US desk with a role of the app."""
+	if frappe.conf.get(HIDE_APP_KEY):
+		return False
 	user = frappe.session.user
 	try:
 		from frappe.desk.doctype.sidebar.sidebar import get_desk_country
